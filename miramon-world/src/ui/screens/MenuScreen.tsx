@@ -1,0 +1,53 @@
+import { useState } from 'react';
+import { Btn, Panel, useGame } from '../components/common';
+import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
+import { loadSave, deleteSave, newSave } from '../../core/save';
+import { store } from '../../core/store';
+import { SettingsPanel } from './SettingsScreen';
+import { bus } from '../../core/bus';
+import { stopBgm } from '../../core/audio';
+
+export function MenuScreen() {
+  const g = useGame();
+  const [sub, setSub] = useState<'main' | 'settings' | 'reset'>('main');
+  const s = g.save;
+  const min = Math.floor(s.playTimeSec / 60);
+  if (sub === 'settings') return <div className="overlay-dim"><SettingsPanel onClose={() => setSub('main')} /></div>;
+  return (
+    <div className="overlay-dim" data-testid="menu">
+      {sub === 'main' ? (
+        <Panel title="メニュー" icon="menu" className="pop" style={{ width: 640 }}>
+          <div className="muted" style={{ marginBottom: 12 }}>{s.player.name}　プレイ時間 {min}分　なかま {Object.keys(s.monsters).length}体　技術 {s.techs.length}個</div>
+          <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            <Btn icon="book" onClick={() => openScreen('zukan')}>ずかん</Btn>
+            <Btn icon="quest" onClick={() => openScreen('notebook')}>冒険ノート</Btn>
+            <Btn icon="bag" onClick={() => openScreen('bag')}>もちもの</Btn>
+            <Btn icon="map" onClick={() => { if (s.flags['p.cleared']) openScreen('worldmap'); else toast('ワールドゲートはまだ開いていないよ'); }}>ワールドマップ</Btn>
+            <Btn icon="save" variant="blue" onClick={() => saveNow(false)} testId="btn-save">セーブする</Btn>
+            <Btn icon="book" onClick={() => {
+              const r = loadSave();
+              if (r.status === 'ok' || r.status === 'recovered') { store.replaceSave(r.save); closeOverlay(); bus.emit('gotoMap', { map: r.save.location.map, x: r.save.location.x, y: r.save.location.y }); toast('セーブした所から再開しました'); }
+              else toast('読みこめるセーブデータがありません');
+            }} testId="btn-load">ロードする</Btn>
+            <Btn icon="settings" onClick={() => setSub('settings')} testId="btn-open-settings">せってい</Btn>
+            <Btn icon="home" onClick={() => { saveNow(); stopBgm(); store.setUi({ screen: 'title', overlay: null, dialogue: null, busy: true }); }} testId="btn-to-title">タイトルへ</Btn>
+          </div>
+          <div className="row" style={{ marginTop: 16 }}>
+            <Btn size="small" variant="red" onClick={() => setSub('reset')}>データを消す</Btn>
+            <div className="spacer" />
+            <Btn variant="gold" onClick={closeOverlay} testId="menu-close">ゲームにもどる</Btn>
+          </div>
+        </Panel>
+      ) : (
+        <Panel className="pop" style={{ width: 600, textAlign: 'center' }}>
+          <div style={{ fontSize: 24, fontWeight: 900, marginBottom: 12 }}>本当にセーブデータを消しますか？</div>
+          <div style={{ marginBottom: 18 }}>消したデータは元にもどせません。</div>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <Btn onClick={() => setSub('main')}>やめる</Btn>
+            <Btn variant="red" onClick={() => { deleteSave(); store.replaceSave(newSave()); stopBgm(); store.setUi({ screen: 'title', overlay: null, dialogue: null }); }} testId="btn-reset-confirm">消す</Btn>
+          </div>
+        </Panel>
+      )}
+    </div>
+  );
+}

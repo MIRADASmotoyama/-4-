@@ -1,0 +1,73 @@
+import { useState } from 'react';
+import { Btn, MonImg, Panel, useGame } from '../components/common';
+import { Icon } from '../components/Icon';
+import { ATTR_STYLE, MONSTER_MAP } from '../../content/monsters';
+import { store } from '../../core/store';
+import { addMonster, openScreen, startDialogue } from '../../core/engine';
+import { STARTER_IDS, type MonsterId } from '../../core/types';
+import { sfx } from '../../core/audio';
+import { LabRoom } from './StoryScreen';
+
+const BLURB: Record<string, string> = {
+  tech: 'こわれた機械を直したり、データを分析したりするのが得意。好奇心いっぱいのロボット。',
+  agri: '植物を育てるのが得意。食いしん坊で、作物のことなら何でも知っている。',
+  ener: '電気をつくって、止まった設備を動かすのが得意。いつも元気いっぱい！',
+  logi: '荷物を運ぶのが得意。仲間思いで、配達ルートを考えるのも大好き。',
+};
+
+export function StarterSelect() {
+  const g = useGame();
+  const [sel, setSel] = useState<MonsterId | null>(null);
+  const [confirm, setConfirm] = useState(false);
+  const choose = () => {
+    if (!sel) return;
+    sfx('fanfare');
+    store.setSave((s) => {
+      addMonster(s, sel);
+      s.partner = sel;
+      s.companion = sel;
+    });
+    openScreen('story', { kind: 'lab' });
+    startDialogue('lab_after_choose');
+  };
+  return (
+    <div className="screen" data-testid="starter">
+      <LabRoom />
+      <div className="sheet" style={{ inset: '20px 0' }}>
+        <div style={{ textAlign: 'center', marginBottom: 14 }}><span className="ribbon">最初の相棒をえらぼう！</span></div>
+        <div className="muted" style={{ textAlign: 'center', fontSize: 19, marginBottom: 14, color: '#1d2b53' }}>見た目で選んでもだいじょうぶ！ どの子とでも冒険を進められるよ。残りの3体も、あとで仲間にできるチャンスがあるよ。</div>
+        <div className="starter-grid">
+          {STARTER_IDS.map((id) => {
+            const m = MONSTER_MAP[id];
+            const st = ATTR_STYLE[m.attribute];
+            return (
+              <div key={id} className={`starter-card ${sel === id ? 'sel' : ''}`} onClick={() => { sfx('click'); setSel(id); }} data-testid={`starter-${id}`}>
+                <MonImg id={id} />
+                <div className="nm">{m.name}</div>
+                <div style={{ margin: '6px 0' }}><span className="attr-pill" style={{ background: st.color }}><Icon name={st.icon} size={20} />{m.attribute}</span></div>
+                <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.5, minHeight: 72 }}>{BLURB[id]}</div>
+                <div className="chip" style={{ marginTop: 6 }}><Icon name="spark" size={18} />とくい：{m.fieldSkill}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ textAlign: 'center', marginTop: 20 }}>
+          <Btn variant="gold" size="big" disabled={!sel} onClick={() => setConfirm(true)} testId="btn-starter-ok">この子にきめる！</Btn>
+        </div>
+      </div>
+      {confirm && sel && (
+        <div className="overlay-dim">
+          <Panel className="pop" style={{ width: 560, textAlign: 'center' }}>
+            <MonImg id={sel} style={{ height: 220 }} />
+            <div style={{ fontSize: 26, fontWeight: 900, margin: '8px 0 16px' }}>{MONSTER_MAP[sel].name}を相棒にする？</div>
+            <div className="row" style={{ justifyContent: 'center' }}>
+              <Btn onClick={() => setConfirm(false)}>もう少し考える</Btn>
+              <Btn variant="gold" onClick={choose} testId="btn-starter-confirm">相棒にする！</Btn>
+            </div>
+          </Panel>
+        </div>
+      )}
+      <span style={{ display: 'none' }}>{g.save.player.name}</span>
+    </div>
+  );
+}

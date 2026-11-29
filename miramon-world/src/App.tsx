@@ -1,0 +1,132 @@
+import { useEffect, useState, lazy, Suspense } from 'react';
+import { useGame } from './ui/components/common';
+import { TitleScreen } from './ui/screens/TitleScreen';
+import { AvatarScreen } from './ui/screens/AvatarScreen';
+import { StoryScreen } from './ui/screens/StoryScreen';
+import { StarterSelect } from './ui/screens/StarterSelect';
+import { EncounterScreen } from './ui/screens/EncounterScreen';
+import { MenuScreen } from './ui/screens/MenuScreen';
+import { MinigameHost } from './ui/minigames/MinigameHost';
+import { DialogueBox } from './ui/components/DialogueBox';
+import { Hud, Toasts } from './ui/components/Hud';
+import { PhaserGame } from './game/PhaserGame';
+import { bus } from './core/bus';
+import { store, check } from './core/store';
+import { runActions, startDialogue, saveNow, openScreen, closeOverlay } from './core/engine';
+import { getMap } from './content/maps';
+import { loadSettings } from './core/save';
+import { applyVolume } from './core/audio';
+import { ZukanScreen } from './ui/screens/ZukanScreen';
+import { BagScreen, NotebookScreen } from './ui/screens/BagScreen';
+import { ShopScreen } from './ui/screens/ShopScreen';
+import { LabScreen } from './ui/screens/LabScreen';
+import { WorldMapScreen, StageIntro } from './ui/screens/WorldMapScreen';
+import { BoardScreen } from './ui/screens/BoardScreen';
+import { PlacementScreen } from './ui/screens/PlacementScreen';
+
+const W = 1280;
+
+function useStageSize() {
+  const calc = () => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const ratio = vh / vw;
+    const h = Math.round(Math.max(720, Math.min(960, W * ratio)));
+    const scale = Math.min(vw / W, vh / h);
+    return { h, scale, portrait: vh > vw * 1.05 };
+  };
+  const [s, set] = useState(calc);
+  useEffect(() => {
+    const on = () => set(calc());
+    window.addEventListener('resize', on);
+    window.addEventListener('orientationchange', on);
+    return () => { window.removeEventListener('resize', on); window.removeEventListener('orientationchange', on); };
+  }, []);
+  return s;
+}
+
+function useInteractionRouter() {
+  useEffect(() => bus.on('interact', ({ id }) => {
+    const map = getMap(store.get().save.location.map);
+    const def = map.interact.find((i) => i.id === id);
+    if (!def) return;
+    const rule = def.talk.find((r) => check(r.when));
+    if (!rule) return;
+    if (rule.dialogue) startDialogue(rule.dialogue);
+    if (rule.actions) runActions(rule.actions);
+  }), []);
+}
+
+function useAutosave() {
+  useEffect(() => {
+    let last = Date.now();
+    const id = window.setInterval(() => {
+      const st = store.get();
+      if (st.ui.screen === 'explore' && st.save.flags['p.letter']) {
+        const now = Date.now();
+        store.setSave((s) => { s.playTimeSec += Math.round((now - last) / 1000); });
+        last = now;
+        saveNow();
+      } else last = Date.now();
+    }, 20000);
+    const vis = () => { if (document.visibilityState === 'hidden' && store.get().save.flags['p.letter']) saveNow(); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', vis); };
+  }, []);
+}
+
+function Overlay() {
+  const g = useGame();
+  switch (g.ui.overlay) {
+    case 'story': return <StoryScreen />;
+    case 'starter': return <StarterSelect />;
+    case 'minigame': return <MinigameHost />;
+    case 'encounter': return <EncounterScreen />;
+    case 'menu': return <MenuScreen />;
+    case 'zukan': return <ZukanScreen />;
+    case 'bag': return <BagScreen />;
+    case 'notebook': return <NotebookScreen />;
+    case 'shop': return <ShopScreen />;
+    case 'lab': return <LabScreen />;
+    case 'worldmap': return <WorldMapScreen />;
+    case 'stageIntro': return <StageIntro />;
+    case 'board': return <BoardScreen />;
+    case 'placement': return <PlacementScreen />;
+    default: return null;
+  }
+}
+
+export function App() {
+  const g = useGame();
+  const { h, scale, portrait } = useStageSize();
+  const [forceLandscape, setForce] = useState(false);
+  useInteractionRouter();
+  useAutosave();
+  useEffect(() => {
+    store.setSettings(loadSettings());
+    applyVolume();
+    const w = window as unknown as { __MW?: Record<string, unknown> };
+    w.__MW = { ...(w.__MW ?? {}), store, runActions, openScreen, closeOverlay, startDialogue, bus };
+  }, []);
+  const screen = g.ui.screen;
+  const showWorld = screen === 'explore';
+  return (
+    <div className={`viewport ${g.settings.reduceMotion ? 'reduce-motion' : ''}`}>
+      <div className="stage" style={{ width: W, height: h, transform: `scale(${scale})` }} data-testid="stage">
+        {showWorld && <PhaserGame width={W} height={h} />}
+        {screen === 'title' && <TitleScreen />}
+        {screen === 'avatar' && <AvatarScreen />}
+        {showWorld && !g.ui.overlay && <Hud />}
+        {g.ui.overlay && <div className="layer"><Overlay /></div>}
+        <DialogueBox />
+        <Toasts />
+      </div>
+      <div className={`rotate-hint ${portrait && !forceLandscape ? 'show' : ''}`}>
+        <svg width="120" height="120" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="36" rx="4" fill="none" stroke="#fff" strokeWidth="3" /><path d="M6 30 Q4 44 20 44" fill="none" stroke="#ffd23f" strokeWidth="3" /><path d="M16 40 L20 44 L16 47" fill="none" stroke="#ffd23f" strokeWidth="3" /></svg>
+        <div>MIRAMON WORLD は<br />よこ画面でのプレイがおすすめです</div>
+        <button className="btn gold" onClick={() => setForce(true)}>このままあそぶ</button>
+      </div>
+    </div>
+  );
+}
+
+export { Suspense, lazy };

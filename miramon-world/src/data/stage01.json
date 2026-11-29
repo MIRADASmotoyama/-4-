@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "stage01",
+  "disclaimer": "架空の教育用モデル。現実の食料問題の定量予測ではない。",
+  "population": 100,
+  "budget": 120,
+  "targets": {
+    "delivered": 90,
+    "environment": 80
+  },
+  "base": {
+    "waterCapacity": 60,
+    "farmCapacity": 60,
+    "retention": 0.8,
+    "deliveryCapacity": 70,
+    "environment": 90
+  },
+  "slots": {
+    "water": [
+      {
+        "id": "aqua",
+        "cost": 25,
+        "capacity": 110,
+        "ecoDelta": 0
+      }
+    ],
+    "farm": [
+      {
+        "id": "agri",
+        "cost": 25,
+        "boost": 40,
+        "ecoDelta": -3
+      },
+      {
+        "id": "tech",
+        "cost": 35,
+        "boost": 50,
+        "ecoDelta": 0
+      },
+      {
+        "id": "seed",
+        "cost": 30,
+        "boost": 40,
+        "ecoDelta": 5
+      },
+      {
+        "id": "dro",
+        "cost": 30,
+        "boost": 45,
+        "ecoDelta": 0
+      }
+    ],
+    "storage": [
+      {
+        "id": "friz",
+        "cost": 25,
+        "retention": 1.0,
+        "ecoDelta": -2
+      }
+    ],
+    "delivery": [
+      {
+        "id": "logi",
+        "cost": 20,
+        "capacity": 110,
+        "ecoDelta": -2
+      }
+    ]
+  },
+  "rules": {
+    "oneMonsterPerSlot": true,
+    "mustOwnOrBorrow": true,
+    "budget": "sum(selected costs)",
+    "production": "min(waterCapacity, 60 + farmBoost)",
+    "preserved": "floor(production * retention)",
+    "delivered": "min(preserved, deliveryCapacity, 100)",
+    "environment": "clamp(90 + sum(ecoDelta),0,100)",
+    "success": "budget <= 120 && delivered >= 90 && environment >= 80",
+    "retry": "Reset project spend; no personal balance loss."
+  },
+  "testCases": [
+    {
+      "team": [],
+      "cost": 0,
+      "delivered": 48,
+      "environment": 90,
+      "success": false
+    },
+    {
+      "team": [
+        "aqua",
+        "agri",
+        "friz",
+        "logi"
+      ],
+      "cost": 95,
+      "delivered": 100,
+      "environment": 83,
+      "success": true
+    },
+    {
+      "team": [
+        "aqua",
+        "tech",
+        "friz",
+        "logi"
+      ],
+      "cost": 105,
+      "delivered": 100,
+      "environment": 86,
+      "success": true
+    },
+    {
+      "team": [
+        "aqua",
+        "seed",
+        "friz",
+        "logi"
+      ],
+      "cost": 100,
+      "delivered": 100,
+      "environment": 91,
+      "success": true
+    },
+    {
+      "team": [
+        "agri",
+        "friz",
+        "logi"
+      ],
+      "cost": 70,
+      "delivered": 60,
+      "environment": 83,
+      "success": false
+    },
+    {
+      "team": [
+        "aqua",
+        "agri",
+        "logi"
+      ],
+      "cost": 70,
+      "delivered": 80,
+      "environment": 85,
+      "success": false
+    }
+  ]
+}

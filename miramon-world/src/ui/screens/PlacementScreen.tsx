@@ -1,0 +1,349 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
+import { Icon } from '../components/Icon';
+import { SLOTS, STAGE01, STAGE01_TECH, optionsFor, simulate, type Slot, type Team } from '../../core/rules/stage01';
+import { STAGE02, simulate02, type S2Plan, type S2Slot } from '../../core/rules/stage02';
+import { STAGE03, simulate03, BLOCKS, BLOCK_LABEL, type S3Plan } from '../../core/rules/stage03';
+import { MONSTER_MAP } from '../../content/monsters';
+import { TECH_MAP } from '../../content/techs';
+import { closeOverlay, runActions, startDialogue } from '../../core/engine';
+import { store } from '../../core/store';
+import type { MonsterId } from '../../core/types';
+import { sfx } from '../../core/audio';
+
+export function PlacementScreen() {
+  const g = useGame();
+  const stage = (g.ui.overlayParams.stage as string) ?? 'stage01';
+  if (stage === 'stage02') return <Stage2 />;
+  if (stage === 'stage03') return <Stage3 />;
+  return <Stage1 />;
+}
+
+const SLOT_INFO: Record<Slot, { label: string; icon: string; x: number; desc: string }> = {
+  water: { label: '水源', icon: 'drop', x: 12, desc: '畑へ送る水の量' },
+  farm: { label: '農場', icon: 'leaf', x: 36, desc: '作物をつくる量' },
+  storage: { label: '倉庫', icon: 'snow', x: 60, desc: '傷まずに保存できる割合' },
+  delivery: { label: '配送センター', icon: 'truck', x: 84, desc: '店まで運べる量' },
+};
+
+function ownedNonBorrowed(): MonsterId[] {
+  const s = store.get().save;
+  return (Object.keys(s.monsters) as MonsterId[]).filter((id) => !s.monsters[id]?.borrowed);
+}
+
+function Meter({ label, value, max, goal, color, suffix = '' }: { label: string; value: number; max: number; goal?: number; color: string; suffix?: string }) {
+  return (
+    <div className="meter" style={{ margin: '6px 0' }}>
+      <span style={{ width: 120 }}>{label}</span>
+      <div className="bar"><div style={{ width: `${Math.min(100, (value / max) * 100)}%`, background: color }} />{goal !== undefined && <div className="goal" style={{ left: `${(goal / max) * 100}%` }} />}</div>
+      <span style={{ width: 90, textAlign: 'right' }}>{value}{suffix}</span>
+    </div>
+  );
+}
+
+function Stage1() {
+  const g = useGame();
+  const s = g.save;
+  const owned = ownedNonBorrowed();
+  const [team, setTeam] = useState<Team>(() => {
+    const best = s.stageBest.stage01;
+    return best ? (Object.fromEntries(best.team.map((id) => [SLOTS.find((sl) => optionsFor(sl).some((o) => o.id === id))!, id])) as Team) : {};
+  });
+  const [techs, setTechs] = useState<string[]>([]);
+  const [picking, setPicking] = useState<Slot | null>(null);
+  const [phase, setPhase] = useState<'plan' | 'run' | 'result'>('plan');
+  const [step, setStep] = useState(0);
+  const [tries, setTries] = useState(0);
+  const res = useMemo(() => simulate(team, techs), [team, techs]);
+  const usedIds = Object.values(team);
+  const availTech = STAGE01_TECH.filter((t) => s.techs.includes(t.id));
+  const costNoTech = simulate(team).cost;
+  useEffect(() => {
+    if (phase !== 'run') return;
+    setStep(0);
+    const id = window.setInterval(() => setStep((x) => {
+      if (x >= 5) { window.clearInterval(id); setTimeout(() => setPhase('result'), 500); return x; }
+      sfx('tick');
+      return x + 1;
+    }), 900);
+    return () => window.clearInterval(id);
+  }, [phase]);
+  const run = () => {
+    if (res.overBudget) { sfx('ng'); return; }
+    setTries((t) => t + 1);
+    setPhase('run');
+    sfx('link');
+  };
+  const finish = () => {
+    const team2 = Object.values(team) as string[];
+    store.setSave((sv) => {
+      sv.stageBest.stage01 = { success: true, team: team2, score: { 届いた量: res.delivered, 環境: res.environment, 費用: res.cost }, at: Date.now() };
+      for (const id of team2) {
+        const m = sv.monsters[id as MonsterId];
+        if (m) { m.exp += 40; }
+      }
+    });
+    closeOverlay();
+    runActions([{ type: 'exp', amount: 10 }, { type: 'fx', kind: 'restore' }]);
+    startDialogue('s1_clear');
+  };
+  const stepsDone = phase === 'plan' ? -1 : step;
+  const flows = [
+    { x: SLOT_INFO.water.x, label: `水 ${res.waterCapacity}` },
+    { x: SLOT_INFO.farm.x, label: `生産 ${res.production}人分` },
+    { x: SLOT_INFO.storage.x, label: `保存 ${res.preserved}人分` },
+    { x: SLOT_INFO.delivery.x, label: `配送 ${res.delivered}人分` },
+    { x: 96, label: `店に到着 ${res.delivered}/100` },
+  ];
+  return (
+    <div className="screen" style={{ background: 'linear-gradient(180deg,#bfe8ff,#9be06a)' }} data-testid="placement">
+      <div className="sheet">
+        <div className="sheet-head">
+          <span className="panel-title"><Icon name="map" size={30} />配置計画：グリーンランド食料プロジェクト</span>
+          <div className="chip" style={{ fontSize: 16 }}>目標：100人に90人分以上・予算{STAGE01.budget}ミラ以内・環境80以上</div>
+        </div>
+        <CloseBtn onClick={closeOverlay} />
+        <div className="sim-map" style={{ background: 'linear-gradient(180deg,#9fdcff 0 22%,#9be06a 22%)' }}>
+          <svg viewBox="0 0 1000 380" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+            <path d="M60 230 H960" stroke="#ead7a8" strokeWidth="46" strokeLinecap="round" />
+            <path d="M60 230 H960" stroke="#cdb98d" strokeWidth="4" strokeDasharray="20 16" />
+            {phase !== 'plan' && <path d="M60 230 H960" stroke="#3fb7ea" strokeWidth="14" strokeLinecap="round" strokeDasharray={`${Math.min(5, step) * 190} 2000`} style={{ transition: 'stroke-dasharray 0.8s' }} />}
+          </svg>
+          <div style={{ position: 'absolute', left: '96%', top: '58%', transform: 'translate(-50%,-50%)', textAlign: 'center' }}>
+            <div style={{ width: 90, height: 80, borderRadius: 14, border: '4px solid #1d2b53', background: stepsDone >= 4 && res.success ? '#ffd23f' : '#fff8e7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="shop" size={56} /></div>
+            <div className="chip" style={{ marginTop: 4 }}>市場</div>
+          </div>
+          {SLOTS.map((sl) => {
+            const id = team[sl];
+            const info = SLOT_INFO[sl];
+            const opt = optionsFor(sl).find((o) => o.id === id);
+            return (
+              <div key={sl} className="slot" style={{ left: `${info.x}%`, top: '58%' }}>
+                <div className={`well ${id ? 'filled' : ''}`} onClick={() => phase === 'plan' && setPicking(sl)} data-testid={`slot-${sl}`}>
+                  {id ? <MonImg id={id as MonsterId} form={s.monsters[id as MonsterId]?.form} style={{ animation: phase === 'run' ? 'floaty 0.6s infinite' : 'none' }} /> : <Icon name={info.icon} size={60} style={{ opacity: 0.6 }} />}
+                </div>
+                <div className="nm">{info.label}</div>
+                <div style={{ fontSize: 13, fontWeight: 800, marginTop: 2, background: 'rgba(255,255,255,0.8)', borderRadius: 8 }}>{opt ? `${MONSTER_MAP[id as MonsterId].name}：${opt.cost}ミラ` : info.desc}</div>
+              </div>
+            );
+          })}
+          {phase !== 'plan' && flows.map((f, i) => stepsDone >= i && <div key={i} className="flow-num pop" style={{ left: `${f.x}%`, top: '18%' }}>{f.label}</div>)}
+        </div>
+        <div className="row" style={{ marginTop: 12, alignItems: 'stretch' }}>
+          <Panel style={{ flex: 1, padding: 14 }}>
+            <Meter label="プロジェクト費" value={res.cost} max={160} goal={STAGE01.budget} color={res.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix="ミラ" />
+            {phase === 'result' ? (
+              <>
+                <Meter label="届いた食料" value={res.delivered} max={100} goal={90} color={res.delivered >= 90 ? 'linear-gradient(90deg,#6fe08a,#2fb04f)' : '#ff9a6a'} suffix="人分" />
+                <Meter label="環境指標" value={res.environment} max={100} goal={80} color={res.environment >= 80 ? 'linear-gradient(90deg,#6fe08a,#2fb04f)' : '#ff9a6a'} />
+              </>
+            ) : <div className="muted" style={{ fontSize: 16 }}>ミラモンを配置して「実行！」すると、水→生産→保存→配送→店の順に結果が見られるよ。何回でもやり直せる（キミのミラは減らない）。</div>}
+            {availTech.length > 0 && phase === 'plan' && (
+              <div className="row" style={{ flexWrap: 'wrap', marginTop: 8 }}>
+                <b>技術カード：</b>
+                {availTech.map((t) => (
+                  <button key={t.id} className={`tab ${techs.includes(t.id) ? 'on' : ''}`} onClick={() => setTechs((ts) => (ts.includes(t.id) ? ts.filter((x) => x !== t.id) : [...ts, t.id]))} data-testid={`techcard-${t.id}`}>
+                    <Icon name="link" size={22} />{TECH_MAP[t.id].name}（{t.cost}ミラ）
+                  </button>
+                ))}
+              </div>
+            )}
+          </Panel>
+          <div className="col" style={{ width: 360 }}>
+            {phase === 'plan' && <Btn variant="gold" size="big" onClick={run} disabled={res.overBudget} testId="btn-run">実行！</Btn>}
+            {phase === 'plan' && res.overBudget && <div className="panel" style={{ padding: 10, fontSize: 16, fontWeight: 800 }}>予算オーバー（{res.cost}/{STAGE01.budget}ミラ）。このままでは実行できないよ。</div>}
+            {phase === 'result' && (
+              res.success ? (
+                <Panel className="pop" style={{ textAlign: 'center', padding: 14 }}>
+                  <div className="ribbon" style={{ fontSize: 26 }}>計画成功！</div>
+                  <div style={{ fontSize: 16, fontWeight: 800, margin: '8px 0' }}>{res.delivered}人分が届き、環境も{res.environment}を保てた！{techs.length ? `（技術カード：${techs.map((t) => TECH_MAP[t].name).join('・')}）` : ''}</div>
+                  <Btn variant="gold" onClick={finish} testId="btn-finish">グリーンランドへ</Btn>
+                </Panel>
+              ) : (
+                <Panel className="pop" style={{ padding: 14 }} >
+                  <div style={{ fontSize: 22, fontWeight: 900 }}>あと少し！ 改善しよう</div>
+                  <ul style={{ margin: '6px 0', paddingLeft: 20, fontSize: 16, fontWeight: 800 }} data-testid="hints">
+                    {res.hints.slice(0, tries > 1 ? 3 : 1).map((h, i) => <li key={i}>{h.text}</li>)}
+                  </ul>
+                  <Btn onClick={() => setPhase('plan')} testId="btn-retry">計画を見直す</Btn>
+                </Panel>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+      {picking && (
+        <div className="overlay-dim" onClick={() => setPicking(null)}>
+          <Panel className="pop" style={{ width: 760 }}>
+            <div style={{ fontSize: 24, fontWeight: 900, marginBottom: 10 }} onClick={(e) => e.stopPropagation()}>{SLOT_INFO[picking].label}に置くミラモン</div>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }} onClick={(e) => e.stopPropagation()}>
+              {optionsFor(picking).map((o) => {
+                const have = owned.includes(o.id as MonsterId);
+                const usedElsewhere = usedIds.includes(o.id) && team[picking] !== o.id;
+                const eff = o.capacity !== undefined ? (picking === 'water' ? `水 ${o.capacity}` : `配送 ${o.capacity}`) : o.boost !== undefined ? `生産 +${o.boost}` : o.retention !== undefined ? `保存率 ${Math.round(o.retention * 100)}%` : '';
+                return (
+                  <div key={o.id} className={`card ${have && !usedElsewhere ? 'click' : ''} ${team[picking] === o.id ? 'sel' : ''}`} style={{ opacity: have ? 1 : 0.5 }} data-testid={`pick-${o.id}`}
+                    onClick={() => { if (!have || usedElsewhere) return; setTeam((t) => ({ ...t, [picking]: o.id })); setPicking(null); sfx('ok'); }}>
+                    <MonImg id={o.id as MonsterId} silhouette={!have} className="mon" style={{ height: 110 }} />
+                    <div style={{ fontWeight: 900 }}>{have ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}</div>
+                    <div style={{ fontSize: 14, fontWeight: 800 }}>{have ? `${eff}・${o.cost}ミラ・環境${o.ecoDelta >= 0 ? '+' : ''}${o.ecoDelta}` : `まだ仲間じゃない（${MONSTER_MAP[o.id as MonsterId].location}にいるかも）`}</div>
+                    {usedElsewhere && <div className="muted" style={{ fontSize: 13 }}>ほかの場所に配置中</div>}
+                  </div>
+                );
+              })}
+            </div>
+            <div className="row" style={{ marginTop: 12 }} onClick={(e) => e.stopPropagation()}>
+              <Btn onClick={() => { setTeam((t) => { const n = { ...t }; delete n[picking]; return n; }); setPicking(null); }} testId="btn-unassign">外す</Btn>
+              <div className="spacer" />
+              <Btn onClick={() => setPicking(null)}>とじる</Btn>
+            </div>
+          </Panel>
+        </div>
+      )}
+      <span style={{ display: 'none' }}>{costNoTech}</span>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Stage 2
+function Stage2() {
+  const g = useGame();
+  const s = g.save;
+  const owned = ownedNonBorrowed();
+  const [plan, setPlan] = useState<S2Plan>({ route: 'B' });
+  const [result, setResult] = useState<ReturnType<typeof simulate02> | null>(null);
+  const r = simulate02(plan);
+  const slots: [S2Slot, string, string][] = [['purifier', '浄水場', 'drop'], ['pipe', '水道管の整備', 'wrench'], ['monitor', '見回り・センサー', 'signal']];
+  const finish = () => {
+    store.setSave((sv) => { sv.stageBest.stage02 = { success: true, team: [plan.purifier, plan.pipe, plan.monitor].filter(Boolean) as string[], score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.flags['stage02.cleared'] = true; sv.stages.stage02 = 'cleared'; sv.stages.stage03 = sv.stages.stage03 === 'cleared' ? 'cleared' : 'open'; sv.mira += 150; });
+    closeOverlay();
+    runActions([{ type: 'exp', amount: 50 }, { type: 'fx', kind: 'restore' }, { type: 'save' }]);
+    startDialogue('s2_clear');
+  };
+  return (
+    <div className="screen" style={{ background: 'linear-gradient(180deg,#bfe8ff,#4cc3f0)' }} data-testid="placement2">
+      <div className="sheet">
+        <div className="sheet-head"><span className="panel-title"><Icon name="drop" size={30} />水の計画：アクアバレー</span><div className="chip">目標：安全な水 90以上・予算{STAGE02.budget}・環境80以上</div></div>
+        <CloseBtn onClick={closeOverlay} />
+        <div className="sheet-body">
+          <Panel style={{ flex: 1 }}>
+            <div className="row" style={{ gap: 18, alignItems: 'stretch' }}>
+              {slots.map(([sl, label, ic]) => (
+                <div key={sl} className="card" style={{ flex: 1 }}>
+                  <div className="row"><Icon name={ic} size={34} /><b style={{ fontSize: 20 }}>{label}</b></div>
+                  <div className="row" style={{ flexWrap: 'wrap', marginTop: 8 }}>
+                    {STAGE02.slots[sl].map((o) => {
+                      const have = owned.includes(o.id as MonsterId);
+                      const used = Object.entries(plan).some(([k, v]) => k !== sl && v === o.id);
+                      return (
+                        <div key={o.id} className={`mini-mon ${plan[sl] === o.id ? 'sel' : ''}`} style={{ opacity: have && !used ? 1 : 0.35 }} data-testid={`s2-${sl}-${o.id}`}
+                          onClick={() => have && !used && setPlan((p) => ({ ...p, [sl]: p[sl] === o.id ? undefined : o.id }))}>
+                          <MonImg id={o.id as MonsterId} silhouette={!have} /><span className="lv">{o.cost}ミラ</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 800, marginTop: 6 }}>{sl === 'purifier' ? '川のにごった水をきれいにする量' : sl === 'pipe' ? '水もれを減らす' : 'もれやにごりを早く見つける'}</div>
+                </div>
+              ))}
+            </div>
+            <div className="row" style={{ marginTop: 14 }}>
+              <b style={{ fontSize: 20 }}>水道のルート：</b>
+              {(['A', 'B'] as const).map((k) => (
+                <button key={k} className={`tab ${plan.route === k ? 'on' : ''}`} onClick={() => setPlan((p) => ({ ...p, route: k }))} data-testid={`s2-route-${k}`}>{k}：{STAGE02.routes[k].label}（{STAGE02.routes[k].cost}ミラ・環境{STAGE02.routes[k].ecoDelta}）</button>
+              ))}
+            </div>
+            <div className="panel" style={{ marginTop: 14, padding: 12 }}>
+              <Meter label="費用" value={r.cost} max={160} goal={STAGE02.budget} color={r.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix="ミラ" />
+              {result && <>
+                <Meter label="わき水" value={STAGE02.springClean} max={160} color="#7fe3ff" />
+                <Meter label="浄化した川の水" value={result.purified} max={160} color="#3fb7ea" />
+                <Meter label="村に届いた水" value={result.delivered} max={100} goal={90} color={result.delivered >= 90 ? 'linear-gradient(90deg,#6fe08a,#2fb04f)' : '#ff9a6a'} />
+                <Meter label="環境指標" value={result.environment} max={100} goal={80} color={result.environment >= 80 ? 'linear-gradient(90deg,#6fe08a,#2fb04f)' : '#ff9a6a'} />
+              </>}
+            </div>
+          </Panel>
+          <div className="col" style={{ width: 360 }}>
+            <Btn variant="gold" size="big" disabled={r.overBudget} onClick={() => { setResult(r); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run2">実行！</Btn>
+            {result && (result.success
+              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">安全な水が届いた！</div><div style={{ margin: 10 }}><Btn variant="gold" onClick={finish} testId="btn-finish2">アクアバレーへ</Btn></div></Panel>
+              : <Panel className="pop"><b>改善のヒント</b><ul style={{ paddingLeft: 20 }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul></Panel>)}
+            <div className="muted">※架空の学習モデルです。</div>
+          </div>
+        </div>
+      </div>
+      <span style={{ display: 'none' }}>{s.mira}</span>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Stage 3
+function Stage3() {
+  const owned = ownedNonBorrowed();
+  const [plan, setPlan] = useState<S3Plan>({});
+  const [result, setResult] = useState<ReturnType<typeof simulate03> | null>(null);
+  const r = simulate03(plan);
+  type K = keyof S3Plan;
+  const groups: [K, string, { id: string; label: string; cost: number }[]][] = [
+    ['gen1', '発電所①', STAGE03.gen], ['gen2', '発電所②', STAGE03.gen], ['storage', '蓄電', STAGE03.storage], ['saving', '省エネ', STAGE03.saving],
+  ];
+  const finish = () => {
+    store.setSave((sv) => { sv.stageBest.stage03 = { success: true, team: Object.values(plan).filter(Boolean) as string[], score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.flags['stage03.cleared'] = true; sv.stages.stage03 = 'cleared'; sv.mira += 150; });
+    closeOverlay();
+    runActions([{ type: 'exp', amount: 50 }, { type: 'fx', kind: 'restore' }, { type: 'save' }]);
+    startDialogue('s3_clear');
+  };
+  return (
+    <div className="screen" style={{ background: 'linear-gradient(180deg,#2a3f8f,#ffb347)' }} data-testid="placement3">
+      <div className="sheet">
+        <div className="sheet-head"><span className="panel-title"><Icon name="bolt" size={30} />電気の計画：ボルトマウンテン</span><div className="chip">目標：昼・夕方・夜すべてで電気が足りる・予算{STAGE03.budget}・環境80以上</div></div>
+        <CloseBtn onClick={closeOverlay} />
+        <div className="sheet-body">
+          <Panel style={{ flex: 1 }}>
+            <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+              {groups.map(([k, label, opts]) => (
+                <div key={k} className="card">
+                  <b style={{ fontSize: 19 }}>{label}</b>
+                  <div className="row" style={{ flexWrap: 'wrap', marginTop: 6 }}>
+                    {opts.map((o) => {
+                      const have = owned.includes(o.id as MonsterId);
+                      return (
+                        <div key={o.id + k} className={`card ${have ? 'click' : ''} ${plan[k] === o.id ? 'sel' : ''}`} style={{ padding: 4, width: 150, opacity: have ? 1 : 0.4 }} data-testid={`s3-${k}-${o.id}`}
+                          onClick={() => have && setPlan((p) => ({ ...p, [k]: p[k] === o.id ? undefined : o.id }))}>
+                          <div className="row" style={{ gap: 4 }}><MonImg id={o.id as MonsterId} silhouette={!have} style={{ width: 46, height: 46, objectFit: 'contain' }} /><div style={{ fontSize: 13, fontWeight: 900 }}>{o.label}<br />{o.cost}ミラ</div></div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="row" style={{ marginTop: 12, alignItems: 'flex-end', height: 190, gap: 30, justifyContent: 'center' }}>
+              {BLOCKS.map((b) => {
+                const shown = result ?? r;
+                const sup = result ? shown.final[b] : shown.supply[b];
+                return (
+                  <div key={b} style={{ textAlign: 'center' }}>
+                    <div className="row" style={{ alignItems: 'flex-end', gap: 6, height: 150 }}>
+                      <div title="必要" style={{ width: 46, height: shown.demand[b], background: '#ff9a6a', border: '3px solid #1d2b53', borderRadius: 8 }} />
+                      <div title="供給" style={{ width: 46, height: Math.min(170, sup), background: sup >= shown.demand[b] ? '#6fe08a' : '#ffe680', border: '3px solid #1d2b53', borderRadius: 8 }} />
+                    </div>
+                    <div style={{ fontWeight: 900 }}>{BLOCK_LABEL[b]}：必要{shown.demand[b]}／供給{sup}</div>
+                  </div>
+                );
+              })}
+            </div>
+            <Meter label="費用" value={r.cost} max={160} goal={STAGE03.budget} color={r.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix="ミラ" />
+          </Panel>
+          <div className="col" style={{ width: 360 }}>
+            <Btn variant="gold" size="big" disabled={r.overBudget || r.duplicate} onClick={() => { setResult(r); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run3">実行！（1日を見る）</Btn>
+            {result && (result.success
+              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">夜も明かりがついた！</div><div style={{ margin: 10 }}><Btn variant="gold" onClick={finish} testId="btn-finish3">ボルトマウンテンへ</Btn></div></Panel>
+              : <Panel className="pop"><b>改善のヒント</b><ul style={{ paddingLeft: 20 }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul></Panel>)}
+            <div className="muted">緑＝供給、オレンジ＝必要な量。昼に余った電気は蓄電で夕方・夜に回せるよ。※架空の学習モデル</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

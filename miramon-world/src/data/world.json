@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "stages": [
+    {
+      "id": "prologue",
+      "name": "ミラタウン",
+      "theme": "食料が届かない",
+      "mechanic": "配送設備の復旧",
+      "priority": "required",
+      "unlockAfter": null
+    },
+    {
+      "id": "stage01",
+      "name": "グリーンランド",
+      "theme": "食料不足",
+      "mechanic": "生産・保存・配送",
+      "priority": "required",
+      "unlockAfter": "prologue"
+    },
+    {
+      "id": "stage02",
+      "name": "アクアバレー",
+      "theme": "水不足・水質汚染",
+      "mechanic": "水源・浄化・水路",
+      "priority": "stretch",
+      "unlockAfter": "stage01"
+    },
+    {
+      "id": "stage03",
+      "name": "ボルトマウンテン",
+      "theme": "エネルギー不足",
+      "mechanic": "発電・蓄電・省エネ",
+      "priority": "stretch",
+      "unlockAfter": "stage02"
+    },
+    {
+      "id": "stage04",
+      "name": "トレードポート",
+      "theme": "海洋汚染・資源循環",
+      "mechanic": "回収・分別・循環",
+      "priority": "future",
+      "unlockAfter": "stage03"
+    },
+    {
+      "id": "stage05",
+      "name": "テックシティ・クラフトシティ",
+      "theme": "人手不足",
+      "mechanic": "自動化・作業設計",
+      "priority": "future",
+      "unlockAfter": "stage04"
+    },
+    {
+      "id": "stage06",
+      "name": "ライフアイランド",
+      "theme": "医療格差",
+      "mechanic": "施設・通信・医療物資輸送",
+      "priority": "future",
+      "unlockAfter": "stage05"
+    },
+    {
+      "id": "stage07",
+      "name": "リカバリータウン",
+      "theme": "自然災害・防災",
+      "mechanic": "避難経路・インフラ・予算",
+      "priority": "future",
+      "unlockAfter": "stage06"
+    },
+    {
+      "id": "stage08",
+      "name": "ミラセントラル",
+      "theme": "100年後の社会",
+      "mechanic": "複合課題の街づくり",
+      "priority": "future",
+      "unlockAfter": "stage07"
+    },
+    {
+      "id": "bonus",
+      "name": "ゴールドシティ",
+      "theme": "金融・経済",
+      "mechanic": "資金調達・予算・資産形成",
+      "priority": "future",
+      "unlockAfter": null
+    }
+  ]
+}

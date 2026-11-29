@@ -1,0 +1,76 @@
+import { useGame } from '../components/common';
+import { RepairGame, GrowGame, CarryGame } from './AbilityGames';
+import { RotateGridGame } from './RotateGrid';
+import { SeedGame, PartsGame, IceGame, HerbGame, GearGame, AntennaGame, BudgetGame } from './RecruitGames';
+import { DeliveryFix } from './DeliveryFix';
+import { closeOverlay, openScreen, runActions, startDialogue, toast, addMonster, gainExp } from '../../core/engine';
+import { store } from '../../core/store';
+import type { MonsterId } from '../../core/types';
+import { MONSTER_MAP } from '../../content/monsters';
+import { sfx } from '../../core/audio';
+
+export type GameId = 'repair' | 'grow' | 'circuit' | 'carry' | 'pipes' | 'seeds' | 'parts' | 'ice' | 'herbs' | 'gears' | 'antenna' | 'budget' | 'deliveryFix';
+
+export const ABILITY_GAME: Record<string, GameId> = { tech: 'repair', agri: 'grow', ener: 'circuit', logi: 'carry' };
+
+export function renderGame(game: GameId, helper: MonsterId | null, onSuccess: () => void, onExit: () => void) {
+  const p = { onSuccess, onExit, helper };
+  switch (game) {
+    case 'repair': return <RepairGame {...p} />;
+    case 'grow': return <GrowGame {...p} />;
+    case 'circuit': return <RotateGridGame {...p} kind="circuit" />;
+    case 'pipes': return <RotateGridGame {...p} kind="pipes" />;
+    case 'carry': return <CarryGame {...p} />;
+    case 'seeds': return <SeedGame {...p} />;
+    case 'parts': return <PartsGame {...p} />;
+    case 'ice': return <IceGame {...p} />;
+    case 'herbs': return <HerbGame {...p} />;
+    case 'gears': return <GearGame {...p} />;
+    case 'antenna': return <AntennaGame {...p} />;
+    case 'budget': return <BudgetGame {...p} />;
+    case 'deliveryFix': return <DeliveryFix onSuccess={onSuccess} onExit={onExit} />;
+  }
+}
+
+/** Minigame overlay used for the starter ability tutorial and the prologue delivery fix. */
+export function MinigameHost() {
+  const g = useGame();
+  const params = g.ui.overlayParams as { game?: string };
+  const partner = g.save.partner;
+  if (params.game === 'ability' && partner) {
+    const gid = ABILITY_GAME[partner];
+    return renderGame(gid, partner, () => {
+      store.setSave((s) => { gainExp(s, 20, partner); });
+      sfx('levelup');
+      openScreen('story', { kind: 'lab' });
+      startDialogue('lab_after_ability');
+    }, () => {
+      toast('いつでもやり直せるよ！ もう一度チャレンジしよう');
+      openScreen('story', { kind: 'lab' });
+      startDialogue('lab_after_choose');
+    });
+  }
+  if (params.game === 'deliveryFix') {
+    return renderGame('deliveryFix', null, () => {
+      store.setSave((s) => {
+        // borrowed helpers go back to their owners, but you can recruit them later
+        for (const id of Object.keys(s.monsters) as MonsterId[]) {
+          if (s.monsters[id]?.borrowed) {
+            delete s.monsters[id];
+            if (s.companion === id) s.companion = s.partner;
+          }
+        }
+      });
+      closeOverlay();
+      runActions([{ type: 'fx', kind: 'restore' }]);
+      startDialogue('prologue_clear');
+    }, () => closeOverlay());
+  }
+  return null;
+}
+
+export function recruit(id: MonsterId) {
+  store.setSave((s) => addMonster(s, id));
+  sfx('fanfare');
+  toast(`${MONSTER_MAP[id].name}が 仲間になった！ 図鑑に登録された！`);
+}
