@@ -193,14 +193,14 @@
 .lab2 .console { position: absolute; left: 36%; bottom: 6%; width: 28%; height: 13%; background: #fff; border: 5px solid var(--ink); border-radius: 16px; box-shadow: inset 0 -12px 0 #c9d2e6, 0 0 20px rgba(127,227,255,0.6); }
 
 /* ---------------- reward screen (design 02 ⑥) ---------------- */
-.reward-screen { background: radial-gradient(circle at 50% 35%, #fff6c9 0%, #ffd23f 30%, #f59a00 75%, #c27c00 100%); display: flex; align-items: center; justify-content: center; }
-.reward-wrap { position: relative; width: 860px; max-width: 94%; background: var(--cream); border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 10px 0 rgba(29,43,83,0.4), 0 20px 40px rgba(0,0,0,0.35), inset 0 0 0 5px #fffdf6; padding: 46px 30px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.reward-screen { background: radial-gradient(circle at 50% 35%, #fff6c9 0%, #ffd23f 30%, #f59a00 75%, #c27c00 100%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px; }
+.reward-wrap { position: relative; width: 860px; max-width: 94%; background: var(--cream); border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 10px 0 rgba(29,43,83,0.4), 0 20px 40px rgba(0,0,0,0.35), inset 0 0 0 5px #fffdf6; padding: 44px 30px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .reward-ribbon { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-size: 36px; padding: 6px 36px; white-space: nowrap; }
 .reward-title { font-size: 28px; font-weight: 900; text-align: center; }
 .reward-body { display: flex; gap: 18px; align-items: center; width: 100%; }
-.reward-chars { position: relative; width: 250px; height: 250px; flex: none; }
-.reward-hero { position: absolute; left: 0; bottom: 0; height: 250px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); }
-.reward-mon { position: absolute; right: -6px; bottom: 0; height: 140px; animation: floaty 2.4s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); }
+.reward-chars { position: relative; width: 230px; height: 210px; flex: none; }
+.reward-hero { position: absolute; left: 0; bottom: 0; height: 210px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); }
+.reward-mon { position: absolute; right: -6px; bottom: 0; height: 120px; animation: floaty 2.4s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); }
 .reward-items { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .reward-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 4px solid var(--ink); border-radius: 18px; padding: 8px 12px; box-shadow: 0 4px 0 rgba(29,43,83,0.3); }
 .reward-item b { display: block; font-size: 16px; }

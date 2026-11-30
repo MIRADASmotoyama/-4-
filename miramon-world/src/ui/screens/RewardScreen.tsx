@@ -41,7 +41,7 @@ export function RewardScreen() {
           </div>
         </div>
         {r.next && <div className="reward-next"><Icon name="map" size={26} />{r.next}</div>}
-        <Btn variant="gold" size="big" onClick={closeOverlay} testId="btn-reward-ok">つぎへ</Btn>
+        <Btn variant="gold" onClick={closeOverlay} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
       </div>
     </div>
   );
