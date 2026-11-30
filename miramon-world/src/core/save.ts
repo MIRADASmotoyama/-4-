@@ -46,6 +46,8 @@ export function newSave(): SaveData {
     items: {},
     labDecor: [],
     opened: [],
+    boards: {},
+    favorites: [],
   };
 }
 
@@ -131,7 +133,29 @@ export function sanitize(raw: unknown): SaveData | null {
       if (n > 0) out.items[k] = Math.min(999, n);
     }
   }
+  out.boards = {};
+  if (isObj(raw.boards)) {
+    for (const [k, v] of Object.entries(raw.boards)) {
+      const b = sanitizeBoard(v);
+      if (b) out.boards[k] = b;
+    }
+  }
+  out.favorites = isStrArr(raw.favorites) ? raw.favorites.filter((x) => (MONSTER_IDS as string[]).includes(x)).slice(0, 12) : [];
   return out;
+}
+
+function sanitizeBoard(v: unknown): SaveData['boards'][string] | null {
+  if (!isObj(v)) return null;
+  const phase = [1, 2, 3, 4, 5, 6].includes(Number(v.phase)) ? (Number(v.phase) as 1) : 1;
+  const maxPhase = [1, 2, 3, 4, 5, 6].includes(Number(v.maxPhase)) ? (Number(v.maxPhase) as 1) : phase;
+  const sorted: Record<string, 'sure' | 'guess' | 'condition'> = {};
+  if (isObj(v.sorted)) for (const [k, b] of Object.entries(v.sorted)) if (b === 'sure' || b === 'guess' || b === 'condition') sorted[k] = b;
+  const pos = Array.isArray(v.pos) ? v.pos.filter((p): p is { id: string; x: number; y: number } => isObj(p) && typeof p.id === 'string' && Number.isFinite(p.x) && Number.isFinite(p.y)).slice(0, 80) : [];
+  const edges = Array.isArray(v.edges) ? v.edges.filter((e): e is { id: string; source: string; target: string; kind: 'cause' | 'solution' } => isObj(e) && typeof e.id === 'string' && typeof e.source === 'string' && typeof e.target === 'string' && (e.kind === 'cause' || e.kind === 'solution')).slice(0, 120) : [];
+  const stakeholders: Record<string, string[]> = {};
+  if (isObj(v.stakeholders)) for (const [k, a] of Object.entries(v.stakeholders)) if (isStrArr(a)) stakeholders[k] = a.slice(0, 6);
+  const solutions = Array.isArray(v.solutions) ? v.solutions.filter((x): x is { id: string; monsters: string[]; demeritSeen: boolean } => isObj(x) && typeof x.id === 'string' && isStrArr(x.monsters)).map((x) => ({ id: x.id, monsters: x.monsters.slice(0, 3), demeritSeen: x.demeritSeen === true })).slice(0, 20) : [];
+  return { phase, maxPhase: Math.max(phase, maxPhase) as 1, sorted, sortMistakes: Math.max(0, Number(v.sortMistakes) || 0), pos, edges, stakeholders, solutions, checks: Math.max(0, Number(v.checks) || 0), done: v.done === true };
 }
 
 export type LoadResult =

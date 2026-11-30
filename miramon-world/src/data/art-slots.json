@@ -1,0 +1,4723 @@
+{
+ "schemaVersion": 1,
+ "style": "Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+ "slots": [
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.rain",
+   "name": "証拠カード：雨が少ない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_rain.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Small card illustration for a kids' problem-solving game: cracked dry farm soil with a wilting sprout under a strong sun, few clouds. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.water60",
+   "name": "証拠カード：水源の能力60",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_water60.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:chart",
+   "prompt": "Small card illustration for a kids' problem-solving game: a small reservoir with a low water level and a gauge pointing at 60%. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.channel",
+   "name": "証拠カード：干上がった水路",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_channel.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Small card illustration for a kids' problem-solving game: a dry stone irrigation channel with cracked mud bottom leading to fields. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.labor",
+   "name": "証拠カード：働く人が少ない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_labor.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "img:assets/chars/npc_farmerw.webp",
+   "prompt": "Small card illustration for a kids' problem-solving game: a single tired farmer in a straw hat looking at a huge field alone. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.farm60",
+   "name": "証拠カード：生産能力60人分",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_farm60.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:leaf",
+   "prompt": "Small card illustration for a kids' problem-solving game: a farm field with only part of the rows planted and a sign board. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.loss",
+   "name": "証拠カード：途中で傷む・運びきれない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_loss.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "img:assets/chars/npc_driver.webp",
+   "prompt": "Small card illustration for a kids' problem-solving game: cardboard boxes of vegetables, some wilted, next to a small truck that is full. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.retention",
+   "name": "証拠カード：保存率80%",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_retention.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:box",
+   "prompt": "Small card illustration for a kids' problem-solving game: a warehouse shelf with 8 fresh vegetable crates and 2 spoiled crates. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.truck",
+   "name": "証拠カード：配送能力70",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_truck.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:truck",
+   "prompt": "Small card illustration for a kids' problem-solving game: a single delivery truck with a queue of boxes waiting to be loaded. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.shelf",
+   "name": "証拠カード：市場の空の棚",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_shelf.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:shelf",
+   "prompt": "Small card illustration for a kids' problem-solving game: an almost empty market vegetable shelf with price tags. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.pricelog",
+   "name": "証拠カード：仕入れ値の記録",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_pricelog.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:chart",
+   "prompt": "Small card illustration for a kids' problem-solving game: a price chart with an upward red arrow and coin stacks. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.price",
+   "name": "証拠カード：値上げするかも",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_price.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "img:assets/chars/npc_seller.webp",
+   "prompt": "Small card illustration for a kids' problem-solving game: a worried market seller looking at price tags (thinking bubble with a question mark). Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.household",
+   "name": "証拠カード：買える量が減った",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_household.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "img:assets/chars/npc_grandma.webp",
+   "prompt": "Small card illustration for a kids' problem-solving game: a grandmother with a nearly empty shopping basket. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.forest",
+   "name": "証拠カード：森を守る条件",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_forest.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "img:assets/chars/npc_researcher.webp",
+   "prompt": "Small card illustration for a kids' problem-solving game: a lush forest with small animals and a researcher with binoculars. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.village",
+   "name": "証拠カード：井戸がかれた（アクアバレー）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_village.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "img:assets/chars/npc_mother.webp",
+   "prompt": "Small card illustration for a kids' problem-solving game: a dried village well and a muddy brown river. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.health",
+   "name": "証拠カード：おなかをこわす人",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_health.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:heart",
+   "prompt": "Small card illustration for a kids' problem-solving game: a clinic sign and a child holding a stomach, gentle tone. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.river",
+   "name": "証拠カード：川の水は多いけどにごる",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_river.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Small card illustration for a kids' problem-solving game: a wide brown muddy river and an old leaking water pipe. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.spring",
+   "name": "証拠カード：わき水は少しだけ",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_spring.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Small card illustration for a kids' problem-solving game: a small clear spring bubbling out of rocks. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.forestroute",
+   "name": "証拠カード：森をぬける近道",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_forestroute.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:tree",
+   "prompt": "Small card illustration for a kids' problem-solving game: a planned pipe route cutting through a forest with tree stumps. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.night",
+   "name": "証拠カード：夜の停電",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_night.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Small card illustration for a kids' problem-solving game: a mountain town at night with dark windows and one street lamp. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.plant",
+   "name": "証拠カード：古い発電所",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_plant.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Small card illustration for a kids' problem-solving game: an old small power plant with a gauge at 40 and the sun shining at noon. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.ev.waste",
+   "name": "証拠カード：つけっぱなし",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ1）",
+    "冒険ノート"
+   ],
+   "purpose": "調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う",
+   "file": "assets/cards/ev_waste.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Small card illustration for a kids' problem-solving game: an empty classroom with all lights on. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.rain",
+   "name": "因果マップのカード：雨が少ない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_rain.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: a sun over dry cracked land. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.labor",
+   "name": "因果マップのカード：人手不足",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_labor.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:leaf",
+   "prompt": "Square icon-style illustration on transparent background: one farmer with too much work. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.cold",
+   "name": "因果マップのカード：冷蔵設備が足りない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_cold.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:snow",
+   "prompt": "Square icon-style illustration on transparent background: a warm storage room with a broken refrigerator. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.truck",
+   "name": "因果マップのカード：配送車が足りない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_truck.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:truck",
+   "prompt": "Square icon-style illustration on transparent background: one small truck and many boxes. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.water",
+   "name": "因果マップのカード：水不足",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_water.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: a dry water drop icon over a field. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.late",
+   "name": "因果マップのカード：作業が間に合わない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_late.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:leaf",
+   "prompt": "Square icon-style illustration on transparent background: a clock and unharvested crops. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.spoil",
+   "name": "因果マップのカード：食品が傷む",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_spoil.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:box",
+   "prompt": "Square icon-style illustration on transparent background: wilted vegetables in a crate. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.reach",
+   "name": "因果マップのカード：届く量が減る",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_reach.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:truck",
+   "prompt": "Square icon-style illustration on transparent background: a truck arriving with few boxes. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.prod",
+   "name": "因果マップのカード：生産量が減る",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_prod.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:leaf",
+   "prompt": "Square icon-style illustration on transparent background: a small harvest basket. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.map.shortage",
+   "name": "因果マップのカード：食料不足（課題）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_shortage.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:shelf",
+   "prompt": "Square icon-style illustration on transparent background: a big vegetable basket with a red warning ribbon, central problem card. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.price",
+   "name": "因果マップのカード：値段が上がる可能性",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_price.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:coin",
+   "prompt": "Square icon-style illustration on transparent background: price tag with upward arrow. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.household",
+   "name": "因果マップのカード：家計の負担",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_household.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:home",
+   "prompt": "Square icon-style illustration on transparent background: a family wallet with few coins. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.restaurant",
+   "name": "因果マップのカード：飲食店の仕入れ",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_restaurant.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:shop",
+   "prompt": "Square icon-style illustration on transparent background: a small restaurant kitchen with a receipt. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.dirty",
+   "name": "因果マップのカード：川のにごり",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_dirty.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: brown muddy water. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.leak",
+   "name": "因果マップのカード：水道管のもれ",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_leak.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:wrench",
+   "prompt": "Square icon-style illustration on transparent background: a leaking pipe. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.springlow",
+   "name": "因果マップのカード：わき水が少ない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_springlow.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: a tiny spring. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.unsafe",
+   "name": "因果マップのカード：そのまま飲めない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_unsafe.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: a cup of cloudy water with a cross mark. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.loss",
+   "name": "因果マップのカード：とちゅうで消える水",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_loss.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: water dripping away from a pipe. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.map.safewater",
+   "name": "因果マップのカード：安全な水が足りない（課題）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_safewater.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:drop",
+   "prompt": "Square icon-style illustration on transparent background: an empty village water tank, central problem card. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.sick",
+   "name": "因果マップのカード：体調をくずす",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_sick.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:heart",
+   "prompt": "Square icon-style illustration on transparent background: a sick child resting. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.farmwater",
+   "name": "因果マップのカード：畑の水不足",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_farmwater.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:leaf",
+   "prompt": "Square icon-style illustration on transparent background: a field with a dry sprinkler. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.oldplant",
+   "name": "因果マップのカード：古い発電所",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_oldplant.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Square icon-style illustration on transparent background: an old small power plant. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.nostorage",
+   "name": "因果マップのカード：ためられない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_nostorage.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Square icon-style illustration on transparent background: daytime extra electricity flowing away. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.waste",
+   "name": "因果マップのカード：ムダ",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_waste.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Square icon-style illustration on transparent background: lights on in empty rooms. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.peak",
+   "name": "因果マップのカード：夕方に集中",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_peak.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:chart",
+   "prompt": "Square icon-style illustration on transparent background: many houses using power at sunset. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.lowsupply",
+   "name": "因果マップのカード：発電が足りない",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_lowsupply.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Square icon-style illustration on transparent background: a weak lightning bolt. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.demand",
+   "name": "因果マップのカード：使いすぎ",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_demand.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:chart",
+   "prompt": "Square icon-style illustration on transparent background: a power meter spinning fast. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.map.blackout",
+   "name": "因果マップのカード：夜の停電（課題）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_blackout.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Square icon-style illustration on transparent background: a dark town at night, central problem card. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.dark",
+   "name": "因果マップのカード：夜道が暗い",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_dark.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:home",
+   "prompt": "Square icon-style illustration on transparent background: a dark road with a kid holding a flashlight. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "card.map.shops",
+   "name": "因果マップのカード：お店が早く閉まる",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ2〜4）"
+   ],
+   "purpose": "原因・影響・課題カードのアイコン絵",
+   "file": "assets/cards/map_shops.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png"
+   ],
+   "fallback": "icon:shop",
+   "prompt": "Square icon-style illustration on transparent background: a shop shutter closing at dusk. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.water",
+   "name": "解決カード：水を確保する",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_water.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Card illustration of a solution idea: a repaired reservoir and irrigation channel with flowing water. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.grow",
+   "name": "解決カード：作物の育成",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_grow.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Card illustration of a solution idea: healthy crops growing with a caring helper. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.auto",
+   "name": "解決カード：農作業の自動化",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_auto.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Card illustration of a solution idea: farm robot and drone working in a field. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.breed",
+   "name": "解決カード：育てやすい品種",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_breed.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/seed.webp",
+   "prompt": "Card illustration of a solution idea: seed packets and a lab sprout under a magnifier. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.cold",
+   "name": "解決カード：冷蔵・冷凍保存",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_cold.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "prompt": "Card illustration of a solution idea: a cold storage room with frosty shelves of vegetables. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.logi",
+   "name": "解決カード：配送の効率化",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_logi.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/logi.webp",
+   "prompt": "Card illustration of a solution idea: a delivery route map with trucks and a navigation line. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.data",
+   "name": "解決カード：データで予測",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_data.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Card illustration of a solution idea: a tablet with weather and demand graphs. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.forest",
+   "name": "解決カード：森を畑にする（よくない案）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_forest.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Card illustration of a solution idea: a forest being cut down for fields, sad animals. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.price",
+   "name": "解決カード：値上げ（よくない案）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_price.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Card illustration of a solution idea: price tags rising and a sad shopper. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.purify",
+   "name": "解決カード：水の浄化",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_purify.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Card illustration of a solution idea: a water purification plant with clean water flowing. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.pipe",
+   "name": "解決カード：水道管の修理",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_pipe.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Card illustration of a solution idea: workers fixing a water pipe. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.monitor",
+   "name": "解決カード：センサーで見張る",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_monitor.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Card illustration of a solution idea: sensors on pipes sending signals. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.routeB",
+   "name": "解決カード：川ぞいの水道",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_routeB.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Card illustration of a solution idea: a pipe along a riverbank, forest kept intact. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.routeA",
+   "name": "解決カード：森をぬける近道（よくない案）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_routeA.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Card illustration of a solution idea: a pipe through a cut forest. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.bottle",
+   "name": "解決カード：ペットボトルを買う（よくない案）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_bottle.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Card illustration of a solution idea: piles of plastic water bottles. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.solar",
+   "name": "解決カード：太陽光発電",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_solar.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Card illustration of a solution idea: solar panels on a mountain town roof. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.wind",
+   "name": "解決カード：風力発電",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_wind.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Card illustration of a solution idea: wind turbines on a ridge. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.hydro",
+   "name": "解決カード：水力発電",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_hydro.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Card illustration of a solution idea: a small hydro power station on a river. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.battery",
+   "name": "解決カード：電気をためる",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_battery.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Card illustration of a solution idea: a big battery storage container glowing. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.smart",
+   "name": "解決カード：スマートグリッド",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_smart.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Card illustration of a solution idea: a town map with smart power lines and data. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.shift",
+   "name": "解決カード：使う時間をずらす",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_shift.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Card illustration of a solution idea: a clock and appliances scheduled at noon. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.save",
+   "name": "解決カード：省エネ",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_save.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Card illustration of a solution idea: turning off lights in an empty room. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "card.sol.bigplant",
+   "name": "解決カード：大きな発電所（よくない案）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ4）",
+    "技術図鑑"
+   ],
+   "purpose": "解決のアイデア（技術）カードの絵",
+   "file": "assets/cards/sol_bigplant.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/01_problem_board.png（右列の解決カード）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Card illustration of a solution idea: a huge expensive power plant with smoke. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.residents",
+   "name": "関係者：街の住民",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_residents.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_grandma.webp",
+   "prompt": "Bust-up character illustration on transparent background: a group of town residents (grandmother, parent and child), friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.farmers",
+   "name": "関係者：農家",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_farmers.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_farmerw.webp",
+   "prompt": "Bust-up character illustration on transparent background: a farmer couple in straw hats, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.logistics",
+   "name": "関係者：物流会社",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_logistics.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_driver.webp",
+   "prompt": "Bust-up character illustration on transparent background: a delivery company worker with a truck, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.market",
+   "name": "関係者：スーパー・市場",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_market.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_seller.webp",
+   "prompt": "Bust-up character illustration on transparent background: a supermarket clerk at a vegetable shelf, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.restaurant",
+   "name": "関係者：飲食店",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_restaurant.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_clerk.webp",
+   "prompt": "Bust-up character illustration on transparent background: a friendly restaurant cook in an apron, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.government",
+   "name": "関係者：行政（役所）",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_government.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "icon:home",
+   "prompt": "Bust-up character illustration on transparent background: a town hall building with a staff member, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.nature",
+   "name": "関係者：自然環境",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_nature.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_researcher.webp",
+   "prompt": "Bust-up character illustration on transparent background: forest animals by a river, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.future",
+   "name": "関係者：将来の社会",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_future.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "icon:spark",
+   "prompt": "Bust-up character illustration on transparent background: children looking at a bright future city, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.clinic",
+   "name": "関係者：診療所",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_clinic.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_assistant.webp",
+   "prompt": "Bust-up character illustration on transparent background: a kind village doctor, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.school",
+   "name": "関係者：学校",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_school.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "icon:book",
+   "prompt": "Bust-up character illustration on transparent background: a school building with students, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "stake.plant",
+   "name": "関係者：発電所",
+   "category": "board-card",
+   "screens": [
+    "課題解決ボード（フェーズ3）"
+   ],
+   "purpose": "「だれにどんな影響があるか」を考える関係者カード",
+   "file": "assets/cards/stake_plant.webp",
+   "size": "384x384",
+   "aspect": "1:1",
+   "reference": [
+    "assets/chars/npc_*.webp（既存NPCの画風）"
+   ],
+   "fallback": "img:assets/chars/npc_manager.webp",
+   "prompt": "Bust-up character illustration on transparent background: a power plant engineer, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "done",
+   "id": "mon.tech.2",
+   "name": "テックモン 第2形態「テックギア」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/tech_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/tech.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Evolved second form of the existing monster \"テックモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.tech.3",
+   "name": "テックモン 第3形態「テックカイザー」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/tech_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/tech.webp（第1形態）",
+    "assets/monsters/tech_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Evolved final third form of the existing monster \"テックモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.tech",
+   "name": "テックモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_tech_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/tech.webp"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"テックモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.tech",
+   "name": "テックモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_tech_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/tech.webp"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Expression sheet of \"テックモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "mon.agri.2",
+   "name": "アグリモン 第2形態「アグリード」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/agri_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/agri.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Evolved second form of the existing monster \"アグリモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.agri.3",
+   "name": "アグリモン 第3形態「グランアグリ」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/agri_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/agri.webp（第1形態）",
+    "assets/monsters/agri_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Evolved final third form of the existing monster \"アグリモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.agri",
+   "name": "アグリモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_agri_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/agri.webp"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"アグリモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.agri",
+   "name": "アグリモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_agri_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/agri.webp"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Expression sheet of \"アグリモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "mon.ener.2",
+   "name": "エネルモン 第2形態「ボルティア」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/ener_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/ener.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Evolved second form of the existing monster \"エネルモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.ener.3",
+   "name": "エネルモン 第3形態「ライジンボルト」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/ener_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/ener.webp（第1形態）",
+    "assets/monsters/ener_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Evolved final third form of the existing monster \"エネルモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.ener",
+   "name": "エネルモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_ener_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/ener.webp"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"エネルモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.ener",
+   "name": "エネルモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_ener_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/ener.webp"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Expression sheet of \"エネルモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "mon.logi.2",
+   "name": "ロジモン 第2形態「ロジダッシュ」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/logi_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/logi.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/logi.webp",
+   "prompt": "Evolved second form of the existing monster \"ロジモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.logi.3",
+   "name": "ロジモン 第3形態「ロジグリフォン」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/logi_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/logi.webp（第1形態）",
+    "assets/monsters/logi_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/logi.webp",
+   "prompt": "Evolved final third form of the existing monster \"ロジモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.logi",
+   "name": "ロジモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_logi_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/logi.webp"
+   ],
+   "fallback": "img:assets/monsters/logi.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"ロジモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.logi",
+   "name": "ロジモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_logi_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/logi.webp"
+   ],
+   "fallback": "img:assets/monsters/logi.webp",
+   "prompt": "Expression sheet of \"ロジモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.aqua.2",
+   "name": "アクアモン 第2形態「アクアリオ」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/aqua_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/aqua.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Evolved second form of the existing monster \"アクアモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.aqua.3",
+   "name": "アクアモン 第3形態「アクアガーディアン」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/aqua_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/aqua.webp（第1形態）",
+    "assets/monsters/aqua_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Evolved final third form of the existing monster \"アクアモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.aqua",
+   "name": "アクアモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_aqua_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/aqua.webp"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"アクアモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.aqua",
+   "name": "アクアモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_aqua_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/aqua.webp"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Expression sheet of \"アクアモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.seed.2",
+   "name": "シードモン 第2形態「シードリア」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/seed_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/seed.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/seed.webp",
+   "prompt": "Evolved second form of the existing monster \"シードモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.seed.3",
+   "name": "シードモン 第3形態「フローラジェネシス」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/seed_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/seed.webp（第1形態）",
+    "assets/monsters/seed_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/seed.webp",
+   "prompt": "Evolved final third form of the existing monster \"シードモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.seed",
+   "name": "シードモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_seed_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/seed.webp"
+   ],
+   "fallback": "img:assets/monsters/seed.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"シードモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.seed",
+   "name": "シードモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_seed_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/seed.webp"
+   ],
+   "fallback": "img:assets/monsters/seed.webp",
+   "prompt": "Expression sheet of \"シードモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.dro.2",
+   "name": "ドロモン 第2形態「ドロフライ」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/dro_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/dro.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/dro.webp",
+   "prompt": "Evolved second form of the existing monster \"ドロモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.dro.3",
+   "name": "ドロモン 第3形態「ドロスカイ」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/dro_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/dro.webp（第1形態）",
+    "assets/monsters/dro_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/dro.webp",
+   "prompt": "Evolved final third form of the existing monster \"ドロモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.dro",
+   "name": "ドロモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_dro_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/dro.webp"
+   ],
+   "fallback": "img:assets/monsters/dro.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"ドロモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.dro",
+   "name": "ドロモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_dro_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/dro.webp"
+   ],
+   "fallback": "img:assets/monsters/dro.webp",
+   "prompt": "Expression sheet of \"ドロモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.friz.2",
+   "name": "フリズモン 第2形態「フリザード」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/friz_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/friz.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "prompt": "Evolved second form of the existing monster \"フリズモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.friz.3",
+   "name": "フリズモン 第3形態「グレイシア」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/friz_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/friz.webp（第1形態）",
+    "assets/monsters/friz_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "prompt": "Evolved final third form of the existing monster \"フリズモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.friz",
+   "name": "フリズモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_friz_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/friz.webp"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"フリズモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.friz",
+   "name": "フリズモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_friz_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/friz.webp"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "prompt": "Expression sheet of \"フリズモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.gear.2",
+   "name": "ギアモン 第2形態「ギアロック」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/gear_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/gear.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Evolved second form of the existing monster \"ギアモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.gear.3",
+   "name": "ギアモン 第3形態「ギアタイタン」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/gear_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/gear.webp（第1形態）",
+    "assets/monsters/gear_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Evolved final third form of the existing monster \"ギアモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.gear",
+   "name": "ギアモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_gear_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/gear.webp"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"ギアモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.gear",
+   "name": "ギアモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_gear_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/gear.webp"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Expression sheet of \"ギアモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.coin.2",
+   "name": "コインモン 第2形態「ゴルディア」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/coin_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/coin.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Evolved second form of the existing monster \"コインモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.coin.3",
+   "name": "コインモン 第3形態「トレジャーレオン」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/coin_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/coin.webp（第1形態）",
+    "assets/monsters/coin_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Evolved final third form of the existing monster \"コインモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.coin",
+   "name": "コインモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_coin_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/coin.webp"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"コインモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.coin",
+   "name": "コインモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_coin_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/coin.webp"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Expression sheet of \"コインモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.cure.2",
+   "name": "キュアモン 第2形態「キュアベル」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/cure_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/cure.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "prompt": "Evolved second form of the existing monster \"キュアモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.cure.3",
+   "name": "キュアモン 第3形態「セラフィキュア」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/cure_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/cure.webp（第1形態）",
+    "assets/monsters/cure_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "prompt": "Evolved final third form of the existing monster \"キュアモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.cure",
+   "name": "キュアモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_cure_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/cure.webp"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"キュアモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.cure",
+   "name": "キュアモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_cure_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/cure.webp"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "prompt": "Expression sheet of \"キュアモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.link.2",
+   "name": "リンクモン 第2形態「リンクウィング」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/link_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/link.webp（第1形態）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Evolved second form of the existing monster \"リンクモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mon.link.3",
+   "name": "リンクモン 第3形態「スカイリンク」",
+   "category": "monster-evolution",
+   "screens": [
+    "図鑑",
+    "育成・進化",
+    "ミラリンク",
+    "探索の同行"
+   ],
+   "purpose": "進化後の立ち絵（図鑑・進化演出・同行表示）",
+   "file": "assets/monsters/link_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "aspect": "1:1",
+   "pose": "全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）",
+   "reference": [
+    "assets/monsters/link.webp（第1形態）",
+    "assets/monsters/link_2.webp（第2形態・制作後）",
+    "docs/references/08_monster_visual_reference_A.jpg（進化例）"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Evolved final third form of the existing monster \"リンクモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "sprite.mon.link",
+   "name": "リンクモン 探索用スプライト（4方向・歩き）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ（同行）"
+   ],
+   "purpose": "同行ミラモンの歩きアニメーション",
+   "file": "assets/sprites/mon_link_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "aspect": "1:1",
+   "pose": "正面・背面・左・右 × 歩き4コマ",
+   "reference": [
+    "assets/monsters/link.webp"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"リンクモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.mon.link",
+   "name": "リンクモン 表情差分（喜・困・驚・考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "出会い",
+    "ミニゲーム"
+   ],
+   "purpose": "会話や結果発表で感情を表す",
+   "file": "assets/faces/mon_link_faces.webp",
+   "size": "4コマ 512x512（シート 2048x512）",
+   "aspect": "4:1",
+   "reference": [
+    "assets/monsters/link.webp"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Expression sheet of \"リンクモン\" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "sprite.hero.walk",
+   "name": "主人公 移動スプライト（男女・4方向×4コマ）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ"
+   ],
+   "purpose": "主人公の歩行アニメーション（現在は静止画3枚を揺らして表現）",
+   "file": "assets/sprites/hero_{boy|girl}_walk.webp",
+   "size": "各コマ 256x320 × 4方向 × 4コマ",
+   "aspect": "4:5",
+   "pose": "正面・背面・左・右 × 歩き4コマ、髪と上着は再着色できるよう赤ジャケット・茶髪で",
+   "reference": [
+    "assets/chars/boy_front.webp",
+    "assets/chars/boy_back.webp",
+    "assets/chars/boy_side.webp",
+    "assets/chars/girl_*.webp"
+   ],
+   "fallback": "img:assets/chars/boy_front.webp",
+   "prompt": "Sprite sheet 4x4 (front, back, left, right × 4 walking frames) of the existing chibi protagonist (spiky brown hair, goggles, red hooded jacket, white star T-shirt, dark shorts, backpack, red sneakers), top-down RPG 3/4 view, transparent background. Keep red jacket and brown hair exactly (recolored in game). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "sprite.npc.chibi",
+   "name": "NPC 探索用ちびキャラ（12人・正面）",
+   "category": "sprite",
+   "screens": [
+    "探索マップ"
+   ],
+   "purpose": "現在は全身画像を縮小しており主人公（2.5頭身）と頭身が合わない",
+   "file": "assets/sprites/npc_<id>_chibi.webp",
+   "size": "各 360px高",
+   "aspect": "3:4",
+   "pose": "正面立ち・2.5頭身・主人公スプライトと同じ縮尺",
+   "reference": [
+    "assets/chars/dr_mira.webp",
+    "assets/chars/npc_mother.webp",
+    "assets/chars/npc_clerk.webp",
+    "assets/chars/npc_farmer.webp",
+    "assets/chars/npc_courier.webp",
+    "assets/chars/npc_assistant.webp",
+    "assets/chars/npc_farmerw.webp",
+    "assets/chars/npc_manager.webp",
+    "assets/chars/npc_driver.webp",
+    "assets/chars/npc_seller.webp",
+    "assets/chars/npc_grandma.webp",
+    "assets/chars/npc_researcher.webp"
+   ],
+   "fallback": "img:assets/chars/npc_clerk.webp",
+   "prompt": "Lineup sheet of 6 super-deformed chibi (2.5 heads tall) map sprites, front view, evenly spaced, transparent or white background, each matching these existing characters' outfits: ミラ博士, お母さん, 店員ハナ, 農家ゲン, 配送係ソラ, 助手カイ, 農家ミドリ, 農業会社タケダ, 配送担当アカネ, 市場マル, ウメおばあちゃん, 研究者シズク (split into two sheets of 6). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.dr_mira",
+   "name": "ミラ博士 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/dr_mira_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/dr_mira.webp"
+   ],
+   "fallback": "img:assets/chars/dr_mira.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"ミラ博士\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.mother",
+   "name": "お母さん 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/mother_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_mother.webp"
+   ],
+   "fallback": "img:assets/chars/npc_mother.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"お母さん\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.clerk",
+   "name": "店員ハナ 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/clerk_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_clerk.webp"
+   ],
+   "fallback": "img:assets/chars/npc_clerk.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"店員ハナ\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.farmer",
+   "name": "農家ゲン 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/farmer_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_farmer.webp"
+   ],
+   "fallback": "img:assets/chars/npc_farmer.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"農家ゲン\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.courier",
+   "name": "配送係ソラ 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/courier_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_courier.webp"
+   ],
+   "fallback": "img:assets/chars/npc_courier.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"配送係ソラ\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.assistant",
+   "name": "助手カイ 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/assistant_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_assistant.webp"
+   ],
+   "fallback": "img:assets/chars/npc_assistant.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"助手カイ\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.farmerw",
+   "name": "農家ミドリ 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/farmerw_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_farmerw.webp"
+   ],
+   "fallback": "img:assets/chars/npc_farmerw.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"農家ミドリ\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.manager",
+   "name": "農業会社タケダ 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/manager_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_manager.webp"
+   ],
+   "fallback": "img:assets/chars/npc_manager.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"農業会社タケダ\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.driver",
+   "name": "配送担当アカネ 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/driver_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_driver.webp"
+   ],
+   "fallback": "img:assets/chars/npc_driver.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"配送担当アカネ\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.seller",
+   "name": "市場マル 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/seller_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_seller.webp"
+   ],
+   "fallback": "img:assets/chars/npc_seller.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"市場マル\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.grandma",
+   "name": "ウメおばあちゃん 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/grandma_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_grandma.webp"
+   ],
+   "fallback": "img:assets/chars/npc_grandma.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"ウメおばあちゃん\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.npc.researcher",
+   "name": "研究者シズク 表情差分",
+   "category": "expression",
+   "screens": [
+    "会話"
+   ],
+   "purpose": "会話中の表情変化（喜・困・驚）",
+   "file": "assets/faces/researcher_faces.webp",
+   "size": "3コマ 512x640",
+   "aspect": "12:5",
+   "reference": [
+    "assets/chars/npc_researcher.webp"
+   ],
+   "fallback": "img:assets/chars/npc_researcher.webp",
+   "prompt": "Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character \"研究者シズク\", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "face.hero",
+   "name": "主人公 表情差分（男女・喜/困/驚/考）",
+   "category": "expression",
+   "screens": [
+    "会話",
+    "HUD"
+   ],
+   "purpose": "主人公の感情表現",
+   "file": "assets/faces/hero_{boy|girl}_faces.webp",
+   "size": "4コマ 512x640",
+   "aspect": "16:5",
+   "reference": [
+    "assets/chars/hero_boy.webp",
+    "assets/chars/hero_girl.webp"
+   ],
+   "fallback": "img:assets/chars/hero_boy.webp",
+   "prompt": "Expression sheet of the protagonist bust-up: happy, worried, surprised, thinking. Red jacket, brown hair (recolored in game). Transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "char.tech.guide",
+   "name": "テックモン 案内ポーズ（本を読む・タブレット・指さし）",
+   "category": "character",
+   "screens": [
+    "もちもの",
+    "ミラリンク",
+    "ヒント"
+   ],
+   "purpose": "画面のナビゲーター",
+   "file": "assets/chars/tech_guide_{book|tablet|point}.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "reference": [
+    "assets/monsters/tech.webp",
+    "docs/design/2026-11-30/05_common_ui.png"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "prompt": "Three separate images of the existing robot monster Techmon: reading a book, holding a tablet with a lab coat, pointing with one hand. Transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.home",
+   "name": "主人公の自宅（室内・朝）",
+   "category": "background",
+   "screens": [
+    "自宅の朝",
+    "手紙"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/home.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: cozy kid bedroom in the morning, big window with a green valley town, wooden shelves, bed, desk with a sealed letter, warm sunlight. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.lab",
+   "name": "ミラモン研究所（室内）",
+   "category": "background",
+   "screens": [
+    "研究所での相棒選び",
+    "マイ研究所"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/lab.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: bright monster research lab interior under a glass dome, holographic monitors, capsule tubes, plants, blue-white palette. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.miralink",
+   "name": "ミラリンク装置の部屋",
+   "category": "background",
+   "screens": [
+    "ミラリンク"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/miralink.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: a futuristic lab room with two glowing capsule pods facing each other and a central link core, empty of characters. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "bg.shop",
+   "name": "ミラマート店内",
+   "category": "background",
+   "screens": [
+    "ミラマート"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/shop.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: inside a cheerful general store with shelves of tools, snacks and decorations, warm lights. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.worldmap",
+   "name": "ワールドマップ（イラスト地図）",
+   "category": "background",
+   "screens": [
+    "ワールドマップ"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/worldmap.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "css:worldmap",
+   "prompt": "Background illustration, no characters, no text: illustrated fantasy adventure map of one big island: a starting town, green farmland, a water valley with waterfall, a volcanic power mountain, a harbor, a tech city, a life island, a recovery town, a central future city, a golden city; no labels. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.greenland.before",
+   "name": "グリーンランド（解決前）",
+   "category": "background",
+   "screens": [
+    "ステージ出発",
+    "結果画面"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/greenland_before.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: farmland region with dry cracked fields, a dried channel, an almost empty market. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.greenland.after",
+   "name": "グリーンランド（解決後）",
+   "category": "background",
+   "screens": [
+    "結果画面",
+    "住民のお礼"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/greenland_after.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: the same farmland revived: green fields, flowing channels with a water wheel, trucks, a busy market. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "bg.aquavalley.before",
+   "name": "アクアバレー（解決前）",
+   "category": "background",
+   "screens": [
+    "ステージ出発"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/aquavalley_before.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: a river valley village with a muddy river and leaking pipes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "bg.aquavalley.after",
+   "name": "アクアバレー（解決後）",
+   "category": "background",
+   "screens": [
+    "結果画面"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/aquavalley_after.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: the same valley with a clear river, purification plant and happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "bg.voltmountain.before",
+   "name": "ボルトマウンテン（解決前）",
+   "category": "background",
+   "screens": [
+    "ステージ出発"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/voltmountain_before.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: a mountain town at dusk with dark windows and an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "bg.voltmountain.after",
+   "name": "ボルトマウンテン（解決後）",
+   "category": "background",
+   "screens": [
+    "結果画面"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/voltmountain_after.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: the same town lit at night, solar panels and wind turbines. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "bg.delivery.inside",
+   "name": "配送センター内部（故障中）",
+   "category": "background",
+   "screens": [
+    "配送センター調査"
+   ],
+   "purpose": "画面背景（UIはこの上に重ねる）",
+   "file": "assets/bg/delivery_inside.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/",
+    "assets/bg/title.jpg（色調）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Background illustration, no characters, no text: inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.water",
+   "name": "施設：水源（ため池・ポンプ）",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/water.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "css:water",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small reservoir with a pump house and a channel outlet. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.farm",
+   "name": "施設：農場",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/farm.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "img:assets/buildings/farm.webp",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: farm fields with rows of vegetables and a small barn. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.storage",
+   "name": "施設：倉庫（冷蔵倉庫）",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/storage.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "img:assets/buildings/delivery.webp",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a food warehouse with a cold storage door and cooling units. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.delivery",
+   "name": "施設：配送センター",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/delivery.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "img:assets/buildings/delivery.webp",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a delivery hub with trucks. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.market",
+   "name": "施設：市場",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/market.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "img:assets/buildings/shop.webp",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: an open-air market with vegetable stalls and awnings. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.purifier",
+   "name": "施設：浄水場",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/purifier.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "css:water",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small water purification plant with tanks. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.pipe",
+   "name": "施設：水道管",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/pipe.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "icon:wrench",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a water pipe network with valves. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "fac.powerplant",
+   "name": "施設：発電所",
+   "category": "facility",
+   "screens": [
+    "課題解決プロジェクト（配置・実行・結果）"
+   ],
+   "purpose": "配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）",
+   "file": "assets/facilities/powerplant.webp",
+   "size": "768x768",
+   "aspect": "1:1",
+   "pose": "3/4見下ろし・建物の入口が手前",
+   "reference": [
+    "assets/buildings/*.webp（同じ視点・画風）",
+    "docs/design/2026-11-30/04_greenland_food_project.png"
+   ],
+   "fallback": "icon:bolt",
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small mountain power plant. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.ration",
+   "name": "アイテム：おにぎり",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/ration.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:ration",
+   "prompt": "Game item icon on transparent background: おにぎり. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.snack",
+   "name": "アイテム：ミラのおやつ",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/snack.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:snack",
+   "prompt": "Game item icon on transparent background: ミラのおやつ. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.berry",
+   "name": "アイテム：ミラベリー",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/berry.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:berry",
+   "prompt": "Game item icon on transparent background: ミラベリー. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.herb",
+   "name": "アイテム：薬草",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/herb.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:herb",
+   "prompt": "Game item icon on transparent background: 薬草. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.pebble",
+   "name": "アイテム：きらきら小石",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/pebble.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:pebble",
+   "prompt": "Game item icon on transparent background: きらきら小石. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.spark_shard",
+   "name": "アイテム：エネルギーのかけら",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/spark_shard.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:spark_shard",
+   "prompt": "Game item icon on transparent background: エネルギーのかけら. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.mira_crystal",
+   "name": "アイテム：ミラクリスタル",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/mira_crystal.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:mira_crystal",
+   "prompt": "Game item icon on transparent background: ミラクリスタル. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.scope",
+   "name": "アイテム：ミラスコープ",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/scope.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:scope",
+   "prompt": "Game item icon on transparent background: ミラスコープ. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.map_pin",
+   "name": "アイテム：ナビピン",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/map_pin.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:map_pin",
+   "prompt": "Game item icon on transparent background: ナビピン. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.decor_plant",
+   "name": "アイテム：観葉植物",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/decor_plant.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:decor_plant",
+   "prompt": "Game item icon on transparent background: 観葉植物. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.decor_poster",
+   "name": "アイテム：世界地図ポスター",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/decor_poster.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:decor_poster",
+   "prompt": "Game item icon on transparent background: 世界地図ポスター. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.decor_rug",
+   "name": "アイテム：ミラリンクじゅうたん",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/decor_rug.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:decor_rug",
+   "prompt": "Game item icon on transparent background: ミラリンクじゅうたん. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.decor_cushion",
+   "name": "アイテム：ふかふかクッション",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/decor_cushion.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:decor_cushion",
+   "prompt": "Game item icon on transparent background: ふかふかクッション. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.notebook",
+   "name": "アイテム：冒険ノート",
+   "category": "item",
+   "screens": [
+    "ミラマート",
+    "もちもの",
+    "報酬画面",
+    "図鑑（アイテム）"
+   ],
+   "purpose": "商品・アイテムの絵",
+   "file": "assets/items/notebook.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）"
+   ],
+   "fallback": "icon:item:notebook",
+   "prompt": "Game item icon on transparent background: 冒険ノート. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.agri-aqua",
+   "name": "技術図鑑：灌漑",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/agri-aqua.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Illustration of the real-world technology \"灌漑\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.agri-tech",
+   "name": "技術図鑑：スマート農業",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/agri-tech.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/agri.webp",
+   "prompt": "Illustration of the real-world technology \"スマート農業\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.aqua-ener",
+   "name": "技術図鑑：水力発電",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/aqua-ener.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "prompt": "Illustration of the real-world technology \"水力発電\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.ener-tech",
+   "name": "技術図鑑：スマートグリッド",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/ener-tech.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Illustration of the real-world technology \"スマートグリッド\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.ener-friz",
+   "name": "技術図鑑：冷蔵・冷凍設備",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/ener-friz.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "prompt": "Illustration of the real-world technology \"冷蔵・冷凍設備\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.friz-logi",
+   "name": "技術図鑑：コールドチェーン",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/friz-logi.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "prompt": "Illustration of the real-world technology \"コールドチェーン\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.cure-link",
+   "name": "技術図鑑：遠隔医療",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/cure-link.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "prompt": "Illustration of the real-world technology \"遠隔医療\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.cure-logi",
+   "name": "技術図鑑：医療物資輸送",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/cure-logi.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "prompt": "Illustration of the real-world technology \"医療物資輸送\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.link-tech",
+   "name": "技術図鑑：IoTネットワーク",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/link-tech.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "prompt": "Illustration of the real-world technology \"IoTネットワーク\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tech.gear-tech",
+   "name": "技術図鑑：工場の自動化",
+   "category": "tech",
+   "screens": [
+    "技術図鑑",
+    "ミラリンク発見演出",
+    "課題解決ボード"
+   ],
+   "purpose": "技術カードと発見演出の絵",
+   "file": "assets/techs/gear-tech.webp",
+   "size": "512x384",
+   "aspect": "4:3",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "prompt": "Illustration of the real-world technology \"工場の自動化\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "reward.badge",
+   "name": "クエストクリア報酬（リボン・メダル・宝箱）",
+   "category": "ui",
+   "screens": [
+    "報酬画面"
+   ],
+   "purpose": "クリア演出の装飾",
+   "file": "assets/ui/reward_set.webp",
+   "size": "1024x512",
+   "aspect": "2:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（⑥報酬）"
+   ],
+   "fallback": "icon:star",
+   "prompt": "Set of reward decorations on transparent background: a golden ribbon banner, a medal, an open treasure chest with light, EXP gem, coin pile. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "mg.machine",
+   "name": "ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/machine.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a delivery conveyor machine front view with gear sockets, a red error lamp; second image running with green lamp. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.gear_l",
+   "name": "ミニゲーム素材：歯車（大）",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/gear_l.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a large golden gear. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.gear_m",
+   "name": "ミニゲーム素材：歯車（中）",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/gear_m.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a medium golden gear. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.gear_s",
+   "name": "ミニゲーム素材：歯車（小）",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/gear_s.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a small silver gear. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.bolt",
+   "name": "ミニゲーム素材：ボルト",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/bolt.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a hex bolt. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.cable",
+   "name": "ミニゲーム素材：ケーブル",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/cable.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a red power cable with plug. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.pipe_parts",
+   "name": "ミニゲーム素材：水路パーツ",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/pipe_parts.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: water channel pieces: straight, corner, T. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.circuit",
+   "name": "ミニゲーム素材：回路パネル",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/circuit.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: circuit wire panels and a battery and a bulb. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.ice",
+   "name": "ミニゲーム素材：氷の結晶",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/ice.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: a glowing ice crystal. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "mg.drone_parts",
+   "name": "ミニゲーム素材：ドローン部品",
+   "category": "minigame",
+   "screens": [
+    "修理・水路・回路・氷・組立ミニゲーム"
+   ],
+   "purpose": "ミニゲームの機械・部品（現在はSVGで代用）",
+   "file": "assets/minigame/drone_parts.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "docs/design/2026-11-30/02_delivery_center_sequence.png（④修理）"
+   ],
+   "fallback": "svg:procedural",
+   "prompt": "Game asset on transparent background: propeller, battery, camera parts. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "region.prologue",
+   "name": "地域イラスト：ミラタウン",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/prologue.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"ミラタウン\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "region.stage01",
+   "name": "地域イラスト：グリーンランド",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage01.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"グリーンランド\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "region.stage02",
+   "name": "地域イラスト：アクアバレー",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage02.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"アクアバレー\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "region.stage03",
+   "name": "地域イラスト：ボルトマウンテン",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage03.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"ボルトマウンテン\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "region.stage04",
+   "name": "地域イラスト：トレードポート",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage04.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"トレードポート\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "region.stage05",
+   "name": "地域イラスト：テックシティ・クラフトシティ",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage05.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"テックシティ・クラフトシティ\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "region.stage06",
+   "name": "地域イラスト：ライフアイランド",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage06.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"ライフアイランド\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "region.stage07",
+   "name": "地域イラスト：リカバリータウン",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage07.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"リカバリータウン\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "region.stage08",
+   "name": "地域イラスト：ミラセントラル",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/stage08.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"ミラセントラル\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "region.bonus",
+   "name": "地域イラスト：ゴールドシティ",
+   "category": "region",
+   "screens": [
+    "ワールドマップ（地域パネル）",
+    "ステージ出発"
+   ],
+   "purpose": "地域を選んだときの紹介イラスト",
+   "file": "assets/regions/bonus.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/05_common_ui.png（ワールドマップ右パネル）"
+   ],
+   "fallback": "img:assets/bg/title.jpg",
+   "prompt": "Scenic illustration of the game region \"ゴールドシティ\" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "company.kubota",
+   "name": "企業図鑑：クボタ（実在）",
+   "category": "company",
+   "screens": [
+    "企業図鑑"
+   ],
+   "purpose": "企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）",
+   "file": "assets/companies/kubota.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（企業タブ）"
+   ],
+   "fallback": "icon:company",
+   "prompt": "Generic illustration of smart agriculture: autonomous tractor and farm data on a tablet. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "company.sakata",
+   "name": "企業図鑑：サカタのタネ（実在）",
+   "category": "company",
+   "screens": [
+    "企業図鑑"
+   ],
+   "purpose": "企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）",
+   "file": "assets/companies/sakata.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（企業タブ）"
+   ],
+   "fallback": "icon:company",
+   "prompt": "Generic illustration of seed breeding: seed packets, a greenhouse and colorful vegetables. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "company.nichirei_logi",
+   "name": "企業図鑑：ニチレイロジグループ（実在）",
+   "category": "company",
+   "screens": [
+    "企業図鑑"
+   ],
+   "purpose": "企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）",
+   "file": "assets/companies/nichirei_logi.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（企業タブ）"
+   ],
+   "fallback": "icon:company",
+   "prompt": "Generic illustration of cold chain logistics: a refrigerated warehouse and refrigerated trucks. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "company.mira_energy",
+   "name": "企業図鑑：ミラエナジー（架空）",
+   "category": "company",
+   "screens": [
+    "企業図鑑"
+   ],
+   "purpose": "企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）",
+   "file": "assets/companies/mira_energy.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（企業タブ）"
+   ],
+   "fallback": "icon:company",
+   "prompt": "Generic illustration of a fictional clean energy company with solar panels and wind turbines. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "company.mira_logitech",
+   "name": "企業図鑑：ミラロジテック（架空）",
+   "category": "company",
+   "screens": [
+    "企業図鑑"
+   ],
+   "purpose": "企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）",
+   "file": "assets/companies/mira_logitech.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "docs/design/2026-11-30/03_zukan_lab_system.png（企業タブ）"
+   ],
+   "fallback": "icon:company",
+   "prompt": "Generic illustration of a fictional logistics robot company. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  }
+ ]
+}

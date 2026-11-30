@@ -1,0 +1,188 @@
+// Source of truth for every illustration slot the UI can show.
+// Run: node scripts/build-art-slots.mjs  → writes src/data/art-slots.json
+// Each slot: where the final ChatGPT-made image goes, what the UI shows until then (fallback), and the generation prompt.
+import { writeFileSync } from 'node:fs';
+
+const STYLE = 'Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.';
+const D = 'docs/design/2026-11-30';
+const slots = [];
+const add = (s) => slots.push({ transparent: false, priority: 'B', status: 'missing', ...s });
+
+// ---------------------------------------------------------------- board: evidence card illustrations
+const ev = [
+  ['rain', '雨が少ない', 'cracked dry farm soil with a wilting sprout under a strong sun, few clouds', 'icon:drop'],
+  ['water60', '水源の能力60', 'a small reservoir with a low water level and a gauge pointing at 60%', 'icon:chart'],
+  ['channel', '干上がった水路', 'a dry stone irrigation channel with cracked mud bottom leading to fields', 'icon:drop'],
+  ['labor', '働く人が少ない', 'a single tired farmer in a straw hat looking at a huge field alone', 'img:assets/chars/npc_farmerw.webp'],
+  ['farm60', '生産能力60人分', 'a farm field with only part of the rows planted and a sign board', 'icon:leaf'],
+  ['loss', '途中で傷む・運びきれない', 'cardboard boxes of vegetables, some wilted, next to a small truck that is full', 'img:assets/chars/npc_driver.webp'],
+  ['retention', '保存率80%', 'a warehouse shelf with 8 fresh vegetable crates and 2 spoiled crates', 'icon:box'],
+  ['truck', '配送能力70', 'a single delivery truck with a queue of boxes waiting to be loaded', 'icon:truck'],
+  ['shelf', '市場の空の棚', 'an almost empty market vegetable shelf with price tags', 'icon:shelf'],
+  ['pricelog', '仕入れ値の記録', 'a price chart with an upward red arrow and coin stacks', 'icon:chart'],
+  ['price', '値上げするかも', 'a worried market seller looking at price tags (thinking bubble with a question mark)', 'img:assets/chars/npc_seller.webp'],
+  ['household', '買える量が減った', 'a grandmother with a nearly empty shopping basket', 'img:assets/chars/npc_grandma.webp'],
+  ['forest', '森を守る条件', 'a lush forest with small animals and a researcher with binoculars', 'img:assets/chars/npc_researcher.webp'],
+  ['village', '井戸がかれた（アクアバレー）', 'a dried village well and a muddy brown river', 'img:assets/chars/npc_mother.webp'],
+  ['health', 'おなかをこわす人', 'a clinic sign and a child holding a stomach, gentle tone', 'icon:heart'],
+  ['river', '川の水は多いけどにごる', 'a wide brown muddy river and an old leaking water pipe', 'icon:drop'],
+  ['spring', 'わき水は少しだけ', 'a small clear spring bubbling out of rocks', 'icon:drop'],
+  ['forestroute', '森をぬける近道', 'a planned pipe route cutting through a forest with tree stumps', 'icon:tree'],
+  ['night', '夜の停電', 'a mountain town at night with dark windows and one street lamp', 'icon:bolt'],
+  ['plant', '古い発電所', 'an old small power plant with a gauge at 40 and the sun shining at noon', 'icon:bolt'],
+  ['waste', 'つけっぱなし', 'an empty classroom with all lights on', 'icon:bolt'],
+];
+for (const [id, name, desc, fb] of ev) add({
+  id: `card.ev.${id}`, name: `証拠カード：${name}`, category: 'board-card', screens: ['課題解決ボード（フェーズ1）', '冒険ノート'],
+  purpose: '調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う', file: `assets/cards/ev_${id}.webp`, size: '512x384', aspect: '4:3',
+  reference: [`${D}/01_problem_board.png（左列の証拠カード）`], priority: 'A', fallback: fb,
+  prompt: `Small card illustration for a kids' problem-solving game: ${desc}. Simple readable composition, soft background. ${STYLE}`,
+});
+
+// ---------------------------------------------------------------- board: map cards
+const map = [
+  ['rain', '雨が少ない', 'a sun over dry cracked land', 'icon:drop'], ['labor', '人手不足', 'one farmer with too much work', 'icon:leaf'],
+  ['cold', '冷蔵設備が足りない', 'a warm storage room with a broken refrigerator', 'icon:snow'], ['truck', '配送車が足りない', 'one small truck and many boxes', 'icon:truck'],
+  ['water', '水不足', 'a dry water drop icon over a field', 'icon:drop'], ['late', '作業が間に合わない', 'a clock and unharvested crops', 'icon:leaf'],
+  ['spoil', '食品が傷む', 'wilted vegetables in a crate', 'icon:box'], ['reach', '届く量が減る', 'a truck arriving with few boxes', 'icon:truck'],
+  ['prod', '生産量が減る', 'a small harvest basket', 'icon:leaf'], ['shortage', '食料不足（課題）', 'a big vegetable basket with a red warning ribbon, central problem card', 'icon:shelf'],
+  ['price', '値段が上がる可能性', 'price tag with upward arrow', 'icon:coin'], ['household', '家計の負担', 'a family wallet with few coins', 'icon:home'],
+  ['restaurant', '飲食店の仕入れ', 'a small restaurant kitchen with a receipt', 'icon:shop'],
+  ['dirty', '川のにごり', 'brown muddy water', 'icon:drop'], ['leak', '水道管のもれ', 'a leaking pipe', 'icon:wrench'], ['springlow', 'わき水が少ない', 'a tiny spring', 'icon:drop'],
+  ['unsafe', 'そのまま飲めない', 'a cup of cloudy water with a cross mark', 'icon:drop'], ['loss', 'とちゅうで消える水', 'water dripping away from a pipe', 'icon:drop'],
+  ['safewater', '安全な水が足りない（課題）', 'an empty village water tank, central problem card', 'icon:drop'], ['sick', '体調をくずす', 'a sick child resting', 'icon:heart'], ['farmwater', '畑の水不足', 'a field with a dry sprinkler', 'icon:leaf'],
+  ['oldplant', '古い発電所', 'an old small power plant', 'icon:bolt'], ['nostorage', 'ためられない', 'daytime extra electricity flowing away', 'icon:bolt'], ['waste', 'ムダ', 'lights on in empty rooms', 'icon:bolt'],
+  ['peak', '夕方に集中', 'many houses using power at sunset', 'icon:chart'], ['lowsupply', '発電が足りない', 'a weak lightning bolt', 'icon:bolt'], ['demand', '使いすぎ', 'a power meter spinning fast', 'icon:chart'],
+  ['blackout', '夜の停電（課題）', 'a dark town at night, central problem card', 'icon:bolt'], ['dark', '夜道が暗い', 'a dark road with a kid holding a flashlight', 'icon:home'], ['shops', 'お店が早く閉まる', 'a shop shutter closing at dusk', 'icon:shop'],
+];
+for (const [id, name, desc, fb] of map) add({
+  id: `card.map.${id}`, name: `因果マップのカード：${name}`, category: 'board-card', screens: ['課題解決ボード（フェーズ2〜4）'],
+  purpose: '原因・影響・課題カードのアイコン絵', file: `assets/cards/map_${id}.webp`, size: '256x256', aspect: '1:1', transparent: true,
+  reference: [`${D}/01_problem_board.png`], priority: id === 'shortage' || id === 'safewater' || id === 'blackout' ? 'A' : 'B', fallback: fb,
+  prompt: `Square icon-style illustration on transparent background: ${desc}. Bold shapes readable at 96px. ${STYLE}`,
+});
+
+// ---------------------------------------------------------------- board: solution cards (technology ideas)
+const sol = [
+  ['water', '水を確保する', 'a repaired reservoir and irrigation channel with flowing water', 'aqua'], ['grow', '作物の育成', 'healthy crops growing with a caring helper', 'agri'],
+  ['auto', '農作業の自動化', 'farm robot and drone working in a field', 'tech'], ['breed', '育てやすい品種', 'seed packets and a lab sprout under a magnifier', 'seed'],
+  ['cold', '冷蔵・冷凍保存', 'a cold storage room with frosty shelves of vegetables', 'friz'], ['logi', '配送の効率化', 'a delivery route map with trucks and a navigation line', 'logi'],
+  ['data', 'データで予測', 'a tablet with weather and demand graphs', 'tech'], ['forest', '森を畑にする（よくない案）', 'a forest being cut down for fields, sad animals', 'agri'],
+  ['price', '値上げ（よくない案）', 'price tags rising and a sad shopper', 'coin'],
+  ['purify', '水の浄化', 'a water purification plant with clean water flowing', 'aqua'], ['pipe', '水道管の修理', 'workers fixing a water pipe', 'gear'], ['monitor', 'センサーで見張る', 'sensors on pipes sending signals', 'link'],
+  ['routeB', '川ぞいの水道', 'a pipe along a riverbank, forest kept intact', 'aqua'], ['routeA', '森をぬける近道（よくない案）', 'a pipe through a cut forest', 'aqua'], ['bottle', 'ペットボトルを買う（よくない案）', 'piles of plastic water bottles', 'coin'],
+  ['solar', '太陽光発電', 'solar panels on a mountain town roof', 'ener'], ['wind', '風力発電', 'wind turbines on a ridge', 'gear'], ['hydro', '水力発電', 'a small hydro power station on a river', 'aqua'],
+  ['battery', '電気をためる', 'a big battery storage container glowing', 'tech'], ['smart', 'スマートグリッド', 'a town map with smart power lines and data', 'tech'], ['shift', '使う時間をずらす', 'a clock and appliances scheduled at noon', 'link'],
+  ['save', '省エネ', 'turning off lights in an empty room', 'coin'], ['bigplant', '大きな発電所（よくない案）', 'a huge expensive power plant with smoke', 'gear'],
+];
+for (const [id, name, desc, mon] of sol) add({
+  id: `card.sol.${id}`, name: `解決カード：${name}`, category: 'board-card', screens: ['課題解決ボード（フェーズ4）', '技術図鑑'],
+  purpose: '解決のアイデア（技術）カードの絵', file: `assets/cards/sol_${id}.webp`, size: '512x384', aspect: '4:3',
+  reference: [`${D}/01_problem_board.png（右列の解決カード）`], priority: 'A', fallback: `img:assets/monsters/${mon}.webp`,
+  prompt: `Card illustration of a solution idea: ${desc}. Optimistic, clear, kids friendly. ${STYLE}`,
+});
+
+// ---------------------------------------------------------------- stakeholders
+const stake = [
+  ['residents', '街の住民', 'a group of town residents (grandmother, parent and child)', 'img:assets/chars/npc_grandma.webp'],
+  ['farmers', '農家', 'a farmer couple in straw hats', 'img:assets/chars/npc_farmerw.webp'],
+  ['logistics', '物流会社', 'a delivery company worker with a truck', 'img:assets/chars/npc_driver.webp'],
+  ['market', 'スーパー・市場', 'a supermarket clerk at a vegetable shelf', 'img:assets/chars/npc_seller.webp'],
+  ['restaurant', '飲食店', 'a friendly restaurant cook in an apron', 'img:assets/chars/npc_clerk.webp'],
+  ['government', '行政（役所）', 'a town hall building with a staff member', 'icon:home'],
+  ['nature', '自然環境', 'forest animals by a river', 'img:assets/chars/npc_researcher.webp'],
+  ['future', '将来の社会', 'children looking at a bright future city', 'icon:spark'],
+  ['clinic', '診療所', 'a kind village doctor', 'img:assets/chars/npc_assistant.webp'],
+  ['school', '学校', 'a school building with students', 'icon:book'],
+  ['plant', '発電所', 'a power plant engineer', 'img:assets/chars/npc_manager.webp'],
+];
+for (const [id, name, desc, fb] of stake) add({
+  id: `stake.${id}`, name: `関係者：${name}`, category: 'board-card', screens: ['課題解決ボード（フェーズ3）'],
+  purpose: '「だれにどんな影響があるか」を考える関係者カード', file: `assets/cards/stake_${id}.webp`, size: '384x384', aspect: '1:1', transparent: true,
+  reference: ['assets/chars/npc_*.webp（既存NPCの画風）'], priority: 'B', fallback: fb,
+  prompt: `Bust-up character illustration on transparent background: ${desc}, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. ${STYLE}`,
+});
+
+// ---------------------------------------------------------------- monsters: evolutions & sprites & expressions
+const MON = [
+  ['tech', 'テックモン', ['テックギア', 'テックカイザー']], ['agri', 'アグリモン', ['アグリード', 'グランアグリ']], ['ener', 'エネルモン', ['ボルティア', 'ライジンボルト']],
+  ['logi', 'ロジモン', ['ロジダッシュ', 'ロジグリフォン']], ['aqua', 'アクアモン', ['アクアリオ', 'アクアガーディアン']], ['seed', 'シードモン', ['シードリア', 'フローラジェネシス']],
+  ['dro', 'ドロモン', ['ドロフライ', 'ドロスカイ']], ['friz', 'フリズモン', ['フリザード', 'グレイシア']], ['gear', 'ギアモン', ['ギアロック', 'ギアタイタン']],
+  ['coin', 'コインモン', ['ゴルディア', 'トレジャーレオン']], ['cure', 'キュアモン', ['キュアベル', 'セラフィキュア']], ['link', 'リンクモン', ['リンクウィング', 'スカイリンク']],
+];
+for (const [id, nm, evo] of MON) {
+  for (const [i, form] of [[0, 2], [1, 3]]) {
+    const done = id === 'tech' && form === 2;
+    add({
+      id: `mon.${id}.${form}`, name: `${nm} 第${form}形態「${evo[i]}」`, category: 'monster-evolution', screens: ['図鑑', '育成・進化', 'ミラリンク', '探索の同行'],
+      purpose: '進化後の立ち絵（図鑑・進化演出・同行表示）', file: `assets/monsters/${id}_${form}.webp`, size: '1024x1024 → 長辺720', aspect: '1:1', transparent: true,
+      pose: '全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き）', reference: [`assets/monsters/${id}.webp（第1形態）`, ...(form === 3 ? [`assets/monsters/${id}_2.webp（第2形態・制作後）`] : []), 'docs/references/08_monster_visual_reference_A.jpg（進化例）'],
+      priority: ['tech', 'agri', 'ener', 'logi'].includes(id) && form === 2 ? 'A' : 'B', status: done ? 'done' : 'missing', fallback: `img:assets/monsters/${id}.webp`,
+      prompt: `Evolved ${form === 2 ? 'second' : 'final third'} form of the existing monster "${nm}" (keep the same face, colors and key features): ${form === 2 ? 'a bit taller and stronger, more detailed armor/leaves/fur, confident pose' : 'majestic final form, larger, glowing accents, heroic pose, still cute and friendly'}. Full body, facing 3/4 toward the viewer, isolated on a transparent background. ${STYLE}`,
+    });
+  }
+  add({
+    id: `sprite.mon.${id}`, name: `${nm} 探索用スプライト（4方向・歩き）`, category: 'sprite', screens: ['探索マップ（同行）'],
+    purpose: '同行ミラモンの歩きアニメーション', file: `assets/sprites/mon_${id}_walk.webp`, size: '各コマ 192x192 × 4方向 × 4コマ（シート 768x768）', aspect: '1:1', transparent: true,
+    pose: '正面・背面・左・右 × 歩き4コマ', reference: [`assets/monsters/${id}.webp`], priority: 'C', fallback: `img:assets/monsters/${id}.webp`,
+    prompt: `Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "${nm}", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. ${STYLE}`,
+  });
+  add({
+    id: `face.mon.${id}`, name: `${nm} 表情差分（喜・困・驚・考）`, category: 'expression', screens: ['会話', '出会い', 'ミニゲーム'],
+    purpose: '会話や結果発表で感情を表す', file: `assets/faces/mon_${id}_faces.webp`, size: '4コマ 512x512（シート 2048x512）', aspect: '4:1', transparent: true,
+    reference: [`assets/monsters/${id}.webp`], priority: 'C', fallback: `img:assets/monsters/${id}.webp`,
+    prompt: `Expression sheet of "${nm}" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. ${STYLE}`,
+  });
+}
+
+// ---------------------------------------------------------------- characters
+add({ id: 'sprite.hero.walk', name: '主人公 移動スプライト（男女・4方向×4コマ）', category: 'sprite', screens: ['探索マップ'], purpose: '主人公の歩行アニメーション（現在は静止画3枚を揺らして表現）', file: 'assets/sprites/hero_{boy|girl}_walk.webp', size: '各コマ 256x320 × 4方向 × 4コマ', aspect: '4:5', transparent: true, pose: '正面・背面・左・右 × 歩き4コマ、髪と上着は再着色できるよう赤ジャケット・茶髪で', reference: ['assets/chars/boy_front.webp', 'assets/chars/boy_back.webp', 'assets/chars/boy_side.webp', 'assets/chars/girl_*.webp'], priority: 'B', fallback: 'img:assets/chars/boy_front.webp', prompt: `Sprite sheet 4x4 (front, back, left, right × 4 walking frames) of the existing chibi protagonist (spiky brown hair, goggles, red hooded jacket, white star T-shirt, dark shorts, backpack, red sneakers), top-down RPG 3/4 view, transparent background. Keep red jacket and brown hair exactly (recolored in game). ${STYLE}` });
+const npcs = [['dr_mira', 'ミラ博士'], ['mother', 'お母さん'], ['clerk', '店員ハナ'], ['farmer', '農家ゲン'], ['courier', '配送係ソラ'], ['assistant', '助手カイ'], ['farmerw', '農家ミドリ'], ['manager', '農業会社タケダ'], ['driver', '配送担当アカネ'], ['seller', '市場マル'], ['grandma', 'ウメおばあちゃん'], ['researcher', '研究者シズク']];
+add({ id: 'sprite.npc.chibi', name: 'NPC 探索用ちびキャラ（12人・正面）', category: 'sprite', screens: ['探索マップ'], purpose: '現在は全身画像を縮小しており主人公（2.5頭身）と頭身が合わない', file: 'assets/sprites/npc_<id>_chibi.webp', size: '各 360px高', aspect: '3:4', transparent: true, pose: '正面立ち・2.5頭身・主人公スプライトと同じ縮尺', reference: npcs.map(([id]) => `assets/chars/${id === 'dr_mira' ? 'dr_mira' : 'npc_' + id}.webp`), priority: 'A', fallback: 'img:assets/chars/npc_clerk.webp', prompt: `Lineup sheet of 6 super-deformed chibi (2.5 heads tall) map sprites, front view, evenly spaced, transparent or white background, each matching these existing characters' outfits: ${npcs.map(([, n]) => n).join(', ')} (split into two sheets of 6). ${STYLE}` });
+for (const [id, n] of npcs) add({ id: `face.npc.${id}`, name: `${n} 表情差分`, category: 'expression', screens: ['会話'], purpose: '会話中の表情変化（喜・困・驚）', file: `assets/faces/${id}_faces.webp`, size: '3コマ 512x640', aspect: '12:5', transparent: true, reference: [`assets/chars/${id === 'dr_mira' ? 'dr_mira' : 'npc_' + id}.webp`], priority: 'C', fallback: `img:assets/chars/${id === 'dr_mira' ? 'dr_mira' : 'npc_' + id}.webp`, prompt: `Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "${n}", same outfit and art style, transparent background. ${STYLE}` });
+add({ id: 'face.hero', name: '主人公 表情差分（男女・喜/困/驚/考）', category: 'expression', screens: ['会話', 'HUD'], purpose: '主人公の感情表現', file: 'assets/faces/hero_{boy|girl}_faces.webp', size: '4コマ 512x640', aspect: '16:5', transparent: true, reference: ['assets/chars/hero_boy.webp', 'assets/chars/hero_girl.webp'], priority: 'C', fallback: 'img:assets/chars/hero_boy.webp', prompt: `Expression sheet of the protagonist bust-up: happy, worried, surprised, thinking. Red jacket, brown hair (recolored in game). Transparent background. ${STYLE}` });
+add({ id: 'char.tech.guide', name: 'テックモン 案内ポーズ（本を読む・タブレット・指さし）', category: 'character', screens: ['もちもの', 'ミラリンク', 'ヒント'], purpose: '画面のナビゲーター', file: 'assets/chars/tech_guide_{book|tablet|point}.webp', size: '768x768', aspect: '1:1', transparent: true, reference: ['assets/monsters/tech.webp', `${D}/05_common_ui.png`], priority: 'B', fallback: 'img:assets/monsters/tech.webp', prompt: `Three separate images of the existing robot monster Techmon: reading a book, holding a tablet with a lab coat, pointing with one hand. Transparent background. ${STYLE}` });
+
+// ---------------------------------------------------------------- backgrounds & facilities
+const bgs = [
+  ['bg.home', '主人公の自宅（室内・朝）', ['自宅の朝', '手紙'], 'assets/bg/home.jpg', 'cozy kid bedroom in the morning, big window with a green valley town, wooden shelves, bed, desk with a sealed letter, warm sunlight', 'A'],
+  ['bg.lab', 'ミラモン研究所（室内）', ['研究所での相棒選び', 'マイ研究所'], 'assets/bg/lab.jpg', 'bright monster research lab interior under a glass dome, holographic monitors, capsule tubes, plants, blue-white palette', 'A'],
+  ['bg.miralink', 'ミラリンク装置の部屋', ['ミラリンク'], 'assets/bg/miralink.jpg', 'a futuristic lab room with two glowing capsule pods facing each other and a central link core, empty of characters', 'A'],
+  ['bg.shop', 'ミラマート店内', ['ミラマート'], 'assets/bg/shop.jpg', 'inside a cheerful general store with shelves of tools, snacks and decorations, warm lights', 'B'],
+  ['bg.worldmap', 'ワールドマップ（イラスト地図）', ['ワールドマップ'], 'assets/bg/worldmap.jpg', 'illustrated fantasy adventure map of one big island: a starting town, green farmland, a water valley with waterfall, a volcanic power mountain, a harbor, a tech city, a life island, a recovery town, a central future city, a golden city; no labels', 'A'],
+  ['bg.greenland.before', 'グリーンランド（解決前）', ['ステージ出発', '結果画面'], 'assets/bg/greenland_before.jpg', 'farmland region with dry cracked fields, a dried channel, an almost empty market', 'A'],
+  ['bg.greenland.after', 'グリーンランド（解決後）', ['結果画面', '住民のお礼'], 'assets/bg/greenland_after.jpg', 'the same farmland revived: green fields, flowing channels with a water wheel, trucks, a busy market', 'A'],
+  ['bg.aquavalley.before', 'アクアバレー（解決前）', ['ステージ出発'], 'assets/bg/aquavalley_before.jpg', 'a river valley village with a muddy river and leaking pipes', 'B'],
+  ['bg.aquavalley.after', 'アクアバレー（解決後）', ['結果画面'], 'assets/bg/aquavalley_after.jpg', 'the same valley with a clear river, purification plant and happy villagers', 'B'],
+  ['bg.voltmountain.before', 'ボルトマウンテン（解決前）', ['ステージ出発'], 'assets/bg/voltmountain_before.jpg', 'a mountain town at dusk with dark windows and an old power plant', 'B'],
+  ['bg.voltmountain.after', 'ボルトマウンテン（解決後）', ['結果画面'], 'assets/bg/voltmountain_after.jpg', 'the same town lit at night, solar panels and wind turbines', 'B'],
+  ['bg.delivery.inside', '配送センター内部（故障中）', ['配送センター調査'], 'assets/bg/delivery_inside.jpg', 'inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes', 'A'],
+];
+for (const [id, name, screens, file, desc, pr] of bgs) add({ id, name, category: 'background', screens, purpose: '画面背景（UIはこの上に重ねる）', file, size: '1920x1080', aspect: '16:9', reference: [`${D}/`, 'assets/bg/title.jpg（色調）'], priority: pr, fallback: id === 'bg.worldmap' ? 'css:worldmap' : 'img:assets/bg/title.jpg', prompt: `Background illustration, no characters, no text: ${desc}. Leave calm areas for UI panels. ${STYLE}` });
+const fac = [
+  ['water', '水源（ため池・ポンプ）', 'a small reservoir with a pump house and a channel outlet', 'css:water'],
+  ['farm', '農場', 'farm fields with rows of vegetables and a small barn', 'img:assets/buildings/farm.webp'],
+  ['storage', '倉庫（冷蔵倉庫）', 'a food warehouse with a cold storage door and cooling units', 'img:assets/buildings/delivery.webp'],
+  ['delivery', '配送センター', 'a delivery hub with trucks', 'img:assets/buildings/delivery.webp'],
+  ['market', '市場', 'an open-air market with vegetable stalls and awnings', 'img:assets/buildings/shop.webp'],
+  ['purifier', '浄水場', 'a small water purification plant with tanks', 'css:water'],
+  ['pipe', '水道管', 'a water pipe network with valves', 'icon:wrench'],
+  ['powerplant', '発電所', 'a small mountain power plant', 'icon:bolt'],
+];
+for (const [id, name, desc, fb] of fac) add({ id: `fac.${id}`, name: `施設：${name}`, category: 'facility', screens: ['課題解決プロジェクト（配置・実行・結果）'], purpose: '配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）', file: `assets/facilities/${id}.webp`, size: '768x768', aspect: '1:1', transparent: true, pose: '3/4見下ろし・建物の入口が手前', reference: ['assets/buildings/*.webp（同じ視点・画風）', `${D}/04_greenland_food_project.png`], priority: 'A', fallback: fb, prompt: `Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: ${desc}. Isolated on transparent background. ${STYLE}` });
+
+// ---------------------------------------------------------------- items, techs, rewards, minigame parts
+const items = [['ration', 'おにぎり'], ['snack', 'ミラのおやつ'], ['berry', 'ミラベリー'], ['herb', '薬草'], ['pebble', 'きらきら小石'], ['spark_shard', 'エネルギーのかけら'], ['mira_crystal', 'ミラクリスタル'], ['scope', 'ミラスコープ'], ['map_pin', 'ナビピン'], ['decor_plant', '観葉植物'], ['decor_poster', '世界地図ポスター'], ['decor_rug', 'ミラリンクじゅうたん'], ['decor_cushion', 'ふかふかクッション'], ['notebook', '冒険ノート']];
+for (const [id, n] of items) add({ id: `item.${id}`, name: `アイテム：${n}`, category: 'item', screens: ['ミラマート', 'もちもの', '報酬画面', '図鑑（アイテム）'], purpose: '商品・アイテムの絵', file: `assets/items/${id}.webp`, size: '256x256', aspect: '1:1', transparent: true, reference: [`${D}/05_common_ui.png（ミラマート・もちもの）`], priority: 'B', fallback: `icon:item:${id}`, prompt: `Game item icon on transparent background: ${n}. Chunky, cute, readable at 64px, slight highlight. ${STYLE}` });
+const techs = [['agri-aqua', '灌漑'], ['agri-tech', 'スマート農業'], ['aqua-ener', '水力発電'], ['ener-tech', 'スマートグリッド'], ['ener-friz', '冷蔵・冷凍設備'], ['friz-logi', 'コールドチェーン'], ['cure-link', '遠隔医療'], ['cure-logi', '医療物資輸送'], ['link-tech', 'IoTネットワーク'], ['gear-tech', '工場の自動化']];
+for (const [id, n] of techs) add({ id: `tech.${id}`, name: `技術図鑑：${n}`, category: 'tech', screens: ['技術図鑑', 'ミラリンク発見演出', '課題解決ボード'], purpose: '技術カードと発見演出の絵', file: `assets/techs/${id}.webp`, size: '512x384', aspect: '4:3', reference: [`${D}/03_zukan_lab_system.png（技術タブ）`], priority: 'A', fallback: `img:assets/monsters/${id.split('-')[0]}.webp`, prompt: `Illustration of the real-world technology "${n}" shown in a friendly game world (no text), e.g. machines and people using it. ${STYLE}` });
+add({ id: 'reward.badge', name: 'クエストクリア報酬（リボン・メダル・宝箱）', category: 'ui', screens: ['報酬画面'], purpose: 'クリア演出の装飾', file: 'assets/ui/reward_set.webp', size: '1024x512', aspect: '2:1', transparent: true, reference: [`${D}/02_delivery_center_sequence.png（⑥報酬）`], priority: 'B', fallback: 'icon:star', prompt: `Set of reward decorations on transparent background: a golden ribbon banner, a medal, an open treasure chest with light, EXP gem, coin pile. ${STYLE}` });
+const parts = [['machine', '配送機械（正面・故障中/稼働中の2枚）', 'a delivery conveyor machine front view with gear sockets, a red error lamp; second image running with green lamp'], ['gear_l', '歯車（大）', 'a large golden gear'], ['gear_m', '歯車（中）', 'a medium golden gear'], ['gear_s', '歯車（小）', 'a small silver gear'], ['bolt', 'ボルト', 'a hex bolt'], ['cable', 'ケーブル', 'a red power cable with plug'], ['pipe_parts', '水路パーツ', 'water channel pieces: straight, corner, T'], ['circuit', '回路パネル', 'circuit wire panels and a battery and a bulb'], ['ice', '氷の結晶', 'a glowing ice crystal'], ['drone_parts', 'ドローン部品', 'propeller, battery, camera parts']];
+for (const [id, n, desc] of parts) add({ id: `mg.${id}`, name: `ミニゲーム素材：${n}`, category: 'minigame', screens: ['修理・水路・回路・氷・組立ミニゲーム'], purpose: 'ミニゲームの機械・部品（現在はSVGで代用）', file: `assets/minigame/${id}.webp`, size: '512x512', aspect: '1:1', transparent: true, reference: [`${D}/02_delivery_center_sequence.png（④修理）`], priority: id === 'machine' ? 'A' : 'B', fallback: 'svg:procedural', prompt: `Game asset on transparent background: ${desc}. Clean, readable, cel shaded. ${STYLE}` });
+const regions = [['prologue', 'ミラタウン'], ['stage01', 'グリーンランド'], ['stage02', 'アクアバレー'], ['stage03', 'ボルトマウンテン'], ['stage04', 'トレードポート'], ['stage05', 'テックシティ・クラフトシティ'], ['stage06', 'ライフアイランド'], ['stage07', 'リカバリータウン'], ['stage08', 'ミラセントラル'], ['bonus', 'ゴールドシティ']];
+for (const [id, n] of regions) add({ id: `region.${id}`, name: `地域イラスト：${n}`, category: 'region', screens: ['ワールドマップ（地域パネル）', 'ステージ出発'], purpose: '地域を選んだときの紹介イラスト', file: `assets/regions/${id}.webp`, size: '768x432', aspect: '16:9', reference: [`${D}/05_common_ui.png（ワールドマップ右パネル）`], priority: ['prologue', 'stage01', 'stage02', 'stage03'].includes(id) ? 'A' : 'C', fallback: 'img:assets/bg/title.jpg', prompt: `Scenic illustration of the game region "${n}" showing its landmark and theme, no text. ${STYLE}` });
+const comp = [['kubota', 'クボタ（実在）', 'smart agriculture: autonomous tractor and farm data on a tablet'], ['sakata', 'サカタのタネ（実在）', 'seed breeding: seed packets, a greenhouse and colorful vegetables'], ['nichirei_logi', 'ニチレイロジグループ（実在）', 'cold chain logistics: a refrigerated warehouse and refrigerated trucks'], ['mira_energy', 'ミラエナジー（架空）', 'a fictional clean energy company with solar panels and wind turbines'], ['mira_logitech', 'ミラロジテック（架空）', 'a fictional logistics robot company']];
+for (const [id, n, desc] of comp) add({ id: `company.${id}`, name: `企業図鑑：${n}`, category: 'company', screens: ['企業図鑑'], purpose: '企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）', file: `assets/companies/${id}.webp`, size: '768x432', aspect: '16:9', reference: [`${D}/03_zukan_lab_system.png（企業タブ）`], priority: 'B', fallback: 'icon:company', prompt: `Generic illustration of ${desc}. Do not draw any real company logo, brand name, real person or real product design. ${STYLE}` });
+
+writeFileSync(new URL('../src/data/art-slots.json', import.meta.url), JSON.stringify({ schemaVersion: 1, style: STYLE, slots }, null, 1) + '\n');
+console.log(`art slots: ${slots.length}`);

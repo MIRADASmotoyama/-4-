@@ -1,5 +1,6 @@
 // Core type definitions shared by rules, content, UI and Phaser.
 import monstersJson from '../data/monsters.json';
+import type { BoardState } from './rules/board';
 
 export type MonsterId =
   | 'tech' | 'agri' | 'ener' | 'logi' | 'aqua' | 'seed'
@@ -68,6 +69,9 @@ export interface SaveData {
   items: Record<string, number>;
   labDecor: string[];
   opened: string[]; // opened chests / gathered points
+  /** problem-solving board progress per stage (added 2026-11-30; older saves get {}) */
+  boards: Record<string, BoardState>;
+  favorites: string[];
 }
 
 export interface StageResultSummary {
