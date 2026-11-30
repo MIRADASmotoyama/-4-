@@ -45,7 +45,9 @@ export const EVO_RULES: Record<2 | 3, EvoCondition> = {
 };
 
 /** Which evolved-form artwork actually exists. Unavailable forms are shown as "制作中". */
-export const FORM_ART: Partial<Record<MonsterId, number[]>> = {};
+export const FORM_ART: Partial<Record<MonsterId, number[]>> = {
+  tech: [2], // テックギア（2026-11-30 反映、第1形態と顔・配色が一致することを確認済み）
+};
 
 export function monsterImage(id: MonsterId, form = 1): string {
   const forms = FORM_ART[id] ?? [];
