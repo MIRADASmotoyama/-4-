@@ -54,6 +54,23 @@ let md = `# ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 const byDir = {};
 for (const f of [...have].filter((f) => /\.(webp|png|jpe?g)$/.test(f))) { const d = f.split('/').slice(0, -1).join('/'); (byDir[d] ??= []).push(f.split('/').pop()); }
 for (const [d, fs] of Object.entries(byDir).sort()) md += `| \`public/${d}/\` | ${fs.map((x) => `\`${x}\``).join(' ')} |\n`;
+// ---- ChatGPT asset-pack import record (docs/asset-import/*.csv)
+const imp = [];
+for (const f of ['2026-11-30_batch_mapping.csv', '2026-11-30_p03_mapping.csv']) {
+  const u = new URL(`docs/asset-import/${f}`, root);
+  if (!existsSync(u)) continue;
+  const rows = readFileSync(u, 'utf8').trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
+  for (const [id, target, slot] of rows) imp.push({ pack: f.includes('p03') ? 'AssetPack_03' : 'AssetPack_Batch', id, target, slot });
+}
+const slotPri = Object.fromEntries(slots.map((x) => [x.id, x.priority]));
+md += `\n### 2026-11-30 ChatGPT 素材パックの取り込み結果\n\n`;
+md += `- 候補 305 枚（Batch 239・03 66）を登録枠と照合し、**${imp.length} 枠を新規に充足**（Batch ${imp.filter((x) => x.pack === 'AssetPack_Batch').length}・03 ${imp.filter((x) => x.pack === 'AssetPack_03').length}）。1つの素材は1つの枠にだけ割り当て。\n`;
+md += `- 未使用の候補：${305 - imp.length} 枚（同テーマの代替案・登録枠のない素材・意味が合わない素材）。\n`;
+md += `- 優先度Aの残り：${missing.filter((x) => x.priority === 'A').length} 枠（取り込み後）。\n`;
+md += `- 進化候補12枚のうち採用 4（テックモン・アグリモン・ロジモン・アクアモンの第3形態）。保留 8：第2形態候補6（第1形態との差が小さい・第1形態より簡素）、エネルモン第2・第3（他作品との類似が強い・再デザイン推奨）、シードモン第3（他作品との類似）。既存テックギアは維持。\n`;
+md += `- 割当表：\`docs/asset-import/2026-11-30_batch_mapping.csv\`・\`2026-11-30_p03_mapping.csv\`（取り込み：\`python3 -I scripts/import-asset-pack.py --pack <展開先> --mapping <csv> [--apply]\`、上書きなし・SHA-256照合）。\n\n`;
+md += `| 枠ID | 優先 | 素材ID（パック） | 保存先 |\n|---|---|---|---|\n`;
+for (const x of imp) md += `| \`${x.slot}\` | ${slotPri[x.slot] ?? ''} | \`${x.id}\`（${x.pack}） | \`${x.target}\` |\n`;
 md += `\nアートスロットのうち取得済み：${done.map((s) => `\`${s.id}\``).join('、') || 'なし'}\n\n---\n\n## 2. 不足している素材（優先度順）\n\n`;
 md += `| 優先度 | 件数 | 主な内容 |\n|---|---|---|\n`;
 for (const p of ['A', 'B', 'C']) {

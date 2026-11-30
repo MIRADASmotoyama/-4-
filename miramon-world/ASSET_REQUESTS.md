@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-11-30　／　登録スロット **219件**：取得済み **1件**・未作成 **218件**（優先度A 81・B 94・C 43）
+> 最終更新：2026-11-30　／　登録スロット **219件**：取得済み **108件**・未作成 **111件**（優先度A 23・B 45・C 43）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -20,10 +20,132 @@
 |---|---|
 | `public/assets/bg/` | `title.jpg` |
 | `public/assets/buildings/` | `delivery.webp` `farm.webp` `gate.webp` `house.webp` `lab.webp` `shop.webp` |
+| `public/assets/cards/` | `ev_channel.webp` `ev_farm60.webp` `ev_forest.webp` `ev_forestroute.webp` `ev_health.webp` `ev_household.webp` `ev_labor.webp` `ev_loss.webp` `ev_plant.webp` `ev_price.webp` `ev_pricelog.webp` `ev_rain.webp` `ev_retention.webp` `ev_river.webp` `ev_shelf.webp` `ev_spring.webp` `ev_truck.webp` `ev_village.webp` `ev_waste.webp` `ev_water60.webp` `map_blackout.webp` `map_cold.webp` `map_demand.webp` `map_dirty.webp` `map_farmwater.webp` `map_household.webp` `map_labor.webp` `map_late.webp` `map_leak.webp` `map_loss.webp` `map_lowsupply.webp` `map_nostorage.webp` `map_oldplant.webp` `map_peak.webp` `map_price.webp` `map_prod.webp` `map_rain.webp` `map_reach.webp` `map_restaurant.webp` `map_safewater.webp` `map_shops.webp` `map_shortage.webp` `map_spoil.webp` `map_springlow.webp` `map_truck.webp` `map_unsafe.webp` `map_water.webp` `sol_auto.webp` `sol_battery.webp` `sol_bigplant.webp` `sol_bottle.webp` `sol_breed.webp` `sol_cold.webp` `sol_data.webp` `sol_grow.webp` `sol_hydro.webp` `sol_logi.webp` `sol_monitor.webp` `sol_pipe.webp` `sol_price.webp` `sol_purify.webp` `sol_routeB.webp` `sol_save.webp` `sol_shift.webp` `sol_smart.webp` `sol_solar.webp` `sol_water.webp` `sol_wind.webp` `stake_farmers.webp` `stake_future.webp` `stake_government.webp` `stake_logistics.webp` `stake_market.webp` `stake_nature.webp` `stake_residents.webp` `stake_restaurant.webp` `stake_school.webp` |
 | `public/assets/chars/` | `boy_back.webp` `boy_front.webp` `boy_side.webp` `dr_mira.webp` `girl_back.webp` `girl_front.webp` `girl_side.webp` `hero_boy.webp` `hero_girl.webp` `npc_assistant.webp` `npc_clerk.webp` `npc_courier.webp` `npc_driver.webp` `npc_farmer.webp` `npc_farmerw.webp` `npc_grandma.webp` `npc_manager.webp` `npc_mother.webp` `npc_researcher.webp` `npc_seller.webp` |
-| `public/assets/monsters/` | `agri.webp` `aqua.webp` `coin.webp` `cure.webp` `dro.webp` `ener.webp` `friz.webp` `gear.webp` `link.webp` `logi.webp` `seed.webp` `tech.webp` `tech_2.webp` |
+| `public/assets/facilities/` | `delivery.webp` `farm.webp` `market.webp` `purifier.webp` `storage.webp` `water.webp` |
+| `public/assets/items/` | `decor_cushion.webp` `decor_plant.webp` `decor_poster.webp` `decor_rug.webp` `herb.webp` `map_pin.webp` `mira_crystal.webp` `notebook.webp` `ration.webp` `scope.webp` `snack.webp` `spark_shard.webp` |
+| `public/assets/monsters/` | `agri.webp` `agri_3.webp` `aqua.webp` `aqua_3.webp` `coin.webp` `cure.webp` `dro.webp` `ener.webp` `friz.webp` `gear.webp` `link.webp` `logi.webp` `logi_3.webp` `seed.webp` `tech.webp` `tech_2.webp` `tech_3.webp` |
+| `public/assets/techs/` | `agri-aqua.webp` `agri-tech.webp` `aqua-ener.webp` `ener-friz.webp` `ener-tech.webp` `friz-logi.webp` `gear-tech.webp` `link-tech.webp` |
 
-アートスロットのうち取得済み：`mon.tech.2`
+### 2026-11-30 ChatGPT 素材パックの取り込み結果
+
+- 候補 305 枚（Batch 239・03 66）を登録枠と照合し、**107 枠を新規に充足**（Batch 92・03 15）。1つの素材は1つの枠にだけ割り当て。
+- 未使用の候補：198 枚（同テーマの代替案・登録枠のない素材・意味が合わない素材）。
+- 優先度Aの残り：23 枠（取り込み後）。
+- 進化候補12枚のうち採用 4（テックモン・アグリモン・ロジモン・アクアモンの第3形態）。保留 8：第2形態候補6（第1形態との差が小さい・第1形態より簡素）、エネルモン第2・第3（他作品との類似が強い・再デザイン推奨）、シードモン第3（他作品との類似）。既存テックギアは維持。
+- 割当表：`docs/asset-import/2026-11-30_batch_mapping.csv`・`2026-11-30_p03_mapping.csv`（取り込み：`python3 -I scripts/import-asset-pack.py --pack <展開先> --mapping <csv> [--apply]`、上書きなし・SHA-256照合）。
+
+| 枠ID | 優先 | 素材ID（パック） | 保存先 |
+|---|---|---|---|
+| `card.ev.rain` | A | `problem.drought`（AssetPack_Batch） | `public/assets/cards/ev_rain.webp` |
+| `card.ev.water60` | A | `problem.rain_gauge`（AssetPack_Batch） | `public/assets/cards/ev_water60.webp` |
+| `card.ev.channel` | A | `social.drought`（AssetPack_Batch） | `public/assets/cards/ev_channel.webp` |
+| `card.ev.labor` | A | `problem.labor_shortage`（AssetPack_Batch） | `public/assets/cards/ev_labor.webp` |
+| `card.ev.farm60` | A | `problem.data_report`（AssetPack_Batch） | `public/assets/cards/ev_farm60.webp` |
+| `card.ev.loss` | A | `social.worried_driver`（AssetPack_Batch） | `public/assets/cards/ev_loss.webp` |
+| `card.ev.retention` | A | `problem.broken_cold_storage`（AssetPack_Batch） | `public/assets/cards/ev_retention.webp` |
+| `card.ev.truck` | A | `problem.delivery_delay`（AssetPack_Batch） | `public/assets/cards/ev_truck.webp` |
+| `card.ev.shelf` | A | `social.empty_shelves`（AssetPack_Batch） | `public/assets/cards/ev_shelf.webp` |
+| `card.ev.pricelog` | A | `problem.price_increase`（AssetPack_Batch） | `public/assets/cards/ev_pricelog.webp` |
+| `card.ev.price` | A | `social.food_price_rise`（AssetPack_Batch） | `public/assets/cards/ev_price.webp` |
+| `card.ev.household` | A | `problem.household_burden`（AssetPack_Batch） | `public/assets/cards/ev_household.webp` |
+| `card.ev.forest` | A | `problem.healthy_river`（AssetPack_Batch） | `public/assets/cards/ev_forest.webp` |
+| `card.ev.village` | A | `social.polluted_water`（AssetPack_Batch） | `public/assets/cards/ev_village.webp` |
+| `card.ev.health` | A | `technology.hospital`（AssetPack_Batch） | `public/assets/cards/ev_health.webp` |
+| `card.ev.river` | A | `problem.polluted_river`（AssetPack_Batch） | `public/assets/cards/ev_river.webp` |
+| `card.ev.spring` | A | `technology.water_source`（AssetPack_Batch） | `public/assets/cards/ev_spring.webp` |
+| `card.ev.forestroute` | A | `social.deforestation`（AssetPack_Batch） | `public/assets/cards/ev_forestroute.webp` |
+| `card.ev.plant` | A | `problem.electric_meter`（AssetPack_Batch） | `public/assets/cards/ev_plant.webp` |
+| `card.ev.waste` | A | `alternate.electric_appliances`（AssetPack_Batch） | `public/assets/cards/ev_waste.webp` |
+| `card.map.rain` | B | `alternate.drought`（AssetPack_Batch） | `public/assets/cards/map_rain.webp` |
+| `card.map.labor` | B | `alternate.labor_shortage`（AssetPack_Batch） | `public/assets/cards/map_labor.webp` |
+| `card.map.cold` | B | `technology.high_temperature`（AssetPack_Batch） | `public/assets/cards/map_cold.webp` |
+| `card.map.truck` | B | `alternate.delivery_delay`（AssetPack_Batch） | `public/assets/cards/map_truck.webp` |
+| `card.map.water` | B | `technology.water_shortage`（AssetPack_Batch） | `public/assets/cards/map_water.webp` |
+| `card.map.spoil` | B | `problem.food_waste`（AssetPack_Batch） | `public/assets/cards/map_spoil.webp` |
+| `card.map.prod` | B | `alternate.withered_crops`（AssetPack_Batch） | `public/assets/cards/map_prod.webp` |
+| `card.map.shortage` | A | `problem.food_shortage`（AssetPack_Batch） | `public/assets/cards/map_shortage.webp` |
+| `card.map.price` | B | `alternate.food_price_increase`（AssetPack_Batch） | `public/assets/cards/map_price.webp` |
+| `card.map.household` | B | `alternate.household_burden`（AssetPack_Batch） | `public/assets/cards/map_household.webp` |
+| `card.map.restaurant` | B | `problem.restaurant_burden`（AssetPack_Batch） | `public/assets/cards/map_restaurant.webp` |
+| `card.map.dirty` | B | `alternate.polluted_water`（AssetPack_Batch） | `public/assets/cards/map_dirty.webp` |
+| `card.map.leak` | B | `problem.leaking_water_tank`（AssetPack_Batch） | `public/assets/cards/map_leak.webp` |
+| `card.map.springlow` | B | `technology.low_river`（AssetPack_Batch） | `public/assets/cards/map_springlow.webp` |
+| `card.map.unsafe` | B | `problem.dirty_water`（AssetPack_Batch） | `public/assets/cards/map_unsafe.webp` |
+| `card.map.loss` | B | `alternate.leaking_water_tank`（AssetPack_Batch） | `public/assets/cards/map_loss.webp` |
+| `card.map.safewater` | A | `problem.clean_water`（AssetPack_Batch） | `public/assets/cards/map_safewater.webp` |
+| `card.map.farmwater` | B | `technology.dry_soil`（AssetPack_Batch） | `public/assets/cards/map_farmwater.webp` |
+| `card.map.oldplant` | B | `social.factory_smoke`（AssetPack_Batch） | `public/assets/cards/map_oldplant.webp` |
+| `card.map.nostorage` | B | `problem.low_battery`（AssetPack_Batch） | `public/assets/cards/map_nostorage.webp` |
+| `card.map.peak` | B | `problem.peak_demand`（AssetPack_Batch） | `public/assets/cards/map_peak.webp` |
+| `card.map.lowsupply` | B | `alternate.power_shortage`（AssetPack_Batch） | `public/assets/cards/map_lowsupply.webp` |
+| `card.map.demand` | B | `alternate.peak_demand`（AssetPack_Batch） | `public/assets/cards/map_demand.webp` |
+| `card.map.blackout` | A | `problem.blackout`（AssetPack_Batch） | `public/assets/cards/map_blackout.webp` |
+| `card.map.shops` | B | `technology.supermarket`（AssetPack_Batch） | `public/assets/cards/map_shops.webp` |
+| `card.sol.water` | A | `solution.water_reservoir`（AssetPack_Batch） | `public/assets/cards/sol_water.webp` |
+| `card.sol.grow` | A | `solution.healthy_crops`（AssetPack_Batch） | `public/assets/cards/sol_grow.webp` |
+| `card.sol.auto` | A | `solution.farm_automation`（AssetPack_Batch） | `public/assets/cards/sol_auto.webp` |
+| `card.sol.breed` | A | `technology.plant_test`（AssetPack_Batch） | `public/assets/cards/sol_breed.webp` |
+| `card.sol.cold` | A | `solution.cold_storage`（AssetPack_Batch） | `public/assets/cards/sol_cold.webp` |
+| `card.sol.logi` | A | `solution.route_optimization`（AssetPack_Batch） | `public/assets/cards/sol_logi.webp` |
+| `card.sol.data` | A | `solution.data_analysis`（AssetPack_Batch） | `public/assets/cards/sol_data.webp` |
+| `card.sol.price` | A | `social.price_rise`（AssetPack_Batch） | `public/assets/cards/sol_price.webp` |
+| `card.sol.purify` | A | `solution.water_treatment_plant`（AssetPack_Batch） | `public/assets/cards/sol_purify.webp` |
+| `card.sol.pipe` | A | `solution.repair_tools`（AssetPack_Batch） | `public/assets/cards/sol_pipe.webp` |
+| `card.sol.monitor` | A | `technology.data_dashboard`（AssetPack_Batch） | `public/assets/cards/sol_monitor.webp` |
+| `card.sol.bottle` | A | `technology.water_bottle`（AssetPack_Batch） | `public/assets/cards/sol_bottle.webp` |
+| `card.sol.solar` | A | `solution.solar_panels`（AssetPack_Batch） | `public/assets/cards/sol_solar.webp` |
+| `card.sol.battery` | A | `solution.battery_station`（AssetPack_Batch） | `public/assets/cards/sol_battery.webp` |
+| `card.sol.smart` | A | `solution.power_controller`（AssetPack_Batch） | `public/assets/cards/sol_smart.webp` |
+| `card.sol.shift` | A | `alternate.demand_scheduling`（AssetPack_Batch） | `public/assets/cards/sol_shift.webp` |
+| `stake.residents` | B | `social.family`（AssetPack_Batch） | `public/assets/cards/stake_residents.webp` |
+| `stake.farmers` | B | `social.farmer`（AssetPack_Batch） | `public/assets/cards/stake_farmers.webp` |
+| `stake.logistics` | B | `social.delivery_worker`（AssetPack_Batch） | `public/assets/cards/stake_logistics.webp` |
+| `stake.market` | B | `social.shopkeeper`（AssetPack_Batch） | `public/assets/cards/stake_market.webp` |
+| `stake.restaurant` | B | `technology.chef`（AssetPack_Batch） | `public/assets/cards/stake_restaurant.webp` |
+| `stake.government` | B | `social.city`（AssetPack_Batch） | `public/assets/cards/stake_government.webp` |
+| `stake.nature` | B | `social.wildlife`（AssetPack_Batch） | `public/assets/cards/stake_nature.webp` |
+| `stake.future` | B | `technology.student`（AssetPack_Batch） | `public/assets/cards/stake_future.webp` |
+| `stake.school` | B | `technology.school`（AssetPack_Batch） | `public/assets/cards/stake_school.webp` |
+| `item.ration` | B | `items.onigiri`（AssetPack_Batch） | `public/assets/items/ration.webp` |
+| `item.snack` | B | `items.cookie`（AssetPack_Batch） | `public/assets/items/snack.webp` |
+| `item.herb` | B | `social.leaves`（AssetPack_Batch） | `public/assets/items/herb.webp` |
+| `item.spark_shard` | B | `items.energy_shard`（AssetPack_Batch） | `public/assets/items/spark_shard.webp` |
+| `item.mira_crystal` | B | `items.mira_crystal`（AssetPack_Batch） | `public/assets/items/mira_crystal.webp` |
+| `item.scope` | B | `items.mira_scope`（AssetPack_Batch） | `public/assets/items/scope.webp` |
+| `item.map_pin` | B | `items.navi_pin`（AssetPack_Batch） | `public/assets/items/map_pin.webp` |
+| `item.decor_plant` | B | `items.houseplant`（AssetPack_Batch） | `public/assets/items/decor_plant.webp` |
+| `item.decor_poster` | B | `items.world_map_poster`（AssetPack_Batch） | `public/assets/items/decor_poster.webp` |
+| `item.decor_rug` | B | `items.miralink_rug`（AssetPack_Batch） | `public/assets/items/decor_rug.webp` |
+| `item.decor_cushion` | B | `items.pink_cushion`（AssetPack_Batch） | `public/assets/items/decor_cushion.webp` |
+| `item.notebook` | B | `items.adventure_notebook`（AssetPack_Batch） | `public/assets/items/notebook.webp` |
+| `tech.agri-aqua` | A | `solution.smart_irrigation`（AssetPack_Batch） | `public/assets/techs/agri-aqua.webp` |
+| `tech.aqua-ener` | A | `social.water_intake`（AssetPack_Batch） | `public/assets/techs/aqua-ener.webp` |
+| `tech.ener-tech` | A | `technology.power_grid`（AssetPack_Batch） | `public/assets/techs/ener-tech.webp` |
+| `tech.friz-logi` | A | `solution.refrigerated_truck`（AssetPack_Batch） | `public/assets/techs/friz-logi.webp` |
+| `tech.link-tech` | A | `solution.smart_logistics`（AssetPack_Batch） | `public/assets/techs/link-tech.webp` |
+| `fac.water` | A | `alternate.water_reservoir`（AssetPack_Batch） | `public/assets/facilities/water.webp` |
+| `fac.farm` | A | `alternate.greenhouse`（AssetPack_Batch） | `public/assets/facilities/farm.webp` |
+| `fac.storage` | A | `solution.warehouse`（AssetPack_Batch） | `public/assets/facilities/storage.webp` |
+| `fac.delivery` | A | `solution.distribution_center`（AssetPack_Batch） | `public/assets/facilities/delivery.webp` |
+| `fac.market` | A | `solution.market`（AssetPack_Batch） | `public/assets/facilities/market.webp` |
+| `card.map.late` | B | `impact_extra.worried_farmer`（AssetPack_03） | `public/assets/cards/map_late.webp` |
+| `card.map.reach` | B | `impact_extra.empty_crate`（AssetPack_03） | `public/assets/cards/map_reach.webp` |
+| `card.sol.routeB` | A | `impact_extra.river`（AssetPack_03） | `public/assets/cards/sol_routeB.webp` |
+| `card.sol.wind` | A | `infrastructure.wind_farm`（AssetPack_03） | `public/assets/cards/sol_wind.webp` |
+| `card.sol.hydro` | A | `infrastructure.waterfall_dam`（AssetPack_03） | `public/assets/cards/sol_hydro.webp` |
+| `card.sol.save` | A | `infrastructure.led_light`（AssetPack_03） | `public/assets/cards/sol_save.webp` |
+| `card.sol.bigplant` | A | `impact_extra.factory`（AssetPack_03） | `public/assets/cards/sol_bigplant.webp` |
+| `tech.agri-tech` | A | `infrastructure.farm_drone`（AssetPack_03） | `public/assets/techs/agri-tech.webp` |
+| `tech.ener-friz` | A | `infrastructure.cold_warehouse`（AssetPack_03） | `public/assets/techs/ener-friz.webp` |
+| `tech.gear-tech` | A | `infrastructure.robot_arm`（AssetPack_03） | `public/assets/techs/gear-tech.webp` |
+| `fac.purifier` | A | `infrastructure.water_plant`（AssetPack_03） | `public/assets/facilities/purifier.webp` |
+| `mon.tech.3` | B | `evolution.tech_stage3`（AssetPack_03） | `public/assets/monsters/tech_3.webp` |
+| `mon.agri.3` | B | `evolution.agri_stage3`（AssetPack_03） | `public/assets/monsters/agri_3.webp` |
+| `mon.logi.3` | B | `evolution.logi_stage3`（AssetPack_03） | `public/assets/monsters/logi_3.webp` |
+| `mon.aqua.3` | B | `evolution.aqua_stage3`（AssetPack_03） | `public/assets/monsters/aqua_3.webp` |
+
+アートスロットのうち取得済み：`card.ev.rain`、`card.ev.water60`、`card.ev.channel`、`card.ev.labor`、`card.ev.farm60`、`card.ev.loss`、`card.ev.retention`、`card.ev.truck`、`card.ev.shelf`、`card.ev.pricelog`、`card.ev.price`、`card.ev.household`、`card.ev.forest`、`card.ev.village`、`card.ev.health`、`card.ev.river`、`card.ev.spring`、`card.ev.forestroute`、`card.ev.plant`、`card.ev.waste`、`card.map.rain`、`card.map.labor`、`card.map.cold`、`card.map.truck`、`card.map.water`、`card.map.late`、`card.map.spoil`、`card.map.reach`、`card.map.prod`、`card.map.shortage`、`card.map.price`、`card.map.household`、`card.map.restaurant`、`card.map.dirty`、`card.map.leak`、`card.map.springlow`、`card.map.unsafe`、`card.map.loss`、`card.map.safewater`、`card.map.farmwater`、`card.map.oldplant`、`card.map.nostorage`、`card.map.peak`、`card.map.lowsupply`、`card.map.demand`、`card.map.blackout`、`card.map.shops`、`card.sol.water`、`card.sol.grow`、`card.sol.auto`、`card.sol.breed`、`card.sol.cold`、`card.sol.logi`、`card.sol.data`、`card.sol.price`、`card.sol.purify`、`card.sol.pipe`、`card.sol.monitor`、`card.sol.routeB`、`card.sol.bottle`、`card.sol.solar`、`card.sol.wind`、`card.sol.hydro`、`card.sol.battery`、`card.sol.smart`、`card.sol.shift`、`card.sol.save`、`card.sol.bigplant`、`stake.residents`、`stake.farmers`、`stake.logistics`、`stake.market`、`stake.restaurant`、`stake.government`、`stake.nature`、`stake.future`、`stake.school`、`mon.tech.2`、`mon.tech.3`、`mon.agri.3`、`mon.logi.3`、`mon.aqua.3`、`fac.water`、`fac.farm`、`fac.storage`、`fac.delivery`、`fac.market`、`fac.purifier`、`item.ration`、`item.snack`、`item.herb`、`item.spark_shard`、`item.mira_crystal`、`item.scope`、`item.map_pin`、`item.decor_plant`、`item.decor_poster`、`item.decor_rug`、`item.decor_cushion`、`item.notebook`、`tech.agri-aqua`、`tech.agri-tech`、`tech.aqua-ener`、`tech.ener-tech`、`tech.ener-friz`、`tech.friz-logi`、`tech.link-tech`、`tech.gear-tech`
 
 ---
 
@@ -31,427 +153,13 @@
 
 | 優先度 | 件数 | 主な内容 |
 |---|---|---|
-| A | 81 | 課題解決ボードのカード絵、ミラモン進化形（第2・第3形態）、探索用スプライト（歩き・ちびキャラ）、背景（室内・地域・ビフォーアフター）、施設イラスト（配置・実行画面）、技術図鑑・ミラリンク発見、ミニゲーム素材、地域イラスト（ワールドマップ） |
-| B | 94 | 課題解決ボードのカード絵、ミラモン進化形（第2・第3形態）、探索用スプライト（歩き・ちびキャラ）、キャラクター追加ポーズ、背景（室内・地域・ビフォーアフター）、アイテム・商品、報酬演出、ミニゲーム素材、企業図鑑 |
+| A | 23 | 課題解決ボードのカード絵、ミラモン進化形（第2・第3形態）、探索用スプライト（歩き・ちびキャラ）、背景（室内・地域・ビフォーアフター）、施設イラスト（配置・実行画面）、技術図鑑・ミラリンク発見、ミニゲーム素材、地域イラスト（ワールドマップ） |
+| B | 45 | 課題解決ボードのカード絵、ミラモン進化形（第2・第3形態）、探索用スプライト（歩き・ちびキャラ）、キャラクター追加ポーズ、背景（室内・地域・ビフォーアフター）、アイテム・商品、報酬演出、ミニゲーム素材、企業図鑑 |
 | C | 43 | 探索用スプライト（歩き・ちびキャラ）、表情差分、地域イラスト（ワールドマップ） |
 
-### 課題解決ボードのカード絵（85件）
+### 課題解決ボードのカード絵（8件）
 
-#### A-001　証拠カード：雨が少ない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.rain` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_rain.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: cracked dry farm soil with a wilting sprout under a strong sun, few clouds. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-002　証拠カード：水源の能力60
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.water60` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_water60.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（chart）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a small reservoir with a low water level and a gauge pointing at 60%. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-003　証拠カード：干上がった水路
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.channel` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_channel.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a dry stone irrigation channel with cracked mud bottom leading to fields. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-004　証拠カード：働く人が少ない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.labor` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_labor.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_farmerw.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a single tired farmer in a straw hat looking at a huge field alone. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-005　証拠カード：生産能力60人分
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.farm60` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_farm60.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（leaf）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a farm field with only part of the rows planted and a sign board. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-006　証拠カード：途中で傷む・運びきれない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.loss` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_loss.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_driver.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: cardboard boxes of vegetables, some wilted, next to a small truck that is full. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-007　証拠カード：保存率80%
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.retention` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_retention.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（box）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a warehouse shelf with 8 fresh vegetable crates and 2 spoiled crates. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-008　証拠カード：配送能力70
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.truck` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_truck.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（truck）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a single delivery truck with a queue of boxes waiting to be loaded. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-009　証拠カード：市場の空の棚
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.shelf` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_shelf.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（shelf）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: an almost empty market vegetable shelf with price tags. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-010　証拠カード：仕入れ値の記録
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.pricelog` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_pricelog.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（chart）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a price chart with an upward red arrow and coin stacks. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-011　証拠カード：値上げするかも
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.price` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_price.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_seller.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a worried market seller looking at price tags (thinking bubble with a question mark). Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-012　証拠カード：買える量が減った
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.household` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_household.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_grandma.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a grandmother with a nearly empty shopping basket. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-013　証拠カード：森を守る条件
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.forest` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_forest.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_researcher.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a lush forest with small animals and a researcher with binoculars. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-014　証拠カード：井戸がかれた（アクアバレー）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.village` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_village.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_mother.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a dried village well and a muddy brown river. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-015　証拠カード：おなかをこわす人
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.health` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_health.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（heart）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a clinic sign and a child holding a stomach, gentle tone. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-016　証拠カード：川の水は多いけどにごる
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.river` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_river.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a wide brown muddy river and an old leaking water pipe. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-017　証拠カード：わき水は少しだけ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.spring` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_spring.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a small clear spring bubbling out of rocks. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-018　証拠カード：森をぬける近道
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.forestroute` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_forestroute.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（tree）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: a planned pipe route cutting through a forest with tree stumps. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-019　証拠カード：夜の停電
+#### A-001　証拠カード：夜の停電
 
 | 項目 | 内容 |
 |---|---|
@@ -474,283 +182,7 @@ ChatGPT への指示：
 Small card illustration for a kids' problem-solving game: a mountain town at night with dark windows and one street lamp. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-020　証拠カード：古い発電所
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.plant` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_plant.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（bolt）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: an old small power plant with a gauge at 40 and the sun shining at noon. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-021　証拠カード：つけっぱなし
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.ev.waste` |
-| 使う画面 | 課題解決ボード（フェーズ1）、冒険ノート |
-| 用途 | 調査で集めた情報カードの絵。事実・予想の仕分けと因果マップで使う |
-| ファイル名 | `ev_waste.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（左列の証拠カード）` |
-| 現在の仮表示 | UIアイコン（bolt）を表示（画面例：`artifacts/screenshots/after/11a_board_sort.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Small card illustration for a kids' problem-solving game: an empty classroom with all lights on. Simple readable composition, soft background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-022　因果マップのカード：食料不足（課題）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.shortage` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_shortage.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（shelf）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a big vegetable basket with a red warning ribbon, central problem card. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-023　因果マップのカード：安全な水が足りない（課題）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.safewater` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_safewater.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: an empty village water tank, central problem card. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-024　因果マップのカード：夜の停電（課題）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.blackout` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_blackout.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（bolt）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a dark town at night, central problem card. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-025　解決カード：水を確保する
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.water` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_water.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/aqua.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a repaired reservoir and irrigation channel with flowing water. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-026　解決カード：作物の育成
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.grow` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_grow.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/agri.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: healthy crops growing with a caring helper. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-027　解決カード：農作業の自動化
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.auto` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_auto.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/tech.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: farm robot and drone working in a field. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-028　解決カード：育てやすい品種
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.breed` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_breed.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/seed.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: seed packets and a lab sprout under a magnifier. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-029　解決カード：冷蔵・冷凍保存
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.cold` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_cold.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/friz.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a cold storage room with frosty shelves of vegetables. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-030　解決カード：配送の効率化
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.logi` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_logi.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/logi.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a delivery route map with trucks and a navigation line. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-031　解決カード：データで予測
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.data` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_data.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/tech.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a tablet with weather and demand graphs. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-032　解決カード：森を畑にする（よくない案）
+#### A-002　解決カード：森を畑にする（よくない案）
 
 | 項目 | 内容 |
 |---|---|
@@ -773,122 +205,7 @@ ChatGPT への指示：
 Card illustration of a solution idea: a forest being cut down for fields, sad animals. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-033　解決カード：値上げ（よくない案）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.price` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_price.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/coin.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: price tags rising and a sad shopper. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-034　解決カード：水の浄化
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.purify` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_purify.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/aqua.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a water purification plant with clean water flowing. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-035　解決カード：水道管の修理
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.pipe` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_pipe.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/gear.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: workers fixing a water pipe. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-036　解決カード：センサーで見張る
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.monitor` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_monitor.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/link.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: sensors on pipes sending signals. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-037　解決カード：川ぞいの水道
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.routeB` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_routeB.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/aqua.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a pipe along a riverbank, forest kept intact. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-038　解決カード：森をぬける近道（よくない案）
+#### A-003　解決カード：森をぬける近道（よくない案）
 
 | 項目 | 内容 |
 |---|---|
@@ -911,605 +228,7 @@ ChatGPT への指示：
 Card illustration of a solution idea: a pipe through a cut forest. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-039　解決カード：ペットボトルを買う（よくない案）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.bottle` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_bottle.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/coin.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: piles of plastic water bottles. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-040　解決カード：太陽光発電
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.solar` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_solar.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/ener.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: solar panels on a mountain town roof. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-041　解決カード：風力発電
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.wind` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_wind.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/gear.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: wind turbines on a ridge. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-042　解決カード：水力発電
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.hydro` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_hydro.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/aqua.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a small hydro power station on a river. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-043　解決カード：電気をためる
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.battery` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_battery.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/tech.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a big battery storage container glowing. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-044　解決カード：スマートグリッド
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.smart` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_smart.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/tech.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a town map with smart power lines and data. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-045　解決カード：使う時間をずらす
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.shift` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_shift.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/link.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a clock and appliances scheduled at noon. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-046　解決カード：省エネ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.save` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_save.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/coin.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: turning off lights in an empty room. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-047　解決カード：大きな発電所（よくない案）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.sol.bigplant` |
-| 使う画面 | 課題解決ボード（フェーズ4）、技術図鑑 |
-| 用途 | 解決のアイデア（技術）カードの絵 |
-| ファイル名 | `sol_bigplant.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png（右列の解決カード）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/gear.webp` を代わりに表示（画面例：`artifacts/screenshots/after/11c_board_plan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Card illustration of a solution idea: a huge expensive power plant with smoke. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-048　因果マップのカード：雨が少ない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.rain` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_rain.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a sun over dry cracked land. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-049　因果マップのカード：人手不足
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.labor` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_labor.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（leaf）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: one farmer with too much work. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-050　因果マップのカード：冷蔵設備が足りない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.cold` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_cold.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（snow）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a warm storage room with a broken refrigerator. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-051　因果マップのカード：配送車が足りない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.truck` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_truck.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（truck）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: one small truck and many boxes. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-052　因果マップのカード：水不足
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.water` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_water.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a dry water drop icon over a field. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-053　因果マップのカード：作業が間に合わない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.late` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_late.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（leaf）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a clock and unharvested crops. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-054　因果マップのカード：食品が傷む
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.spoil` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_spoil.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（box）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: wilted vegetables in a crate. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-055　因果マップのカード：届く量が減る
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.reach` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_reach.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（truck）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a truck arriving with few boxes. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-056　因果マップのカード：生産量が減る
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.prod` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_prod.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（leaf）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a small harvest basket. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-057　因果マップのカード：値段が上がる可能性
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.price` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_price.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（coin）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: price tag with upward arrow. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-058　因果マップのカード：家計の負担
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.household` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_household.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（home）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a family wallet with few coins. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-059　因果マップのカード：飲食店の仕入れ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.restaurant` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_restaurant.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（shop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a small restaurant kitchen with a receipt. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-060　因果マップのカード：川のにごり
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.dirty` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_dirty.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: brown muddy water. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-061　因果マップのカード：水道管のもれ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.leak` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_leak.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（wrench）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a leaking pipe. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-062　因果マップのカード：わき水が少ない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.springlow` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_springlow.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a tiny spring. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-063　因果マップのカード：そのまま飲めない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.unsafe` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_unsafe.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a cup of cloudy water with a cross mark. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-064　因果マップのカード：とちゅうで消える水
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.loss` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_loss.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（drop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: water dripping away from a pipe. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-065　因果マップのカード：体調をくずす
+#### B-004　因果マップのカード：体調をくずす
 
 | 項目 | 内容 |
 |---|---|
@@ -1532,76 +251,7 @@ ChatGPT への指示：
 Square icon-style illustration on transparent background: a sick child resting. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-066　因果マップのカード：畑の水不足
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.farmwater` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_farmwater.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（leaf）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a field with a dry sprinkler. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-067　因果マップのカード：古い発電所
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.oldplant` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_oldplant.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（bolt）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: an old small power plant. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-068　因果マップのカード：ためられない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.nostorage` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_nostorage.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（bolt）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: daytime extra electricity flowing away. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-069　因果マップのカード：ムダ
+#### B-005　因果マップのカード：ムダ
 
 | 項目 | 内容 |
 |---|---|
@@ -1624,76 +274,7 @@ ChatGPT への指示：
 Square icon-style illustration on transparent background: lights on in empty rooms. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-070　因果マップのカード：夕方に集中
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.peak` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_peak.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（chart）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: many houses using power at sunset. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-071　因果マップのカード：発電が足りない
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.lowsupply` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_lowsupply.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（bolt）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a weak lightning bolt. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-072　因果マップのカード：使いすぎ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.demand` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_demand.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（chart）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a power meter spinning fast. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-073　因果マップのカード：夜道が暗い
+#### B-006　因果マップのカード：夜道が暗い
 
 | 項目 | 内容 |
 |---|---|
@@ -1716,214 +297,7 @@ ChatGPT への指示：
 Square icon-style illustration on transparent background: a dark road with a kid holding a flashlight. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-074　因果マップのカード：お店が早く閉まる
-
-| 項目 | 内容 |
-|---|---|
-| ID | `card.map.shops` |
-| 使う画面 | 課題解決ボード（フェーズ2〜4） |
-| 用途 | 原因・影響・課題カードのアイコン絵 |
-| ファイル名 | `map_shops.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/01_problem_board.png` |
-| 現在の仮表示 | UIアイコン（shop）を表示（画面例：`artifacts/screenshots/after/11b_board_map.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Square icon-style illustration on transparent background: a shop shutter closing at dusk. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-075　関係者：街の住民
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.residents` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_residents.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_grandma.webp` を代わりに表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a group of town residents (grandmother, parent and child), friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-076　関係者：農家
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.farmers` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_farmers.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_farmerw.webp` を代わりに表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a farmer couple in straw hats, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-077　関係者：物流会社
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.logistics` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_logistics.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_driver.webp` を代わりに表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a delivery company worker with a truck, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-078　関係者：スーパー・市場
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.market` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_market.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_seller.webp` を代わりに表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a supermarket clerk at a vegetable shelf, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-079　関係者：飲食店
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.restaurant` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_restaurant.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_clerk.webp` を代わりに表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a friendly restaurant cook in an apron, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-080　関係者：行政（役所）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.government` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_government.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | UIアイコン（home）を表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a town hall building with a staff member, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-081　関係者：自然環境
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.nature` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_nature.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | 既存画像 `assets/chars/npc_researcher.webp` を代わりに表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: forest animals by a river, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-082　関係者：将来の社会
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.future` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_future.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | UIアイコン（spark）を表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: children looking at a bright future city, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-083　関係者：診療所
+#### B-007　関係者：診療所
 
 | 項目 | 内容 |
 |---|---|
@@ -1946,30 +320,7 @@ ChatGPT への指示：
 Bust-up character illustration on transparent background: a kind village doctor, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-084　関係者：学校
-
-| 項目 | 内容 |
-|---|---|
-| ID | `stake.school` |
-| 使う画面 | 課題解決ボード（フェーズ3） |
-| 用途 | 「だれにどんな影響があるか」を考える関係者カード |
-| ファイル名 | `stake_school.webp` |
-| 保存先 | `public/assets/cards/` |
-| 解像度 | 384x384 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `assets/chars/npc_*.webp（既存NPCの画風）` |
-| 現在の仮表示 | UIアイコン（book）を表示（画面例：`artifacts/screenshots/after/board_3_stake.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Bust-up character illustration on transparent background: a school building with students, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-085　関係者：発電所
+#### B-008　関係者：発電所
 
 | 項目 | 内容 |
 |---|---|
@@ -1992,9 +343,9 @@ ChatGPT への指示：
 Bust-up character illustration on transparent background: a power plant engineer, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-### ミラモン進化形（第2・第3形態）（23件）
+### ミラモン進化形（第2・第3形態）（19件）
 
-#### A-086　アグリモン 第2形態「アグリード」
+#### A-009　アグリモン 第2形態「アグリード」
 
 | 項目 | 内容 |
 |---|---|
@@ -2017,7 +368,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "アグリモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-087　エネルモン 第2形態「ボルティア」
+#### A-010　エネルモン 第2形態「ボルティア」
 
 | 項目 | 内容 |
 |---|---|
@@ -2040,7 +391,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "エネルモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-088　ロジモン 第2形態「ロジダッシュ」
+#### A-011　ロジモン 第2形態「ロジダッシュ」
 
 | 項目 | 内容 |
 |---|---|
@@ -2063,53 +414,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "ロジモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-089　テックモン 第3形態「テックカイザー」
-
-| 項目 | 内容 |
-|---|---|
-| ID | `mon.tech.3` |
-| 使う画面 | 図鑑、育成・進化、ミラリンク、探索の同行 |
-| 用途 | 進化後の立ち絵（図鑑・進化演出・同行表示） |
-| ファイル名 | `tech_3.webp` |
-| 保存先 | `public/assets/monsters/` |
-| 解像度 | 1024x1024 → 長辺720 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き） |
-| 参考画像 | `assets/monsters/tech.webp（第1形態）`、`assets/monsters/tech_2.webp（第2形態・制作後）`、`docs/references/08_monster_visual_reference_A.jpg（進化例）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/tech.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Evolved final third form of the existing monster "テックモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-090　アグリモン 第3形態「グランアグリ」
-
-| 項目 | 内容 |
-|---|---|
-| ID | `mon.agri.3` |
-| 使う画面 | 図鑑、育成・進化、ミラリンク、探索の同行 |
-| 用途 | 進化後の立ち絵（図鑑・進化演出・同行表示） |
-| ファイル名 | `agri_3.webp` |
-| 保存先 | `public/assets/monsters/` |
-| 解像度 | 1024x1024 → 長辺720 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き） |
-| 参考画像 | `assets/monsters/agri.webp（第1形態）`、`assets/monsters/agri_2.webp（第2形態・制作後）`、`docs/references/08_monster_visual_reference_A.jpg（進化例）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/agri.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Evolved final third form of the existing monster "アグリモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-091　エネルモン 第3形態「ライジンボルト」
+#### B-012　エネルモン 第3形態「ライジンボルト」
 
 | 項目 | 内容 |
 |---|---|
@@ -2132,30 +437,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "エネルモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-092　ロジモン 第3形態「ロジグリフォン」
-
-| 項目 | 内容 |
-|---|---|
-| ID | `mon.logi.3` |
-| 使う画面 | 図鑑、育成・進化、ミラリンク、探索の同行 |
-| 用途 | 進化後の立ち絵（図鑑・進化演出・同行表示） |
-| ファイル名 | `logi_3.webp` |
-| 保存先 | `public/assets/monsters/` |
-| 解像度 | 1024x1024 → 長辺720 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き） |
-| 参考画像 | `assets/monsters/logi.webp（第1形態）`、`assets/monsters/logi_2.webp（第2形態・制作後）`、`docs/references/08_monster_visual_reference_A.jpg（進化例）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/logi.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Evolved final third form of the existing monster "ロジモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-093　アクアモン 第2形態「アクアリオ」
+#### B-013　アクアモン 第2形態「アクアリオ」
 
 | 項目 | 内容 |
 |---|---|
@@ -2178,30 +460,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "アクアモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-094　アクアモン 第3形態「アクアガーディアン」
-
-| 項目 | 内容 |
-|---|---|
-| ID | `mon.aqua.3` |
-| 使う画面 | 図鑑、育成・進化、ミラリンク、探索の同行 |
-| 用途 | 進化後の立ち絵（図鑑・進化演出・同行表示） |
-| ファイル名 | `aqua_3.webp` |
-| 保存先 | `public/assets/monsters/` |
-| 解像度 | 1024x1024 → 長辺720 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 全身・3/4正面・元気な立ちポーズ（第1形態と同じ向き） |
-| 参考画像 | `assets/monsters/aqua.webp（第1形態）`、`assets/monsters/aqua_2.webp（第2形態・制作後）`、`docs/references/08_monster_visual_reference_A.jpg（進化例）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/aqua.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Evolved final third form of the existing monster "アクアモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-095　シードモン 第2形態「シードリア」
+#### B-014　シードモン 第2形態「シードリア」
 
 | 項目 | 内容 |
 |---|---|
@@ -2224,7 +483,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "シードモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-096　シードモン 第3形態「フローラジェネシス」
+#### B-015　シードモン 第3形態「フローラジェネシス」
 
 | 項目 | 内容 |
 |---|---|
@@ -2247,7 +506,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "シードモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-097　ドロモン 第2形態「ドロフライ」
+#### B-016　ドロモン 第2形態「ドロフライ」
 
 | 項目 | 内容 |
 |---|---|
@@ -2270,7 +529,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "ドロモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-098　ドロモン 第3形態「ドロスカイ」
+#### B-017　ドロモン 第3形態「ドロスカイ」
 
 | 項目 | 内容 |
 |---|---|
@@ -2293,7 +552,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "ドロモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-099　フリズモン 第2形態「フリザード」
+#### B-018　フリズモン 第2形態「フリザード」
 
 | 項目 | 内容 |
 |---|---|
@@ -2316,7 +575,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "フリズモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-100　フリズモン 第3形態「グレイシア」
+#### B-019　フリズモン 第3形態「グレイシア」
 
 | 項目 | 内容 |
 |---|---|
@@ -2339,7 +598,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "フリズモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-101　ギアモン 第2形態「ギアロック」
+#### B-020　ギアモン 第2形態「ギアロック」
 
 | 項目 | 内容 |
 |---|---|
@@ -2362,7 +621,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "ギアモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-102　ギアモン 第3形態「ギアタイタン」
+#### B-021　ギアモン 第3形態「ギアタイタン」
 
 | 項目 | 内容 |
 |---|---|
@@ -2385,7 +644,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "ギアモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-103　コインモン 第2形態「ゴルディア」
+#### B-022　コインモン 第2形態「ゴルディア」
 
 | 項目 | 内容 |
 |---|---|
@@ -2408,7 +667,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "コインモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-104　コインモン 第3形態「トレジャーレオン」
+#### B-023　コインモン 第3形態「トレジャーレオン」
 
 | 項目 | 内容 |
 |---|---|
@@ -2431,7 +690,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "コインモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-105　キュアモン 第2形態「キュアベル」
+#### B-024　キュアモン 第2形態「キュアベル」
 
 | 項目 | 内容 |
 |---|---|
@@ -2454,7 +713,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "キュアモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-106　キュアモン 第3形態「セラフィキュア」
+#### B-025　キュアモン 第3形態「セラフィキュア」
 
 | 項目 | 内容 |
 |---|---|
@@ -2477,7 +736,7 @@ ChatGPT への指示：
 Evolved final third form of the existing monster "キュアモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-107　リンクモン 第2形態「リンクウィング」
+#### B-026　リンクモン 第2形態「リンクウィング」
 
 | 項目 | 内容 |
 |---|---|
@@ -2500,7 +759,7 @@ ChatGPT への指示：
 Evolved second form of the existing monster "リンクモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-108　リンクモン 第3形態「スカイリンク」
+#### B-027　リンクモン 第3形態「スカイリンク」
 
 | 項目 | 内容 |
 |---|---|
@@ -2525,7 +784,7 @@ Evolved final third form of the existing monster "リンクモン" (keep the sam
 
 ### 探索用スプライト（歩き・ちびキャラ）（14件）
 
-#### A-109　NPC 探索用ちびキャラ（12人・正面）
+#### A-028　NPC 探索用ちびキャラ（12人・正面）
 
 | 項目 | 内容 |
 |---|---|
@@ -2548,7 +807,7 @@ ChatGPT への指示：
 Lineup sheet of 6 super-deformed chibi (2.5 heads tall) map sprites, front view, evenly spaced, transparent or white background, each matching these existing characters' outfits: ミラ博士, お母さん, 店員ハナ, 農家ゲン, 配送係ソラ, 助手カイ, 農家ミドリ, 農業会社タケダ, 配送担当アカネ, 市場マル, ウメおばあちゃん, 研究者シズク (split into two sheets of 6). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-110　主人公 移動スプライト（男女・4方向×4コマ）
+#### B-029　主人公 移動スプライト（男女・4方向×4コマ）
 
 | 項目 | 内容 |
 |---|---|
@@ -2571,7 +830,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 (front, back, left, right × 4 walking frames) of the existing chibi protagonist (spiky brown hair, goggles, red hooded jacket, white star T-shirt, dark shorts, backpack, red sneakers), top-down RPG 3/4 view, transparent background. Keep red jacket and brown hair exactly (recolored in game). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-111　テックモン 探索用スプライト（4方向・歩き）
+#### C-030　テックモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2594,7 +853,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "テックモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-112　アグリモン 探索用スプライト（4方向・歩き）
+#### C-031　アグリモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2617,7 +876,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "アグリモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-113　エネルモン 探索用スプライト（4方向・歩き）
+#### C-032　エネルモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2640,7 +899,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "エネルモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-114　ロジモン 探索用スプライト（4方向・歩き）
+#### C-033　ロジモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2663,7 +922,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "ロジモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-115　アクアモン 探索用スプライト（4方向・歩き）
+#### C-034　アクアモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2686,7 +945,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "アクアモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-116　シードモン 探索用スプライト（4方向・歩き）
+#### C-035　シードモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2709,7 +968,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "シードモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-117　ドロモン 探索用スプライト（4方向・歩き）
+#### C-036　ドロモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2732,7 +991,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "ドロモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-118　フリズモン 探索用スプライト（4方向・歩き）
+#### C-037　フリズモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2755,7 +1014,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "フリズモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-119　ギアモン 探索用スプライト（4方向・歩き）
+#### C-038　ギアモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2778,7 +1037,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "ギアモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-120　コインモン 探索用スプライト（4方向・歩き）
+#### C-039　コインモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2801,7 +1060,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "コインモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-121　キュアモン 探索用スプライト（4方向・歩き）
+#### C-040　キュアモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2824,7 +1083,7 @@ ChatGPT への指示：
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "キュアモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-122　リンクモン 探索用スプライト（4方向・歩き）
+#### C-041　リンクモン 探索用スプライト（4方向・歩き）
 
 | 項目 | 内容 |
 |---|---|
@@ -2849,7 +1108,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 
 ### 表情差分（25件）
 
-#### C-123　テックモン 表情差分（喜・困・驚・考）
+#### C-042　テックモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -2872,7 +1131,7 @@ ChatGPT への指示：
 Expression sheet of "テックモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-124　アグリモン 表情差分（喜・困・驚・考）
+#### C-043　アグリモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -2895,7 +1154,7 @@ ChatGPT への指示：
 Expression sheet of "アグリモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-125　エネルモン 表情差分（喜・困・驚・考）
+#### C-044　エネルモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -2918,7 +1177,7 @@ ChatGPT への指示：
 Expression sheet of "エネルモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-126　ロジモン 表情差分（喜・困・驚・考）
+#### C-045　ロジモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -2941,7 +1200,7 @@ ChatGPT への指示：
 Expression sheet of "ロジモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-127　アクアモン 表情差分（喜・困・驚・考）
+#### C-046　アクアモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -2964,7 +1223,7 @@ ChatGPT への指示：
 Expression sheet of "アクアモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-128　シードモン 表情差分（喜・困・驚・考）
+#### C-047　シードモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -2987,7 +1246,7 @@ ChatGPT への指示：
 Expression sheet of "シードモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-129　ドロモン 表情差分（喜・困・驚・考）
+#### C-048　ドロモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3010,7 +1269,7 @@ ChatGPT への指示：
 Expression sheet of "ドロモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-130　フリズモン 表情差分（喜・困・驚・考）
+#### C-049　フリズモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3033,7 +1292,7 @@ ChatGPT への指示：
 Expression sheet of "フリズモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-131　ギアモン 表情差分（喜・困・驚・考）
+#### C-050　ギアモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3056,7 +1315,7 @@ ChatGPT への指示：
 Expression sheet of "ギアモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-132　コインモン 表情差分（喜・困・驚・考）
+#### C-051　コインモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3079,7 +1338,7 @@ ChatGPT への指示：
 Expression sheet of "コインモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-133　キュアモン 表情差分（喜・困・驚・考）
+#### C-052　キュアモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3102,7 +1361,7 @@ ChatGPT への指示：
 Expression sheet of "キュアモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-134　リンクモン 表情差分（喜・困・驚・考）
+#### C-053　リンクモン 表情差分（喜・困・驚・考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3125,7 +1384,7 @@ ChatGPT への指示：
 Expression sheet of "リンクモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-135　ミラ博士 表情差分
+#### C-054　ミラ博士 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3148,7 +1407,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "ミラ博士", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-136　お母さん 表情差分
+#### C-055　お母さん 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3171,7 +1430,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "お母さん", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-137　店員ハナ 表情差分
+#### C-056　店員ハナ 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3194,7 +1453,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "店員ハナ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-138　農家ゲン 表情差分
+#### C-057　農家ゲン 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3217,7 +1476,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "農家ゲン", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-139　配送係ソラ 表情差分
+#### C-058　配送係ソラ 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3240,7 +1499,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "配送係ソラ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-140　助手カイ 表情差分
+#### C-059　助手カイ 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3263,7 +1522,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "助手カイ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-141　農家ミドリ 表情差分
+#### C-060　農家ミドリ 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3286,7 +1545,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "農家ミドリ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-142　農業会社タケダ 表情差分
+#### C-061　農業会社タケダ 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3309,7 +1568,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "農業会社タケダ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-143　配送担当アカネ 表情差分
+#### C-062　配送担当アカネ 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3332,7 +1591,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "配送担当アカネ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-144　市場マル 表情差分
+#### C-063　市場マル 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3355,7 +1614,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "市場マル", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-145　ウメおばあちゃん 表情差分
+#### C-064　ウメおばあちゃん 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3378,7 +1637,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "ウメおばあちゃん", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-146　研究者シズク 表情差分
+#### C-065　研究者シズク 表情差分
 
 | 項目 | 内容 |
 |---|---|
@@ -3401,7 +1660,7 @@ ChatGPT への指示：
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "研究者シズク", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-147　主人公 表情差分（男女・喜/困/驚/考）
+#### C-066　主人公 表情差分（男女・喜/困/驚/考）
 
 | 項目 | 内容 |
 |---|---|
@@ -3426,7 +1685,7 @@ Expression sheet of the protagonist bust-up: happy, worried, surprised, thinking
 
 ### キャラクター追加ポーズ（1件）
 
-#### B-148　テックモン 案内ポーズ（本を読む・タブレット・指さし）
+#### B-067　テックモン 案内ポーズ（本を読む・タブレット・指さし）
 
 | 項目 | 内容 |
 |---|---|
@@ -3451,7 +1710,7 @@ Three separate images of the existing robot monster Techmon: reading a book, hol
 
 ### 背景（室内・地域・ビフォーアフター）（12件）
 
-#### A-149　主人公の自宅（室内・朝）
+#### A-068　主人公の自宅（室内・朝）
 
 | 項目 | 内容 |
 |---|---|
@@ -3474,7 +1733,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: cozy kid bedroom in the morning, big window with a green valley town, wooden shelves, bed, desk with a sealed letter, warm sunlight. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-150　ミラモン研究所（室内）
+#### A-069　ミラモン研究所（室内）
 
 | 項目 | 内容 |
 |---|---|
@@ -3497,7 +1756,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: bright monster research lab interior under a glass dome, holographic monitors, capsule tubes, plants, blue-white palette. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-151　ミラリンク装置の部屋
+#### A-070　ミラリンク装置の部屋
 
 | 項目 | 内容 |
 |---|---|
@@ -3520,7 +1779,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: a futuristic lab room with two glowing capsule pods facing each other and a central link core, empty of characters. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-152　ワールドマップ（イラスト地図）
+#### A-071　ワールドマップ（イラスト地図）
 
 | 項目 | 内容 |
 |---|---|
@@ -3543,7 +1802,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: illustrated fantasy adventure map of one big island: a starting town, green farmland, a water valley with waterfall, a volcanic power mountain, a harbor, a tech city, a life island, a recovery town, a central future city, a golden city; no labels. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-153　グリーンランド（解決前）
+#### A-072　グリーンランド（解決前）
 
 | 項目 | 内容 |
 |---|---|
@@ -3566,7 +1825,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: farmland region with dry cracked fields, a dried channel, an almost empty market. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-154　グリーンランド（解決後）
+#### A-073　グリーンランド（解決後）
 
 | 項目 | 内容 |
 |---|---|
@@ -3589,7 +1848,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: the same farmland revived: green fields, flowing channels with a water wheel, trucks, a busy market. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-155　配送センター内部（故障中）
+#### A-074　配送センター内部（故障中）
 
 | 項目 | 内容 |
 |---|---|
@@ -3612,7 +1871,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-156　ミラマート店内
+#### B-075　ミラマート店内
 
 | 項目 | 内容 |
 |---|---|
@@ -3635,7 +1894,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: inside a cheerful general store with shelves of tools, snacks and decorations, warm lights. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-157　アクアバレー（解決前）
+#### B-076　アクアバレー（解決前）
 
 | 項目 | 内容 |
 |---|---|
@@ -3658,7 +1917,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: a river valley village with a muddy river and leaking pipes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-158　アクアバレー（解決後）
+#### B-077　アクアバレー（解決後）
 
 | 項目 | 内容 |
 |---|---|
@@ -3681,7 +1940,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: the same valley with a clear river, purification plant and happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-159　ボルトマウンテン（解決前）
+#### B-078　ボルトマウンテン（解決前）
 
 | 項目 | 内容 |
 |---|---|
@@ -3704,7 +1963,7 @@ ChatGPT への指示：
 Background illustration, no characters, no text: a mountain town at dusk with dark windows and an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-160　ボルトマウンテン（解決後）
+#### B-079　ボルトマウンテン（解決後）
 
 | 項目 | 内容 |
 |---|---|
@@ -3727,147 +1986,9 @@ ChatGPT への指示：
 Background illustration, no characters, no text: the same town lit at night, solar panels and wind turbines. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-### 施設イラスト（配置・実行画面）（8件）
+### 施設イラスト（配置・実行画面）（2件）
 
-#### A-161　施設：水源（ため池・ポンプ）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `fac.water` |
-| 使う画面 | 課題解決プロジェクト（配置・実行・結果） |
-| 用途 | 配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出） |
-| ファイル名 | `water.webp` |
-| 保存先 | `public/assets/facilities/` |
-| 解像度 | 768x768 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 3/4見下ろし・建物の入口が手前 |
-| 参考画像 | `assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png` |
-| 現在の仮表示 | CSS/SVG で簡易表示（画面例：`artifacts/screenshots/after/13_placement.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small reservoir with a pump house and a channel outlet. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-162　施設：農場
-
-| 項目 | 内容 |
-|---|---|
-| ID | `fac.farm` |
-| 使う画面 | 課題解決プロジェクト（配置・実行・結果） |
-| 用途 | 配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出） |
-| ファイル名 | `farm.webp` |
-| 保存先 | `public/assets/facilities/` |
-| 解像度 | 768x768 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 3/4見下ろし・建物の入口が手前 |
-| 参考画像 | `assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png` |
-| 現在の仮表示 | 既存画像 `assets/buildings/farm.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: farm fields with rows of vegetables and a small barn. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-163　施設：倉庫（冷蔵倉庫）
-
-| 項目 | 内容 |
-|---|---|
-| ID | `fac.storage` |
-| 使う画面 | 課題解決プロジェクト（配置・実行・結果） |
-| 用途 | 配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出） |
-| ファイル名 | `storage.webp` |
-| 保存先 | `public/assets/facilities/` |
-| 解像度 | 768x768 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 3/4見下ろし・建物の入口が手前 |
-| 参考画像 | `assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png` |
-| 現在の仮表示 | 既存画像 `assets/buildings/delivery.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a food warehouse with a cold storage door and cooling units. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-164　施設：配送センター
-
-| 項目 | 内容 |
-|---|---|
-| ID | `fac.delivery` |
-| 使う画面 | 課題解決プロジェクト（配置・実行・結果） |
-| 用途 | 配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出） |
-| ファイル名 | `delivery.webp` |
-| 保存先 | `public/assets/facilities/` |
-| 解像度 | 768x768 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 3/4見下ろし・建物の入口が手前 |
-| 参考画像 | `assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png` |
-| 現在の仮表示 | 既存画像 `assets/buildings/delivery.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a delivery hub with trucks. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-165　施設：市場
-
-| 項目 | 内容 |
-|---|---|
-| ID | `fac.market` |
-| 使う画面 | 課題解決プロジェクト（配置・実行・結果） |
-| 用途 | 配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出） |
-| ファイル名 | `market.webp` |
-| 保存先 | `public/assets/facilities/` |
-| 解像度 | 768x768 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 3/4見下ろし・建物の入口が手前 |
-| 参考画像 | `assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png` |
-| 現在の仮表示 | 既存画像 `assets/buildings/shop.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: an open-air market with vegetable stalls and awnings. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-166　施設：浄水場
-
-| 項目 | 内容 |
-|---|---|
-| ID | `fac.purifier` |
-| 使う画面 | 課題解決プロジェクト（配置・実行・結果） |
-| 用途 | 配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出） |
-| ファイル名 | `purifier.webp` |
-| 保存先 | `public/assets/facilities/` |
-| 解像度 | 768x768 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | 3/4見下ろし・建物の入口が手前 |
-| 参考画像 | `assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png` |
-| 現在の仮表示 | CSS/SVG で簡易表示（画面例：`artifacts/screenshots/after/13_placement.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small water purification plant with tanks. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-167　施設：水道管
+#### A-080　施設：水道管
 
 | 項目 | 内容 |
 |---|---|
@@ -3890,7 +2011,7 @@ ChatGPT への指示：
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a water pipe network with valves. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-168　施設：発電所
+#### A-081　施設：発電所
 
 | 項目 | 内容 |
 |---|---|
@@ -3913,55 +2034,9 @@ ChatGPT への指示：
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small mountain power plant. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-### アイテム・商品（14件）
+### アイテム・商品（2件）
 
-#### B-169　アイテム：おにぎり
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.ration` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `ration.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:ration）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: おにぎり. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-170　アイテム：ミラのおやつ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.snack` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `snack.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:snack）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: ミラのおやつ. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-171　アイテム：ミラベリー
+#### B-082　アイテム：ミラベリー
 
 | 項目 | 内容 |
 |---|---|
@@ -3984,30 +2059,7 @@ ChatGPT への指示：
 Game item icon on transparent background: ミラベリー. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-172　アイテム：薬草
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.herb` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `herb.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:herb）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: 薬草. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-173　アイテム：きらきら小石
+#### B-083　アイテム：きらきら小石
 
 | 項目 | 内容 |
 |---|---|
@@ -4030,354 +2082,9 @@ ChatGPT への指示：
 Game item icon on transparent background: きらきら小石. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-174　アイテム：エネルギーのかけら
+### 技術図鑑・ミラリンク発見（2件）
 
-| 項目 | 内容 |
-|---|---|
-| ID | `item.spark_shard` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `spark_shard.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:spark_shard）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: エネルギーのかけら. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-175　アイテム：ミラクリスタル
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.mira_crystal` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `mira_crystal.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:mira_crystal）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: ミラクリスタル. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-176　アイテム：ミラスコープ
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.scope` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `scope.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:scope）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: ミラスコープ. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-177　アイテム：ナビピン
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.map_pin` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `map_pin.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:map_pin）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: ナビピン. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-178　アイテム：観葉植物
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.decor_plant` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `decor_plant.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:decor_plant）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: 観葉植物. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-179　アイテム：世界地図ポスター
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.decor_poster` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `decor_poster.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:decor_poster）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: 世界地図ポスター. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-180　アイテム：ミラリンクじゅうたん
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.decor_rug` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `decor_rug.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:decor_rug）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: ミラリンクじゅうたん. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-181　アイテム：ふかふかクッション
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.decor_cushion` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `decor_cushion.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:decor_cushion）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: ふかふかクッション. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### B-182　アイテム：冒険ノート
-
-| 項目 | 内容 |
-|---|---|
-| ID | `item.notebook` |
-| 使う画面 | ミラマート、もちもの、報酬画面、図鑑（アイテム） |
-| 用途 | 商品・アイテムの絵 |
-| ファイル名 | `notebook.webp` |
-| 保存先 | `public/assets/items/` |
-| 解像度 | 256x256 |
-| 縦横比 | 1:1 |
-| 透過 | 必要（背景透明） |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/05_common_ui.png（ミラマート・もちもの）` |
-| 現在の仮表示 | UIアイコン（item:notebook）を表示（画面例：`artifacts/screenshots/after/19_shop.png`） |
-| 優先度 | B |
-
-ChatGPT への指示：
-
-```text
-Game item icon on transparent background: 冒険ノート. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-### 技術図鑑・ミラリンク発見（10件）
-
-#### A-183　技術図鑑：灌漑
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.agri-aqua` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `agri-aqua.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/agri.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "灌漑" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-184　技術図鑑：スマート農業
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.agri-tech` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `agri-tech.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/agri.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "スマート農業" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-185　技術図鑑：水力発電
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.aqua-ener` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `aqua-ener.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/aqua.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "水力発電" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-186　技術図鑑：スマートグリッド
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.ener-tech` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `ener-tech.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/ener.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "スマートグリッド" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-187　技術図鑑：冷蔵・冷凍設備
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.ener-friz` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `ener-friz.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/ener.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "冷蔵・冷凍設備" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-188　技術図鑑：コールドチェーン
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.friz-logi` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `friz-logi.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/friz.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "コールドチェーン" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-189　技術図鑑：遠隔医療
+#### A-084　技術図鑑：遠隔医療
 
 | 項目 | 内容 |
 |---|---|
@@ -4400,7 +2107,7 @@ ChatGPT への指示：
 Illustration of the real-world technology "遠隔医療" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-190　技術図鑑：医療物資輸送
+#### A-085　技術図鑑：医療物資輸送
 
 | 項目 | 内容 |
 |---|---|
@@ -4423,55 +2130,9 @@ ChatGPT への指示：
 Illustration of the real-world technology "医療物資輸送" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-191　技術図鑑：IoTネットワーク
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.link-tech` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `link-tech.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/link.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "IoTネットワーク" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-#### A-192　技術図鑑：工場の自動化
-
-| 項目 | 内容 |
-|---|---|
-| ID | `tech.gear-tech` |
-| 使う画面 | 技術図鑑、ミラリンク発見演出、課題解決ボード |
-| 用途 | 技術カードと発見演出の絵 |
-| ファイル名 | `gear-tech.webp` |
-| 保存先 | `public/assets/techs/` |
-| 解像度 | 512x384 |
-| 縦横比 | 4:3 |
-| 透過 | 不要 |
-| ポーズ・表情 | — |
-| 参考画像 | `docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）` |
-| 現在の仮表示 | 既存画像 `assets/monsters/gear.webp` を代わりに表示（画面例：`artifacts/screenshots/after/16_zukan.png`） |
-| 優先度 | A |
-
-ChatGPT への指示：
-
-```text
-Illustration of the real-world technology "工場の自動化" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
 ### 報酬演出（1件）
 
-#### B-193　クエストクリア報酬（リボン・メダル・宝箱）
+#### B-086　クエストクリア報酬（リボン・メダル・宝箱）
 
 | 項目 | 内容 |
 |---|---|
@@ -4496,7 +2157,7 @@ Set of reward decorations on transparent background: a golden ribbon banner, a m
 
 ### ミニゲーム素材（10件）
 
-#### A-194　ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）
+#### A-087　ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）
 
 | 項目 | 内容 |
 |---|---|
@@ -4519,7 +2180,7 @@ ChatGPT への指示：
 Game asset on transparent background: a delivery conveyor machine front view with gear sockets, a red error lamp; second image running with green lamp. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-195　ミニゲーム素材：歯車（大）
+#### B-088　ミニゲーム素材：歯車（大）
 
 | 項目 | 内容 |
 |---|---|
@@ -4542,7 +2203,7 @@ ChatGPT への指示：
 Game asset on transparent background: a large golden gear. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-196　ミニゲーム素材：歯車（中）
+#### B-089　ミニゲーム素材：歯車（中）
 
 | 項目 | 内容 |
 |---|---|
@@ -4565,7 +2226,7 @@ ChatGPT への指示：
 Game asset on transparent background: a medium golden gear. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-197　ミニゲーム素材：歯車（小）
+#### B-090　ミニゲーム素材：歯車（小）
 
 | 項目 | 内容 |
 |---|---|
@@ -4588,7 +2249,7 @@ ChatGPT への指示：
 Game asset on transparent background: a small silver gear. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-198　ミニゲーム素材：ボルト
+#### B-091　ミニゲーム素材：ボルト
 
 | 項目 | 内容 |
 |---|---|
@@ -4611,7 +2272,7 @@ ChatGPT への指示：
 Game asset on transparent background: a hex bolt. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-199　ミニゲーム素材：ケーブル
+#### B-092　ミニゲーム素材：ケーブル
 
 | 項目 | 内容 |
 |---|---|
@@ -4634,7 +2295,7 @@ ChatGPT への指示：
 Game asset on transparent background: a red power cable with plug. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-200　ミニゲーム素材：水路パーツ
+#### B-093　ミニゲーム素材：水路パーツ
 
 | 項目 | 内容 |
 |---|---|
@@ -4657,7 +2318,7 @@ ChatGPT への指示：
 Game asset on transparent background: water channel pieces: straight, corner, T. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-201　ミニゲーム素材：回路パネル
+#### B-094　ミニゲーム素材：回路パネル
 
 | 項目 | 内容 |
 |---|---|
@@ -4680,7 +2341,7 @@ ChatGPT への指示：
 Game asset on transparent background: circuit wire panels and a battery and a bulb. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-202　ミニゲーム素材：氷の結晶
+#### B-095　ミニゲーム素材：氷の結晶
 
 | 項目 | 内容 |
 |---|---|
@@ -4703,7 +2364,7 @@ ChatGPT への指示：
 Game asset on transparent background: a glowing ice crystal. Clean, readable, cel shaded. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-203　ミニゲーム素材：ドローン部品
+#### B-096　ミニゲーム素材：ドローン部品
 
 | 項目 | 内容 |
 |---|---|
@@ -4728,7 +2389,7 @@ Game asset on transparent background: propeller, battery, camera parts. Clean, r
 
 ### 地域イラスト（ワールドマップ）（10件）
 
-#### A-204　地域イラスト：ミラタウン
+#### A-097　地域イラスト：ミラタウン
 
 | 項目 | 内容 |
 |---|---|
@@ -4751,7 +2412,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "ミラタウン" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-205　地域イラスト：グリーンランド
+#### A-098　地域イラスト：グリーンランド
 
 | 項目 | 内容 |
 |---|---|
@@ -4774,7 +2435,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "グリーンランド" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-206　地域イラスト：アクアバレー
+#### A-099　地域イラスト：アクアバレー
 
 | 項目 | 内容 |
 |---|---|
@@ -4797,7 +2458,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "アクアバレー" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### A-207　地域イラスト：ボルトマウンテン
+#### A-100　地域イラスト：ボルトマウンテン
 
 | 項目 | 内容 |
 |---|---|
@@ -4820,7 +2481,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "ボルトマウンテン" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-208　地域イラスト：トレードポート
+#### C-101　地域イラスト：トレードポート
 
 | 項目 | 内容 |
 |---|---|
@@ -4843,7 +2504,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "トレードポート" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-209　地域イラスト：テックシティ・クラフトシティ
+#### C-102　地域イラスト：テックシティ・クラフトシティ
 
 | 項目 | 内容 |
 |---|---|
@@ -4866,7 +2527,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "テックシティ・クラフトシティ" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-210　地域イラスト：ライフアイランド
+#### C-103　地域イラスト：ライフアイランド
 
 | 項目 | 内容 |
 |---|---|
@@ -4889,7 +2550,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "ライフアイランド" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-211　地域イラスト：リカバリータウン
+#### C-104　地域イラスト：リカバリータウン
 
 | 項目 | 内容 |
 |---|---|
@@ -4912,7 +2573,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "リカバリータウン" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-212　地域イラスト：ミラセントラル
+#### C-105　地域イラスト：ミラセントラル
 
 | 項目 | 内容 |
 |---|---|
@@ -4935,7 +2596,7 @@ ChatGPT への指示：
 Scenic illustration of the game region "ミラセントラル" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### C-213　地域イラスト：ゴールドシティ
+#### C-106　地域イラスト：ゴールドシティ
 
 | 項目 | 内容 |
 |---|---|
@@ -4960,7 +2621,7 @@ Scenic illustration of the game region "ゴールドシティ" showing its landm
 
 ### 企業図鑑（5件）
 
-#### B-214　企業図鑑：クボタ（実在）
+#### B-107　企業図鑑：クボタ（実在）
 
 | 項目 | 内容 |
 |---|---|
@@ -4983,7 +2644,7 @@ ChatGPT への指示：
 Generic illustration of smart agriculture: autonomous tractor and farm data on a tablet. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-215　企業図鑑：サカタのタネ（実在）
+#### B-108　企業図鑑：サカタのタネ（実在）
 
 | 項目 | 内容 |
 |---|---|
@@ -5006,7 +2667,7 @@ ChatGPT への指示：
 Generic illustration of seed breeding: seed packets, a greenhouse and colorful vegetables. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-216　企業図鑑：ニチレイロジグループ（実在）
+#### B-109　企業図鑑：ニチレイロジグループ（実在）
 
 | 項目 | 内容 |
 |---|---|
@@ -5029,7 +2690,7 @@ ChatGPT への指示：
 Generic illustration of cold chain logistics: a refrigerated warehouse and refrigerated trucks. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-217　企業図鑑：ミラエナジー（架空）
+#### B-110　企業図鑑：ミラエナジー（架空）
 
 | 項目 | 内容 |
 |---|---|
@@ -5052,7 +2713,7 @@ ChatGPT への指示：
 Generic illustration of a fictional clean energy company with solar panels and wind turbines. Do not draw any real company logo, brand name, real person or real product design. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-#### B-218　企業図鑑：ミラロジテック（架空）
+#### B-111　企業図鑑：ミラロジテック（架空）
 
 | 項目 | 内容 |
 |---|---|
