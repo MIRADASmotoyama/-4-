@@ -30,8 +30,8 @@ export function BoardScreen() {
     return () => ro.disconnect();
   }, []);
   const COL_X = COL_FX.map((f) => f * bs.w);
-  const usableH = bs.h - 130;
-  const ROW_Y = (r: number) => 62 + 40 + (r / 2) * (usableH - 70);
+  // card centers live between the column titles and the constraint zone at the bottom
+  const ROW_Y = (r: number) => 95 + (r / 2) * Math.max(160, bs.h - 158 - 95);
   const unlocked = (req: string[]) => req.length === 0 || req.some((r) => s.clues.includes(r));
   const persist = (l: string[], env: boolean) => store.setSave((sv) => { sv.flags['s1.links'] = l.join(','); sv.flags['s1.env'] = env; });
 
