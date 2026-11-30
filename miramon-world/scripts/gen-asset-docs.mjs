@@ -1,0 +1,116 @@
+// Generates ASSET_REQUESTS.md and DESIGN_REQUESTS.md from src/data/art-slots.json (+ available-assets.json).
+// Run: npm run assets:docs   (edit slot definitions in scripts/build-art-slots.mjs, then re-run)
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
+const { slots, style } = read('src/data/art-slots.json');
+const have = new Set(read('src/data/available-assets.json'));
+const today = new Date().toISOString().slice(0, 10);
+
+// screenshots that show the current placeholder for each kind of slot (artifacts/screenshots/after/)
+const SHOT = [
+  [/^card\.ev\./, '11a_board_sort.png'], [/^card\.map\./, '11b_board_map.png'], [/^card\.sol\./, '11c_board_plan.png'], [/^stake\./, 'board_3_stake.png'],
+  [/^mon\./, '16_zukan.png'], [/^sprite\./, '10_greenland.png'], [/^face\./, '06_npc_talk.png'], [/^char\./, '16_zukan.png'],
+  [/^bg\.home/, '03_letter.png'], [/^bg\.lab/, '05_starter.png'], [/^bg\.miralink/, '17_miralink.png'], [/^bg\.shop/, '19_shop.png'],
+  [/^bg\.worldmap/, '09_worldmap.png'], [/^bg\.greenland/, '11d_board_review.png'], [/^bg\.aquavalley/, '21_stage2_plan.png'],
+  [/^bg\.voltmountain/, '22_stage3_plan.png'], [/^bg\.delivery/, '07_repair.png'], [/^fac\./, '13_placement.png'], [/^item\./, '19_shop.png'],
+  [/^tech\./, '16_zukan.png'], [/^reward\./, '14_success.png'], [/^mg\./, '07_repair.png'], [/^region\./, '09_worldmap.png'], [/^company\./, '16_zukan.png'],
+];
+const shotFor = (id) => (SHOT.find(([re]) => re.test(id)) ?? [null, '—'])[1];
+const fallbackText = (fb) => fb.startsWith('img:') ? `既存画像 \`${fb.slice(4)}\` を代わりに表示` : fb.startsWith('icon:') ? `UIアイコン（${fb.slice(5)}）を表示` : fb.startsWith('css:') ? 'CSS/SVG で簡易表示' : fb === 'svg:procedural' ? 'SVG で描いた簡易図形' : fb;
+const CAT = {
+  'board-card': '課題解決ボードのカード絵', 'monster-evolution': 'ミラモン進化形（第2・第3形態）', sprite: '探索用スプライト（歩き・ちびキャラ）', expression: '表情差分',
+  character: 'キャラクター追加ポーズ', background: '背景（室内・地域・ビフォーアフター）', facility: '施設イラスト（配置・実行画面）', item: 'アイテム・商品', tech: '技術図鑑・ミラリンク発見',
+  ui: '報酬演出', minigame: 'ミニゲーム素材', region: '地域イラスト（ワールドマップ）', company: '企業図鑑',
+};
+const PRI = { A: 0, B: 1, C: 2 };
+const isDone = (s) => have.has(s.file) || s.status === 'done';
+const missing = slots.filter((s) => !isDone(s)).sort((a, b) => PRI[a.priority] - PRI[b.priority]);
+const done = slots.filter(isDone);
+const count = (p) => missing.filter((s) => s.priority === p).length;
+
+let md = `# ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
+
+> このファイルは \`npm run assets:docs\` で **自動生成** されます（元データ：\`scripts/build-art-slots.mjs\` → \`src/data/art-slots.json\`）。直接編集しないでください。
+> 最終更新：${today}　／　登録スロット **${slots.length}件**：取得済み **${done.length}件**・未作成 **${missing.length}件**（優先度A ${count('A')}・B ${count('B')}・C ${count('C')}）
+
+## 使い方
+1. ChatGPT に「参考画像」（\`design/source-art/\`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
+2. できた画像を **保存先** のパス・ファイル名で \`public/assets/\` 以下に置きます（透過が必要なものは背景を透明にした PNG を WebP に変換）。
+3. \`npm run assets:scan\`（\`npm run dev\` / \`npm run build\` でも自動実行）で検出され、画面の「イラスト準備中」の枠が自動で正式画像に切り替わります。コード変更は不要です。
+4. 画像内の文字・数字は入れないでください（ゲームの正式データを UI 側で表示します）。
+
+共通スタイル指示（すべての指示の末尾に付いています）：
+> ${style}
+
+---
+
+## 1. 取得済みの素材（いま使っている画像）
+
+| フォルダ | ファイル |
+|---|---|
+`;
+const byDir = {};
+for (const f of [...have].filter((f) => /\.(webp|png|jpe?g)$/.test(f))) { const d = f.split('/').slice(0, -1).join('/'); (byDir[d] ??= []).push(f.split('/').pop()); }
+for (const [d, fs] of Object.entries(byDir).sort()) md += `| \`public/${d}/\` | ${fs.map((x) => `\`${x}\``).join(' ')} |\n`;
+md += `\nアートスロットのうち取得済み：${done.map((s) => `\`${s.id}\``).join('、') || 'なし'}\n\n---\n\n## 2. 不足している素材（優先度順）\n\n`;
+md += `| 優先度 | 件数 | 主な内容 |\n|---|---|---|\n`;
+for (const p of ['A', 'B', 'C']) {
+  const cats = [...new Set(missing.filter((s) => s.priority === p).map((s) => CAT[s.category] ?? s.category))];
+  md += `| ${p} | ${count(p)} | ${cats.join('、')} |\n`;
+}
+md += `\n`;
+let n = 0;
+for (const cat of Object.keys(CAT)) {
+  const list = missing.filter((s) => s.category === cat);
+  if (!list.length) continue;
+  md += `### ${CAT[cat]}（${list.length}件）\n\n`;
+  for (const s of list) {
+    n++;
+    const dir = s.file.split('/').slice(0, -1).join('/');
+    const fname = s.file.split('/').pop();
+    md += `#### ${s.priority}-${String(n).padStart(3, '0')}　${s.name}\n\n`;
+    md += `| 項目 | 内容 |\n|---|---|\n`;
+    md += `| ID | \`${s.id}\` |\n| 使う画面 | ${s.screens.join('、')} |\n| 用途 | ${s.purpose} |\n| ファイル名 | \`${fname}\` |\n| 保存先 | \`public/${dir}/\` |\n`;
+    md += `| 解像度 | ${s.size} |\n| 縦横比 | ${s.aspect} |\n| 透過 | ${s.transparent ? '必要（背景透明）' : '不要'} |\n| ポーズ・表情 | ${s.pose ?? '—'} |\n`;
+    md += `| 参考画像 | ${(s.reference ?? []).map((r) => `\`${r}\``).join('、') || '—'} |\n| 現在の仮表示 | ${fallbackText(s.fallback)}（画面例：\`artifacts/screenshots/after/${shotFor(s.id)}\`） |\n| 優先度 | ${s.priority} |\n\n`;
+    md += `ChatGPT への指示：\n\n\`\`\`text\n${s.prompt}\n\`\`\`\n\n`;
+  }
+}
+md += `---\n\n## 3. 音声\nBGM/SE は WebAudio で合成（著作権フリー）。正式BGMを入れる場合は \`public/assets/audio/\` に置き \`src/core/audio.ts\` で差し替え。\n`;
+writeFileSync(new URL('ASSET_REQUESTS.md', root), md);
+
+// ---------------------------------------------------------------- DESIGN_REQUESTS.md (screen designs ChatGPT should make next)
+const designDir = new URL('docs/design/2026-11-30/', root);
+const ref = (f) => existsSync(new URL(f, designDir)) ? `\`docs/design/2026-11-30/${f}\`` : '（未提供）';
+const screens = [
+  ['課題解決ボード（6フェーズ）', '実装済み（デザイン01準拠）', ref('01_problem_board.png'), 'フェーズ1（情報の仕分け）・フェーズ3（関係者）・フェーズ5（仲間集め）・フェーズ6（6観点のふり返り）の画面デザイン案。現在は01の部品を流用して実装。', 'A'],
+  ['配送センター修理（9ステップ）', '一部実装（調査→修理→お礼）', ref('02_delivery_center_sequence.png'), '「行く・調べる・手がかり・原因・ミラモン選択・部品で修理・配送・お礼・報酬」の各ステップの画面と、機械・部品の単体素材（mg.*）。', 'A'],
+  ['図鑑・研究所・ミラリンク', '旧UI（R3で改修予定）', ref('03_zukan_lab_system.png'), '属性フィルター・お気に入り・進化段階・技術カード・企業カード（実在／架空の表示）を含む図鑑、研究所の装置画面、ミラリンク発見演出。', 'A'],
+  ['グリーンランド食料プロジェクト（配置・実行・結果）', '旧UI（R2で改修予定）', ref('04_greenland_food_project.png'), '施設ジオラマ（水源・農場・倉庫・配送・市場）、水が流れる・作物が育つ・冷蔵・トラックのアニメ用素材、結果比較（費用・供給量・環境・暮らし・改善した課題・残った課題・理由）の画面。', 'A'],
+  ['共通UI（メニュー・もちもの・ノート・ショップ・設定・ワールドマップ・ステージ紹介・報酬）', '旧UI（R3で改修予定）', ref('05_common_ui.png'), '各画面の完成見本。ワールドマップはイラスト地図＋地域パネル（地域イラスト・課題・特徴・出会えるミラモン）。', 'A'],
+  ['アクアバレー（第2ステージ）のプロジェクト画面', '旧UI', '（未提供）', '浄水場・水道管・センサー・ルートA/Bのジオラマと結果比較。', 'B'],
+  ['ボルトマウンテン（第3ステージ）のプロジェクト画面', '旧UI', '（未提供）', '発電所×2・蓄電・省エネの配置、昼・夕方・夜の電気グラフ、夜景のビフォーアフター。', 'B'],
+  ['報酬画面', '簡易表示', ref('02_delivery_center_sequence.png'), 'クエストクリア時の経験値・ミラ・アイテム・新しい技術の表示（リボン・メダル・宝箱）。', 'B'],
+];
+let dm = `# DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
+
+> 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
+> 最終更新：${today}（\`npm run assets:docs\` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（${missing.length}件）を参照。
+
+## 1. 画面デザインの依頼
+
+| 優先度 | 画面 | 現状 | 参考デザイン | 依頼内容 |
+|---|---|---|---|---|
+`;
+for (const [name, now, r, ask, p] of screens) dm += `| ${p} | ${name} | ${now} | ${r} | ${ask} |\n`;
+dm += `\n## 2. 画面に「イラスト準備中」と表示している主な場所\n\n| 画面 | 差し込み枠（アートスロット） | 件数 |\n|---|---|---|\n`;
+const groups = {};
+for (const s of missing) for (const sc of s.screens) (groups[sc] ??= []).push(s.id);
+for (const [sc, ids] of Object.entries(groups).sort((a, b) => b[1].length - a[1].length).slice(0, 25)) dm += `| ${sc} | ${ids.slice(0, 6).map((i) => `\`${i}\``).join(' ')}${ids.length > 6 ? ' ほか' : ''} | ${ids.length} |\n`;
+dm += `\n## 3. 優先度Aのイラスト（まず作ってほしいもの）\n\n`;
+for (const s of missing.filter((x) => x.priority === 'A')) dm += `- **${s.name}** → \`public/${s.file}\`（${s.size}${s.transparent ? '・透過' : ''}）\n`;
+dm += `\n## 4. 守ってほしいこと\n- 既存キャラクター（主人公・ミラ博士・NPC・ミラモン12体）の顔・配色・特徴を変えない。参考：\`design/source-art/\`\n- 画像の中に文字・数字・ロゴを入れない（UI はゲーム側で描画）。\n- 実在企業はロゴ・人物・商品を描かず、一般的な技術のイメージにする。\n- 戦闘・課金・ガチャを連想させる表現にしない。\n`;
+writeFileSync(new URL('DESIGN_REQUESTS.md', root), dm);
+console.log(`assets:docs → ASSET_REQUESTS.md (${missing.length} missing / ${done.length} done), DESIGN_REQUESTS.md`);

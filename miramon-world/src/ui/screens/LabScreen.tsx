@@ -10,6 +10,7 @@ import { evolutionChecks, evolve, miraLink } from '../../core/rules/progression'
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
 import { LabRoom } from './StoryScreen';
+import { Art } from '../components/Art';
 
 type Tab = 'party' | 'evo' | 'link' | 'decor';
 
@@ -80,7 +81,8 @@ function EvoTab() {
   const g = useGame();
   const s = g.save;
   const ids = ownedIds();
-  const [sel, setSel] = useState<MonsterId | null>(ids[0] ?? null);
+  const want = g.ui.overlayParams.mon as MonsterId | undefined;
+  const [sel, setSel] = useState<MonsterId | null>(want && ids.includes(want) ? want : ids[0] ?? null);
   const [flash, setFlash] = useState(false);
   if (!sel) return <Panel>まだ仲間がいないよ。</Panel>;
   const m = s.monsters[sel]!;
@@ -128,7 +130,7 @@ function EvoTab() {
                   ? <MonImg id={sel} form={e.form} silhouette={m.form < e.form} style={{ height: 170, width: '100%', objectFit: 'contain', animation: flash && m.form === e.form ? 'pulse 0.4s 4' : 'none' }} />
                   : <div style={{ height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 6 }}>
                       <MonImg id={sel} silhouette style={{ height: 120, transform: `scale(${1 + (e.form - 1) * 0.15})` }} />
-                      <span className="wip">新しい姿の画像は制作中</span>
+                      <span className="wip">イラスト準備中</span>
                     </div>}
                 <div style={{ fontWeight: 900, fontSize: 20 }}>{m.form >= e.form ? e.name : `第${e.form}形態`}</div>
                 <div style={{ fontSize: 14, fontWeight: 800 }}>{m.form >= e.form || e.form === m.form + 1 ? `力：${e.skill}` : '？？？'}</div>
@@ -160,6 +162,7 @@ function LinkTab() {
   const [b, setB] = useState<MonsterId | null>(null);
   const [res, setRes] = useState<string | null>(null);
   const [anim, setAnim] = useState(false);
+  const [found, setFound] = useState<string | null>(null);
   const pick = (id: MonsterId) => {
     setRes(null);
     if (a === id) { setA(null); return; }
@@ -179,7 +182,7 @@ function LinkTab() {
         if (box.r.kind === 'new') { gainExp(sv, 25, a); gainExp(sv, 25, b); }
       });
       const r = box.r;
-      if (r.kind === 'new') { sfx('fanfare'); setRes(`新技術「${TECH_MAP[r.techId].name}」を発見した！ ${TECH_MAP[r.techId].description}。`); }
+      if (r.kind === 'new') { sfx('fanfare'); setRes(`新技術「${TECH_MAP[r.techId].name}」を発見した！ ${TECH_MAP[r.techId].description}。`); setFound(r.techId); }
       else if (r.kind === 'known') setRes(`「${TECH_MAP[r.techId].name}」はもう発見ずみ。ステージの計画で使えるよ。`);
       else if (r.kind === 'none') { sfx('ng'); setRes(`この組み合わせでは何も起きなかった……。ヒント：${r.hint}`); }
       else setRes(r.reason);
@@ -189,10 +192,18 @@ function LinkTab() {
     <>
       <Panel title="ミラリンク装置" icon="link" style={{ flex: 1 }}>
         <div className="muted">2体のミラモンの力をつないで、新しい技術を発見しよう。ミラモンがいなくなることはないよ。</div>
-        <div className="row" style={{ justifyContent: 'center', gap: 30, margin: '16px 0' }}>
-          <div className={`lab-slot ${a ? 'filled' : ''}`} onClick={() => setA(null)} data-testid="link-a">{a ? <MonImg id={a} form={s.monsters[a]?.form} /> : <Icon name="monster" size={60} />}</div>
-          <div style={{ width: 120, height: 120, borderRadius: '50%', border: '5px solid #1d2b53', background: 'radial-gradient(circle,#ffffff,#7fe3ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', animation: anim ? 'spin 0.6s linear infinite' : 'pulse 2s infinite', boxShadow: anim ? '0 0 40px #7fe3ff' : 'none' }}><Icon name="link" size={70} /></div>
-          <div className={`lab-slot ${b ? 'filled' : ''}`} onClick={() => setB(null)} data-testid="link-b">{b ? <MonImg id={b} form={s.monsters[b]?.form} /> : <Icon name="monster" size={60} />}</div>
+        <div className={`ml-device ${anim ? 'on' : ''}`} data-testid="ml-device">
+          <div className={`ml-pod ${a ? 'filled' : ''}`} onClick={() => setA(null)} data-testid="link-a">
+            <div className="glass">{a ? <MonImg id={a} form={s.monsters[a]?.form} /> : <Icon name="monster" size={56} />}</div>
+            <div className="base">{a ? MONSTER_MAP[a].name : 'カプセルA'}</div>
+          </div>
+          <div className="ml-beam l" />
+          <div className="ml-core"><Icon name="link" size={64} /></div>
+          <div className="ml-beam r" />
+          <div className={`ml-pod ${b ? 'filled' : ''}`} onClick={() => setB(null)} data-testid="link-b">
+            <div className="glass">{b ? <MonImg id={b} form={s.monsters[b]?.form} /> : <Icon name="monster" size={56} />}</div>
+            <div className="base">{b ? MONSTER_MAP[b].name : 'カプセルB'}</div>
+          </div>
         </div>
         <div style={{ textAlign: 'center' }}><Btn variant="gold" size="big" disabled={!a || !b || anim} onClick={run} testId="btn-link">ミラリンク！</Btn></div>
         {res && <div className="panel pop" style={{ marginTop: 14, fontSize: 19, fontWeight: 800 }}>{res}</div>}
@@ -200,6 +211,18 @@ function LinkTab() {
           {ids.map((id) => <div key={id} className={`mini-mon ${a === id || b === id ? 'sel' : ''}`} onClick={() => pick(id)} data-testid={`linkmon-${id}`}><MonImg id={id} form={s.monsters[id]?.form} /></div>)}
         </div>
       </Panel>
+      {found && (
+        <div className="overlay-dim" onClick={() => setFound(null)} data-testid="ml-found">
+          <div className="burst" />
+          <div className="panel pop ml-found" onClick={(e) => e.stopPropagation()}>
+            <div className="ribbon">新しい技術を発見！</div>
+            <Art slot={`tech.${found}`} size={240} badge style={{ margin: '14px auto 6px', border: '4px solid #1d2b53', borderRadius: 18, background: 'radial-gradient(circle,#fff,#bff0ff)' }} />
+            <div style={{ fontSize: 30, fontWeight: 900 }}>{TECH_MAP[found].name}</div>
+            <div style={{ fontSize: 17, fontWeight: 800, margin: '4px 0 10px' }}>{TECH_MAP[found].detail}</div>
+            <Btn variant="gold" onClick={() => setFound(null)} testId="btn-ml-found-ok">ずかんに登録した！</Btn>
+          </div>
+        </div>
+      )}
       <Panel title={`発見した技術 ${s.techs.length}/10`} icon="spark" style={{ width: 360 }}>
         <div className="scroll col" style={{ maxHeight: 480 }}>
           {s.techs.length === 0 && <div className="muted">まだ発見していないよ。いろいろな組み合わせを試そう！</div>}

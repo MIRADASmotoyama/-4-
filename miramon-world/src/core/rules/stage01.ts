@@ -132,3 +132,36 @@ export function simulate(team: Team, techIds: string[] = []): SimResult {
     deliveryCapacity, delivered, environment, success, overBudget, hints,
   };
 }
+
+// ------------------------------------------------------------------ before / after comparison (result screen)
+export interface CompareRow { label: string; before: number; after: number; unit: string; goal: string; good: boolean }
+export interface Comparison { rows: CompareRow[]; improved: string[]; remaining: string[]; why: string; life: string }
+const STEP_LABEL = { water: '水', farm: '生産', storage: '保存', delivery: '配送' } as const;
+
+/** Compare a plan's result with Greenland before the project (no Miramon placed). */
+export function compareStage01(res: SimResult): Comparison {
+  const base = simulate({});
+  const t = stage01.targets;
+  const rows: CompareRow[] = [
+    { label: '届いた食料', before: base.delivered, after: res.delivered, unit: '人分', goal: `${t.delivered}人分以上`, good: res.delivered >= t.delivered },
+    { label: '環境指標', before: base.environment, after: res.environment, unit: '', goal: `${t.environment}以上`, good: res.environment >= t.environment },
+    { label: 'プロジェクト費用', before: 0, after: res.cost, unit: 'ミラ', goal: `${stage01.budget}ミラ以内`, good: !res.overBudget },
+  ];
+  const improved: string[] = [];
+  if (res.waterCapacity > base.waterCapacity) improved.push(`水：畑へ送れる水 ${base.waterCapacity} → ${res.waterCapacity}`);
+  if (res.production > base.production) improved.push(`生産：つくれる量 ${base.production} → ${res.production}人分`);
+  if (res.retention > base.retention) improved.push(`保存：傷まずに残る割合 ${Math.round(base.retention * 100)}% → ${Math.round(res.retention * 100)}%`);
+  if (res.deliveryCapacity > base.deliveryCapacity) improved.push(`配送：運べる量 ${base.deliveryCapacity} → ${res.deliveryCapacity}人分`);
+  const remaining = res.hints.map((h) => h.text);
+  if (res.success && res.production - res.preserved > 0) remaining.push(`まだ ${res.production - res.preserved}人分が保管中に傷んでいる（さらに冷やす工夫ができそう）。`);
+  if (res.success && res.environment < base.environment) remaining.push(`自然への負担が少し増えた（環境 ${base.environment} → ${res.environment}）。`);
+  const steps: [keyof typeof STEP_LABEL, number][] = [['water', res.waterCapacity], ['farm', res.production], ['storage', res.preserved], ['delivery', res.deliveryCapacity]];
+  const min = steps.reduce((a, b) => (b[1] < a[1] ? b : a));
+  const why = res.success
+    ? `水・生産・保存・配送のどこか1つでも少ないと、届く量はそこで止まってしまう。4つの力をつないだから、${res.delivered}人分が届いたよ。`
+    : `いちばん少なかった「${STEP_LABEL[min[0]]}」（${min[1]}）が、届く量を決めていたよ。そこを強くするミラモンや技術はあるかな？`;
+  const life = res.delivered >= t.delivered
+    ? '市場の棚に野菜が並び、値上げの心配が小さくなった。家計や飲食店の負担も軽くなりそう。'
+    : res.delivered > base.delivered ? '前より多く届くようになったけど、まだ食料が足りない家庭がある。' : '暮らしはまだ変わっていない。';
+  return { rows, improved, remaining, why, life };
+}

@@ -6,6 +6,7 @@ import { closeOverlay, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
 import { CHARACTERS } from '../../content/npcs';
+import { Art, hasOfficialArt } from '../components/Art';
 
 export function canBuy(mira: number, price: number, n = 1) {
   return price * n <= mira;
@@ -26,6 +27,7 @@ export function ShopScreen() {
   };
   return (
     <div className="screen" style={{ background: 'linear-gradient(180deg,#fff3b0 0%,#ffd23f 100%)' }} data-testid="shop">
+      {hasOfficialArt('bg.shop') && <Art slot="bg.shop" fit="cover" style={{ position: 'absolute', inset: 0 }} />}
       <div className="sheet">
         <div className="sheet-head"><span className="panel-title"><Icon name="shop" size={30} />ミラマート</span><div className="spacer" /><Coin value={s.mira} /><div style={{ width: 150 }} /></div>
         <CloseBtn onClick={closeOverlay} />
@@ -40,7 +42,7 @@ export function ShopScreen() {
           <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: 'repeat(3, 1fr)', alignContent: 'start' }}>
             {SHOP_STOCK.map((x) => (
               <div key={x.id} className={`card click ${sel === x.id ? 'sel' : ''}`} onClick={() => { setSel(x.id); setN(1); }} data-testid={`shop-${x.id}`} style={{ textAlign: 'center' }}>
-                <Icon name={x.icon} size={64} />
+                <Art slot={`item.${x.id}`} size={72} iconScale={0.85} style={{ margin: '0 auto' }} />
                 <div style={{ fontWeight: 900, fontSize: 18 }}>{x.name}</div>
                 <div className="chip"><span className="coin" style={{ width: 22, height: 22, fontSize: 11 }}>M</span>{x.price}</div>
                 {(s.items[x.id] ?? 0) > 0 && <div className="muted" style={{ fontSize: 13 }}>持っている：{s.items[x.id]}</div>}
@@ -49,7 +51,7 @@ export function ShopScreen() {
           </div>
           <Panel style={{ width: 360 }}>
             <div className="col">
-              <div className="row"><Icon name={it.icon} size={64} /><div style={{ fontSize: 24, fontWeight: 900 }}>{it.name}</div></div>
+              <div className="row"><Art slot={`item.${it.id}`} size={80} iconScale={0.85} /><div style={{ fontSize: 24, fontWeight: 900 }}>{it.name}</div></div>
               <div style={{ fontSize: 17, fontWeight: 700 }}>{it.desc}</div>
               <div className="row"><Btn size="small" onClick={() => setN(Math.max(1, n - 1))}>－</Btn><div className="big-num" style={{ width: 60, textAlign: 'center' }}>{n}</div><Btn size="small" onClick={() => setN(Math.min(9, n + 1))}>＋</Btn></div>
               <div style={{ fontSize: 20, fontWeight: 900 }}>合計 {total} ミラ</div>

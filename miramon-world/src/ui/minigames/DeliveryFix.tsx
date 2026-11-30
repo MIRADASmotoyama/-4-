@@ -11,6 +11,8 @@ import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
 import { CHARACTERS } from '../../content/npcs';
 
+const DELIVERY_STEPS = ['配送センターへ行く', '調べる', '手がかりを集める', '原因を考える', 'ミラモンを選ぶ', '部品で修理', '野菜を届ける', '店主のお礼', '報酬'];
+
 const CAUSES = [
   { id: 'novege', label: '野菜がとれていない', why: 'ゲンさんは「倉庫に30箱ある」と言っていたね。野菜はできているみたい。', clue: 'p_boxes' },
   { id: 'nopower', label: '電気が来ていない', why: 'ソラさんは「電気は来ている」と言っていたよ。', clue: 'p_lamp' },
@@ -57,9 +59,11 @@ export function DeliveryFix({ onSuccess, onExit }: { onSuccess: () => void; onEx
         <Btn size="small" icon="close" onClick={onExit} testId="mg-exit">やめる</Btn>
       </div>
       <div className="row" style={{ gap: 10, padding: '10px 24px' }}>
-        {['原因を考える', 'たんとうを決める', '修理する', '荷物を積む', 'ルートを選ぶ'].map((l, i) => {
-          const idx = ['cause', 'team', 'repair', 'load', 'route', 'done'].indexOf(step);
-          return <span key={l} className="chip" style={{ background: i < idx ? '#c8f0b8' : i === idx ? '#ffd23f' : '#fff' }}>{i + 1}. {l}</span>;
+        {/* the 9 steps of the delivery tutorial (design 02): 1-3 happen in town, 4-7 here, 8-9 after delivery */}
+        {DELIVERY_STEPS.map((l, i) => {
+          const idx = 3 + ['cause', 'team', 'repair', 'load', 'route', 'done'].indexOf(step) - (step === 'route' || step === 'done' ? 1 : 0);
+          const cur = step === 'done' ? 7 : idx;
+          return <span key={l} className="chip" data-testid={`dstep-${i + 1}`} style={{ background: i < cur ? '#c8f0b8' : i === cur ? '#ffd23f' : '#fff', fontSize: 14, padding: '2px 8px' }}>{i < cur ? '✓' : i + 1} {l}</span>;
         })}
       </div>
       <div className="mg-body" style={{ alignItems: 'flex-start', paddingTop: 10 }}>

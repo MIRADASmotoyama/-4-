@@ -10,6 +10,8 @@ import { MONSTER_MAP } from '../../content/monsters';
 import { sfx } from '../../core/audio';
 import { stage01Counts } from '../../core/engine';
 import { STAGE01_BOARD_REQ } from '../../content/clues';
+import { Art } from '../components/Art';
+import { boardFor } from '../../content/boards';
 
 export function BagScreen() {
   const g = useGame();
@@ -36,19 +38,19 @@ export function BagScreen() {
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: 'repeat(4, 1fr)', alignContent: 'start' }}>
-            {owned.length === 0 && <div className="panel">まだ何も持っていないよ。</div>}
             {owned.map((it) => (
-              <div key={it.id} className={`card click ${sel === it.id ? 'sel' : ''}`} onClick={() => setSel(it.id)} style={{ textAlign: 'center' }}>
-                <Icon name={it.icon} size={64} />
+              <div key={it.id} className={`card click ${sel === it.id ? 'sel' : ''}`} onClick={() => setSel(it.id)} style={{ textAlign: 'center' }} data-testid={`bag-${it.id}`}>
+                <Art slot={`item.${it.id}`} size={72} iconScale={0.85} style={{ margin: '0 auto' }} />
                 <div style={{ fontWeight: 900 }}>{it.name}</div>
                 <div className="chip">×{s.items[it.id]}</div>
               </div>
             ))}
+            {Array.from({ length: Math.max(0, 8 - owned.length) }, (_, i) => <div key={`e${i}`} className="bag-empty">＋</div>)}
           </div>
           <Panel style={{ width: 420 }}>
             {item ? (
               <div className="col">
-                <div className="row"><Icon name={item.icon} size={70} /><div style={{ fontSize: 26, fontWeight: 900 }}>{item.name}</div></div>
+                <div className="row"><Art slot={`item.${item.id}`} size={84} iconScale={0.85} /><div style={{ fontSize: 26, fontWeight: 900 }}>{item.name}</div></div>
                 <div style={{ fontSize: 18, fontWeight: 700 }}>{item.desc}</div>
                 {FOOD_EXP[item.id] && (
                   <>
@@ -62,7 +64,9 @@ export function BagScreen() {
                 )}
                 {item.category === 'decor' && <Btn onClick={() => openScreen('lab', { tab: 'decor' })}>研究所に飾る</Btn>}
               </div>
-            ) : <div className="muted">アイテムをえらんでね。</div>}
+            ) : (
+              <div className="bag-guide"><div className="bubble">アイテムを<br />えらんでね。</div><Art slot="char.tech.guide" size={220} iconScale={0.6} /></div>
+            )}
           </Panel>
         </div>
       </div>
@@ -98,14 +102,24 @@ export function NotebookScreen() {
             {s.flags['s1.board'] && mapId === 'greenland' && <Btn size="small" variant="gold" onClick={() => openScreen('board', { stage: 'stage01' })}>ボードを見る</Btn>}
           </div>
         )}
+        {list.length > 0 && (() => { const n = list.filter((c) => s.clues.includes(c.id)).length; return (
+          <div className="nb-prog" data-testid="nb-progress"><Icon name="check" size={26} /><b>見つけた手がかり {n}/{list.length}</b><div className="bar">{list.map((c, i) => <span key={i} className={i < n ? 'on' : ''} />)}</div>
+            {boardFor(tab) && s.boards[tab] && <Btn size="small" icon="chart" onClick={() => openScreen('board', { stage: tab })} testId="nb-board">ボードを見る</Btn>}
+          </div>
+        ); })()}
         <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: 'repeat(3, 1fr)', alignContent: 'start' }}>
           {list.map((c) => {
             const got = s.clues.includes(c.id);
+            const art = boardFor(c.stage)?.infos.find((i) => i.clue === c.id)?.art;
             return (
-              <div key={c.id} className="card" style={{ opacity: got ? 1 : 0.5, background: got ? '#fff' : '#eee' }} data-testid={`clue-${c.id}`}>
-                <div className="row"><Icon name={c.icon} size={36} /><b style={{ fontSize: 19 }}>{got ? c.title : '？？？'}</b><span className={`chip tag-${c.kind}`}>{KIND_LABEL[c.kind]}</span></div>
-                {got ? <div style={{ fontSize: 16, fontWeight: 700, marginTop: 4 }}>{c.text}</div> : <div className="muted" style={{ fontSize: 15 }}>まだ見つけていない手がかり</div>}
-                {got && <div className="muted" style={{ fontSize: 14 }}>出どころ：{c.source}</div>}
+              <div key={c.id} className={`card nb-card ${got ? '' : 'locked'}`} data-testid={`clue-${c.id}`}>
+                <div className="row"><Icon name={got ? c.icon : 'lock'} size={32} /><b style={{ fontSize: 18 }}>{got ? c.title : '？？？'}</b><span className={`chip tag-${c.kind}`} style={{ marginLeft: 'auto' }}>{KIND_LABEL[c.kind]}</span></div>
+                {got ? (
+                  <div className="row" style={{ alignItems: 'flex-start', marginTop: 4 }}>
+                    {art && <Art slot={art} size={64} iconScale={0.55} style={{ borderRadius: 10, border: '2px solid #1d2b53', background: '#eef6ff' }} />}
+                    <div><div style={{ fontSize: 15, fontWeight: 700 }}>{c.text}</div><div className="muted" style={{ fontSize: 13 }}>出どころ：{c.source}</div></div>
+                  </div>
+                ) : <div className="muted" style={{ fontSize: 15, textAlign: 'center', padding: '10px 0' }}>まだ見つけていない手がかり</div>}
               </div>
             );
           })}

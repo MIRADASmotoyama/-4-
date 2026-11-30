@@ -71,6 +71,13 @@ export const COMPANIES: CompanyDef[] = [
   },
 ];
 
+/** Companies that exist only in the game world (clearly labelled 架空 in the zukan; never mixed with real companies). */
+export interface GameCompanyDef { id: string; name: string; field: string; summary: string; techIds: string[]; unlock: { stage: string } }
+export const GAME_COMPANIES: GameCompanyDef[] = [
+  { id: 'mira_logitech', name: 'ミラロジテック（架空）', field: '物流・ロボット', summary: 'ミラモンとロボットの力で、ものを運ぶ・届けるしくみを開発するゲームの中の会社。ミラタウンの配送センターを手伝っている。', techIds: ['friz-logi', 'gear-tech'], unlock: { stage: 'prologue' } },
+  { id: 'mira_energy', name: 'ミラエナジー（架空）', field: 'クリーンエネルギー', summary: '自然の力で電気をつくり、ためて、上手に使うしくみを研究するゲームの中の会社。ボルトマウンテンの発電所を見守っている。', techIds: ['aqua-ener', 'ener-tech'], unlock: { stage: 'stage03' } },
+];
+
 /** World problems (図鑑「世界の課題」) */
 export interface IssueDef { id: string; stage: string; title: string; summary: string; learn: string }
 export const ISSUES: IssueDef[] = [

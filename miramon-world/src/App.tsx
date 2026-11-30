@@ -24,6 +24,7 @@ import { WorldMapScreen, StageIntro } from './ui/screens/WorldMapScreen';
 import { BoardScreen } from './ui/screens/BoardScreen';
 import { PlacementScreen } from './ui/screens/PlacementScreen';
 import { StageCtx } from './ui/stage';
+import { RewardScreen } from './ui/screens/RewardScreen';
 import { boardFor } from './content/boards';
 import { solvedBoard } from './core/rules/board';
 
@@ -94,6 +95,7 @@ function Overlay() {
     case 'stageIntro': return <StageIntro />;
     case 'board': return <BoardScreen />;
     case 'placement': return <PlacementScreen />;
+    case 'reward': return <RewardScreen />;
     default: return null;
   }
 }

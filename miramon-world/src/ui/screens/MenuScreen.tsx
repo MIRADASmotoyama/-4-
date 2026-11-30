@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Btn, Panel, useGame } from '../components/common';
+import { Btn, HeroImg, Panel, useGame } from '../components/common';
 import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
 import { loadSave, deleteSave, newSave } from '../../core/save';
 import { store } from '../../core/store';
@@ -17,7 +17,11 @@ export function MenuScreen() {
     <div className="overlay-dim" data-testid="menu">
       {sub === 'main' ? (
         <Panel title="メニュー" icon="menu" className="pop" style={{ width: 640 }}>
-          <div className="muted" style={{ marginBottom: 12 }}>{s.player.name}　プレイ時間 {min}分　なかま {Object.keys(s.monsters).length}体　技術 {s.techs.length}個</div>
+          <div className="menu-prof">
+            <div className="face"><HeroImg p={s.player} kind="front" /></div>
+            <b>{s.player.name}</b>
+            <span>プレイ時間 {min}分</span><span>なかま {Object.keys(s.monsters).filter((k) => !s.monsters[k as keyof typeof s.monsters]?.borrowed).length}体</span><span>技術 {s.techs.length}個</span>
+          </div>
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
             <Btn icon="book" onClick={() => openScreen('zukan')}>ずかん</Btn>
             <Btn icon="quest" onClick={() => openScreen('notebook')}>冒険ノート</Btn>

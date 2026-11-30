@@ -74,6 +74,10 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=btn-delivery-done]');
     await page.waitForTimeout(500);
     await advance(page);
+    // ⑧ thanks (dialogue) → ⑨ reward screen
+    await expect(page.locator('[data-testid=reward]')).toContainText('クエストクリア');
+    await page.screenshot({ path: `${SHOTS}/08a_reward.png` });
+    await page.click('[data-testid=btn-reward-ok]');
     st = (await state(page)) as S;
     expect(st.save.flags['p.cleared']).toBe(true);
     expect(st.save.stages.stage01).toBe('open');
@@ -200,9 +204,13 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.waitForTimeout(6200);
     await page.screenshot({ path: `${SHOTS}/14_success.png` });
     expect(((await state(page)) as S).save.mira).toBe(mira); // trial never costs personal money
+    await expect(page.locator('[data-testid=compare]')).toContainText('解決前');
     await page.click('[data-testid=btn-finish]');
     await page.waitForTimeout(400);
     await advance(page);
+    await expect(page.locator('[data-testid=reward]')).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/14a_reward_stage1.png` });
+    await page.click('[data-testid=btn-reward-ok]');
     const st = (await state(page)) as S;
     expect(st.save.stages.stage01).toBe('cleared');
     expect(st.save.stages.stage02).toBe('open');
@@ -312,6 +320,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.screenshot({ path: `${SHOTS}/21_stage2_plan.png` });
     await page.click('[data-testid=btn-finish2]');
     await advance(page);
+    await page.click('[data-testid=btn-reward-ok]');
     expect(((await state(page)) as S).save.stages.stage02).toBe('cleared');
     await page.evaluate(() => (window as any).__MW.openScreen('stageIntro', { stage: 'stage03' }));
     await page.click('[data-testid=btn-stage-go]');
@@ -331,6 +340,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.screenshot({ path: `${SHOTS}/22_stage3_plan.png` });
     await page.click('[data-testid=btn-finish3]');
     await advance(page);
+    await page.click('[data-testid=btn-reward-ok]');
     expect(((await state(page)) as S).save.stages.stage03).toBe('cleared');
   });
 

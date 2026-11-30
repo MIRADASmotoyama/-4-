@@ -5,6 +5,17 @@ import worldJson from '../../data/world.json';
 import { closeOverlay, openScreen, runActions, startDialogue } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
+import { Art, hasOfficialArt } from '../components/Art';
+import { MonImg } from '../components/common';
+import type { MonsterId } from '../../core/types';
+
+/** Region panel text (design 05). Theme/mechanic come from data/world.json; this adds the description and who lives there. */
+const REGION_INFO: Record<string, { desc: string; mons: MonsterId[] }> = {
+  prologue: { desc: '人とミラモンがいっしょにくらす、はじまりの町。研究所・ミラマート・配送センターがある。', mons: ['tech', 'agri', 'ener', 'logi'] },
+  stage01: { desc: '畑が広がる農業の地域。でも雨が少なく、100人の地域に48人分しか食料が届いていない……。', mons: ['aqua', 'seed', 'dro', 'friz', 'logi'] },
+  stage02: { desc: '川と滝の谷にある村。水はあるのに、にごっていてそのまま飲めない。量と質の両方を考えよう。', mons: ['aqua', 'cure'] },
+  stage03: { desc: '風が強い山のふもとの町。夕方から夜にかけて電気が足りず、町が暗くなってしまう。', mons: ['ener', 'gear', 'link'] },
+};
 
 /** Which stages are actually playable in this build (others are clearly marked 開発中). */
 export const IMPLEMENTED: Record<string, { map: string; intro: string } | 'town'> = {
@@ -42,7 +53,8 @@ export function WorldMapScreen() {
   };
   return (
     <div className="screen" style={{ background: 'radial-gradient(circle at 50% 50%, #8fe3ff 0%, #4cc3f0 45%, #2a6fd6 100%)' }} data-testid="worldmap">
-      <svg viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid meet" style={{ position: 'absolute', left: 0, top: 40, width: '64%', height: 'calc(100% - 40px)' }}>
+      {hasOfficialArt('bg.worldmap') && <Art slot="bg.worldmap" fit="cover" style={{ position: 'absolute', left: 0, top: 40, width: '64%', height: 'calc(100% - 40px)' }} />}
+      <svg viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid meet" style={{ position: 'absolute', left: 0, top: 40, width: '64%', height: 'calc(100% - 40px)', display: hasOfficialArt('bg.worldmap') ? 'none' : undefined }}>
         <defs>
           <pattern id="waves" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q20 10 40 20 T80 20" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="3" /></pattern>
         </defs>
@@ -76,12 +88,22 @@ export function WorldMapScreen() {
         );
       })}
       <Panel style={{ position: 'absolute', right: 24, top: 90, bottom: 24, width: 380, display: 'flex', flexDirection: 'column' }}>
-        <div className="row"><b style={{ fontSize: 26 }}>{st.name}</b>{status === 'cleared' && <span className="chip" style={{ background: '#c8f0b8' }}>解決ずみ</span>}</div>
-        <div style={{ fontSize: 18, fontWeight: 800, margin: '6px 0' }}>テーマ：{st.theme}</div>
-        <div style={{ fontSize: 16, fontWeight: 700 }}>しくみ：{st.mechanic}</div>
-        {!impl && <div className="panel" style={{ marginTop: 10, padding: 10, fontSize: 15 }}><span className="wip">開発中</span> このエリアはまだ作っているところです。完成をお楽しみに！</div>}
+        <div className="row"><b style={{ fontSize: 26 }}>{st.name}</b>{status === 'cleared' && <span className="chip" style={{ background: '#c8f0b8' }}>解決ずみ</span>}{!impl && <span className="wip">開発中</span>}</div>
+        <Art slot={`region.${sel}`} size={200} badge fit="cover" style={{ width: '100%', height: 150, borderRadius: 16, border: '4px solid #1d2b53', background: 'linear-gradient(180deg,#bfe8ff,#9be06a)', margin: '6px 0' }} iconScale={0.4} />
+        <div style={{ fontSize: 17, fontWeight: 800 }}>テーマ：{st.theme}</div>
+        <div style={{ fontSize: 15, fontWeight: 700 }}>しくみ：{st.mechanic}</div>
+        {REGION_INFO[sel] && <div style={{ fontSize: 14.5, fontWeight: 700, marginTop: 4, lineHeight: 1.45 }} data-testid="wm-desc">{REGION_INFO[sel].desc}</div>}
+        {REGION_INFO[sel] && (
+          <div style={{ marginTop: 6 }}>
+            <b style={{ fontSize: 14 }}>出会えるミラモン</b>
+            <div className="row" style={{ gap: 4, flexWrap: 'wrap' }}>
+              {REGION_INFO[sel].mons.map((m) => <div key={m} className="mini-mon" style={{ width: 54, height: 54 }} title={s.seen.includes(m) ? m : '？？？'}><MonImg id={m} silhouette={!s.seen.includes(m)} style={{ width: 46, height: 46, objectFit: 'contain' }} /></div>)}
+            </div>
+          </div>
+        )}
+        {!impl && <div className="panel" style={{ marginTop: 10, padding: 10, fontSize: 15 }}>このエリアはまだ作っているところです。完成をお楽しみに！</div>}
         {impl && status === 'locked' && sel !== 'prologue' && <div className="muted" style={{ marginTop: 10 }}>前のステージを解決すると行けるよ。</div>}
-        <div style={{ marginTop: 12, textAlign: 'right' }}>
+        <div style={{ marginTop: 'auto', paddingTop: 8, textAlign: 'right' }}>
           <Btn variant="gold" disabled={!impl || (status === 'locked' && sel !== 'prologue')} onClick={go} testId="btn-wm-go">{sel === 'prologue' ? 'ミラタウンにもどる' : 'この地域へ行く'}</Btn>
         </div>
       </Panel>
@@ -105,10 +127,17 @@ export function StageIntro() {
   return (
     <div className="screen center" style={{ background: theme[stageId] }} data-testid="stage-intro">
       <div className="burst" />
-      <Panel className="pop" style={{ width: 760, textAlign: 'center' }}>
+      <Panel className="pop" style={{ width: 860, textAlign: 'center' }}>
         <div className="ribbon" style={{ marginBottom: 12 }}>STAGE {stageId.slice(-2)}　{st.name}</div>
-        <div style={{ fontSize: 30, fontWeight: 900 }}>{st.theme}</div>
-        <div style={{ fontSize: 19, fontWeight: 700, margin: '10px 0 20px' }}>到着 → 聞き込み → 現地調査 → 原因の整理 → 仲間さがし → 計画・実行 → 世界の変化</div>
+        <div className="row" style={{ alignItems: 'stretch', gap: 14, textAlign: 'left' }}>
+          <Art slot={`region.${stageId}`} size={260} badge fit="cover" iconScale={0.4} style={{ width: 300, height: 180, borderRadius: 16, border: '4px solid #1d2b53', background: 'linear-gradient(180deg,#bfe8ff,#9be06a)' }} />
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 28, fontWeight: 900 }}>{st.theme}</div>
+            <div style={{ fontSize: 16, fontWeight: 700, marginTop: 4, lineHeight: 1.5 }}>{REGION_INFO[stageId]?.desc}</div>
+            <div className="row" style={{ gap: 4, marginTop: 6 }}>{REGION_INFO[stageId]?.mons.map((m) => <MonImg key={m} id={m} silhouette={!g.save.seen.includes(m)} style={{ width: 44, height: 44, objectFit: 'contain' }} />)}</div>
+          </div>
+        </div>
+        <div className="stage-flow">{['到着', '聞き込み', '現地調査', '課題解決ボード', '仲間さがし', '計画・実行', '世界の変化'].map((x, i) => <span key={x}>{i > 0 && <b>›</b>}{x}</span>)}</div>
         <div className="row" style={{ justifyContent: 'center' }}>
           <Btn onClick={() => openScreen('worldmap')}>もどる</Btn>
           <Btn variant="gold" size="big" onClick={go} testId="btn-stage-go">出発！</Btn>

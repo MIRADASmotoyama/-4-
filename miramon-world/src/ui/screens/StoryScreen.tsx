@@ -1,3 +1,4 @@
+import { Art, hasOfficialArt } from '../components/Art';
 import { Btn, RubyText, useGame } from '../components/common';
 import { startDialogue, substitute } from '../../core/engine';
 import { store } from '../../core/store';
@@ -12,6 +13,8 @@ const LETTER = `{name}くんへ
 キミなら、きっとこの世界の未来を変えられる。`;
 
 export function HomeRoom() {
+  // official illustration (ChatGPT, art slot bg.home) replaces the CSS room automatically when delivered
+  if (hasOfficialArt('bg.home')) return <Art slot="bg.home" fit="cover" style={{ position: 'absolute', inset: 0 }} />;
   return (
     <div className="room2" data-testid="room-home">
       <div className="wall" />
@@ -33,6 +36,7 @@ export function HomeRoom() {
 }
 
 export function LabRoom() {
+  if (hasOfficialArt('bg.lab')) return <Art slot="bg.lab" fit="cover" style={{ position: 'absolute', inset: 0 }} />;
   return (
     <div className="lab2" data-testid="room-lab">
       <div className="dome2" />

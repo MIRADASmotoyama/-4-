@@ -2,19 +2,26 @@ import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { ATTR_STYLE, MONSTERS, MONSTER_MAP, hasFormArt } from '../../content/monsters';
-import { TECHS, COMPANIES, ISSUES } from '../../content/techs';
+import { TECHS, COMPANIES, ISSUES, GAME_COMPANIES } from '../../content/techs';
+import { Art } from '../components/Art';
+import { store } from '../../core/store';
+import { openScreen } from '../../core/engine';
 import { ITEMS } from '../../content/items';
 import { closeOverlay } from '../../core/engine';
 import type { MonsterId } from '../../core/types';
 
 type Tab = 'mon' | 'tech' | 'issue' | 'company' | 'item';
+const ATTRS = [...new Set(MONSTERS.map((m) => m.attribute))];
 
 export function ZukanScreen() {
   const g = useGame();
   const s = g.save;
   const [tab, setTab] = useState<Tab>((g.ui.overlayParams.tab as Tab) ?? 'mon');
   const [sel, setSel] = useState<MonsterId>((s.partner as MonsterId) ?? 'tech');
+  const [filter, setFilter] = useState<string>('all');
+  const [techSel, setTechSel] = useState<string | null>(null);
   const owned = Object.keys(s.monsters).length;
+  const list = MONSTERS.filter((m) => filter === 'all' || (filter === 'fav' ? s.favorites.includes(m.id) : m.attribute === filter));
   return (
     <div className="screen" style={{ background: 'linear-gradient(180deg,#5ab8ff,#2a5bd7)' }} data-testid="zukan">
       <div className="sheet">
@@ -32,43 +39,57 @@ export function ZukanScreen() {
         <div className="sheet-body">
           {tab === 'mon' && (
             <>
-              <div className="scroll" style={{ width: 500 }}>
-                <div className="grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
-                  {MONSTERS.map((m) => {
+              <div className="z-filter" data-testid="z-filter">
+                <button type="button" className={`zf ${filter === 'all' ? 'on' : ''}`} onClick={() => setFilter('all')} data-testid="zf-all"><Icon name="book" size={22} />すべて</button>
+                {ATTRS.map((a) => (
+                  <button type="button" key={a} className={`zf ${filter === a ? 'on' : ''}`} onClick={() => setFilter(a)} data-testid={`zf-${a}`}>
+                    <span className="dot" style={{ background: ATTR_STYLE[a].color }}><Icon name={ATTR_STYLE[a].icon} size={16} /></span>{a}
+                  </button>
+                ))}
+                <button type="button" className={`zf fav ${filter === 'fav' ? 'on' : ''}`} onClick={() => setFilter('fav')} data-testid="zf-fav"><Icon name="star" size={22} />お気に入り</button>
+              </div>
+              <div className="scroll" style={{ width: 430 }}>
+                <div className="grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                  {list.map((m) => {
                     const seen = s.seen.includes(m.id);
-                    const own = !!s.monsters[m.id];
+                    const own = s.monsters[m.id];
                     return (
-                      <div key={m.id} className={`card click ${sel === m.id ? 'sel' : ''}`} style={{ padding: 6 }} onClick={() => setSel(m.id)} data-testid={`zmon-${m.id}`}>
-                        <MonImg id={m.id} form={s.monsters[m.id]?.form} silhouette={!seen} className="mon" />
-                        <div style={{ fontSize: 13, fontWeight: 900, textAlign: 'center' }}>No.{String(m.number).padStart(3, '0')}<br />{seen ? m.name : '？？？'}</div>
-                        {own && <span style={{ position: 'absolute', top: 4, right: 4 }}><Icon name="star" size={20} /></span>}
+                      <div key={m.id} className={`card click zcard ${sel === m.id ? 'sel' : ''}`} onClick={() => setSel(m.id)} data-testid={`zmon-${m.id}`}>
+                        <MonImg id={m.id} form={own?.form} silhouette={!seen} className="mon" />
+                        <div className="zn">No.{String(m.number).padStart(3, '0')}<br />{seen ? m.name : '？？？'}</div>
+                        {own && <span className="zbadge">Lv.{own.level}</span>}
+                        {s.favorites.includes(m.id) && <span className="zfav"><Icon name="star" size={20} /></span>}
                       </div>
                     );
                   })}
+                  {list.length === 0 && <div className="muted" style={{ gridColumn: '1 / -1', padding: 20 }}>{filter === 'fav' ? 'お気に入りはまだないよ。右の☆ボタンで登録できる。' : 'この属性のミラモンはまだいないよ。'}</div>}
                 </div>
               </div>
               <MonsterDetail id={sel} />
             </>
           )}
           {tab === 'tech' && (
-            <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: '1fr 1fr', alignContent: 'start' }}>
-              {TECHS.map((t) => {
-                const got = s.techs.includes(t.id);
-                return (
-                  <div key={t.id} className="card" style={{ background: got ? '#fff' : '#eef0f5' }} data-testid={`ztech-${t.id}`}>
-                    <div className="row">
-                      <MonImg id={t.monsters[0]} style={{ width: 60, height: 60, objectFit: 'contain' }} silhouette={!got} />
-                      <Icon name="link" size={30} />
-                      <MonImg id={t.monsters[1]} style={{ width: 60, height: 60, objectFit: 'contain' }} silhouette={!got} />
-                      <div>
-                        <div style={{ fontSize: 22, fontWeight: 900 }}>{got ? t.name : '？？？'}</div>
-                        <div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.description : t.hint}</div>
-                      </div>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
+              <div className="panel z-intro"><MonImg id="tech" style={{ width: 70, height: 70, objectFit: 'contain' }} /><div><b style={{ fontSize: 20 }}>ミラリンク技術</b><div>ミラモンの力から生まれる、くらしをよくする技術。研究所の「ミラリンク」で2体の力を組み合わせると発見できるよ。</div></div><span className="chip" style={{ marginLeft: 'auto' }}>みつけた数 {s.techs.length}/{TECHS.length}</span></div>
+              <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: 'repeat(5, 1fr)', alignContent: 'start', gap: 10 }}>
+                {TECHS.map((t) => {
+                  const got = s.techs.includes(t.id);
+                  return (
+                    <div key={t.id} className={`card click ztech ${got ? '' : 'locked'} ${techSel === t.id ? 'sel' : ''}`} onClick={() => setTechSel(t.id)} data-testid={`ztech-${t.id}`}>
+                      <span className={`zstate ${got ? 'got' : ''}`}>{got ? '✓ 発見済み' : '未発見'}</span>
+                      {got ? <Art slot={`tech.${t.id}`} size={96} style={{ margin: '0 auto' }} iconScale={0.6} /> : <div className="ztech-lock"><Icon name="lock" size={44} /></div>}
+                      <div className="zt">{got ? t.name : '？？？'}</div>
+                      <div className="zd">{got ? t.description : t.hint}</div>
                     </div>
-                    {got && <div style={{ fontSize: 15, marginTop: 6, fontWeight: 700 }}>{t.detail}</div>}
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+              {techSel && (() => { const t = TECHS.find((x) => x.id === techSel)!; const got = s.techs.includes(t.id); return (
+                <div className="panel" style={{ padding: 12 }} data-testid="ztech-detail">
+                  <div className="row"><MonImg id={t.monsters[0]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} /><Icon name="link" size={28} /><MonImg id={t.monsters[1]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} />
+                    <div><b style={{ fontSize: 20 }}>{got ? t.name : '？？？'}</b><div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.detail : `ヒント：${t.hint}`}</div></div></div>
+                </div>
+              ); })()}
             </div>
           )}
           {tab === 'issue' && (
@@ -91,24 +112,39 @@ export function ZukanScreen() {
           )}
           {tab === 'company' && (
             <div className="scroll col" style={{ flex: 1 }}>
-              <div className="panel" style={{ fontSize: 16 }}>現実の世界にも、課題を解決する技術をつくる会社があります。ここでは事業や技術を学ぶために紹介しています（広告・投資のすすめではありません）。公式サイトで内容を確認した会社だけを表示しています。</div>
-              {COMPANIES.filter((c) => c.verified).map((c) => {
-                const open = s.stages[c.unlock.stage] === 'cleared';
-                return (
-                  <Panel key={c.id} style={{ opacity: open ? 1 : 0.55 }}>
-                    <div className="row"><Icon name="company" size={44} /><div><div style={{ fontSize: 24, fontWeight: 900 }}>{open ? c.name : '？？？'}</div><div className="chip">{c.field}</div></div></div>
-                    {open ? (
-                      <>
-                        <div style={{ fontSize: 17, fontWeight: 700, marginTop: 8 }}>{c.summary}</div>
-                        <div className="row" style={{ marginTop: 6, flexWrap: 'wrap' }}>
-                          {c.techIds.map((t) => <span key={t} className="chip">関係する技術：{TECHS.find((x) => x.id === t)?.name}</span>)}
-                        </div>
-                        <div className="muted" style={{ fontSize: 14, marginTop: 6 }}>公式サイト：{c.url}（確認日 {c.checkedAt}）</div>
-                      </>
-                    ) : <div className="muted">グリーンランドの課題を解決すると見られるよ。</div>}
-                  </Panel>
-                );
-              })}
+              <div className="z-sec"><span className="z-kind game">ゲームの世界の会社（架空）</span><span className="muted">ミラモンワールドの中だけの会社です。</span></div>
+              <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                {GAME_COMPANIES.map((c) => {
+                  const open = s.stages[c.unlock.stage] === 'cleared';
+                  return (
+                    <div key={c.id} className={`card zco ${open ? '' : 'locked'}`} data-testid={`zco-${c.id}`}>
+                      <Art slot={`company.${c.id}`} size={120} style={{ width: "100%", height: 120, borderRadius: 12, background: "#eaf4ff" }} fit="cover" badge iconScale={0.5} />
+                      <div className="row" style={{ marginTop: 6 }}><span className="z-kind game">架空</span><b style={{ fontSize: 20 }}>{open ? c.name : '？？？'}</b></div>
+                      {open ? <><div className="chip">{c.field}</div><div style={{ fontSize: 15, fontWeight: 700, marginTop: 4 }}>{c.summary}</div><div className="row" style={{ flexWrap: 'wrap', marginTop: 4 }}>{c.techIds.map((t) => <span key={t} className="chip">関連する技術：{s.techs.includes(t) ? TECHS.find((x) => x.id === t)?.name : '？？？'}</span>)}</div></> : <div className="muted">ストーリーを進めると見られるよ。</div>}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="z-sec"><span className="z-kind real">現実の会社（実在）</span><span className="muted">課題を解決する技術や事業を学ぶための紹介です（広告・投資のすすめではありません）。公式サイトで内容を確認した会社だけを表示しています。</span></div>
+              <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                {COMPANIES.filter((c) => c.verified).map((c) => {
+                  const open = s.stages[c.unlock.stage] === 'cleared';
+                  return (
+                    <div key={c.id} className={`card zco real ${open ? '' : 'locked'}`} data-testid={`zco-${c.id}`}>
+                      <Art slot={`company.${c.id}`} size={120} style={{ width: "100%", height: 120, borderRadius: 12, background: "#eef7ee" }} fit="cover" badge iconScale={0.5} />
+                      <div className="row" style={{ marginTop: 6 }}><span className="z-kind real">実在</span><b style={{ fontSize: 20 }}>{open ? c.name : '？？？'}</b></div>
+                      {open ? (
+                        <>
+                          <div className="chip">{c.field}</div>
+                          <div style={{ fontSize: 15, fontWeight: 700, marginTop: 4 }}>{c.summary}</div>
+                          <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>{c.techIds.map((t) => <span key={t} className="chip">関係する技術：{TECHS.find((x) => x.id === t)?.name}</span>)}</div>
+                          <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>公式サイト：{c.url}（確認日 {c.checkedAt}）</div>
+                        </>
+                      ) : <div className="muted">グリーンランドの課題を解決すると見られるよ。</div>}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
           {tab === 'item' && (
@@ -150,20 +186,26 @@ function MonsterDetail({ id }: { id: MonsterId }) {
     );
   }
   const techs = TECHS.filter((t) => t.monsters.includes(id));
+  const fav = s.favorites.includes(id);
   return (
     <Panel style={{ flex: 1, display: 'flex', gap: 18 }}>
       <div style={{ width: 330, textAlign: 'center' }}>
         <div style={{ background: `radial-gradient(circle, #fff, ${st.light})`, borderRadius: 24, border: '4px solid #1d2b53', padding: 10 }}>
           <MonImg id={id} form={own?.form} style={{ width: '100%', height: 280, objectFit: 'contain' }} />
         </div>
-        <div className="row" style={{ justifyContent: 'center', marginTop: 8, gap: 6 }}>
-          {m.evolutions.map((e) => (
-            <div key={e.form} className="card" style={{ padding: 4, width: 100, opacity: own && own.form >= e.form ? 1 : 0.6 }}>
-              {hasFormArt(id, e.form) ? <MonImg id={id} form={e.form} style={{ width: '100%', height: 60, objectFit: 'contain' }} silhouette={!own || own.form < e.form} /> : <div className="wip" style={{ fontSize: 11 }}>画像制作中</div>}
-              <div style={{ fontSize: 12, fontWeight: 900 }}>{own && own.form >= e.form ? e.name : `第${e.form}形態`}</div>
+        <div className="zevo" data-testid="zevo">
+          {m.evolutions.map((e, i) => (
+            <div key={e.form} className="row" style={{ gap: 2 }}>
+              {i > 0 && <span className="zarrow">»</span>}
+              <div className={`card zevo-c ${own && own.form >= e.form ? 'got' : ''}`}>
+                {e.form === 1 || hasFormArt(id, e.form) ? <MonImg id={id} form={e.form} style={{ width: '100%', height: 58, objectFit: 'contain' }} silhouette={!own || own.form < e.form} /> : <Art slot={`mon.${id}.${e.form}`} size={58} badge={false} style={{ margin: '0 auto', opacity: 0.35, filter: 'grayscale(1)' }} />}
+                <div style={{ fontSize: 11.5, fontWeight: 900, lineHeight: 1.2 }}>{own && own.form >= e.form ? e.name : `第${e.form}形態`}</div>
+                {e.form > 1 && !hasFormArt(id, e.form) && <div className="wip" style={{ fontSize: 10 }}>イラスト準備中</div>}
+              </div>
             </div>
           ))}
         </div>
+        {own && <Btn size="small" icon="up" onClick={() => openScreen('lab', { tab: 'evo', mon: id })} testId="btn-zevo">くわしい進化を見る</Btn>}
       </div>
       <div style={{ flex: 1 }} className="col">
         <div className="row"><span className="attr-pill" style={{ background: st.color }}><Icon name={st.icon} size={20} />{m.attribute}</span><span className="muted">No.{String(m.number).padStart(3, '0')}</span>{own && <span className="chip">Lv.{own.level}</span>}</div>
@@ -174,7 +216,10 @@ function MonsterDetail({ id }: { id: MonsterId }) {
         <div className="card"><b>この子が関わる技術：</b>{techs.map((t) => (s.techs.includes(t.id) ? t.name : '？？？')).join('・')}</div>
         {!own && <div className="muted">まだ仲間ではない。{m.location}で会えるかも。</div>}
         <div className="spacer" />
-        <Btn size="small" onClick={() => {}} disabled>{own ? 'なかま' : 'みつけた'}</Btn>
+        <div className="row">
+          <span className="chip" style={{ background: own ? '#c8f0b8' : '#fff' }}>{own ? 'なかま' : 'みつけた'}</span>
+          <Btn size="small" icon="star" variant={fav ? 'gold' : undefined} onClick={() => store.setSave((sv) => { sv.favorites = fav ? sv.favorites.filter((x) => x !== id) : [...sv.favorites, id].slice(-12); })} testId="btn-fav">{fav ? 'お気に入り登録中' : 'お気に入りにする'}</Btn>
+        </div>
       </div>
     </Panel>
   );

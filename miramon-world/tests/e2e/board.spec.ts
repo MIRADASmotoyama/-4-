@@ -76,9 +76,12 @@ test.describe('problem-solving board', () => {
     expect((await page.locator('[data-testid=flow-map]').boundingBox())!.width).toBeGreaterThan(w0 + 150);
     await page.screenshot({ path: `${SHOTS}/30_board_ipad_wide.png` });
     await page.tap('[data-testid=btn-wide]');
-    // undo removes the last arrow; progress is saved and restored after closing
+    // undo goes back one action at a time: first the card move, then the last arrow
+    await page.tap('[data-testid=btn-undo]');
+    await expect(page.locator('.react-flow__edge')).toHaveCount(3);
     await page.tap('[data-testid=btn-undo]');
     await expect(page.locator('.react-flow__edge')).toHaveCount(2);
+    // progress is saved and restored after closing
     await page.tap('[data-testid=close]');
     await page.evaluate(() => (window as any).__MW.openScreen('board', { stage: 'stage01' }));
     await expect(page.locator('.react-flow__edge')).toHaveCount(2);

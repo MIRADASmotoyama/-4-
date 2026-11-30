@@ -1,5 +1,6 @@
 // Dialogue scripts. {name}=player nickname, {partner}=partner monster name.
 // Ruby markup: {漢字|かんじ}
+import { rewardActions } from './rewards';
 import type { Action, Dialogue, DialogueChoice, DialogueLine, ScreenId } from '../core/types';
 
 type L = [string | null, string];
@@ -88,7 +89,7 @@ add(
     ['dr_mira', 'やったね、{name}くん！ 作る人、運ぶ人、売る人。みんなの力がつながったね。'],
     ['dr_mira', 'でも……世界には、もっと大きな問題がある。100人の地域に48人分しか食料が届かない場所もあるんだ。'],
     ['dr_mira', 'ワールドゲートを開いておいたよ。さあ、新しい地域へ行ってみよう！'],
-  ], [flag('p.cleared'), { type: 'stage', id: 'prologue', status: 'cleared' }, { type: 'stage', id: 'stage01', status: 'open' }, mira(100), item('ration', 2), exp(30), { type: 'save' }]),
+  ], [flag('p.cleared'), { type: 'stage', id: 'prologue', status: 'cleared' }, { type: 'stage', id: 'stage01', status: 'open' }, ...rewardActions('prologue')]),
   d('dr_gate', [
     ['dr_mira', 'ゲートの先には、世界のいろいろな地域がつながっている。'],
     ['dr_mira', '調べて、考えて、力をつないで。キミの{発見|はっけん}が、世界を変えるんだ。'],
@@ -192,7 +193,7 @@ add(
     ['dr_mira', '食料を作るだけではなく、水や運ぶ仕組みも大切なんだね。'],
     ['dr_mira', '現実の世界にも、こうした技術を作る企業があるよ。図鑑の「技術・企業」を見てごらん。'],
     ['dr_mira', 'そして次の地域、アクアバレーでは「水」そのものが問題になっているらしい……。'],
-  ], [flag('stage01.cleared'), { type: 'stage', id: 'stage01', status: 'cleared' }, { type: 'stage', id: 'stage02', status: 'open' }, mira(150), item('mira_crystal', 1), exp(60), { type: 'save' }]),
+  ], [flag('stage01.cleared'), { type: 'stage', id: 'stage01', status: 'cleared' }, { type: 'stage', id: 'stage02', status: 'open' }, ...rewardActions('stage01')]),
   // recruit intros
   d('cave_crystal', [
     [null, '洞窟の奥で、水晶の甲羅をもつミラモンが、止まった泉の前で困っている。'],
@@ -257,7 +258,7 @@ add(
     ['mother', '村じゅうに、安全な水が届いたわ！'],
     ['dr_mira', 'すばらしい！ 水は「ある」だけではなく、「きれいで」「届く」ことが大切なんだね。'],
     ['dr_mira', '次はボルトマウンテン。電気が足りなくて困っているらしい。'],
-  ], [{ type: 'item', id: 'mira_crystal', n: 1 }, { type: 'stage', id: 'stage03', status: 'open' }, { type: 'save' }]),
+  ], [{ type: 'stage', id: 'stage03', status: 'open' }, ...rewardActions('stage02')]),
   d('s3_mayor', [
     ['clerk', '夕方になると電気を使う人が多くて、夜には町が真っ暗になっちゃうの。'],
     ['clerk', '発電所をたくさん建てるお金はないし……どうしたらいいのかな。'],
@@ -284,7 +285,7 @@ add(
     ['clerk', '町に明かりがともった！ ありがとう！'],
     ['dr_mira', '電気は「つくる」だけでなく、「ためる」「上手に使う」ことでも足りるようになるんだ。'],
     ['dr_mira', 'この先の地域は、まだ調査中だ。準備ができたら知らせるよ！'],
-  ], [{ type: 'save' }]),
+  ], [...rewardActions('stage03')]),
   d('factory_done', [['partner', '（廃工場の機械が、ギアモンのおかげで静かに動いている。）']]),
   d('tower_done', [['partner', '（通信塔から、リンクモンの元気な電波が出ている。）']]),
 );
