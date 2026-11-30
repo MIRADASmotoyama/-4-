@@ -22,7 +22,8 @@
 ## 素材の差し込み枠（アートスロット）
 - すべての追加イラストは `src/data/art-slots.json` に ID・保存パス・用途・生成指示を登録する。
 - 画面では `<Art slot="..."/>` を使う。`public/assets/` に該当ファイルが置かれれば自動で正式画像に切り替わる（`npm run assets:scan` が `src/data/available-assets.json` を更新。dev/build 前に自動実行）。
-- `ASSET_REQUESTS.md` / `DESIGN_REQUESTS.md` は `npm run assets:docs` で art-slots.json から再生成する。
+- `ASSET_REQUESTS.md`（一覧・数KB）/ `docs/asset-requests/<カテゴリ>.md`（詳細）/ `docs/asset-requests/missing.csv`（1行＝1枠）/ `DESIGN_REQUESTS.md` は `npm run assets:docs` で再生成する。手で編集せず、枠の定義は `scripts/build-art-slots.mjs` を直す（`src/data/art-slots.json` は生成物）。
+- 1ファイルを大きくしない（ChatGPT や人が編集できるよう、1ファイル 30KB 程度まで。超える場合は分割）。引き継ぎ ZIP は `bash scripts/make-release.sh` で 3分割（10MB 未満）。
 
 ## 開発・テストの進め方
 - 既存の動作する機能を削除しない／作り直さない。安定版タグ：`stable-a8ed34c`。こまめにコミットする。

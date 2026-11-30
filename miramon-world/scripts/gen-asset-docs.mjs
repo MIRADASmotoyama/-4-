@@ -1,6 +1,6 @@
 // Generates ASSET_REQUESTS.md and DESIGN_REQUESTS.md from src/data/art-slots.json (+ available-assets.json).
 // Run: npm run assets:docs   (edit slot definitions in scripts/build-art-slots.mjs, then re-run)
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -48,12 +48,12 @@ let md = `# ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 ## 1. 取得済みの素材（いま使っている画像）
 
-| フォルダ | ファイル |
+| フォルダ | 枚数 |
 |---|---|
 `;
 const byDir = {};
 for (const f of [...have].filter((f) => /\.(webp|png|jpe?g)$/.test(f))) { const d = f.split('/').slice(0, -1).join('/'); (byDir[d] ??= []).push(f.split('/').pop()); }
-for (const [d, fs] of Object.entries(byDir).sort()) md += `| \`public/${d}/\` | ${fs.map((x) => `\`${x}\``).join(' ')} |\n`;
+for (const [d, fs] of Object.entries(byDir).sort()) md += `| \`public/${d}/\` | ${fs.length}枚 |\n`;
 // ---- ChatGPT asset-pack import record (docs/asset-import/*.csv)
 const imp = [];
 for (const f of ['2026-11-30_batch_mapping.csv', '2026-11-30_p03_mapping.csv']) {
@@ -63,39 +63,50 @@ for (const f of ['2026-11-30_batch_mapping.csv', '2026-11-30_p03_mapping.csv']) 
   for (const [id, target, slot] of rows) imp.push({ pack: f.includes('p03') ? 'AssetPack_03' : 'AssetPack_Batch', id, target, slot });
 }
 const slotPri = Object.fromEntries(slots.map((x) => [x.id, x.priority]));
+const DIR = 'docs/asset-requests';
+mkdirSync(new URL(`${DIR}/`, root), { recursive: true });
+for (const f of readdirSync(new URL(`${DIR}/`, root))) unlinkSync(new URL(`${DIR}/${f}`, root));
+const catFile = (c) => `${DIR}/${c}.md`;
 md += `\n### 2026-11-30 ChatGPT 素材パックの取り込み結果\n\n`;
-md += `- 候補 305 枚（Batch 239・03 66）を登録枠と照合し、**${imp.length} 枠を新規に充足**（Batch ${imp.filter((x) => x.pack === 'AssetPack_Batch').length}・03 ${imp.filter((x) => x.pack === 'AssetPack_03').length}）。1つの素材は1つの枠にだけ割り当て。\n`;
-md += `- 未使用の候補：${305 - imp.length} 枚（同テーマの代替案・登録枠のない素材・意味が合わない素材）。\n`;
-md += `- 優先度Aの残り：${missing.filter((x) => x.priority === 'A').length} 枠（取り込み後）。\n`;
-md += `- 進化候補12枚のうち採用 4（テックモン・アグリモン・ロジモン・アクアモンの第3形態）。保留 8：第2形態候補6（第1形態との差が小さい・第1形態より簡素）、エネルモン第2・第3（他作品との類似が強い・再デザイン推奨）、シードモン第3（他作品との類似）。既存テックギアは維持。\n`;
-md += `- 割当表：\`docs/asset-import/2026-11-30_batch_mapping.csv\`・\`2026-11-30_p03_mapping.csv\`（取り込み：\`python3 -I scripts/import-asset-pack.py --pack <展開先> --mapping <csv> [--apply]\`、上書きなし・SHA-256照合）。\n\n`;
-md += `| 枠ID | 優先 | 素材ID（パック） | 保存先 |\n|---|---|---|---|\n`;
-for (const x of imp) md += `| \`${x.slot}\` | ${slotPri[x.slot] ?? ''} | \`${x.id}\`（${x.pack}） | \`${x.target}\` |\n`;
-md += `\nアートスロットのうち取得済み：${done.map((s) => `\`${s.id}\``).join('、') || 'なし'}\n\n---\n\n## 2. 不足している素材（優先度順）\n\n`;
-md += `| 優先度 | 件数 | 主な内容 |\n|---|---|---|\n`;
-for (const p of ['A', 'B', 'C']) {
-  const cats = [...new Set(missing.filter((s) => s.priority === p).map((s) => CAT[s.category] ?? s.category))];
-  md += `| ${p} | ${count(p)} | ${cats.join('、')} |\n`;
-}
-md += `\n`;
-let n = 0;
+md += `- 候補 305 枚（Batch 239・03 66）から **${imp.length} 枠を新規に充足**（Batch ${imp.filter((x) => x.pack === 'AssetPack_Batch').length}・03 ${imp.filter((x) => x.pack === 'AssetPack_03').length}）。未使用の候補 ${305 - imp.length} 枚。優先度Aの残り ${missing.filter((x) => x.priority === 'A').length} 枠。\n`;
+md += `- 進化候補12枚：採用 4（テック・アグリ・ロジ・アクアの第3形態）、保留 8（第2形態候補6は形態差が小さい／エネルモン2枚とシードモン第3は他作品との類似）。\n`;
+md += `- 割当の一覧：\`${DIR}/import_2026-11-30.md\`（元データ \`docs/asset-import/*.csv\`）\n\n`;
+let im = `# 2026-11-30 素材パックの割当表（${imp.length}件）\n\n| 枠ID | 優先 | 素材ID（パック） | 保存先 |\n|---|---|---|---|\n`;
+for (const x of imp) im += `| \`${x.slot}\` | ${slotPri[x.slot] ?? ''} | \`${x.id}\`（${x.pack}） | \`${x.target}\` |\n`;
+writeFileSync(new URL(`${DIR}/import_2026-11-30.md`, root), im);
+
+md += `---\n\n## 2. 不足している素材（${missing.length}件）\n\n`;
+md += `詳しい指示（使う画面・用途・参考画像・ChatGPT への指示文）はカテゴリ別のファイルにあります。表計算ソフトで編集したい場合は \`${DIR}/missing.csv\`（1行＝1枠）を使ってください。\n\n`;
+md += `| カテゴリ | 件数（A/B/C） | 詳細ファイル |\n|---|---|---|\n`;
 for (const cat of Object.keys(CAT)) {
-  const list = missing.filter((s) => s.category === cat);
+  const list = missing.filter((x) => x.category === cat);
   if (!list.length) continue;
-  md += `### ${CAT[cat]}（${list.length}件）\n\n`;
-  for (const s of list) {
-    n++;
-    const dir = s.file.split('/').slice(0, -1).join('/');
-    const fname = s.file.split('/').pop();
-    md += `#### ${s.priority}-${String(n).padStart(3, '0')}　${s.name}\n\n`;
-    md += `| 項目 | 内容 |\n|---|---|\n`;
-    md += `| ID | \`${s.id}\` |\n| 使う画面 | ${s.screens.join('、')} |\n| 用途 | ${s.purpose} |\n| ファイル名 | \`${fname}\` |\n| 保存先 | \`public/${dir}/\` |\n`;
-    md += `| 解像度 | ${s.size} |\n| 縦横比 | ${s.aspect} |\n| 透過 | ${s.transparent ? '必要（背景透明）' : '不要'} |\n| ポーズ・表情 | ${s.pose ?? '—'} |\n`;
-    md += `| 参考画像 | ${(s.reference ?? []).map((r) => `\`${r}\``).join('、') || '—'} |\n| 現在の仮表示 | ${fallbackText(s.fallback)}（画面例：\`artifacts/screenshots/after/${shotFor(s.id)}\`） |\n| 優先度 | ${s.priority} |\n\n`;
-    md += `ChatGPT への指示：\n\n\`\`\`text\n${s.prompt}\n\`\`\`\n\n`;
-  }
+  md += `| ${CAT[cat]} | ${list.length}（${['A', 'B', 'C'].map((p) => list.filter((x) => x.priority === p).length).join('/')}） | \`${catFile(cat)}\` |\n`;
 }
-md += `---\n\n## 3. 音声\nBGM/SE は WebAudio で合成（著作権フリー）。正式BGMを入れる場合は \`public/assets/audio/\` に置き \`src/core/audio.ts\` で差し替え。\n`;
+md += `\n### 優先度A（まず作ってほしいもの）\n\n| ID | 名前 | 保存先 | サイズ・透過 |\n|---|---|---|---|\n`;
+for (const x of missing.filter((y) => y.priority === 'A')) md += `| \`${x.id}\` | ${x.name} | \`public/${x.file}\` | ${x.size}${x.transparent ? '・透過' : ''} |\n`;
+
+let n = 0;
+const csvq = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+let csv = '﻿id,priority,category,name,screens,purpose,target_path,size,aspect,transparent,pose,reference,current_placeholder,prompt\n';
+for (const cat of Object.keys(CAT)) {
+  const list = missing.filter((x) => x.category === cat);
+  if (!list.length) continue;
+  let cm = `# ${CAT[cat]}（不足 ${list.length}件）\n\n> 自動生成（\`npm run assets:docs\`）。一覧は \`ASSET_REQUESTS.md\`。共通スタイル指示は各指示文の末尾に含まれています。\n\n`;
+  for (const x of list) {
+    n++;
+    const dir = x.file.split('/').slice(0, -1).join('/');
+    cm += `## ${x.priority}-${String(n).padStart(3, '0')}　${x.name}\n\n`;
+    cm += `- ID：\`${x.id}\`　優先度：${x.priority}\n- 使う画面：${x.screens.join('、')}\n- 用途：${x.purpose}\n- 保存先：\`public/${dir}/\` ファイル名 \`${x.file.split('/').pop()}\`\n`;
+    cm += `- 解像度：${x.size}　縦横比：${x.aspect}　透過：${x.transparent ? '必要' : '不要'}${x.pose ? `\n- ポーズ・表情：${x.pose}` : ''}\n`;
+    cm += `- 参考画像：${(x.reference ?? []).map((r) => `\`${r}\``).join('、') || '—'}\n- 現在の仮表示：${fallbackText(x.fallback)}（画面例：\`artifacts/screenshots/after/${shotFor(x.id)}\`）\n\n`;
+    cm += `\`\`\`text\n${x.prompt}\n\`\`\`\n\n`;
+    csv += [x.id, x.priority, CAT[cat], x.name, x.screens.join(' / '), x.purpose, `public/${x.file}`, x.size, x.aspect, x.transparent ? 'yes' : 'no', x.pose ?? '', (x.reference ?? []).join(' / '), fallbackText(x.fallback), x.prompt].map(csvq).join(',') + '\n';
+  }
+  writeFileSync(new URL(catFile(cat), root), cm);
+}
+writeFileSync(new URL(`${DIR}/missing.csv`, root), csv);
+md += `\n---\n\n## 3. 音声\nBGM/SE は WebAudio で合成（著作権フリー）。正式BGMを入れる場合は \`public/assets/audio/\` に置き \`src/core/audio.ts\` で差し替え。\n`;
 writeFileSync(new URL('ASSET_REQUESTS.md', root), md);
 
 // ---------------------------------------------------------------- DESIGN_REQUESTS.md (screen designs ChatGPT should make next)

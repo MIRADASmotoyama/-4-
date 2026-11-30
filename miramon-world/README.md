@@ -97,7 +97,7 @@ miramon-world/
 
 - 同じパス・同じ形式（webp 透過 / jpg 背景）で `public/assets/` のファイルを置き換えるだけで反映されます。
 - **アートスロット**：追加イラストはすべて `scripts/build-art-slots.mjs`（→ `src/data/art-slots.json`）に ID・保存先・用途・生成指示つきで登録済み。画面は `<Art slot="..."/>` で表示し、ファイルが無い間は既存素材やアイコンで「イラスト準備中」と表示します。`public/assets/` の指定パスに画像を置くと `npm run assets:scan`（dev/build 時に自動）で検出され、コード変更なしで正式画像に切り替わります。
-- `npm run assets:docs` で `ASSET_REQUESTS.md`（全スロットの詳細・ChatGPT 用指示）と `DESIGN_REQUESTS.md`（画面デザインの依頼）を再生成。ChatGPT に渡す参考画像は `design/source-art/`（`node scripts/pack-source-art.cjs` で再生成）。
+- `npm run assets:docs` で `ASSET_REQUESTS.md`（一覧）、`docs/asset-requests/`（カテゴリ別の詳細・ChatGPT 用指示・`missing.csv`）、`DESIGN_REQUESTS.md`（画面デザインの依頼）を再生成。ChatGPT への引き継ぎ ZIP は `bash scripts/make-release.sh`（`artifacts/release/` に part1〜3、各10MB未満）。ChatGPT に渡す参考画像は `design/source-art/`（`node scripts/pack-source-art.cjs` で再生成）。
 - 進化形の画像を追加したら `src/content/monsters.ts` の `FORM_ART` に `{ tech: [2, 3] }` のように登録（`assets/monsters/tech_2.webp` を参照）。未登録の形態は「イラスト準備中」と表示されます。
 - 主人公の髪/ジャケット色は元画像の赤ジャケット・茶髪をランタイムで再着色しています（`src/game/recolor.ts`）。
 - 足りない素材と生成指示は `ASSET_REQUESTS.md`、出典は `public/assets/asset-manifest.json`。

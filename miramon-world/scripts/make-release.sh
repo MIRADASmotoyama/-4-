@@ -7,31 +7,31 @@ cd "$(dirname "$0")/.."
 D=$(date +%Y%m%d)
 OUT=artifacts/release; mkdir -p "$OUT"; rm -f "$OUT"/*.zip
 (cd dist && zip -qr "../$OUT/miramon-world-v1.0-dist.zip" .)
-T=$(mktemp -d); H="$T/MIRAMON_for_ChatGPT_$D"; mkdir -p "$H"/{originals/monsters,originals/characters,originals/buildings,screenshots,import_record}
-cp ASSET_REQUESTS.md DESIGN_REQUESTS.md "$H/"
-cp public/assets/monsters/*.webp "$H/originals/monsters/"
-cp public/assets/chars/*.webp "$H/originals/characters/"
-cp public/assets/buildings/*.webp public/assets/bg/title.jpg "$H/originals/buildings/"
-cp design/source-art/*_sheet.png "$H/"
-cp docs/asset-import/*.csv "$H/import_record/"
-# screenshots as JPEG (keeps the ZIP well under 30MB)
+T=$(mktemp -d)
+P1="$T/MIRAMON_for_ChatGPT_${D}_part1_docs"; P2="$T/MIRAMON_for_ChatGPT_${D}_part2_originals"; P3="$T/MIRAMON_for_ChatGPT_${D}_part3_screenshots"
+mkdir -p "$P1/asset-requests" "$P2"/{monsters,characters,buildings} "$P3"
+# part 1: what to make (small text files, easy to read and edit)
+cp ASSET_REQUESTS.md DESIGN_REQUESTS.md "$P1/"
+cp docs/asset-requests/* "$P1/asset-requests/"
+cp docs/asset-import/*.csv "$P1/asset-requests/"
+# part 2: official originals and overview sheets (keep faces / colors / outfits)
+cp public/assets/monsters/*.webp "$P2/monsters/"
+cp public/assets/chars/*.webp "$P2/characters/"
+cp public/assets/buildings/*.webp public/assets/bg/title.jpg "$P2/buildings/"
+cp design/source-art/*_sheet.png "$P2/"
+# part 3: current game screens as JPEG
 python3 -I -c "
 import sys, glob, os
 from PIL import Image
-out = sys.argv[1]
 for f in sorted(glob.glob('artifacts/screenshots/after/*.png')):
-    Image.open(f).convert('RGB').save(os.path.join(out, os.path.basename(f)[:-4] + '.jpg'), 'JPEG', quality=80)
-" "$H/screenshots"
-cat > "$H/README.md" <<TXT
-# MIRAMON WORLD → ChatGPT 引き継ぎ資料（$D）
-- ASSET_REQUESTS.md：未充足の画像枠すべて（保存先・サイズ・透過・ChatGPT用指示）と、今回の取り込み結果（割当表）
-- DESIGN_REQUESTS.md：画面デザインの依頼（室内背景、第2・3ステージ背景・施設、進化形の残り など、具体的な寸法つき）
-- originals/：正式原画（ミラモン12体＋採用済み進化形、主人公・NPC、建物、タイトル背景）。顔・配色・衣装はこれに合わせてください
-- *_sheet.png：一覧シート（名前・ファイル名つき）
-- screenshots/：現在のゲーム画面（室内・第2・3ステージ・ボード・エンディング等）
-- import_record/：素材パックの割当表（id → 保存先 → 枠）
-画像の中には文字・数字・ロゴを入れないでください。
-TXT
-(cd "$T" && zip -qr "$OLDPWD/$OUT/MIRAMON_for_ChatGPT_$D.zip" "MIRAMON_for_ChatGPT_$D")
+    im = Image.open(f).convert('RGB'); im.thumbnail((1280, 960))
+    im.save(os.path.join(sys.argv[1], os.path.basename(f)[:-4] + '.jpg'), 'JPEG', quality=72)
+" "$P3"
+README="# MIRAMON WORLD → ChatGPT 引き継ぎ資料（$D）
+part1_docs：何を作るか（ASSET_REQUESTS.md＝一覧、asset-requests/＝カテゴリ別の詳細と missing.csv、DESIGN_REQUESTS.md＝画面デザインの依頼と寸法）
+part2_originals：正式原画（ミラモン・主人公・NPC・建物）と一覧シート。顔・配色・衣装はこれに合わせてください
+part3_screenshots：現在のゲーム画面
+画像の中には文字・数字・ロゴを入れないでください。"
+for P in "$P1" "$P2" "$P3"; do echo "$README" > "$P/README.md"; (cd "$T" && zip -qr "$OLDPWD/$OUT/$(basename "$P").zip" "$(basename "$P")"); done
 rm -rf "$T"
 ls -la "$OUT"
