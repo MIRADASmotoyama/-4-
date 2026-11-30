@@ -328,3 +328,45 @@
 .stage-flow span > :not(b) {}
 .stage-flow b { color: #f5a800; font-size: 20px; margin: 0 2px; }
 .sheet-body > .overlay-dim { z-index: 40; }
+/* ---------------- trial ending (体験版 Ver.1.0) ---------------- */
+.ending { background: radial-gradient(circle at 50% 30%, #fffbe6 0%, #bfe8ff 45%, #5ab8ff 100%); display: flex; align-items: center; justify-content: center; }
+.end-wrap { position: relative; width: 1120px; max-width: 95%; max-height: 92%; background: var(--cream); border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 10px 0 rgba(29,43,83,0.4), inset 0 0 0 5px #fffdf6; padding: 46px 26px 16px; display: flex; flex-direction: column; }
+.end-ribbon { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 28px; }
+.end-msg { display: flex; align-items: flex-end; gap: 14px; }
+.end-dr { height: 380px; flex: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); }
+.end-bubble { flex: 1; background: #fff; border: 5px solid var(--ink); border-radius: 26px; padding: 14px 22px; font-size: 20px; font-weight: 800; line-height: 1.7; margin-bottom: 40px; }
+.end-bubble p { margin: 0 0 8px; }
+.end-grid { display: flex; gap: 16px; min-height: 0; }
+.end-col { flex: 1; min-width: 0; overflow-y: auto; }
+.end-col h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 19px; }
+.end-li { display: flex; gap: 8px; align-items: center; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 6px 10px; margin-bottom: 6px; font-weight: 900; font-size: 16px; opacity: 0.6; }
+.end-li.ok { opacity: 1; background: #f0ffe8; }
+.end-li span { width: 26px; height: 26px; flex: none; border-radius: 50%; background: #2fb04f; color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); }
+.end-mons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.end-mon { background: #fff; border: 3px solid var(--ink); border-radius: 12px; text-align: center; padding: 2px; font-size: 11px; font-weight: 900; }
+.end-mon img { width: 100%; height: 62px; object-fit: contain; }
+.end-techs { display: flex; flex-wrap: wrap; gap: 6px; }
+.end-learn { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; font-size: 16px; font-weight: 800; line-height: 1.5; }
+.end-learn.real { background: #fff6c9; }
+.cert { align-self: center; width: 900px; max-width: 100%; padding: 10px; border: 8px double #c27c00; border-radius: 18px; background: #fffdf2; }
+.cert-in { border: 3px solid #e0b860; border-radius: 10px; padding: 14px 22px; background: repeating-linear-gradient(45deg, rgba(255,210,63,0.06) 0 12px, transparent 12px 24px); }
+.cert-title { text-align: center; font-size: 40px; font-weight: 900; letter-spacing: 0.2em; color: #a86a00; }
+.cert-row { display: flex; gap: 16px; align-items: center; }
+.cert-hero { height: 260px; flex: none; }
+.cert-body { flex: 1; font-size: 17px; font-weight: 800; line-height: 1.7; }
+.cert-name { font-size: 34px; font-weight: 900; border-bottom: 3px solid var(--ink); display: inline-block; padding: 0 20px; margin-bottom: 6px; }
+.cert-meta { color: var(--ink-soft); font-size: 15px; }
+.cert-sign { text-align: right; font-size: 20px; font-weight: 900; margin-top: 6px; }
+.end-next { display: flex; gap: 20px; align-items: center; }
+.end-teaser { font-size: 30px; font-weight: 900; margin-bottom: 8px; color: #1f6fd0; }
+/* ---------------- stage 2/3 diorama strip ---------------- */
+.diorama { position: relative; height: 168px; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; margin-bottom: 10px; isolation: isolate; }
+.dio-flow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dio-road { stroke: #ead7a8; stroke-width: 22; stroke-linecap: round; fill: none; }
+.dio-st { position: absolute; top: 6px; width: 150px; transform: translateX(-50%); text-align: center; }
+.dio-art { margin: 0 auto; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); }
+.dio-mon { position: absolute; right: 8px; top: 40px; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3)); }
+.dio-mon.working { animation: floaty 0.7s ease-in-out infinite; }
+.dio-nm { display: inline-block; background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 0 8px; font-weight: 900; font-size: 13.5px; white-space: nowrap; margin-top: 2px; }
+.dio-val { margin-top: 2px; font-size: 12.5px; font-weight: 900; background: rgba(255,255,255,0.9); border-radius: 8px; padding: 0 4px; display: inline-block; }
+.dio-val.good { background: #c8f5c0; } .dio-val.bad { background: #ffd9cc; }

@@ -34,6 +34,7 @@ export function MenuScreen() {
               else toast('読みこめるセーブデータがありません');
             }} testId="btn-load">ロードする</Btn>
             <Btn icon="settings" onClick={() => setSub('settings')} testId="btn-open-settings">せってい</Btn>
+            {s.stages.stage03 === 'cleared' && <Btn icon="star" variant="gold" onClick={() => openScreen('ending')} testId="btn-ending">冒険修了証・エンディング</Btn>}
             <Btn icon="home" onClick={() => { saveNow(); stopBgm(); store.setUi({ screen: 'title', overlay: null, dialogue: null, busy: true }); }} testId="btn-to-title">タイトルへ</Btn>
           </div>
           <div className="row" style={{ marginTop: 16 }}>

@@ -7,7 +7,7 @@ import { Art } from '../components/Art';
 import { STAGE_REWARDS } from '../../content/rewards';
 import { ITEM_MAP } from '../../content/items';
 import { MONSTER_MAP } from '../../content/monsters';
-import { closeOverlay } from '../../core/engine';
+import { closeOverlay, openScreen } from '../../core/engine';
 import { sfx } from '../../core/audio';
 
 export function RewardScreen() {
@@ -41,7 +41,7 @@ export function RewardScreen() {
           </div>
         </div>
         {r.next && <div className="reward-next"><Icon name="map" size={26} />{r.next}</div>}
-        <Btn variant="gold" onClick={closeOverlay} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
+        <Btn variant="gold" onClick={() => (stage === 'stage03' && !s.flags['trial.ending'] ? openScreen('ending') : closeOverlay())} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
       </div>
     </div>
   );

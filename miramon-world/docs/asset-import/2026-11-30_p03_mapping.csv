@@ -1,0 +1,16 @@
+id,target_path,slot
+impact_extra.worried_farmer,public/assets/cards/map_late.webp,card.map.late
+impact_extra.empty_crate,public/assets/cards/map_reach.webp,card.map.reach
+impact_extra.river,public/assets/cards/sol_routeB.webp,card.sol.routeB
+infrastructure.wind_farm,public/assets/cards/sol_wind.webp,card.sol.wind
+infrastructure.waterfall_dam,public/assets/cards/sol_hydro.webp,card.sol.hydro
+infrastructure.led_light,public/assets/cards/sol_save.webp,card.sol.save
+impact_extra.factory,public/assets/cards/sol_bigplant.webp,card.sol.bigplant
+infrastructure.farm_drone,public/assets/techs/agri-tech.webp,tech.agri-tech
+infrastructure.cold_warehouse,public/assets/techs/ener-friz.webp,tech.ener-friz
+infrastructure.robot_arm,public/assets/techs/gear-tech.webp,tech.gear-tech
+infrastructure.water_plant,public/assets/facilities/purifier.webp,fac.purifier
+evolution.tech_stage3,public/assets/monsters/tech_3.webp,mon.tech.3
+evolution.agri_stage3,public/assets/monsters/agri_3.webp,mon.agri.3
+evolution.logi_stage3,public/assets/monsters/logi_3.webp,mon.logi.3
+evolution.aqua_stage3,public/assets/monsters/aqua_3.webp,mon.aqua.3

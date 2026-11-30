@@ -26,13 +26,16 @@ export function currentQuest(s: SaveData): QuestView | null {
     if (map !== 'greenland') return { chapter: '第1ステージ', title: 'ワールドゲートからグリーンランドへ', steps: [{ label: 'ワールドゲート（街の南）を使う', done: false }] };
     const t = STAGE01_TESTIMONY.filter((x) => s.clues.includes(x)).length;
     const e = STAGE01_EVIDENCE.filter((x) => s.clues.includes(x)).length;
-    const team = ['aqua', 'seed', 'dro', 'friz'].filter((x) => s.monsters[x as keyof typeof s.monsters]).length;
+    // monsters the player's own board plan needs (falls back to the classic four)
+    const plan = s.boards.stage01?.solutions.flatMap((p) => p.monsters) ?? [];
+    const need = [...new Set(plan.length ? plan : ['aqua', 'seed', 'dro', 'friz'])];
+    const team = need.filter((x) => s.monsters[x as keyof typeof s.monsters] && !s.monsters[x as keyof typeof s.monsters]?.borrowed).length;
     return {
       chapter: '第1ステージ', title: '食料危機に立ち向かえ', steps: [
         { label: `住民の話を聞く ${t}/${STAGE01_TESTIMONY.length}（${STAGE01_BOARD_REQ.testimony}人以上）`, done: t >= STAGE01_BOARD_REQ.testimony },
         { label: `現地を調査する ${e}/${STAGE01_EVIDENCE.length}（${STAGE01_BOARD_REQ.evidence}か所以上）`, done: e >= STAGE01_BOARD_REQ.evidence },
         { label: '本部で課題解決ボードを完成', done: !!f['s1.board'] },
-        { label: `新しい仲間をさがす ${team}/4`, done: team >= 2 },
+        { label: `プランのミラモンを仲間にする ${team}/${need.length}`, done: plan.length ? team >= need.length : team >= 2 },
         { label: '配置計画で90人分以上を届ける', done: !!f['stage01.cleared'] },
       ],
     };
@@ -44,7 +47,8 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: '村長の話を聞く', done: c('w_village') },
         { label: '漁師の話を聞く', done: c('w_river') },
         { label: 'わき水を調べる', done: c('w_spring') },
-        { label: '本部で水の計画を立てる', done: !!f['stage02.cleared'] },
+        { label: '本部で課題解決ボードを完成', done: !!f['s2.board'] },
+        { label: '水の計画を実行する', done: !!f['stage02.cleared'] },
       ],
     };
   }
@@ -55,9 +59,21 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: '町長の話を聞く', done: c('v_night') },
         { label: '発電所の技師の話を聞く', done: c('v_plant') },
         { label: '町の子の話を聞く', done: c('v_waste') },
-        { label: '本部で電気の計画を立てる', done: !!f['stage03.cleared'] },
+        { label: '本部で課題解決ボードを完成', done: !!f['s3.board'] },
+        { label: '電気の計画を実行する', done: !!f['stage03.cleared'] },
       ],
     };
   }
+  if (s.stages.stage03 === 'cleared') {
+    const own = Object.values(s.monsters).filter((m) => m && !m.borrowed).length;
+    return { chapter: '体験版クリア！', title: '自由に冒険を楽しもう', steps: [
+      { label: `ミラモンを全員仲間にする ${own}/12`, done: own >= 12 },
+      { label: `ミラリンクで技術を見つける ${s.techs.length}/10`, done: s.techs.length >= 10 },
+      { label: 'ミラモンを第3形態まで育てる', done: Object.values(s.monsters).some((m) => m?.form === 3) },
+      { label: 'メニューの「冒険修了証」を見る', done: !!f['trial.ending'] },
+    ] };
+  }
+  if (s.stages.stage02 === 'open') return { chapter: '第2ステージ', title: 'ワールドゲートからアクアバレーへ', steps: [{ label: 'ワールドマップでアクアバレーを選ぶ', done: false }] };
+  if (s.stages.stage03 === 'open') return { chapter: '第3ステージ', title: 'ワールドゲートからボルトマウンテンへ', steps: [{ label: 'ワールドマップでボルトマウンテンを選ぶ', done: false }] };
   return { chapter: 'フリー', title: '世界を冒険しよう', steps: [{ label: 'ミラモン図鑑を完成させる', done: false }, { label: '研究所でミラリンクを試す', done: s.techs.length > 0 }] };
 }

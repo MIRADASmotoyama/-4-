@@ -62,7 +62,7 @@ export function TitleScreen() {
         </div>
         {msg && <div className="panel" style={{ marginTop: 16, fontSize: 18, padding: 14 }}>{msg}</div>}
       </div>
-      <div className="title-foot">© MIRADAS — 教育用オリジナルゲーム（試作版）　画像：Canva AI生成素材・プロシージャル描画</div>
+      <div className="title-foot">MIRAMON WORLD 体験版 Ver.1.0　© MIRADAS — 教育用オリジナルゲーム　画像：AI生成素材（ChatGPT・Canva）・プロシージャル描画</div>
       {confirmNew && (
         <div className="overlay-dim">
           <div className="panel pop" style={{ width: 620, textAlign: 'center' }} data-testid="confirm-new">

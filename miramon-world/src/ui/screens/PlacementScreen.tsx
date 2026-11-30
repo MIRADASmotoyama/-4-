@@ -39,6 +39,24 @@ function BackToBoard({ stage }: { stage: string }) {
   return <Btn size="small" icon="chart" onClick={() => openScreen('board', { stage })} testId="btn-to-board">ボードにもどる</Btn>;
 }
 
+/** Facility strip for stages 2/3 (design 07 concept): shows the flow through each facility and who works there. */
+interface Station { key: string; label: string; art: string; mon?: string; value?: string; ok?: boolean }
+function Diorama({ stations, running, sky }: { stations: Station[]; running: boolean; sky: string }) {
+  return (
+    <div className={`diorama ${running ? 'running' : ''}`} style={{ background: sky }} data-testid="diorama">
+      <svg className="dio-flow" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M40 70 H960" className="dio-road" />{running && <path d="M40 70 H960" className="flow-water" />}</svg>
+      {stations.map((st, i) => (
+        <div key={st.key} className="dio-st" style={{ left: `${(i + 0.5) * (100 / stations.length)}%` }}>
+          <Art slot={st.art} size={84} iconScale={0.55} className="dio-art" />
+          {st.mon && <MonImg id={st.mon as MonsterId} className={`dio-mon ${running ? 'working' : ''}`} />}
+          <div className="dio-nm">{st.label}</div>
+          {st.value && <div className={`dio-val ${st.ok === false ? 'bad' : st.ok ? 'good' : ''}`}>{st.value}</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Small 解決前 → 解決後 table used by the stage 2 / 3 results. */
 function CompareMini({ rows }: { rows: [string, string | number, string | number, boolean][] }) {
   return (
@@ -301,6 +319,14 @@ function Stage2() {
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           <Panel className="scroll" style={{ flex: 1, padding: 16 }}>
+            <Diorama running={!!result} sky="linear-gradient(180deg,#bfe8ff 0 45%,#a7e07a 45%)" stations={[
+              { key: 'spring', label: 'わき水', art: 'card.ev.spring', value: `きれい ${STAGE02.springClean}` },
+              { key: 'river', label: '川', art: 'card.ev.river', value: `にごり ${STAGE02.riverDirty}`, ok: false },
+              { key: 'purifier', label: '浄水場', art: 'card.sol.purify', mon: plan.purifier, value: result ? `浄化 ${result.purified}` : undefined },
+              { key: 'pipe', label: `水道管（ルート${plan.route}）`, art: plan.route === 'B' ? 'card.sol.routeB' : 'card.ev.forestroute', mon: plan.pipe, value: result ? `もれ ${Math.round(result.leak * 100)}%` : undefined, ok: result ? result.leak <= 0.12 : undefined },
+              { key: 'monitor', label: '見回り', art: 'card.sol.monitor', mon: plan.monitor },
+              { key: 'village', label: '村', art: 'stake.residents', value: result ? `届いた水 ${result.delivered}/100` : '目標 90', ok: result ? result.delivered >= STAGE02.targets.delivered : undefined },
+            ]} />
             <div className="row" style={{ gap: 18, alignItems: 'stretch' }}>
               {slots.map(([sl, label, ic]) => (
                 <div key={sl} className="card" style={{ flex: 1 }}>
@@ -353,6 +379,8 @@ function Stage2() {
 }
 
 // ---------------------------------------------------------------- Stage 3
+const GEN_ART: Record<string, string> = { ener: 'card.sol.solar', aqua: 'card.sol.hydro', gear: 'card.sol.wind' };
+
 function Stage3() {
   const owned = ownedNonBorrowed();
   const [plan, setPlan] = useState<S3Plan>(() => {
@@ -386,6 +414,13 @@ function Stage3() {
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           <Panel className="scroll" style={{ flex: 1, padding: 14 }}>
+            <Diorama running={!!result} sky="linear-gradient(180deg,#2a3f8f 0,#ffb347 45%,#9bc96a 45%)" stations={[
+              { key: 'gen1', label: `発電① ${STAGE03.gen.find((o) => o.id === plan.gen1)?.label ?? ''}`, art: GEN_ART[plan.gen1 ?? ''] ?? 'card.map.oldplant', mon: plan.gen1 },
+              { key: 'gen2', label: `発電② ${STAGE03.gen.find((o) => o.id === plan.gen2)?.label ?? ''}`, art: GEN_ART[plan.gen2 ?? ''] ?? 'card.map.oldplant', mon: plan.gen2 },
+              { key: 'storage', label: '蓄電', art: 'card.sol.battery', mon: plan.storage },
+              { key: 'saving', label: '省エネ・配分', art: plan.saving === 'link' ? 'card.sol.shift' : plan.saving === 'tech' ? 'card.sol.smart' : 'card.sol.save', mon: plan.saving },
+              { key: 'town', label: '町（夜）', art: result?.success ? 'card.sol.save' : 'card.map.blackout', value: result ? (result.success ? '夜も明るい！' : '停電する時間がある') : '目標：夜まで足りる', ok: result ? result.success : undefined },
+            ]} />
             <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               {groups.map(([k, label, opts]) => (
                 <div key={k} className="card">

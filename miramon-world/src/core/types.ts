@@ -129,7 +129,7 @@ export type Action =
 export type ScreenId =
   | 'title' | 'avatar' | 'story' | 'explore' | 'starter' | 'minigame'
   | 'encounter' | 'board' | 'placement' | 'worldmap' | 'lab' | 'zukan'
-  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward';
+  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending';
 
 export interface DialogueLine {
   /** speaker id (npc id, 'player', 'partner', monster id) or null for narration */

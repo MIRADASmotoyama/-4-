@@ -23,7 +23,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         <div className="row">文字の速さ<div className="spacer" />
           {(['slow', 'normal', 'fast'] as const).map((s) => <Btn key={s} size="small" variant={st.textSpeed === s ? 'gold' : undefined} onClick={() => set({ textSpeed: s })}>{s === 'slow' ? 'ゆっくり' : s === 'normal' ? 'ふつう' : 'はやい'}</Btn>)}
         </div>
-        <div className="muted" style={{ fontSize: 15 }}>このゲームはインターネットにデータを送りません。セーブはこの端末のブラウザ内だけに保存されます。</div>
+        <div className="muted" style={{ fontSize: 15 }}>MIRAMON WORLD 体験版 Ver.1.0　／　このゲームはインターネットにデータを送りません。セーブはこの端末のブラウザ内だけに保存されます。</div>
         <div style={{ textAlign: 'center' }}><Btn variant="gold" onClick={onClose} testId="settings-close">とじる</Btn></div>
       </div>
     </Panel>
