@@ -93,7 +93,7 @@ export function DialogueBox() {
         {done && isLast && dlg.choices && (
           <div className="choices">
             {dlg.choices.map((c, i) => (
-              <Btn key={i} variant={i === 0 ? 'gold' : undefined} onClick={() => chooseDialogue(i)}>{c.label}</Btn>
+              <Btn key={i} variant={i === 0 ? 'gold' : undefined} onClick={() => chooseDialogue(i)} testId={`choice-${i}`}>{c.label}</Btn>
             ))}
           </div>
         )}

@@ -127,7 +127,7 @@ export const GREENLAND: MapDef = {
     { id: 'gl_hq', kind: 'spot', x: 1600, y: 1410, r: 100, label: 'プロジェクト本部', marker: 'door', talk: [
       { when: CLEARED, dialogue: 's1_hq_after' },
       { when: { flag: 's1.board', not: true }, actions: [{ type: 'dialogue', id: 's1_hq_board' }] },
-      { actions: [{ type: 'dialogue', id: 's1_hq_plan' }] },
+      { actions: [{ type: 'dialogue', id: 's1_hq_menu' }] },
     ] },
     // recruit places
     { id: 'cave_crystal', kind: 'door', x: 760, y: 470, r: 90, label: '水晶の洞窟に入る', talk: [

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SHOTS, advance, clickN, fresh, interact, newGameToTown, solveAbility, state } from './helpers';
+import { SHOTS, advance, clickN, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state } from './helpers';
 
 type S = { save: { flags: Record<string, unknown>; stages: Record<string, string>; monsters: Record<string, unknown>; clues: string[]; mira: number; location: { map: string; x: number; y: number }; techs: string[] }; ui: { screen: string; overlay: string | null } };
 
@@ -108,19 +108,58 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await advance(page);
     for (const id of ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price']) await interact(page, id);
     await page.screenshot({ path: `${SHOTS}/10_greenland.png` });
+    // ---- problem-solving board (2026-11-30 redesign): played through the real UI
     await interact(page, 'gl_hq');
-    await page.click('[data-testid=bnode-water]');
-    await page.click('[data-testid=bnode-reach]');
+    await expect(page.locator('[data-testid=board]')).toBeVisible();
     await expect(page.locator('[data-testid=board]')).toContainText('ミラ博士');
-    for (const [a, b] of [['water', 'prod'], ['labor', 'prod'], ['loss', 'reach'], ['prod', 'shortage'], ['reach', 'shortage'], ['shortage', 'price']]) {
-      await page.click(`[data-testid=bnode-${a}]`);
-      await page.click(`[data-testid=bnode-${b}]`);
+    await solveBoardPhase1(page, { i_price: 'guess', i_env: 'condition' });
+    await page.screenshot({ path: `${SHOTS}/11a_board_sort.png` });
+    await page.click('[data-testid=btn-next]');
+    // phase 2: a wrong arrow gets a hint (not the answer), then undo it
+    await linkCards(page, 'price', 'shortage');
+    await page.click('[data-testid=btn-check]');
+    await expect(page.locator('[data-testid=doc-msg]')).toContainText('順番');
+    await expect(page.locator('[data-testid="edge-hint-c--price--shortage"]')).toBeVisible();
+    await page.click('[data-testid=btn-undo]');
+    await expect(page.locator('.react-flow__edge')).toHaveCount(0);
+    for (const [a, b] of [['rain', 'water'], ['water', 'prod'], ['labor', 'late'], ['late', 'prod'], ['cold', 'spoil'], ['spoil', 'shortage'], ['truck', 'reach'], ['reach', 'shortage'], ['prod', 'shortage'], ['shortage', 'price'], ['price', 'household'], ['price', 'restaurant']]) await linkCards(page, a, b);
+    // arrows follow a card that is dragged
+    const edgeD = () => page.locator('.react-flow__edge[data-id="c--price--household"] path.react-flow__edge-path').getAttribute('d');
+    const before = await edgeD();
+    const box = (await page.locator('[data-testid=fnode-household] .bn-head').boundingBox())!;
+    await page.mouse.move(box.x + 30, box.y + 8); await page.mouse.down(); await page.mouse.move(box.x - 40, box.y + 60, { steps: 8 }); await page.mouse.up();
+    expect(await edgeD()).not.toBe(before);
+    await page.click('[data-testid=btn-check]');
+    await expect(page.locator('[data-testid=doc-msg]')).toContainText('すばらしい');
+    await page.screenshot({ path: `${SHOTS}/11b_board_map.png` });
+    await page.click('[data-testid=btn-next]');
+    // phase 3: stakeholders (one wrong pick is flagged, then fixed)
+    await page.click('[data-testid=sopt-residents-c]');
+    await page.click('[data-testid=btn-check]');
+    await expect(page.locator('[data-testid=doc-msg]')).toContainText('天気');
+    await page.click('[data-testid=sopt-residents-c]');
+    for (const o of ['residents-a', 'farmers-a', 'farmers-b', 'logistics-a', 'market-a']) await page.click(`[data-testid=sopt-${o}]`);
+    await page.click('[data-testid=btn-check]');
+    await expect(page.locator('[data-testid=doc-msg]')).toContainText('いろいろな立場');
+    await page.click('[data-testid=btn-next]');
+    // phase 4: solutions linked to causes, monsters chosen, cost/demerit seen
+    const plan: [string, string, string][] = [['sol_water', 'rain', 'aqua'], ['sol_grow', 'late', 'agri'], ['sol_cold', 'cold', 'friz'], ['sol_logi', 'truck', 'logi']];
+    for (const [sol] of plan) await page.click(`[data-testid=sol-add-${sol}]`);
+    for (const [sol, cause, mon] of plan) {
+      await linkCards(page, sol, cause, 'fsol');
+      await page.click(`[data-testid=solopen-${sol}]`);
+      await expect(page.locator('[data-testid=sol-demerit]')).toBeVisible();
+      await page.click(`[data-testid=mon-pick-${mon}]`);
+      await page.click('[data-testid=btn-sol-close]');
     }
-    await page.click('[data-testid=bnode-env]');
-    await page.click('[data-testid=env-zone]');
-    await page.screenshot({ path: `${SHOTS}/11_board.png` });
-    await page.click('[data-testid=btn-board-done]');
-    await advance(page);
+    await page.click('[data-testid=btn-check]');
+    await expect(page.locator('[data-testid=doc-msg]')).toContainText('いいプラン');
+    await page.screenshot({ path: `${SHOTS}/11c_board_plan.png` });
+    await page.click('[data-testid=btn-next]');
+    // phase 5: missing monsters link to exploration
+    await expect(page.locator('[data-testid=need-aqua]')).toContainText('まだ仲間じゃない');
+    await page.click('[data-testid=btn-seek-aqua]');
+    expect(((await state(page)) as S).save.flags['s1.board']).toBe(true);
     // recruit aqua (pipes) and friz (ice) and logi (carry)
     await interact(page, 'cave_crystal');
     await page.screenshot({ path: `${SHOTS}/12_encounter.png` });
@@ -138,10 +177,18 @@ test.describe('MIRAMON WORLD — main flow', () => {
     for (const [p, pl] of [['veg', 'shop'], ['book', 'school'], ['tool', 'lab']]) { await page.click(`[data-testid=parcel-${p}]`); await page.click(`[data-testid=place-${pl}]`); }
     await page.waitForTimeout(2200);
     await page.click('[data-testid=btn-joined-ok]');
-    // plan: first fail (no water), then improve
+    // back to HQ → revisit the saved board → phase 5 now complete → review → execute (team pre-filled from the plan)
     await interact(page, 'gl_hq');
+    await page.click('[data-testid=choice-1]');
+    await expect(page.locator('[data-testid=need-aqua]')).toContainText('なかま');
+    await page.click('[data-testid=btn-next]');
+    await expect(page.locator('[data-testid=crit-logic]')).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/11d_board_review.png` });
+    await page.click('[data-testid=btn-exec]');
+    for (const sl of ['water', 'farm', 'storage', 'delivery']) await expect(page.locator(`[data-testid=slot-${sl}] img`)).toBeVisible();
+    // first try without water (fails with a hint), then improve
     const put = async (slot: string, id: string) => { await page.click(`[data-testid=slot-${slot}]`); await page.click(`[data-testid=pick-${id}]`); };
-    await put('farm', 'agri'); await put('storage', 'friz'); await put('delivery', 'logi');
+    await page.click('[data-testid=slot-water]'); await page.click('[data-testid=btn-unassign]');
     await page.click('[data-testid=btn-run]');
     await page.waitForTimeout(6200);
     await expect(page.locator('[data-testid=hints]')).toContainText('水');
@@ -252,6 +299,13 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await advance(page);
     for (const id of ['av_chief', 'av_fisher', 'av_spring']) await interact(page, id);
     await interact(page, 'av_hq');
+    await expect(page.locator('[data-testid=board]')).toBeVisible();
+    await expect(page.locator('[data-testid=info-i_spring]')).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/21a_stage2_board.png` });
+    await page.click('[data-testid=close]');
+    await page.evaluate(() => (window as any).__MW.solveBoard('stage02'));
+    await interact(page, 'av_hq');
+    await page.click('[data-testid=choice-0]');
     await page.click('[data-testid=s2-purifier-aqua]');
     await page.click('[data-testid=s2-pipe-gear]');
     await page.click('[data-testid=btn-run2]');
@@ -265,6 +319,11 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await advance(page);
     for (const id of ['vm_mayor', 'vm_engineer', 'vm_kid']) await interact(page, id);
     await interact(page, 'vm_hq');
+    await expect(page.locator('[data-testid=board]')).toBeVisible();
+    await page.click('[data-testid=close]');
+    await page.evaluate(() => (window as any).__MW.solveBoard('stage03'));
+    await interact(page, 'vm_hq');
+    await page.click('[data-testid=choice-0]');
     await page.click('[data-testid=s3-gen1-ener]');
     await page.click('[data-testid=s3-gen2-gear]');
     await page.click('[data-testid=s3-storage-tech]');

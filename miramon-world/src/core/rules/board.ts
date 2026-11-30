@@ -206,7 +206,7 @@ export function overall(def: BoardDef, st: BoardState, clues: string[], owned: s
   return [
     { id: 'evidence', label: '調査した事実に基づいている', stars: stars(evidence), note: `原因カード ${causes.filter((c) => usedCause.has(c.id)).length}/${causes.length} 枚を使った` },
     { id: 'logic', label: '原因と影響の関係が妥当', stars: map.wrong > 0 ? 1 : stars(chainRatio), note: map.wrong ? `見直したい矢印が${map.wrong}本` : `大事なつながり ${req.filter((c) => c.complete).length}/${req.length}` },
-    { id: 'views', label: 'いろいろな立場から考えた', stars: sh.analyzed >= def.minStakeholders + 2 && sh.plus ? 3 : sh.analyzed >= def.minStakeholders ? 2 : 1, note: `${sh.analyzed}の立場${sh.plus ? '・チャンスにも注目' : ''}` },
+    { id: 'views', label: 'いろいろな立場から考えた', stars: sh.analyzed >= def.minStakeholders + 2 && sh.plus ? 3 : sh.analyzed >= def.minStakeholders ? 2 : 1, note: `${sh.analyzed}つの立場${sh.plus ? '・チャンスにも注目' : ''}` },
     { id: 'match', label: '解決策が原因に対応している', stars: stars(sol.covered.filter((c) => c.ok).length / Math.max(1, sol.covered.length)), note: sol.covered.map((c) => `${c.label}${c.ok ? '◯' : '×'}`).join(' ') },
     { id: 'monsters', label: 'ミラモンの能力が合っている', stars: stars(fit), note: `${placed.filter((p) => p.monsters.length).length}つの解決策に担当あり` },
     { id: 'cost', label: '費用やデメリットも考えた', stars: sol.traps.length ? 1 : stars(dem), note: sol.traps.length ? '気になる案が入っている' : `デメリット確認 ${placed.filter((p) => p.demeritSeen).length}/${placed.length}` },
@@ -216,39 +216,41 @@ export function overall(def: BoardDef, st: BoardState, clues: string[], owned: s
 // ------------------------------------------------------------------ layout
 export const NODE_W = 210;
 export const NODE_H = 104;
-export const COL_W = 260;
+export const COL_W = 272;
 export const ROW_H = 132;
 
 export function defaultPos(card: { col: number; row: number }): { x: number; y: number } {
   return { x: card.col * COL_W, y: card.row * ROW_H };
 }
 
-/** Layered auto layout: column = longest path depth (from edges) falling back to the card's default column. */
-export function autoLayout(def: BoardDef, ids: string[], edges: BoardEdge[]): BoardPos[] {
+/** Layered auto layout: column = longest path depth (capped at `maxCols` so the map stays readable on a 1280px stage). */
+export function autoLayout(def: BoardDef, ids: string[], edges: BoardEdge[], maxCols = 4): BoardPos[] {
   const causeEdges = edges.filter((e) => e.kind === 'cause' && ids.includes(e.source) && ids.includes(e.target));
   const depth: Record<string, number> = {};
-  const cardCol = (id: string) => def.cards.find((c) => c.id === id)?.col ?? 0;
-  for (const id of ids) depth[id] = def.cards.find((c) => c.id === id) ? cardCol(id) : 0;
-  // relax along edges a few times (DAG-ish; cycles are bounded by iteration count)
+  const card = (id: string) => def.cards.find((c) => c.id === id);
+  for (const id of ids) depth[id] = card(id) ? (card(id)!.role === 'cause' ? 0 : Math.max(1, Math.round(card(id)!.col))) : 0;
+  // relax along edges (DAG-ish; cycles are bounded by the iteration count)
   for (let it = 0; it < ids.length; it++) {
     let changed = false;
     for (const e of causeEdges) {
-      if (depth[e.target] < depth[e.source] + 1) { depth[e.target] = Math.min(depth[e.source] + 1, 8); changed = true; }
+      if (depth[e.target] < depth[e.source] + 1) { depth[e.target] = Math.min(depth[e.source] + 1, 12); changed = true; }
     }
     if (!changed) break;
   }
-  const solIds = ids.filter((id) => !def.cards.find((c) => c.id === id));
-  const maxDepth = Math.max(0, ...ids.filter((id) => !solIds.includes(id)).map((id) => depth[id]));
-  for (const id of solIds) depth[id] = maxDepth + 1.4;
+  const solIds = ids.filter((id) => !card(id));
+  const cardIds = ids.filter((id) => card(id));
+  const colOf = (id: string) => Math.min(depth[id], maxCols - 1);
   const cols = new Map<number, string[]>();
-  for (const id of ids) cols.set(depth[id], [...(cols.get(depth[id]) ?? []), id]);
+  for (const id of cardIds) cols.set(colOf(id), [...(cols.get(colOf(id)) ?? []), id]);
   const out: BoardPos[] = [];
-  const order = (id: string) => def.cards.find((c) => c.id === id)?.row ?? def.solutions.findIndex((s) => s.id === id);
-  for (const [d, list] of cols) {
-    list.sort((a, b) => order(a) - order(b));
-    const h = (list.length - 1) * ROW_H;
-    list.forEach((id, i) => out.push({ id, x: Math.round(d * COL_W), y: Math.round(i * ROW_H - h / 2 + 2 * ROW_H) }));
+  const rowOf = (id: string) => card(id)?.row ?? 0;
+  const tallest = Math.max(1, ...[...cols.values()].map((l) => l.length));
+  for (const [c, list] of cols) {
+    list.sort((a, b) => depth[a] - depth[b] || rowOf(a) - rowOf(b));
+    const offset = ((tallest - list.length) * ROW_H) / 2;
+    list.forEach((id, i) => out.push({ id, x: Math.round(c * COL_W), y: Math.round(offset + i * ROW_H) }));
   }
+  solIds.forEach((id, i) => out.push({ id, x: Math.round((i % 6) * 236), y: Math.round(tallest * ROW_H + 70 + Math.floor(i / 6) * 150) }));
   return out;
 }
 
@@ -275,4 +277,26 @@ export function planSlots(def: BoardDef, st: BoardState): Record<string, string>
 
 export function solutionById(def: BoardDef, id: string): SolutionCard | undefined {
   return def.solutions.find((s) => s.id === id);
+}
+
+// ------------------------------------------------------------------ reference solution (tests / debug only)
+/** A complete, reasonable board for `def` (not "the" answer — boards accept many plans). Used by tests and the debug API. */
+export function solvedBoard(def: BoardDef): BoardState {
+  const st = emptyBoard();
+  for (const i of def.infos) st.sorted[i.id] = i.bin;
+  st.edges = def.relations.filter((r) => r.kind === 'core').map((r) => ({ id: `c--${r.from}--${r.to}`, source: r.from, target: r.to, kind: 'cause' as const }));
+  for (const s of def.stakeholders) st.stakeholders[s.id] = s.options.filter((o) => o.kind !== 'wrong').map((o) => o.id);
+  const used = new Set<string>();
+  for (const g of def.keyCauses) {
+    const sd = def.solutions.find((x) => !x.trap && !used.has(x.id) && x.targets.some((t) => g.ids.includes(t)));
+    if (!sd) continue;
+    used.add(sd.id);
+    const target = sd.targets.find((t) => g.ids.includes(t))!;
+    st.solutions.push({ id: sd.id, monsters: sd.monsters.slice(0, 1), demeritSeen: true });
+    st.edges.push({ id: `s--${sd.id}--${target}`, source: sd.id, target, kind: 'solution' });
+  }
+  st.phase = 6;
+  st.maxPhase = 6;
+  st.checks = 1;
+  return st;
 }

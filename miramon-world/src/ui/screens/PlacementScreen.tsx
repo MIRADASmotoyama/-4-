@@ -6,7 +6,8 @@ import { STAGE02, simulate02, type S2Plan, type S2Slot } from '../../core/rules/
 import { STAGE03, simulate03, BLOCKS, BLOCK_LABEL, type S3Plan } from '../../core/rules/stage03';
 import { MONSTER_MAP } from '../../content/monsters';
 import { TECH_MAP } from '../../content/techs';
-import { closeOverlay, runActions, startDialogue } from '../../core/engine';
+import { closeOverlay, openScreen, runActions, startDialogue } from '../../core/engine';
+import { boardFor } from '../../content/boards';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
@@ -25,6 +26,16 @@ const SLOT_INFO: Record<Slot, { label: string; icon: string; x: number; desc: st
   storage: { label: '倉庫', icon: 'snow', x: 52, desc: '傷まずに保存できる割合' },
   delivery: { label: '配送センター', icon: 'truck', x: 73, desc: '店まで運べる量' },
 };
+
+/** Team handed over from the problem-solving board (slot → monster id), if any. */
+function boardTeam(): Record<string, string> | null {
+  const t = store.get().ui.overlayParams.team;
+  return t && typeof t === 'object' ? (t as Record<string, string>) : null;
+}
+function BackToBoard({ stage }: { stage: string }) {
+  if (!boardFor(stage)) return null;
+  return <Btn size="small" icon="chart" onClick={() => openScreen('board', { stage })} testId="btn-to-board">ボードにもどる</Btn>;
+}
 
 function ownedNonBorrowed(): MonsterId[] {
   const s = store.get().save;
@@ -46,6 +57,12 @@ function Stage1() {
   const s = g.save;
   const owned = ownedNonBorrowed();
   const [team, setTeam] = useState<Team>(() => {
+    const pre = boardTeam();
+    if (pre) {
+      const t: Team = {};
+      for (const sl of SLOTS) { const id = pre[sl]; if (id && optionsFor(sl).some((o) => o.id === id) && owned.includes(id as MonsterId)) t[sl] = id; }
+      return t;
+    }
     const best = s.stageBest.stage01;
     return best ? (Object.fromEntries(best.team.map((id) => [SLOTS.find((sl) => optionsFor(sl).some((o) => o.id === id))!, id])) as Team) : {};
   });
@@ -154,6 +171,7 @@ function Stage1() {
           </Panel>
           <div className="col" style={{ width: 360 }}>
             {phase === 'plan' && <Btn variant="gold" size="big" onClick={run} disabled={res.overBudget} testId="btn-run">実行！</Btn>}
+            {phase === 'plan' && <BackToBoard stage="stage01" />}
             {phase === 'plan' && res.overBudget && <div className="panel" style={{ padding: 10, fontSize: 16, fontWeight: 800 }}>予算オーバー（{res.cost}/{STAGE01.budget}ミラ）。このままでは実行できないよ。</div>}
             {phase === 'result' && (
               res.success ? (
@@ -213,7 +231,12 @@ function Stage2() {
   const g = useGame();
   const s = g.save;
   const owned = ownedNonBorrowed();
-  const [plan, setPlan] = useState<S2Plan>({ route: 'B' });
+  const [plan, setPlan] = useState<S2Plan>(() => {
+    const pre = boardTeam();
+    const p: S2Plan = { route: pre?.route === 'A' ? 'A' : 'B' };
+    if (pre) for (const sl of ['purifier', 'pipe', 'monitor'] as S2Slot[]) { const id = pre[sl]; if (id && STAGE02.slots[sl].some((o) => o.id === id) && owned.includes(id as MonsterId)) p[sl] = id; }
+    return p;
+  });
   const [result, setResult] = useState<ReturnType<typeof simulate02> | null>(null);
   const r = simulate02(plan);
   const slots: [S2Slot, string, string][] = [['purifier', '浄水場', 'drop'], ['pipe', '水道管の整備', 'wrench'], ['monitor', '見回り・センサー', 'signal']];
@@ -271,6 +294,7 @@ function Stage2() {
           </Panel>
           <div className="col" style={{ width: 360 }}>
             <Btn variant="gold" size="big" disabled={r.overBudget} onClick={() => { setResult(r); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run2">実行！</Btn>
+            <BackToBoard stage="stage02" />
             {result && (result.success
               ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">安全な水が届いた！</div><div style={{ margin: 10 }}><Btn variant="gold" onClick={finish} testId="btn-finish2">アクアバレーへ</Btn></div></Panel>
               : <Panel className="pop"><b>改善のヒント</b><ul style={{ paddingLeft: 20 }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul></Panel>)}
@@ -286,7 +310,15 @@ function Stage2() {
 // ---------------------------------------------------------------- Stage 3
 function Stage3() {
   const owned = ownedNonBorrowed();
-  const [plan, setPlan] = useState<S3Plan>({});
+  const [plan, setPlan] = useState<S3Plan>(() => {
+    const pre = boardTeam();
+    const p: S3Plan = {};
+    if (pre) {
+      const ok = (k: keyof S3Plan, list: { id: string }[]) => { const id = pre[k]; if (id && list.some((o) => o.id === id) && owned.includes(id as MonsterId)) p[k] = id; };
+      ok('gen1', STAGE03.gen); ok('gen2', STAGE03.gen); ok('storage', STAGE03.storage); ok('saving', STAGE03.saving);
+    }
+    return p;
+  });
   const [result, setResult] = useState<ReturnType<typeof simulate03> | null>(null);
   const r = simulate03(plan);
   type K = keyof S3Plan;
@@ -346,6 +378,7 @@ function Stage3() {
           </Panel>
           <div className="col" style={{ width: 360 }}>
             <Btn variant="gold" size="big" disabled={r.overBudget || r.duplicate} onClick={() => { setResult(r); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run3">1日を実行！</Btn>
+            <BackToBoard stage="stage03" />
             {result && (result.success
               ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">夜も明かりがついた！</div><div style={{ margin: 10 }}><Btn variant="gold" onClick={finish} testId="btn-finish3">ボルトマウンテンへ</Btn></div></Panel>
               : <Panel className="pop"><b>改善のヒント</b><ul style={{ paddingLeft: 20 }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul></Panel>)}

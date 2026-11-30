@@ -185,4 +185,6 @@ const comp = [['kubota', 'クボタ（実在）', 'smart agriculture: autonomous
 for (const [id, n, desc] of comp) add({ id: `company.${id}`, name: `企業図鑑：${n}`, category: 'company', screens: ['企業図鑑'], purpose: '企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）', file: `assets/companies/${id}.webp`, size: '768x432', aspect: '16:9', reference: [`${D}/03_zukan_lab_system.png（企業タブ）`], priority: 'B', fallback: 'icon:company', prompt: `Generic illustration of ${desc}. Do not draw any real company logo, brand name, real person or real product design. ${STYLE}` });
 
 writeFileSync(new URL('../src/data/art-slots.json', import.meta.url), JSON.stringify({ schemaVersion: 1, style: STYLE, slots }, null, 1) + '\n');
+// slim runtime copy for the UI (id → file + fallback) so prompts are not bundled into the game
+writeFileSync(new URL('../src/data/art-slots.runtime.json', import.meta.url), JSON.stringify(Object.fromEntries(slots.map((s) => [s.id, [s.file, s.fallback]]))) + '\n');
 console.log(`art slots: ${slots.length}`);

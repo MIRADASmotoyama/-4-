@@ -175,6 +175,10 @@ add(
     ['dr_mira', '（通信）原因が見えてきたね。次は、水源・農場・倉庫・配送センターにミラモンを配置して、計画を立てよう。'],
     ['dr_mira', '予算は120ミラ（プロジェクト用）。キミのおこづかいは減らないから、何度でも試していいよ。'],
   ], [open('placement', { stage: 'stage01' })]),
+  d('s1_hq_menu', [['dr_mira', '（通信）課題解決ボードのプランができているね。どうする？']], undefined, [
+    { label: '配置計画へ（プロジェクト実行）', actions: [open('placement', { stage: 'stage01' })] },
+    { label: '課題解決ボードを見直す', actions: [open('board', { stage: 'stage01' })] },
+  ]),
   d('s1_hq_after', [['dr_mira', '（通信）グリーンランドは見ちがえるようだね。プロジェクトの記録は図鑑の「世界の課題」で見返せるよ。']]),
   d('s1_board_done', [
     ['dr_mira', '（通信）すばらしい整理だ！ 食料不足は、1つの原因だけで起きていたわけじゃないんだね。'],
@@ -242,6 +246,11 @@ add(
   d('s2_fisher_after', [['farmer_town', '水道管がしっかりして、もれもほとんどなくなった！']]),
   d('ev2_spring', [[null, 'わき水はすきとおっている。でも、量は 40 くらいしかない。']], [clue('w_spring'), exp(3)]),
   d('ev2_river', [[null, '川の水は茶色くにごっている。近くに「森をぬける近道ルート」の工事計画書があった。'], ['player', '近道は安いけど、木を切ることになるみたい……。']], [clue('w_forest'), exp(3)]),
+  d('s2_hq_board', [['dr_mira', '（通信）手がかりがそろったね。課題解決ボードで「安全な水が足りない」原因を整理しよう。']], [open('board', { stage: 'stage02' })]),
+  d('s2_hq_menu', [['dr_mira', '（通信）水のプランができているね。どうする？']], undefined, [
+    { label: '水の計画へ（プロジェクト実行）', actions: [open('placement', { stage: 'stage02' })] },
+    { label: '課題解決ボードを見直す', actions: [open('board', { stage: 'stage02' })] },
+  ]),
   d('s2_hq_need', [['dr_mira', '（通信）村長さん・漁師さんの話と、わき水の調査がそろったら計画を立てよう。']]),
   d('s2_hq_after', [['dr_mira', '（通信）アクアバレーの水は安全になった。量と質、両方を考えたキミの計画のおかげだ。']]),
   d('s2_clear', [
@@ -264,6 +273,11 @@ add(
     ['driver', 'みんなが少しずつ気をつけたら、電気って へらせるのかな？'],
   ], [clue('v_waste'), exp(5)]),
   d('s3_kid_after', [['driver', 'わたし、使わない電気は消すようにしてるよ！']]),
+  d('s3_hq_board', [['dr_mira', '（通信）町の人の話がそろったね。課題解決ボードで「夜の停電」の原因を整理しよう。今回は自分で考える部分が多いよ。']], [open('board', { stage: 'stage03' })]),
+  d('s3_hq_menu', [['dr_mira', '（通信）電気のプランができているね。どうする？']], undefined, [
+    { label: '電気の計画へ（プロジェクト実行）', actions: [open('placement', { stage: 'stage03' })] },
+    { label: '課題解決ボードを見直す', actions: [open('board', { stage: 'stage03' })] },
+  ]),
   d('s3_hq_need', [['dr_mira', '（通信）町の人たちの話を聞いてから、時間ごとの電気の計画を立てよう。']]),
   d('s3_hq_after', [['dr_mira', '（通信）ボルトマウンテンの夜が明るくなったね。']]),
   d('s3_clear', [

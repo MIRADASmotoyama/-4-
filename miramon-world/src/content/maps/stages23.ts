@@ -58,7 +58,8 @@ export const AQUAVALLEY: MapDef = {
     { id: 'av_river', kind: 'spot', x: 1200, y: 420, r: 100, label: '川をしらべる', marker: 'sparkle', when: N2, talk: [{ dialogue: 'ev2_river' }] },
     { id: 'av_hq', kind: 'spot', x: 1400, y: 1230, r: 100, label: 'プロジェクト本部', marker: 'door', talk: [
       { when: C2, dialogue: 's2_hq_after' },
-      { when: { all: [{ clue: 'w_village' }, { clue: 'w_river' }, { clue: 'w_spring' }] }, actions: [{ type: 'open', screen: 'placement', params: { stage: 'stage02' } }] },
+      { when: { flag: 's2.board' }, dialogue: 's2_hq_menu' },
+      { when: { all: [{ clue: 'w_village' }, { clue: 'w_river' }, { clue: 'w_spring' }] }, dialogue: 's2_hq_board' },
       { dialogue: 's2_hq_need' },
     ] },
     { id: 'av_wild_cure', kind: 'monster', monster: 'cure', x: 420, y: 1540, label: 'キュアモンを見る', when: { has: 'cure', not: true }, alertWhen: { has: 'cure', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'cure', game: 'herbs' } }] }] },
@@ -114,7 +115,8 @@ export const VOLTMOUNTAIN: MapDef = {
     { id: 'vm_kid', kind: 'npc', char: 'driver', x: 880, y: 1240, label: '話を聞く', alertWhen: { clue: 'v_waste', not: true }, talk: [{ when: C3, dialogue: 's3_kid_after' }, { dialogue: 's3_kid' }] },
     { id: 'vm_hq', kind: 'spot', x: 1560, y: 1440, r: 100, label: 'プロジェクト本部', marker: 'door', talk: [
       { when: C3, dialogue: 's3_hq_after' },
-      { when: { all: [{ clue: 'v_night' }, { clue: 'v_plant' }, { clue: 'v_waste' }] }, actions: [{ type: 'open', screen: 'placement', params: { stage: 'stage03' } }] },
+      { when: { flag: 's3.board' }, dialogue: 's3_hq_menu' },
+      { when: { all: [{ clue: 'v_night' }, { clue: 'v_plant' }, { clue: 'v_waste' }] }, dialogue: 's3_hq_board' },
       { dialogue: 's3_hq_need' },
     ] },
     { id: 'vm_factory', kind: 'door', x: 1950, y: 580, r: 90, label: '廃工場に入る', talk: [

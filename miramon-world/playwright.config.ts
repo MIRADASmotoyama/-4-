@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 
 const exe = existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
 
+// E2E runs against the production build served by `vite preview` (port 4173), not the dev server,
+// so hot reloads from code edits can never affect a test run. `npm run test:e2e` builds first.
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 240_000,
@@ -11,7 +13,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1280, height: 720 },
     launchOptions: exe ? { executablePath: exe } : {},
     trace: 'off',
@@ -20,8 +22,8 @@ export default defineConfig({
     { name: 'pc', use: { viewport: { width: 1280, height: 720 } } },
   ],
   webServer: {
-    command: 'npx vite --host 127.0.0.1 --port 5173 --strictPort',
-    url: 'http://127.0.0.1:5173',
+    command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort',
+    url: 'http://127.0.0.1:4173',
     reuseExistingServer: true,
     timeout: 60_000,
   },

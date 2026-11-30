@@ -23,6 +23,9 @@ import { LabScreen } from './ui/screens/LabScreen';
 import { WorldMapScreen, StageIntro } from './ui/screens/WorldMapScreen';
 import { BoardScreen } from './ui/screens/BoardScreen';
 import { PlacementScreen } from './ui/screens/PlacementScreen';
+import { StageCtx } from './ui/stage';
+import { boardFor } from './content/boards';
+import { solvedBoard } from './core/rules/board';
 
 const W = 1280;
 
@@ -105,7 +108,15 @@ export function App() {
     store.setSettings(loadSettings());
     applyVolume();
     const w = window as unknown as { __MW?: Record<string, unknown> };
-    w.__MW = { ...(w.__MW ?? {}), store, runActions, openScreen, closeOverlay, startDialogue, bus };
+    // debug helper (tests): fill a stage's problem board with a reasonable finished plan
+    const solveBoard = (stage: string) => {
+      const def = boardFor(stage);
+      if (!def) return false;
+      const flag = { stage01: 's1', stage02: 's2', stage03: 's3' }[stage] ?? stage;
+      store.setSave((sv) => { sv.boards[stage] = solvedBoard(def); sv.flags[`${flag}.board`] = true; });
+      return true;
+    };
+    w.__MW = { ...(w.__MW ?? {}), store, runActions, openScreen, closeOverlay, startDialogue, bus, solveBoard };
   }, []);
   // pause the world while a full-screen overlay covers it; resume when it closes or the tab returns
   const overlay = g.ui.overlay;
@@ -129,6 +140,7 @@ export function App() {
   const showWorld = screen === 'explore';
   return (
     <div className={`viewport ${g.settings.reduceMotion ? 'reduce-motion' : ''}`}>
+      <StageCtx.Provider value={{ scale, w: W, h }}>
       <div className="stage" style={{ width: W, height: h, transform: `scale(${scale})` }} data-testid="stage">
         {showWorld && <PhaserGame width={W} height={h} />}
         {screen === 'title' && <TitleScreen />}
@@ -138,6 +150,7 @@ export function App() {
         <DialogueBox />
         <Toasts />
       </div>
+      </StageCtx.Provider>
       <div className={`rotate-hint ${portrait && !forceLandscape ? 'show' : ''}`}>
         <svg width="120" height="120" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="36" rx="4" fill="none" stroke="#fff" strokeWidth="3" /><path d="M6 30 Q4 44 20 44" fill="none" stroke="#ffd23f" strokeWidth="3" /><path d="M16 40 L20 44 L16 47" fill="none" stroke="#ffd23f" strokeWidth="3" /></svg>
         <div>MIRAMON WORLD は<br />よこ画面でのプレイがおすすめです</div>

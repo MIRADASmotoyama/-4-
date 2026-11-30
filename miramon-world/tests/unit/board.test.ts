@@ -3,7 +3,7 @@ import { BOARDS } from '../../src/content/boards';
 import { CLUE_MAP } from '../../src/content/clues';
 import { MONSTER_IDS } from '../../src/core/types';
 import {
-  autoLayout, classifyEdge, emptyBoard, evaluateMap, evaluateSolutions, evaluateStakeholders, overall, phase1Done, planSlots, sortCheck, unlockedCards,
+  autoLayout, solvedBoard, COL_W, classifyEdge, emptyBoard, evaluateMap, evaluateSolutions, evaluateStakeholders, overall, phase1Done, planSlots, sortCheck, unlockedCards,
   type BoardEdge, type BoardState,
 } from '../../src/core/rules/board';
 import { simulate, type Team } from '../../src/core/rules/stage01';
@@ -205,5 +205,38 @@ describe('layout', () => {
     const shortage = pos.find((p) => p.id === 'shortage')!;
     const rain = pos.find((p) => p.id === 'rain')!;
     expect(shortage.x).toBeGreaterThan(rain.x);
+  });
+});
+
+describe('board layout & reference plan (2026-11-30 UI)', () => {
+  it('auto layout keeps every board within 4 columns so cards stay readable at 1280px', () => {
+    for (const def of Object.values(BOARDS)) {
+      const ids = def.cards.map((c) => c.id);
+      const pos = autoLayout(def, ids, coreEdges(def.stage));
+      expect(Math.max(...pos.map((p) => p.x))).toBeLessThanOrEqual(3 * COL_W);
+      expect(new Set(pos.map((p) => `${p.x},${p.y}`)).size).toBe(pos.length);
+    }
+  });
+  it('default card positions never overlap', () => {
+    for (const def of Object.values(BOARDS)) {
+      const r = def.cards.map((c) => ({ id: c.id, x: c.col * COL_W, y: c.row * 132, w: c.role === 'issue' ? 226 : 210, h: c.role === 'issue' ? 128 : 104 }));
+      for (const a of r) for (const b of r) {
+        if (a.id >= b.id) continue;
+        const hit = a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+        expect(hit, `${def.stage}: ${a.id} overlaps ${b.id}`).toBe(false);
+      }
+    }
+  });
+  it('the reference plan of every stage passes all checks', () => {
+    for (const def of Object.values(BOARDS)) {
+      const st = solvedBoard(def);
+      const clues = def.infos.map((i) => i.clue);
+      const owned = MONSTER_IDS as string[];
+      expect(evaluateMap(def, st.edges).complete, def.stage).toBe(true);
+      expect(evaluateStakeholders(def, st.stakeholders).complete, def.stage).toBe(true);
+      expect(evaluateSolutions(def, st, owned).complete, def.stage).toBe(true);
+      expect(phase1Done(def, st, clues)).toBe(true);
+      expect(overall(def, st, clues, owned).every((c) => c.stars >= 2)).toBe(true);
+    }
   });
 });

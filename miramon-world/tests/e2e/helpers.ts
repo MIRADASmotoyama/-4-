@@ -92,3 +92,21 @@ export async function newGameToTown(page: Page, name = 'テスト', starter = 'e
   await advance(page);
   await page.waitForTimeout(600);
 }
+
+/** Problem board phase 1: tap each info card, then its bin (default bin: たしかな事実). */
+export async function solveBoardPhase1(page: Page, special: Record<string, string>) {
+  await page.click('[data-testid=info-i_price]').catch(() => {});
+  await page.click('[data-testid=bin-sure]').catch(() => {});
+  const ids = await page.$$eval('[data-testid^=info-]', (els) => els.map((e) => e.getAttribute('data-testid')!.slice(5)));
+  for (const id of ids) {
+    await page.click(`[data-testid=info-${id}]`);
+    await page.click(`[data-testid=bin-${special[id] ?? 'sure'}]`);
+  }
+}
+
+/** Tap-to-connect two cards on the React Flow board (works the same with touch). */
+export async function linkCards(page: Page, a: string, b: string, aKind: 'fnode' | 'fsol' = 'fnode') {
+  await page.click(`[data-testid=${aKind}-${a}] .bn-head`);
+  await page.click(`[data-testid=fnode-${b}] .bn-head`);
+  await page.waitForTimeout(60);
+}
