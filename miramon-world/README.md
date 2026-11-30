@@ -7,6 +7,15 @@ MIRADAS のオンライン学習ゲーム。小学4〜6年生向けのブラウ�
 - 技術構成：**Phaser 4**（探索マップ・移動・衝突・NPC・演出）＋ **React 19**（UI・会話・図鑑・ボード・計画・研究所）＋ **TypeScript** ＋ **Vite 8**
 - ネットワーク送信なし。セーブはブラウザ内（localStorage）のみ。ニックネーム以外の個人情報は扱いません。
 
+## 遊び方（体験版 Ver.1.0）
+
+- **URLで遊ぶ（GitHub Pages）**：`https://miradasmotoyama.github.io/-4-/miramon-world/`
+  - 初回のみリポジトリ設定が必要：Settings → Pages → Build and deployment の Source を「GitHub Actions」にする → Settings → Environments → `github-pages` の Deployment branches に `claude/lucid-ramanujan-0hfeh4` を追加（または main にマージ）→ Actions の「Deploy MIRAMON WORLD to GitHub Pages」を再実行。
+  - 公開リポジトリのため、URL を知っている人はだれでも遊べます。リポジトリ直下の既存ページ（index.html）はそのまま残ります。
+- **自分のPCで遊ぶ**：下の「起動方法」（Node.js 20 以上）。
+- **配布用ビルド**：`artifacts/release/miramon-world-v1.0-dist.zip` を展開し、中身を任意の静的サーバー（例：`npx serve`）で開く。※ファイルをダブルクリックで直接開く方法（file://）ではブラウザの制限で動きません。
+- 推奨：PC は Chrome / Edge / Safari、iPad は Safari（横画面）。音は最初のタップで鳴り始めます。
+
 ## 起動方法
 
 ```bash
