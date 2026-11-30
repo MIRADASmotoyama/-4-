@@ -14,6 +14,7 @@ export async function advance(page: Page, max = 40) {
   for (let i = 0; i < max; i++) {
     const box = page.locator('[data-testid=dialogue] .box');
     if (!(await box.count())) return;
+    if (await page.locator('[data-testid=dialogue] .choices').count()) return; // waiting for the player's choice
     await box.click().catch(() => {});
     await page.waitForTimeout(60);
     if (await box.count()) await box.click().catch(() => {});

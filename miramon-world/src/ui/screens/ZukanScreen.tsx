@@ -32,8 +32,7 @@ export function ZukanScreen() {
               <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)} data-testid={`ztab-${k}`}><Icon name={ic} size={24} />{l}</button>
             ))}
           </div>
-          <div className="spacer" />
-          <div className="chip" style={{ fontSize: 18 }}>みつけた数 {s.seen.length}/12　なかま {owned}/12</div>
+          <div className="chip" style={{ fontSize: 15 }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
         </div>
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
