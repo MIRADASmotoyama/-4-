@@ -1,0 +1,94 @@
+import type { Page } from '@playwright/test';
+
+export const SHOTS = 'artifacts/screenshots';
+
+export async function fresh(page: Page) {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.waitForSelector('[data-testid=title]');
+}
+
+/** Click through all dialogue lines (completes typewriter first). */
+export async function advance(page: Page, max = 40) {
+  for (let i = 0; i < max; i++) {
+    const box = page.locator('[data-testid=dialogue] .box');
+    if (!(await box.count())) return;
+    await box.click().catch(() => {});
+    await page.waitForTimeout(60);
+    if (await box.count()) await box.click().catch(() => {});
+    await page.waitForTimeout(60);
+  }
+}
+
+export async function interact(page: Page, id: string) {
+  const ok = await page.evaluate((i) => (window as unknown as { __MW: { interact: (x: string) => boolean } }).__MW.interact(i), id);
+  if (!ok) throw new Error(`interactable not found: ${id}`);
+  await page.waitForTimeout(350);
+  await advance(page);
+  await page.waitForTimeout(150);
+}
+
+export async function clickN(page: Page, sel: string, n: number) {
+  for (let i = 0; i < n; i++) {
+    await page.click(sel);
+    await page.waitForTimeout(40);
+  }
+}
+
+export async function state(page: Page) {
+  return page.evaluate(() => (window as unknown as { __MW: { store: { get: () => { save: unknown; ui: unknown } } } }).__MW.store.get());
+}
+
+/** Solve each starter's ability mini-game. */
+export async function solveAbility(page: Page, starter: string) {
+  if (starter === 'ener') {
+    await clickN(page, '[data-testid=tile-1-0]', 3);
+    await clickN(page, '[data-testid=tile-1-1]', 2);
+    await clickN(page, '[data-testid=tile-2-1]', 3);
+  } else if (starter === 'tech') {
+    await page.click('[data-testid=btn-scan]');
+    await clickN(page, '[data-testid=part-g1]', 3);
+    await clickN(page, '[data-testid=part-b1]', 3);
+    await clickN(page, '[data-testid=part-c1]', 1);
+    await page.click('[data-testid=btn-start-machine]');
+  } else if (starter === 'logi') {
+    for (const [p, pl] of [['veg', 'shop'], ['book', 'school'], ['tool', 'lab']]) {
+      await page.click(`[data-testid=parcel-${p}]`);
+      await page.click(`[data-testid=place-${pl}]`);
+    }
+  } else if (starter === 'agri') {
+    await page.waitForSelector('[data-testid=btn-water]');
+    for (let i = 0; i < 120; i++) {
+      const done = await page.locator('.result-banner').count();
+      if (done) break;
+      const cloud = page.locator('[data-testid=cloud]');
+      if (await cloud.count()) await cloud.click();
+      const water = await page.evaluate(() => document.querySelector('.meter .bar > div') instanceof HTMLElement ? parseFloat((document.querySelector('.meter .bar > div') as HTMLElement).style.width) : 0);
+      if (water < 55) await page.click('[data-testid=btn-water]', { timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(250);
+    }
+  }
+  await page.waitForTimeout(2300);
+}
+
+export async function newGameToTown(page: Page, name = 'テスト', starter = 'ener') {
+  await page.click('[data-testid=btn-start]');
+  await page.fill('[data-testid=name-input]', name);
+  await page.click('[data-testid=btn-avatar-ok]');
+  await page.waitForTimeout(500);
+  await advance(page);
+  await page.click('[data-testid=btn-letter-close]');
+  await advance(page);
+  await page.waitForTimeout(1500);
+  await interact(page, 'door_lab');
+  await page.click(`[data-testid=starter-${starter}]`);
+  await page.click('[data-testid=btn-starter-ok]');
+  await page.click('[data-testid=btn-starter-confirm]');
+  await page.waitForTimeout(400);
+  await advance(page);
+  await page.waitForTimeout(300);
+  await solveAbility(page, starter);
+  await advance(page);
+  await page.waitForTimeout(600);
+}

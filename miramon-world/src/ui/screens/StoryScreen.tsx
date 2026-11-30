@@ -13,26 +13,41 @@ const LETTER = `{name}くんへ
 
 export function HomeRoom() {
   return (
-    <div className="room" data-testid="room-home">
-      <div className="window" style={{ backgroundImage: 'url(assets/bg/title.jpg)', backgroundSize: 'cover', backgroundPosition: '60% 40%' }} />
-      <div className="curtain" style={{ right: 'calc(12% + 26% - 2%)' }} />
-      <div className="curtain" style={{ right: '8%' }} />
-      <div className="shelf"><i style={{ top: '33%' }} /><i style={{ top: '66%' }} /></div>
-      <div className="rug" />
+    <div className="room2" data-testid="room-home">
+      <div className="wall" />
+      <div className="floor" />
+      <div className="baseboard" />
+      <div className="win" style={{ backgroundImage: 'url(assets/bg/title.jpg)' }}><i className="v" /><i className="h" /><div className="sun" /></div>
+      <div className="curtain l" /><div className="curtain r" />
+      <svg className="poster" viewBox="0 0 160 110"><rect x="3" y="3" width="154" height="104" rx="8" fill="#5ab8ff" stroke="#1d2b53" strokeWidth="5" /><path d="M20 70 Q40 30 70 50 Q90 20 120 40 Q140 60 130 85 Q90 95 60 88 Q30 92 20 70 Z" fill="#9be06a" stroke="#1d2b53" strokeWidth="3" /><circle cx="70" cy="55" r="5" fill="#e94b3c" /><circle cx="110" cy="50" r="5" fill="#ffd23f" /></svg>
+      <div className="shelf2">
+        <div className="books">{['#e94b3c', '#2f7fe0', '#ffd23f', '#3fa34d', '#8a6fc9', '#e0733a'].map((c, i) => <i key={i} style={{ background: c, height: 54 + (i % 3) * 8 }} />)}</div>
+        <img src="assets/monsters/agri.webp" alt="" className="plush" />
+      </div>
+      <div className="desk2"><div className="lamp" /><div className="envelope"><span>M</span></div></div>
+      <div className="bed"><div className="pillow" /><div className="blanket" /></div>
+      <div className="rug2" />
+      <div className="light" />
     </div>
   );
 }
 
 export function LabRoom() {
   return (
-    <div className="lab-room" data-testid="room-lab">
-      <div className="dome" />
-      <svg className="atom" viewBox="0 0 100 100"><g fill="none" stroke="#1d2b53" strokeWidth="5"><ellipse cx="50" cy="50" rx="44" ry="16" /><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(120 50 50)" /></g><circle cx="50" cy="50" r="9" fill="#ffd23f" stroke="#1d2b53" strokeWidth="4" /></svg>
-      <div className="monitor" style={{ left: '6%' }} />
-      <div className="monitor" style={{ right: '6%' }} />
-      <div className="tube" style={{ left: '28%' }} />
-      <div className="tube" style={{ right: '28%' }} />
-      <div className="desk" style={{ left: '35%' }} />
+    <div className="lab2" data-testid="room-lab">
+      <div className="dome2" />
+      <div className="rays" />
+      <div className="backwall" />
+      <div className="screen-big">
+        <svg viewBox="0 0 320 170" width="100%" height="100%"><rect width="320" height="170" fill="#0f2a66" /><path d="M30 110 Q60 50 120 80 Q160 30 220 60 Q280 70 290 120 Q200 150 120 140 Q50 145 30 110 Z" fill="#2fb7ea" opacity="0.5" stroke="#7fe3ff" strokeWidth="3" />{[[80, 95], [150, 70], [220, 90], [260, 115]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="7" fill="#ffd23f" />)}<path d="M20 20 H120 M20 34 H90" stroke="#7fe3ff" strokeWidth="5" /></svg>
+      </div>
+      <div className="screen-s l"><i /><i /><i /></div>
+      <div className="screen-s r"><i /><i /><i /></div>
+      {(['tech', 'aqua', 'ener', 'friz'] as const).map((id, i) => (
+        <div key={id} className="capsule" style={{ left: `${8 + i * 23}%` }}><img src={`assets/monsters/${id}.webp`} alt="" /><div className="glass" /><div className="cap-top" /><div className="cap-base" /></div>
+      ))}
+      <div className="floor2" />
+      <div className="console" />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Btn, CloseBtn, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { S1_ENV, S1_NODES, S1_REQUIRED_LINKS, linkKey, validateLink } from '../../content/board';
@@ -7,8 +7,7 @@ import { CLUE_MAP, KIND_LABEL } from '../../content/clues';
 import { sfx } from '../../core/audio';
 import { store } from '../../core/store';
 
-const COL_X = [160, 470, 780, 1060];
-const ROW_Y = (r: number) => 130 + r * 150;
+const COL_FX = [0.13, 0.385, 0.635, 0.87];
 
 export function BoardScreen() {
   const g = useGame();
@@ -20,6 +19,19 @@ export function BoardScreen() {
   const [wrong, setWrong] = useState<string | null>(null);
   const [msg, setMsg] = useState('原因のカードをタップしてから、その結果のカードをタップすると、矢印でつながるよ。');
   const [miss, setMiss] = useState(0);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [bs, setBs] = useState({ w: 1232, h: 520 });
+  useEffect(() => {
+    const el = boardRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBs({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    setBs({ w: el.clientWidth, h: el.clientHeight });
+    return () => ro.disconnect();
+  }, []);
+  const COL_X = COL_FX.map((f) => f * bs.w);
+  const usableH = bs.h - 130;
+  const ROW_Y = (r: number) => 62 + 40 + (r / 2) * (usableH - 70);
   const unlocked = (req: string[]) => req.length === 0 || req.some((r) => s.clues.includes(r));
   const persist = (l: string[], env: boolean) => store.setSave((sv) => { sv.flags['s1.links'] = l.join(','); sv.flags['s1.env'] = env; });
 
@@ -76,7 +88,7 @@ export function BoardScreen() {
           <div className="chip" style={{ fontSize: 18 }}>つながり {doneCount}/{required.length}　条件 {envPlaced ? '1/1' : '0/1'}</div>
         </div>
         <CloseBtn onClick={closeOverlay} />
-        <div className="board">
+        <div className="board" ref={boardRef}>
           {['原因', '影響', '結果', 'その先（予想もふくむ）'].map((t, i) => <div key={t} className="board-col-title" style={{ left: COL_X[i] }}>{t}</div>)}
           <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
             <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d2b53" /></marker></defs>
@@ -97,11 +109,11 @@ export function BoardScreen() {
               </div>
             );
           })}
-          <div data-testid="bnode-env" className={`bcard ${unlocked(S1_ENV.requires) ? '' : 'locked'} ${sel === 'env' ? 'sel' : ''}`} style={{ left: 160, top: 520, display: envPlaced ? 'none' : 'block' }} onClick={() => tapNode('env', unlocked(S1_ENV.requires))}>
+          <div data-testid="bnode-env" className={`bcard ${unlocked(S1_ENV.requires) ? '' : 'locked'} ${sel === 'env' ? 'sel' : ''}`} style={{ left: COL_X[0], top: bs.h - 62, display: envPlaced ? 'none' : 'block' }} onClick={() => tapNode('env', unlocked(S1_ENV.requires))}>
             <div className="t">{unlocked(S1_ENV.requires) ? S1_ENV.title : '？？？'}<span className="chip tag-constraint" style={{ fontSize: 12, marginLeft: 'auto' }}>条件</span></div>
             <div style={{ fontSize: 14 }}>{unlocked(S1_ENV.requires) ? S1_ENV.text : '森の研究者に話を聞こう'}</div>
           </div>
-          <div data-testid="env-zone" onClick={placeEnv} style={{ position: 'absolute', left: 340, right: 20, top: 480, height: 90, border: '4px dashed #1d2b53', borderRadius: 18, background: envPlaced ? '#f0e4ff' : 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', fontWeight: 900, fontSize: 19, cursor: 'pointer' }}>
+          <div data-testid="env-zone" onClick={placeEnv} style={{ position: 'absolute', left: COL_X[0] + 130, right: 20, bottom: 14, height: 84, border: '4px dashed #1d2b53', borderRadius: 18, background: envPlaced ? '#f0e4ff' : 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', fontWeight: 900, fontSize: 19, cursor: 'pointer' }}>
             <Icon name="tree" size={40} />解決策の条件：{envPlaced ? '「環境を守る」— 環境指標80以上を保つ！' : 'ここにカードを置こう'}
           </div>
         </div>

@@ -128,3 +128,66 @@
 .mini-mon.sel { background: linear-gradient(180deg, #fff6c9, #ffd23f); }
 .mini-mon .lv { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 900; background: var(--ink); color: #fff; border-radius: 8px; padding: 0 6px; }
 .evo-arrow { font-size: 60px; color: #ffd23f; text-shadow: 0 3px 0 var(--ink); font-weight: 900; }
+
+/* ---- compact layout fixes (720p) ---- */
+.avatar-panel .panel { padding: 16px 22px; }
+.avatar-panel .label { font-size: 18px; margin: 8px 0 6px; }
+.avatar-panel .opt { min-height: 54px; min-width: 54px; font-size: 16px; }
+.avatar-panel .name-input { font-size: 24px; padding: 6px 20px; }
+.avatar-panel .ribbon { font-size: 24px; padding: 4px 26px; }
+.mg-head .panel-title { white-space: nowrap; font-size: 22px; }
+.mg-head .mg-help { font-size: 17px; max-width: 560px; }
+.mg-head .btn.small { white-space: nowrap; }
+.letter { font-size: 22px; line-height: 1.85; padding: 30px 44px; }
+.starter-card img { height: 180px; }
+.starter-card .nm { font-size: 24px; }
+.encounter-actions .btn { white-space: nowrap; }
+.sim-map .slot .nm { white-space: nowrap; }
+
+/* ===== richer interiors ===== */
+.room2 { position: absolute; inset: 0; overflow: hidden; }
+.room2 .wall { position: absolute; inset: 0 0 34% 0; background: repeating-linear-gradient(90deg, #f7e6c6 0 46px, #f2dcb4 46px 92px); }
+.room2 .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: repeating-linear-gradient(90deg, #c98d55 0 120px, #b97d48 120px 124px), linear-gradient(180deg, #d79b60, #b57a44); background-blend-mode: multiply; }
+.room2 .baseboard { position: absolute; left: 0; right: 0; bottom: 33%; height: 18px; background: #fff8e7; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.room2 .win { position: absolute; left: 40%; top: 7%; width: 30%; height: 44%; background-size: cover; background-position: 60% 45%; border: 12px solid #fff8e7; outline: 5px solid var(--ink); border-radius: 10px; box-shadow: inset 0 0 60px rgba(255,255,230,0.6); }
+.room2 .win i { position: absolute; background: #fff8e7; }
+.room2 .win .v { left: 50%; top: 0; bottom: 0; width: 10px; transform: translateX(-50%); }
+.room2 .win .h { top: 50%; left: 0; right: 0; height: 10px; transform: translateY(-50%); }
+.room2 .win .sun { position: absolute; right: -10%; top: -20%; width: 70%; height: 80%; background: radial-gradient(circle, rgba(255,255,220,0.8), rgba(255,255,220,0) 60%); }
+.room2 .curtain { position: absolute; top: 4%; width: 7%; height: 54%; background: repeating-linear-gradient(90deg, #ff8fb1 0 14px, #ffadc6 14px 28px); border: 5px solid var(--ink); border-radius: 0 0 50px 50px; }
+.room2 .curtain.l { left: 35%; }
+.room2 .curtain.r { left: 68.5%; }
+.room2 .poster { position: absolute; left: 76%; top: 12%; width: 15%; }
+.room2 .shelf2 { position: absolute; left: 5%; top: 14%; width: 26%; height: 40%; background: #d9a066; border: 5px solid var(--ink); border-radius: 12px; box-shadow: inset 0 -14px 0 #b57a44; }
+.room2 .shelf2::before, .room2 .shelf2::after { content: ''; position: absolute; left: 0; right: 0; height: 8px; background: var(--ink); }
+.room2 .shelf2::before { top: 33%; } .room2 .shelf2::after { top: 66%; }
+.room2 .books { position: absolute; left: 6%; bottom: 68%; display: flex; gap: 4px; align-items: flex-end; }
+.room2 .books i { width: 18px; border: 3px solid var(--ink); border-radius: 3px; }
+.room2 .plush { position: absolute; right: 8%; bottom: 35%; height: 34%; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.25)); }
+.room2 .desk2 { position: absolute; left: 6%; bottom: 20%; width: 30%; height: 18%; background: #e8b77d; border: 5px solid var(--ink); border-radius: 12px; box-shadow: inset 0 -10px 0 #c98d55; }
+.room2 .desk2 .lamp { position: absolute; left: 10%; top: -70%; width: 70px; height: 70px; background: radial-gradient(circle at 50% 80%, #fff6b0, #ffd23f 60%); border: 4px solid var(--ink); border-radius: 40px 40px 6px 6px; }
+.room2 .envelope { position: absolute; left: 45%; top: -26%; width: 110px; height: 70px; background: #fffdf2; border: 4px solid var(--ink); border-radius: 6px; transform: rotate(-6deg); display: flex; align-items: center; justify-content: center; animation: floaty 2.4s ease-in-out infinite; }
+.room2 .envelope span { width: 34px; height: 34px; border-radius: 50%; background: #e94b3c; color: #fff; border: 3px solid var(--ink); font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.room2 .bed { position: absolute; right: 3%; bottom: 8%; width: 28%; height: 30%; }
+.room2 .bed .pillow { position: absolute; right: 6%; top: 6%; width: 34%; height: 28%; background: #fff; border: 4px solid var(--ink); border-radius: 30px; }
+.room2 .bed .blanket { position: absolute; left: 0; right: 0; bottom: 0; height: 72%; background: repeating-linear-gradient(45deg, #2f7fe0 0 22px, #4f95ee 22px 44px); border: 5px solid var(--ink); border-radius: 22px 22px 10px 10px; }
+.room2 .rug2 { position: absolute; left: 34%; bottom: 4%; width: 32%; height: 15%; border-radius: 50%; background: radial-gradient(ellipse, #ffd23f 28%, #8a6fc9 29% 58%, #6a4fb0 59%); border: 5px solid var(--ink); }
+.room2 .light { position: absolute; left: 30%; top: 0; width: 50%; height: 100%; background: linear-gradient(160deg, rgba(255,255,220,0.35), rgba(255,255,220,0) 60%); pointer-events: none; }
+
+.lab2 { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #e8f7ff, #bfe3ff 60%); }
+.lab2 .dome2 { position: absolute; left: 50%; top: -38%; width: 120%; height: 80%; transform: translateX(-50%); border-radius: 50%; border: 10px solid #fff; outline: 5px solid var(--ink); background: repeating-conic-gradient(from 0deg at 50% 100%, rgba(255,255,255,0.35) 0 4deg, rgba(160,220,255,0.15) 4deg 18deg); }
+.lab2 .rays { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0) 50%); }
+.lab2 .backwall { position: absolute; left: 0; right: 0; top: 30%; height: 32%; background: linear-gradient(180deg, #f4fbff, #d9ecfb); border-top: 5px solid var(--ink); border-bottom: 5px solid var(--ink); }
+.lab2 .screen-big { position: absolute; left: 34%; top: 14%; width: 32%; height: 30%; border: 8px solid #1d2b53; border-radius: 16px; box-shadow: 0 0 30px rgba(127,227,255,0.8); overflow: hidden; }
+.lab2 .screen-s { position: absolute; top: 22%; width: 15%; height: 20%; border: 6px solid var(--ink); border-radius: 12px; background: linear-gradient(180deg, #2a5bd7, #1f3a78); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.lab2 .screen-s i { height: 8px; border-radius: 4px; background: #7fe3ff; opacity: 0.8; }
+.lab2 .screen-s i:nth-child(2) { width: 70%; background: #ffd23f; }
+.lab2 .screen-s i:nth-child(3) { width: 50%; }
+.lab2 .screen-s.l { left: 8%; } .lab2 .screen-s.r { right: 8%; }
+.lab2 .capsule { position: absolute; bottom: 20%; width: 15%; height: 38%; }
+.lab2 .capsule img { position: absolute; left: 12%; right: 12%; bottom: 14%; width: 76%; height: 62%; object-fit: contain; opacity: 0.9; filter: drop-shadow(0 0 10px rgba(127,227,255,0.9)); animation: floaty 3s ease-in-out infinite; }
+.lab2 .capsule .glass { position: absolute; left: 6%; right: 6%; top: 10%; bottom: 10%; border: 5px solid var(--ink); border-radius: 60px; background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(127,227,255,0.25) 40%, rgba(255,255,255,0.5)); }
+.lab2 .capsule .cap-top, .lab2 .capsule .cap-base { position: absolute; left: 0; right: 0; height: 12%; background: linear-gradient(180deg, #c9d2e6, #8a93ab); border: 5px solid var(--ink); border-radius: 14px; }
+.lab2 .capsule .cap-top { top: 0; } .lab2 .capsule .cap-base { bottom: 0; }
+.lab2 .floor2 { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: repeating-linear-gradient(90deg, #cfd9ea 0 80px, #b8c6dd 80px 84px), #cfd9ea; border-top: 5px solid var(--ink); }
+.lab2 .console { position: absolute; left: 36%; bottom: 6%; width: 28%; height: 13%; background: #fff; border: 5px solid var(--ink); border-radius: 16px; box-shadow: inset 0 -12px 0 #c9d2e6, 0 0 20px rgba(127,227,255,0.6); }

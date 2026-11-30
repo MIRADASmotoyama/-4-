@@ -9,13 +9,13 @@ import { MenuScreen } from './ui/screens/MenuScreen';
 import { MinigameHost } from './ui/minigames/MinigameHost';
 import { DialogueBox } from './ui/components/DialogueBox';
 import { Hud, Toasts } from './ui/components/Hud';
-import { PhaserGame } from './game/PhaserGame';
+import { PhaserGame, getGame } from './game/PhaserGame';
 import { bus } from './core/bus';
 import { store, check } from './core/store';
 import { runActions, startDialogue, saveNow, openScreen, closeOverlay } from './core/engine';
 import { getMap } from './content/maps';
 import { loadSettings } from './core/save';
-import { applyVolume } from './core/audio';
+import { applyVolume, stopBgm } from './core/audio';
 import { ZukanScreen } from './ui/screens/ZukanScreen';
 import { BagScreen, NotebookScreen } from './ui/screens/BagScreen';
 import { ShopScreen } from './ui/screens/ShopScreen';
@@ -106,6 +106,24 @@ export function App() {
     applyVolume();
     const w = window as unknown as { __MW?: Record<string, unknown> };
     w.__MW = { ...(w.__MW ?? {}), store, runActions, openScreen, closeOverlay, startDialogue, bus };
+  }, []);
+  // pause the world while a full-screen overlay covers it; resume when it closes or the tab returns
+  const overlay = g.ui.overlay;
+  useEffect(() => {
+    const game = getGame();
+    if (!game) return;
+    const sc = game.scene.getScene('world');
+    if (!sc) return;
+    const cover = overlay && overlay !== 'menu';
+    if (cover && sc.scene.isActive()) sc.scene.pause();
+    if (!cover && sc.scene.isPaused()) sc.scene.resume();
+  }, [overlay]);
+  useEffect(() => {
+    const vis = () => {
+      if (document.visibilityState === 'hidden') stopBgm();
+    };
+    document.addEventListener('visibilitychange', vis);
+    return () => document.removeEventListener('visibilitychange', vis);
   }, []);
   const screen = g.ui.screen;
   const showWorld = screen === 'explore';

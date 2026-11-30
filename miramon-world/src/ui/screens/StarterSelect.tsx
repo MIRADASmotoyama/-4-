@@ -45,7 +45,7 @@ export function StarterSelect() {
                 <MonImg id={id} />
                 <div className="nm">{m.name}</div>
                 <div style={{ margin: '6px 0' }}><span className="attr-pill" style={{ background: st.color }}><Icon name={st.icon} size={20} />{m.attribute}</span></div>
-                <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.5, minHeight: 72 }}>{BLURB[id]}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.45, minHeight: 64 }}>{BLURB[id]}</div>
                 <div className="chip" style={{ marginTop: 6 }}><Icon name="spark" size={18} />とくい：{m.fieldSkill}</div>
               </div>
             );

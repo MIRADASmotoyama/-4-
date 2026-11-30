@@ -49,12 +49,19 @@ export const TOWN: MapDef = {
     { prop: 'bush', x: 900, y: 700, collider: { w: 70, h: 20 } },
     { prop: 'bush', x: 1500, y: 700, collider: { w: 70, h: 20 } },
     // farm fences + crates
-    ...row('fence', 170, 1450, 800, 1450, 4, false, 1),
+    ...row('fence', 250, 1450, 730, 1450, 4, false, 1),
     { prop: 'vegCabbage', x: 820, y: 1420, collider: { w: 60, h: 20 } },
     { prop: 'vegTomato', x: 870, y: 1440, collider: { w: 60, h: 20 } },
     { prop: 'vegCarrot', x: 810, y: 1470, collider: { w: 60, h: 20 } },
     // delivery crates
     ...row('crate', 1640, 1470, 1700, 1500, 3, { w: 46, h: 18 }),
+    // shop shelves: empty until the delivery is fixed, then full; truck drives after recovery
+    { prop: 'vegEmpty', x: 1760, y: 880, collider: { w: 60, h: 20 }, when: { flag: 'p.cleared', not: true } },
+    { prop: 'vegEmpty', x: 2080, y: 880, collider: { w: 60, h: 20 }, when: { flag: 'p.cleared', not: true } },
+    { prop: 'vegTomato', x: 1760, y: 880, collider: { w: 60, h: 20 }, when: { flag: 'p.cleared' } },
+    { prop: 'vegCabbage', x: 2080, y: 880, collider: { w: 60, h: 20 }, when: { flag: 'p.cleared' } },
+    { prop: 'vegCarrot', x: 2130, y: 905, collider: { w: 60, h: 20 }, when: { flag: 'p.cleared' } },
+    { prop: 'truck', x: 1560, y: 1180, anim: 'drive', collider: false, when: { flag: 'p.cleared' } },
     // shop dressing
     { prop: 'bush', x: 1700, y: 830, collider: { w: 70, h: 20 } },
     { prop: 'bush', x: 2140, y: 830, collider: { w: 70, h: 20 } },
@@ -74,8 +81,8 @@ export const TOWN: MapDef = {
     ...forest(26, 1360, 170, 380, 260, 0.6, [], ['tree', 'blossom']),
     ...forest(27, 2120, 1000, 160, 200, 0.5),
     ...forest(28, 140, 900, 260, 240, 0.5),
-    ...forest(29, 1500, 1640, 560, 80, 0.5),
-    ...forest(30, 760, 1640, 260, 80, 0.5),
+    ...forest(29, 1560, 1740, 520, 50, 0.5),
+    ...forest(30, 760, 1740, 260, 50, 0.5),
   ],
   interact: [
     // doors
@@ -120,7 +127,7 @@ export const TOWN: MapDef = {
       { when: { flag: 'p.starter', not: true }, dialogue: 'farmer_town_early' },
       { dialogue: 'farmer_town_problem' },
     ] },
-    { id: 'courier', kind: 'npc', char: 'courier', x: 1700, y: 1520, label: '話す', alertWhen: { all: [{ flag: 'p.starter' }, { clue: 'p_lamp', not: true }] }, talk: [
+    { id: 'courier', kind: 'npc', char: 'courier', x: 1640, y: 1500, label: '話す', alertWhen: { all: [{ flag: 'p.starter' }, { clue: 'p_lamp', not: true }] }, talk: [
       { when: { flag: 'p.cleared' }, dialogue: 'courier_after' },
       { when: { flag: 'p.starter', not: true }, dialogue: 'courier_early' },
       { dialogue: 'courier_problem' },
@@ -140,6 +147,6 @@ export const TOWN: MapDef = {
     forest: { x: 130, y: 600 },
     gate: { x: 1200, y: 1540 },
     shop: { x: 1920, y: 890 },
-    delivery: { x: 1780, y: 1520 },
+    delivery: { x: 1760, y: 1540 },
   },
 };

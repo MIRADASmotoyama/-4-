@@ -65,8 +65,8 @@ export const GREENLAND: MapDef = {
     // windmills
     { prop: 'windmill', x: 220, y: 980, collider: { w: 30, h: 16 } },
     { prop: 'windmill', x: 1260, y: 1060, collider: { w: 30, h: 16 } },
-    ...row('fence', 250, 1060, 690, 1060, 3),
-    ...row('fence', 710, 1100, 1210, 1100, 3),
+    ...row('fence', 330, 1060, 650, 1060, 3),
+    ...row('fence', 800, 1100, 1120, 1100, 3),
     { prop: 'bench', x: 1250, y: 1530, collider: { w: 90, h: 20 } },
     { prop: 'lamp', x: 1220, y: 1380, collider: { w: 16, h: 12 } },
     { prop: 'lamp', x: 1580, y: 1540, collider: { w: 16, h: 12 } },

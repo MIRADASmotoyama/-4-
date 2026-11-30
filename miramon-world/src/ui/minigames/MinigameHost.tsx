@@ -33,25 +33,36 @@ export function renderGame(game: GameId, helper: MonsterId | null, onSuccess: ()
 }
 
 /** Minigame overlay used for the starter ability tutorial and the prologue delivery fix. */
+let lastSuccessAt = 0;
+/** Guards against double-taps triggering a success twice (rewards are granted once). */
+function once(fn: () => void) {
+  return () => {
+    const now = Date.now();
+    if (now - lastSuccessAt < 1500) return;
+    lastSuccessAt = now;
+    fn();
+  };
+}
+
 export function MinigameHost() {
   const g = useGame();
   const params = g.ui.overlayParams as { game?: string };
   const partner = g.save.partner;
   if (params.game === 'ability' && partner) {
     const gid = ABILITY_GAME[partner];
-    return renderGame(gid, partner, () => {
+    return renderGame(gid, partner, once(() => {
       store.setSave((s) => { gainExp(s, 20, partner); });
       sfx('levelup');
       openScreen('story', { kind: 'lab' });
       startDialogue('lab_after_ability');
-    }, () => {
+    }), () => {
       toast('いつでもやり直せるよ！ もう一度チャレンジしよう');
       openScreen('story', { kind: 'lab' });
       startDialogue('lab_after_choose');
     });
   }
   if (params.game === 'deliveryFix') {
-    return renderGame('deliveryFix', null, () => {
+    return renderGame('deliveryFix', null, once(() => {
       store.setSave((s) => {
         // borrowed helpers go back to their owners, but you can recruit them later
         for (const id of Object.keys(s.monsters) as MonsterId[]) {
@@ -64,7 +75,7 @@ export function MinigameHost() {
       closeOverlay();
       runActions([{ type: 'fx', kind: 'restore' }]);
       startDialogue('prologue_clear');
-    }, () => closeOverlay());
+    }), () => closeOverlay());
   }
   return null;
 }

@@ -134,6 +134,7 @@ export class WorldScene extends Phaser.Scene {
     this.unsubs.push(bus.on('stick', (v) => { this.stick = v; if (v.x || v.y) this.target = null; }));
     this.unsubs.push(bus.on('actionButton', () => this.tryInteract()));
     this.unsubs.push(bus.on('refreshWorld', () => this.refresh()));
+    this.events.on('resume', () => { if (this.map) playBgm(this.map.bgm); });
     this.unsubs.push(bus.on('worldFx', (fx) => this.playFx(fx)));
     let lastHero = '';
     let lastComp: string | null = null;
@@ -309,7 +310,7 @@ export class WorldScene extends Phaser.Scene {
     const id = store.get().save.companion as MonsterId | null;
     if (!id || !this.player) return;
     const shadow = this.add.image(0, 0, 'p_shadow').setScale(0.8, 0.8);
-    this.followerSprite = this.add.image(0, 0, `mon_${id}`).setOrigin(0.5, 1);
+    this.followerSprite = this.add.image(0, 0, this.textures.exists(`mon_${id}`) ? `mon_${id}` : 'p_sparkle').setOrigin(0.5, 1);
     this.followerSprite.setScale(MON_H / this.followerSprite.height);
     this.follower = this.add.container(this.player.x - 50, this.player.y + 10, [shadow, this.followerSprite]);
     this.worldObjects.push(this.follower);

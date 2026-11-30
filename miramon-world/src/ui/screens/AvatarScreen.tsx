@@ -43,14 +43,14 @@ export function AvatarScreen() {
       <div className="avatar-panel">
         <div style={{ textAlign: 'center', marginBottom: -18, position: 'relative', zIndex: 2 }}><span className="ribbon">主人公をつくろう！</span></div>
         <Panel>
-          <div className="muted" style={{ textAlign: 'center', marginTop: 14, fontSize: 18 }}>すがたを えらんで、キミだけの ぼうけんしゃを つくろう！（あとから研究所で変えられるよ）</div>
+          <div className="muted" style={{ textAlign: 'center', marginTop: 12, fontSize: 16 }}>すがたを えらんで、キミだけの ぼうけんしゃを つくろう！（あとから研究所で変えられるよ）</div>
           <div className="label"><Icon name="star" size={26} />ニックネーム <span className="muted" style={{ fontSize: 15 }}>（本名は入れないでね・8文字まで）</span></div>
           <input className="name-input" value={name} maxLength={8} placeholder="なまえを入れてね" onChange={(e) => setName(e.target.value)} data-testid="name-input" />
           <div className="label"><Icon name="home" size={26} />タイプ</div>
           <div className="opt-row">
             {(['boy', 'girl'] as Gender[]).map((gd) => (
               <button key={gd} className={`opt ${p.gender === gd ? 'on' : ''}`} onClick={() => set({ gender: gd })} data-testid={`gender-${gd}`} style={{ padding: 4 }}>
-                <img src={`assets/chars/${gd}_front.webp`} alt="" style={{ height: 76 }} />
+                <img src={`assets/chars/${gd}_front.webp`} alt="" style={{ height: 58 }} />
                 <span style={{ padding: '0 10px' }}>{gd === 'boy' ? 'タイプA' : 'タイプB'}</span>
               </button>
             ))}

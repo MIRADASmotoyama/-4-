@@ -42,6 +42,7 @@ export function EncounterScreen() {
   const bg = mapId === 'forest' ? BG.forest : ['aqua', 'friz'].includes(id) ? BG.cave : BG.town;
   if (phase === 'play') {
     return renderGame(params.game, id, () => {
+      if (store.get().save.monsters[id] && !store.get().save.monsters[id]!.borrowed) { setPhase('joined'); return; }
       recruit(id);
       runActions([{ type: 'exp', amount: 15 }]);
       setPhase('joined');

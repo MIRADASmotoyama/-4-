@@ -42,7 +42,7 @@ export function WorldMapScreen() {
   };
   return (
     <div className="screen" style={{ background: 'radial-gradient(circle at 50% 50%, #8fe3ff 0%, #4cc3f0 45%, #2a6fd6 100%)' }} data-testid="worldmap">
-      <svg viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+      <svg viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid meet" style={{ position: 'absolute', left: 0, top: 40, width: '64%', height: 'calc(100% - 40px)' }}>
         <defs>
           <pattern id="waves" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q20 10 40 20 T80 20" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="3" /></pattern>
         </defs>
@@ -63,7 +63,8 @@ export function WorldMapScreen() {
       <div className="screen-title-bar"><span className="panel-title"><Icon name="globe" size={30} />ワールドマップ</span></div>
       <CloseBtn onClick={closeOverlay} />
       {worldJson.stages.map((w) => {
-        const [x, y, color] = POS[w.id];
+        const [x0, y, color] = POS[w.id];
+        const x = 3 + x0 * 0.58;
         const stt = s.stages[w.id] ?? 'locked';
         const isImpl = !!IMPLEMENTED[w.id];
         const label = stt === 'locked' && w.id !== 'prologue' ? 'locked' : stt;
@@ -74,7 +75,7 @@ export function WorldMapScreen() {
           </div>
         );
       })}
-      <Panel style={{ position: 'absolute', right: 24, bottom: 24, width: 440 }}>
+      <Panel style={{ position: 'absolute', right: 24, top: 90, bottom: 24, width: 380, display: 'flex', flexDirection: 'column' }}>
         <div className="row"><b style={{ fontSize: 26 }}>{st.name}</b>{status === 'cleared' && <span className="chip" style={{ background: '#c8f0b8' }}>解決ずみ</span>}</div>
         <div style={{ fontSize: 18, fontWeight: 800, margin: '6px 0' }}>テーマ：{st.theme}</div>
         <div style={{ fontSize: 16, fontWeight: 700 }}>しくみ：{st.mechanic}</div>

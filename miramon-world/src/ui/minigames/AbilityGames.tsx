@@ -120,7 +120,7 @@ export function GrowGame({ onSuccess, onExit, helper }: MiniProps) {
       last = t;
       cloudT += dt;
       if (cloudT > 4.5) { cloudT = 0; setCloud(true); }
-      setWater((w) => Math.max(0, w - dt * 6));
+      setWater((w) => Math.max(0, w - dt * 4.5));
       setGrowth((gr) => {
         if (gr >= 100) return gr;
         return gr;
@@ -150,10 +150,10 @@ export function GrowGame({ onSuccess, onExit, helper }: MiniProps) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 40 }}>
         <div style={{ position: 'relative', width: 560, height: 470 }}>
           <div onClick={() => { if (cloud) { setCloud(false); sfx('ok'); } }} data-testid="sun" style={{ position: 'absolute', right: 40, top: 0, width: 130, height: 130, borderRadius: '50%', background: 'radial-gradient(circle,#fff6b0,#ffd23f 60%,#f5a800)', border: '5px solid #1d2b53', boxShadow: cloud ? 'none' : '0 0 40px #ffe680' }} />
-          {cloud && <div onClick={() => { setCloud(false); sfx('ok'); }} data-testid="cloud" style={{ position: 'absolute', right: 10, top: 30, width: 200, height: 90, cursor: 'pointer' }}>
+          {cloud && <div onClick={() => { setCloud(false); sfx('ok'); }} data-testid="cloud" style={{ position: 'absolute', right: 10, top: 30, width: 200, height: 90, cursor: 'pointer', zIndex: 5 }}>
             <svg viewBox="0 0 200 90" width="200" height="90"><path d="M30 80 Q0 80 10 55 Q15 30 45 38 Q55 5 95 15 Q125 0 140 30 Q180 25 185 55 Q195 82 165 80 Z" fill="#fff" stroke="#1d2b53" strokeWidth="6" strokeLinejoin="round" /></svg>
           </div>}
-          <svg viewBox="0 0 300 300" width="420" height="420" style={{ position: 'absolute', left: 40, bottom: 0 }}>
+          <svg viewBox="0 0 300 300" width="420" height="420" style={{ position: 'absolute', left: 40, bottom: 0, pointerEvents: 'none' }}>
             <g stroke="#1d2b53" strokeWidth="6" strokeLinejoin="round">
               <path d={`M150 ${200 - stage * 40} V230`} fill="none" stroke="#2f8a45" strokeWidth="10" />
               {stage >= 0 && <path d={`M150 ${215 - stage * 20} Q120 ${195 - stage * 20} 108 ${205 - stage * 20} Q125 ${222 - stage * 20} 150 ${215 - stage * 20}`} fill="#6fcf5a" />}
