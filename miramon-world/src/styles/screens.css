@@ -213,7 +213,8 @@
 
 /* ---------------- project screen: Greenland food project (design 04) ---------------- */
 .proj-screen { background: linear-gradient(180deg, #bfe8ff, #9be06a); }
-.proj-map { background: #8fcf5c; }
+.proj-map { background: #8fcf5c; isolation: isolate; } /* keep station z-indexes inside the map so dialogs stay on top */
+.proj-screen > .overlay-dim { z-index: 40; }
 .proj-bg-css { position: absolute; inset: 0; background:
   radial-gradient(ellipse at 20% 105%, rgba(70,150,60,0.55) 0 30%, transparent 31%),
   radial-gradient(ellipse at 80% 110%, rgba(70,150,60,0.45) 0 32%, transparent 33%),
@@ -295,7 +296,7 @@
 .z-kind.real { background: #c8f0b8; }
 .zco.locked { opacity: 0.6; }
 /* ---------------- Mira-Link device (design 03) ---------------- */
-.ml-device { position: relative; display: flex; align-items: center; justify-content: center; gap: 0; margin: 14px 0; padding: 14px; border-radius: 26px; background: radial-gradient(ellipse at 50% 60%, #e8fbff, #bfe9ff 60%, #8fd0f5); border: 4px solid var(--ink); box-shadow: inset 0 0 0 4px #fff; }
+.ml-device { isolation: isolate; position: relative; display: flex; align-items: center; justify-content: center; gap: 0; margin: 14px 0; padding: 14px; border-radius: 26px; background: radial-gradient(ellipse at 50% 60%, #e8fbff, #bfe9ff 60%, #8fd0f5); border: 4px solid var(--ink); box-shadow: inset 0 0 0 4px #fff; }
 .ml-pod { width: 170px; text-align: center; cursor: pointer; }
 .ml-pod .glass { height: 170px; margin: 0 14px; border: 5px solid var(--ink); border-radius: 80px 80px 22px 22px; background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(190,240,255,0.75)); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 18px rgba(63,183,234,0.6); }
 .ml-pod .glass img { width: 128px; height: 128px; object-fit: contain; }
@@ -326,3 +327,4 @@
 .stage-flow span { display: inline-flex; align-items: center; gap: 4px; }
 .stage-flow span > :not(b) {}
 .stage-flow b { color: #f5a800; font-size: 20px; margin: 0 2px; }
+.sheet-body > .overlay-dim { z-index: 40; }
