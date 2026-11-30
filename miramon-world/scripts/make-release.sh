@@ -14,7 +14,14 @@ cp public/assets/chars/*.webp "$H/originals/characters/"
 cp public/assets/buildings/*.webp public/assets/bg/title.jpg "$H/originals/buildings/"
 cp design/source-art/*_sheet.png "$H/"
 cp docs/asset-import/*.csv "$H/import_record/"
-for f in artifacts/screenshots/play/*.png artifacts/screenshots/*.png; do [ -f "$f" ] && cp "$f" "$H/screenshots/"; done
+# screenshots as JPEG (keeps the ZIP well under 30MB)
+python3 -I -c "
+import sys, glob, os
+from PIL import Image
+out = sys.argv[1]
+for f in sorted(glob.glob('artifacts/screenshots/after/*.png')):
+    Image.open(f).convert('RGB').save(os.path.join(out, os.path.basename(f)[:-4] + '.jpg'), 'JPEG', quality=80)
+" "$H/screenshots"
 cat > "$H/README.md" <<TXT
 # MIRAMON WORLD → ChatGPT 引き継ぎ資料（$D）
 - ASSET_REQUESTS.md：未充足の画像枠すべて（保存先・サイズ・透過・ChatGPT用指示）と、今回の取り込み結果（割当表）
