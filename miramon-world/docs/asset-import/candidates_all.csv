@@ -310,3 +310,7 @@ OfficialStyle_Evolution_01,logi_2,ロジダッシュ,evolution,512x512
 OfficialStyle_Evolution_01,aqua_2,アクアリオ,evolution,512x512
 OfficialStyle_Evolution_01,seed_2,シードリア,evolution,512x512
 OfficialStyle_Evolution_01,friz_2,フリザード,evolution,512x512
+Stage02_Facilities_20261202,stage02.spring,わき水（取水口）,facility,768x768
+Stage02_Facilities_20261202,stage02.pipe,水道管,facility,768x768
+Stage02_Facilities_20261202,stage02.tank,貯水タンク,facility,768x768
+Stage02_Facilities_20261202,stage02.village,アクアバレーの村,facility,768x768

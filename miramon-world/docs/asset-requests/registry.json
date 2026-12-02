@@ -4062,7 +4062,7 @@
   },
   {
    "id": "fac.pipe",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "施設イラスト（配置・実行画面）",
@@ -4081,7 +4081,7 @@
     "assets/buildings/*.webp（同じ視点・画風）",
     "docs/design/2026-11-30/04_greenland_food_project.png"
    ],
-   "filled_by": "",
+   "filled_by": "Stage02_Facilities_20261202:stage02.pipe",
    "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a water pipe network with valves. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -4110,7 +4110,7 @@
   },
   {
    "id": "fac.spring",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "施設イラスト（配置・実行画面）",
@@ -4129,12 +4129,12 @@
     "assets/buildings/*.webp（同じ視点・画風）",
     "docs/design/2026-11-30/04_greenland_food_project.png"
    ],
-   "filled_by": "",
+   "filled_by": "Stage02_Facilities_20261202:stage02.spring",
    "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small clean spring flowing out of mossy rocks with a stone intake. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "fac.tank",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "施設イラスト（配置・実行画面）",
@@ -4153,12 +4153,12 @@
     "assets/buildings/*.webp（同じ視点・画風）",
     "docs/design/2026-11-30/04_greenland_food_project.png"
    ],
-   "filled_by": "",
+   "filled_by": "Stage02_Facilities_20261202:stage02.tank",
    "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a round village water tank on a stone base. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "fac.village",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "施設イラスト（配置・実行画面）",
@@ -4177,7 +4177,7 @@
     "assets/buildings/*.webp（同じ視点・画風）",
     "docs/design/2026-11-30/04_greenland_food_project.png"
    ],
-   "filled_by": "",
+   "filled_by": "Stage02_Facilities_20261202:stage02.village",
    "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small riverside village with a water tap square. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -5527,7 +5527,7 @@
    "status": "missing",
    "need": "quality",
    "priority": "B",
-   "category": "effect",
+   "category": "演出（技術発見・進化・クリア）",
    "name": "技術発見の演出（光・リング）",
    "file_name": "discovery.webp",
    "save_path": "public/assets/fx/discovery.webp",
@@ -5550,7 +5550,7 @@
    "status": "missing",
    "need": "quality",
    "priority": "B",
-   "category": "effect",
+   "category": "演出（技術発見・進化・クリア）",
    "name": "進化の演出（光の柱）",
    "file_name": "evolve.webp",
    "save_path": "public/assets/fx/evolve.webp",
@@ -5573,7 +5573,7 @@
    "status": "missing",
    "need": "quality",
    "priority": "B",
-   "category": "effect",
+   "category": "演出（技術発見・進化・クリア）",
    "name": "クエストクリアの演出（紙吹雪・リボン）",
    "file_name": "clear.webp",
    "save_path": "public/assets/fx/clear.webp",
@@ -5597,7 +5597,7 @@
    "status": "missing",
    "need": "required",
    "priority": "A",
-   "category": "ending",
+   "category": "エンディング",
    "name": "エンディングの一枚絵（主人公と仲間たち）",
    "file_name": "ending_main.jpg",
    "save_path": "public/assets/ending/ending_main.jpg",
@@ -5622,7 +5622,7 @@
    "status": "missing",
    "need": "required",
    "priority": "B",
-   "category": "ending",
+   "category": "エンディング",
    "name": "冒険修了証の台紙（飾り枠）",
    "file_name": "certificate_frame.webp",
    "save_path": "public/assets/ending/certificate_frame.webp",

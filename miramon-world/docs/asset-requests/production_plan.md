@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|
 | ミラモンの残りの進化形態 | 13（13/0） | public/assets/monsters/ | 1024x1024 → 長辺720 | 第1形態と同じ向き・全身・透過。第2は第1と第3の中間、第3は大きく堂々と（顔・配色・特徴を維持） | part2_monsters の原画と monsters_sheet.png |
 | 第2・3ステージのジオラマ背景 | 2（2/0） | public/assets/bg/ | 2400x420 | 横長パノラマ・下部に施設を並べる平地 | part3 の 21_s2_result / 31_s3_result |
-| 各ステージの施設・設備 | 10（10/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
+| 各ステージの施設・設備 | 6（6/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
 | 課題解決ボードの不足イラスト | 8（8/0） | public/assets/cards/ | 512x384 / 256x256 / 384x384 | カード用アイコン・読みやすい単純な構図 | docs/design/2026-11-30/01_problem_board.png と取り込み済みカード |
 | 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 4（4/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
 | ワールドマップ・地域イラスト | 11（5/6） | public/assets/bg/ public/assets/regions/ | 1920x1080 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
@@ -48,15 +48,11 @@
 | 必須 | A | `diorama.stage02` | ジオラマ背景：アクアバレー | `public/assets/bg/diorama_stage02.jpg` | 2400x420 |
 | 必須 | A | `diorama.stage03` | ジオラマ背景：ボルトマウンテン | `public/assets/bg/diorama_stage03.jpg` | 2400x420 |
 
-### 各ステージの施設・設備（10）
+### 各ステージの施設・設備（6）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
-| 必須 | A | `fac.pipe` | 施設：水道管 | `public/assets/facilities/pipe.webp` | 768x768・透過 |
 | 必須 | A | `fac.powerplant` | 施設：発電所 | `public/assets/facilities/powerplant.webp` | 768x768・透過 |
-| 必須 | A | `fac.spring` | 施設：わき水（取水口） | `public/assets/facilities/spring.webp` | 768x768・透過 |
-| 必須 | A | `fac.tank` | 施設：貯水タンク | `public/assets/facilities/tank.webp` | 768x768・透過 |
-| 必須 | A | `fac.village` | 施設：アクアバレーの村（配水先） | `public/assets/facilities/village.webp` | 768x768・透過 |
 | 必須 | A | `fac.solar` | 施設：太陽光発電 | `public/assets/facilities/solar.webp` | 768x768・透過 |
 | 必須 | A | `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
 | 必須 | A | `fac.wind` | 施設：風力発電 | `public/assets/facilities/wind.webp` | 768x768・透過 |

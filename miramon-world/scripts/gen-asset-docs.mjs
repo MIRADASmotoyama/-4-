@@ -23,6 +23,7 @@ const CAT = {
   'board-card': '課題解決ボードのカード絵', 'monster-evolution': 'ミラモン進化形（第2・第3形態）', sprite: '探索用スプライト（歩き・ちびキャラ）', expression: '表情差分',
   character: 'キャラクター追加ポーズ', background: '背景（室内・地域・ビフォーアフター）', facility: '施設イラスト（配置・実行画面）', item: 'アイテム・商品', tech: '技術図鑑・ミラリンク発見',
   ui: '報酬演出', minigame: 'ミニゲーム素材', region: '地域イラスト（ワールドマップ）', company: '企業図鑑',
+  effect: '演出（技術発見・進化・クリア）', ending: 'エンディング',
 };
 const PRI = { A: 0, B: 1, C: 2 };
 const isDone = (s) => have.has(s.file) || s.status === 'done';
@@ -56,11 +57,11 @@ for (const f of [...have].filter((f) => /\.(webp|png|jpe?g)$/.test(f))) { const 
 for (const [d, fs] of Object.entries(byDir).sort()) md += `| \`public/${d}/\` | ${fs.length}枚 |\n`;
 // ---- ChatGPT asset-pack import record (docs/asset-import/*.csv)
 const imp = [];
-for (const f of ['2026-11-30_batch_mapping.csv', '2026-11-30_p03_mapping.csv']) {
+for (const f of ['2026-11-30_batch_mapping.csv', '2026-11-30_p03_mapping.csv', '2026-12-02_stage02_facilities_mapping.csv']) {
   const u = new URL(`docs/asset-import/${f}`, root);
   if (!existsSync(u)) continue;
   const rows = readFileSync(u, 'utf8').trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
-  for (const [id, target, slot] of rows) imp.push({ pack: f.includes('p03') ? 'AssetPack_03' : 'AssetPack_Batch', id, target, slot });
+  for (const [id, target, slot] of rows) imp.push({ pack: f.includes('p03') ? 'AssetPack_03' : f.includes('stage02') ? 'Stage02_Facilities_20261202' : 'AssetPack_Batch', id, target, slot });
 }
 const slotPri = Object.fromEntries(slots.map((x) => [x.id, x.priority]));
 const DIR = 'docs/asset-requests';
@@ -68,7 +69,7 @@ mkdirSync(new URL(`${DIR}/`, root), { recursive: true });
 for (const f of readdirSync(new URL(`${DIR}/`, root))) unlinkSync(new URL(`${DIR}/${f}`, root));
 const catFile = (c) => `${DIR}/${c}.md`;
 md += `\n### 2026-11-30 ChatGPT 素材パックの取り込み結果\n\n`;
-md += `- 候補 305 枚（Batch 239・03 66）から **${imp.length} 枠を新規に充足**（Batch ${imp.filter((x) => x.pack === 'AssetPack_Batch').length}・03 ${imp.filter((x) => x.pack === 'AssetPack_03').length}）。未使用の候補 ${305 - imp.length} 枚。優先度Aの残り ${missing.filter((x) => x.priority === 'A').length} 枠。\n`;
+md += `- 候補 305 枚（Batch 239・03 66）から **${imp.filter((x) => x.pack !== 'Stage02_Facilities_20261202').length} 枠を新規に充足**（Batch ${imp.filter((x) => x.pack === 'AssetPack_Batch').length}・03 ${imp.filter((x) => x.pack === 'AssetPack_03').length}）。未使用の候補 ${305 - imp.filter((x) => x.pack !== 'Stage02_Facilities_20261202').length} 枚。2026-12-02：アクアバレー施設 ${imp.filter((x) => x.pack === 'Stage02_Facilities_20261202').length} 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り ${missing.filter((x) => x.priority === 'A').length} 枠。\n`;
 md += `- 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 \`docs/asset-import/2026-12-02_evolution01_comparison.jpg\`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。\n`;
 md += `- 割当の一覧：\`${DIR}/import_2026-11-30.md\`（元データ \`docs/asset-import/*.csv\`）\n\n`;
 let im = `# 2026-11-30 素材パックの割当表（${imp.length}件）\n\n| 枠ID | 優先 | 素材ID（パック） | 保存先 |\n|---|---|---|---|\n`;
@@ -184,7 +185,7 @@ const screens = [
   ['図鑑・研究所・ミラリンク', '実装済み（フィルター・お気に入り・企業の架空/実在・装置と発見演出）', ref('03_zukan_lab_system.png'), '属性フィルター・お気に入り・進化段階・技術カード・企業カード（実在／架空の表示）を含む図鑑、研究所の装置画面、ミラリンク発見演出。', 'A'],
   ['グリーンランド食料プロジェクト（配置・実行・結果）', '実装済み（施設5種は素材パック採用）', ref('04_greenland_food_project.png'), '背景（解決前 bg/greenland_before.jpg・解決後 bg/greenland_after.jpg：1920×1080、中央下に施設を並べる余白）。アニメ用の水・作物・トラック単体素材（各256×256 透過）。', 'A'],
   ['共通UI（メニュー・もちもの・ノート・ショップ・設定・ワールドマップ・ステージ紹介・報酬）', '実装済み（ワールドマップの地図・地域イラストは素材待ち）', ref('05_common_ui.png'), '各画面の完成見本。ワールドマップはイラスト地図＋地域パネル（地域イラスト・課題・特徴・出会えるミラモン）。', 'A'],
-  ['アクアバレー（第2ステージ）のプロジェクト画面', '施設の帯ジオラマ＋比較表を実装', '（未提供）', '背景 bg/aquavalley_before.jpg・after.jpg（1920×1080）、施設単体（わき水・浄水場・貯水・配水管・村：各768×768 透過、3/4見下ろし）。', 'A'],
+  ['アクアバレー（第2ステージ）のプロジェクト画面', '2026-12-02：施設4点（わき水・水道管・貯水タンク・村）採用、水の流れジオラマを実装', '（未提供）', '残り：ジオラマ背景 bg/diorama_stage02.jpg（2400×420、下部に施設を並べる平地、施設は焼き込まない）、解決前後の背景 bg/aquavalley_before.jpg・after.jpg（1920×1080、同じ構図）。', 'A'],
   ['ボルトマウンテン（第3ステージ）のプロジェクト画面', '施設の帯ジオラマ＋時間帯グラフ＋比較表を実装', '（未提供）', '背景 bg/voltmountain_before.jpg・after.jpg（1920×1080、夜景）、施設単体（太陽光・水力・風力・蓄電・町：各768×768 透過）。', 'A'],
   ['報酬画面・エンディング', '実装済み（修了証つき）', ref('02_delivery_center_sequence.png'), 'クエストクリア時の経験値・ミラ・アイテム・新しい技術の表示（リボン・メダル・宝箱）。', 'B'],
 ];

@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## B-086　アイテム：ミラベリー
+## B-082　アイテム：ミラベリー
 
 - ID：`item.berry`　優先度：B
 - 使う画面：ミラマート、もちもの、報酬画面、図鑑（アイテム）
@@ -16,7 +16,7 @@
 Game item icon on transparent background: ミラベリー. Chunky, cute, readable at 64px, slight highlight. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-087　アイテム：きらきら小石
+## B-083　アイテム：きらきら小石
 
 - ID：`item.pebble`　優先度：B
 - 使う画面：ミラマート、もちもの、報酬画面、図鑑（アイテム）

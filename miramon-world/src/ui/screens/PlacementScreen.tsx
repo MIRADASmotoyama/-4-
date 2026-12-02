@@ -57,6 +57,50 @@ function Diorama({ stations, running, sky }: { stations: Station[]; running: boo
   );
 }
 
+/** Aqua Valley water-flow diorama: source → purifier → tank → pipes → village.
+ *  Facility pictures are separate images (art slots); every label and number is drawn here, not baked into the art. */
+function WaterFlow({ plan, result }: { plan: S2Plan; result: ReturnType<typeof simulate02> | null }) {
+  const ran = !!result;
+  const clean = !!plan.purifier;
+  const leaky = result ? result.leak > 0.12 : false;
+  const xs = [11.5, 31, 50, 69, 88.5]; // station centres (%)
+  const seg = (i: number, cls: string) => <path key={i} d={`M${xs[i] * 10 + 50} 124 L${xs[i + 1] * 10 - 50} 124`} className={`wf-seg ${cls} ${ran ? 'run' : ''}`} />;
+  const st = (i: number, key: string, art: string | string[], label: string, value: string | undefined, ok?: boolean, mon?: string, extra?: React.ReactNode) => (
+    <div key={key} className="wf-st" style={{ left: `${xs[i]}%` }} data-testid={`wf-${key}`}>
+      <Art slot={art} size={124} iconScale={0.55} className="wf-art" />
+      {mon && <MonImg id={mon as MonsterId} className={`wf-mon ${ran ? 'working' : ''}`} />}
+      {extra}
+      <div className="wf-nm">{label}</div>
+      {value && <div className={`wf-val ${ok === false ? 'bad' : ok ? 'good' : ''}`}>{value}</div>}
+    </div>
+  );
+  return (
+    <div className={`waterflow ${ran ? 'ran' : ''}`} data-testid="diorama">
+      <div className="wf-title">水の流れ：どこから来て、どうやって安全になり、どこへ届く？</div>
+      <svg className="wf-pipes" viewBox="0 0 1000 220" preserveAspectRatio="none">
+        <defs>
+          <marker id="wf-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d2b53" /></marker>
+        </defs>
+        {seg(0, 'muddy')}
+        {seg(1, clean ? 'clean' : 'muddy')}
+        {seg(2, clean ? 'clean' : 'muddy')}
+        {seg(3, clean ? (leaky ? 'clean thin' : 'clean') : 'muddy')}
+        {[0, 1, 2, 3].map((i) => <path key={`a${i}`} d={`M${(xs[i] + xs[i + 1]) * 5 - 8} 124 L${(xs[i] + xs[i + 1]) * 5 + 8} 124`} className="wf-arrow" markerEnd="url(#wf-arrow)" />)}
+      </svg>
+      {st(0, 'source', ['fac.spring', 'card.ev.spring'], '水源（わき水・川）', `わき水${STAGE02.springClean}・にごった川${STAGE02.riverDirty}`, undefined, undefined,
+        <Art slot="card.ev.river" size={50} iconScale={0.6} className="wf-river" style={{ position: 'absolute', left: 14, top: 70 }} />)}
+      {st(1, 'purifier', ['fac.purifier', 'card.sol.purify'], '浄水場', result ? `きれいにした水 ${result.purified}` : plan.purifier ? 'にごった川の水をきれいに' : 'まだだれもいない', plan.purifier ? undefined : false, plan.purifier)}
+      {st(2, 'tank', 'fac.tank', '貯水タンク', result ? `ためた水 ${result.total}` : `わき水＋きれいにした水`)}
+      {st(3, 'pipe', ['fac.pipe', 'card.sol.pipe'], `水道管（ルート${plan.route}）`, result ? `とちゅうでもれる ${Math.round(result.leak * 100)}%` : plan.route === 'A' ? '森をぬける近道' : '川ぞいの遠回り', result ? !leaky : undefined, plan.pipe,
+        <>
+          {plan.monitor && <MonImg id={plan.monitor as MonsterId} className="wf-mon2" />}
+          {leaky && <div className="wf-drips">{[0, 1, 2].map((k) => <Icon key={k} name="drop" size={18} style={{ animationDelay: `${k * 0.25}s` }} />)}</div>}
+        </>)}
+      {st(4, 'village', ['fac.village', 'stake.residents'], '村（とどけ先）', result ? `とどいた安全な水 ${result.delivered}/100` : '目標 90以上', result ? result.delivered >= STAGE02.targets.delivered : undefined)}
+    </div>
+  );
+}
+
 /** Small 解決前 → 解決後 table used by the stage 2 / 3 results. */
 function CompareMini({ rows }: { rows: [string, string | number, string | number, boolean][] }) {
   return (
@@ -319,14 +363,7 @@ function Stage2() {
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           <Panel className="scroll" style={{ flex: 1, padding: 16 }}>
-            <Diorama running={!!result} sky="linear-gradient(180deg,#bfe8ff 0 45%,#a7e07a 45%)" stations={[
-              { key: 'spring', label: 'わき水', art: ['fac.spring', 'card.ev.spring'], value: `きれい ${STAGE02.springClean}` },
-              { key: 'river', label: '川', art: 'card.ev.river', value: `にごり ${STAGE02.riverDirty}`, ok: false },
-              { key: 'purifier', label: '浄水場', art: ['fac.purifier', 'card.sol.purify'], mon: plan.purifier, value: result ? `浄化 ${result.purified}` : undefined },
-              { key: 'pipe', label: `水道管（ルート${plan.route}）`, art: ['fac.pipe', plan.route === 'B' ? 'card.sol.routeB' : 'card.ev.forestroute'], mon: plan.pipe, value: result ? `もれ ${Math.round(result.leak * 100)}%` : undefined, ok: result ? result.leak <= 0.12 : undefined },
-              { key: 'monitor', label: '見回り', art: 'card.sol.monitor', mon: plan.monitor },
-              { key: 'village', label: '村', art: ['fac.village', 'stake.residents'], value: result ? `届いた水 ${result.delivered}/100` : '目標 90', ok: result ? result.delivered >= STAGE02.targets.delivered : undefined },
-            ]} />
+            <WaterFlow plan={plan} result={result} />
             <div className="row" style={{ gap: 18, alignItems: 'stretch' }}>
               {slots.map(([sl, label, ic]) => (
                 <div key={sl} className="card" style={{ flex: 1 }}>

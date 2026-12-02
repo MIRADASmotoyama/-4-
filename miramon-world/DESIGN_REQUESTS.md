@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-02（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（120件）を参照。
+> 最終更新：2026-12-02（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（116件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -15,7 +15,7 @@
 | A | 図鑑・研究所・ミラリンク | 実装済み（フィルター・お気に入り・企業の架空/実在・装置と発見演出） | `docs/design/2026-11-30/03_zukan_lab_system.png` | 属性フィルター・お気に入り・進化段階・技術カード・企業カード（実在／架空の表示）を含む図鑑、研究所の装置画面、ミラリンク発見演出。 |
 | A | グリーンランド食料プロジェクト（配置・実行・結果） | 実装済み（施設5種は素材パック採用） | `docs/design/2026-11-30/04_greenland_food_project.png` | 背景（解決前 bg/greenland_before.jpg・解決後 bg/greenland_after.jpg：1920×1080、中央下に施設を並べる余白）。アニメ用の水・作物・トラック単体素材（各256×256 透過）。 |
 | A | 共通UI（メニュー・もちもの・ノート・ショップ・設定・ワールドマップ・ステージ紹介・報酬） | 実装済み（ワールドマップの地図・地域イラストは素材待ち） | `docs/design/2026-11-30/05_common_ui.png` | 各画面の完成見本。ワールドマップはイラスト地図＋地域パネル（地域イラスト・課題・特徴・出会えるミラモン）。 |
-| A | アクアバレー（第2ステージ）のプロジェクト画面 | 施設の帯ジオラマ＋比較表を実装 | （未提供） | 背景 bg/aquavalley_before.jpg・after.jpg（1920×1080）、施設単体（わき水・浄水場・貯水・配水管・村：各768×768 透過、3/4見下ろし）。 |
+| A | アクアバレー（第2ステージ）のプロジェクト画面 | 2026-12-02：施設4点（わき水・水道管・貯水タンク・村）採用、水の流れジオラマを実装 | （未提供） | 残り：ジオラマ背景 bg/diorama_stage02.jpg（2400×420、下部に施設を並べる平地、施設は焼き込まない）、解決前後の背景 bg/aquavalley_before.jpg・after.jpg（1920×1080、同じ構図）。 |
 | A | ボルトマウンテン（第3ステージ）のプロジェクト画面 | 施設の帯ジオラマ＋時間帯グラフ＋比較表を実装 | （未提供） | 背景 bg/voltmountain_before.jpg・after.jpg（1920×1080、夜景）、施設単体（太陽光・水力・風力・蓄電・町：各768×768 透過）。 |
 | B | 報酬画面・エンディング | 実装済み（修了証つき） | `docs/design/2026-11-30/02_delivery_center_sequence.png` | クエストクリア時の経験値・ミラ・アイテム・新しい技術の表示（リボン・メダル・宝箱）。 |
 
@@ -32,9 +32,9 @@
 | 探索マップ（同行） | `sprite.mon.tech` `sprite.mon.agri` `sprite.mon.ener` `sprite.mon.logi` `sprite.mon.aqua` `sprite.mon.seed` ほか | 12 |
 | 出会い | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
-| 課題解決プロジェクト（配置・実行・結果） | `fac.pipe` `fac.powerplant` `fac.spring` `fac.tank` `fac.village` `fac.solar` ほか | 10 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
 | ワールドマップ（地域パネル） | `region.prologue` `region.stage01` `region.stage02` `region.stage03` `region.stage04` `region.stage05` ほか | 10 |
+| 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.solar` `fac.hydro` `fac.wind` `fac.battery` `fac.town` | 6 |
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
 | 技術図鑑 | `card.sol.forest` `card.sol.routeA` `tech.cure-link` `tech.cure-logi` | 4 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
@@ -62,11 +62,7 @@
 - **グリーンランド（解決前）** → `public/assets/bg/greenland_before.jpg`（1920x1080）
 - **グリーンランド（解決後）** → `public/assets/bg/greenland_after.jpg`（1920x1080）
 - **配送センター内部（故障中）** → `public/assets/bg/delivery_inside.jpg`（1920x1080）
-- **施設：水道管** → `public/assets/facilities/pipe.webp`（768x768・透過）
 - **施設：発電所** → `public/assets/facilities/powerplant.webp`（768x768・透過）
-- **施設：わき水（取水口）** → `public/assets/facilities/spring.webp`（768x768・透過）
-- **施設：貯水タンク** → `public/assets/facilities/tank.webp`（768x768・透過）
-- **施設：アクアバレーの村（配水先）** → `public/assets/facilities/village.webp`（768x768・透過）
 - **施設：太陽光発電** → `public/assets/facilities/solar.webp`（768x768・透過）
 - **施設：水力発電所** → `public/assets/facilities/hydro.webp`（768x768・透過）
 - **施設：風力発電** → `public/assets/facilities/wind.webp`（768x768・透過）
