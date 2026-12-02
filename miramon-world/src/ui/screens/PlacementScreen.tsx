@@ -40,7 +40,7 @@ function BackToBoard({ stage }: { stage: string }) {
 }
 
 /** Facility strip for stages 2/3 (design 07 concept): shows the flow through each facility and who works there. */
-interface Station { key: string; label: string; art: string; mon?: string; value?: string; ok?: boolean }
+interface Station { key: string; label: string; art: string | string[]; mon?: string; value?: string; ok?: boolean }
 function Diorama({ stations, running, sky }: { stations: Station[]; running: boolean; sky: string }) {
   return (
     <div className={`diorama ${running ? 'running' : ''}`} style={{ background: sky }} data-testid="diorama">
@@ -320,12 +320,12 @@ function Stage2() {
         <div className="sheet-body">
           <Panel className="scroll" style={{ flex: 1, padding: 16 }}>
             <Diorama running={!!result} sky="linear-gradient(180deg,#bfe8ff 0 45%,#a7e07a 45%)" stations={[
-              { key: 'spring', label: 'わき水', art: 'card.ev.spring', value: `きれい ${STAGE02.springClean}` },
+              { key: 'spring', label: 'わき水', art: ['fac.spring', 'card.ev.spring'], value: `きれい ${STAGE02.springClean}` },
               { key: 'river', label: '川', art: 'card.ev.river', value: `にごり ${STAGE02.riverDirty}`, ok: false },
-              { key: 'purifier', label: '浄水場', art: 'card.sol.purify', mon: plan.purifier, value: result ? `浄化 ${result.purified}` : undefined },
-              { key: 'pipe', label: `水道管（ルート${plan.route}）`, art: plan.route === 'B' ? 'card.sol.routeB' : 'card.ev.forestroute', mon: plan.pipe, value: result ? `もれ ${Math.round(result.leak * 100)}%` : undefined, ok: result ? result.leak <= 0.12 : undefined },
+              { key: 'purifier', label: '浄水場', art: ['fac.purifier', 'card.sol.purify'], mon: plan.purifier, value: result ? `浄化 ${result.purified}` : undefined },
+              { key: 'pipe', label: `水道管（ルート${plan.route}）`, art: ['fac.pipe', plan.route === 'B' ? 'card.sol.routeB' : 'card.ev.forestroute'], mon: plan.pipe, value: result ? `もれ ${Math.round(result.leak * 100)}%` : undefined, ok: result ? result.leak <= 0.12 : undefined },
               { key: 'monitor', label: '見回り', art: 'card.sol.monitor', mon: plan.monitor },
-              { key: 'village', label: '村', art: 'stake.residents', value: result ? `届いた水 ${result.delivered}/100` : '目標 90', ok: result ? result.delivered >= STAGE02.targets.delivered : undefined },
+              { key: 'village', label: '村', art: ['fac.village', 'stake.residents'], value: result ? `届いた水 ${result.delivered}/100` : '目標 90', ok: result ? result.delivered >= STAGE02.targets.delivered : undefined },
             ]} />
             <div className="row" style={{ gap: 18, alignItems: 'stretch' }}>
               {slots.map(([sl, label, ic]) => (
@@ -379,7 +379,7 @@ function Stage2() {
 }
 
 // ---------------------------------------------------------------- Stage 3
-const GEN_ART: Record<string, string> = { ener: 'card.sol.solar', aqua: 'card.sol.hydro', gear: 'card.sol.wind' };
+const GEN_ART: Record<string, string[]> = { ener: ['fac.solar', 'card.sol.solar'], aqua: ['fac.hydro', 'card.sol.hydro'], gear: ['fac.wind', 'card.sol.wind'] };
 
 function Stage3() {
   const owned = ownedNonBorrowed();
@@ -417,9 +417,9 @@ function Stage3() {
             <Diorama running={!!result} sky="linear-gradient(180deg,#2a3f8f 0,#ffb347 45%,#9bc96a 45%)" stations={[
               { key: 'gen1', label: `発電① ${STAGE03.gen.find((o) => o.id === plan.gen1)?.label ?? ''}`, art: GEN_ART[plan.gen1 ?? ''] ?? 'card.map.oldplant', mon: plan.gen1 },
               { key: 'gen2', label: `発電② ${STAGE03.gen.find((o) => o.id === plan.gen2)?.label ?? ''}`, art: GEN_ART[plan.gen2 ?? ''] ?? 'card.map.oldplant', mon: plan.gen2 },
-              { key: 'storage', label: '蓄電', art: 'card.sol.battery', mon: plan.storage },
+              { key: 'storage', label: '蓄電', art: ['fac.battery', 'card.sol.battery'], mon: plan.storage },
               { key: 'saving', label: '省エネ・配分', art: plan.saving === 'link' ? 'card.sol.shift' : plan.saving === 'tech' ? 'card.sol.smart' : 'card.sol.save', mon: plan.saving },
-              { key: 'town', label: '町（夜）', art: result?.success ? 'card.sol.save' : 'card.map.blackout', value: result ? (result.success ? '夜も明るい！' : '停電する時間がある') : '目標：夜まで足りる', ok: result ? result.success : undefined },
+              { key: 'town', label: '町（夜）', art: result?.success ? ['fac.town', 'card.sol.save'] : 'card.map.blackout', value: result ? (result.success ? '夜も明るい！' : '停電する時間がある') : '目標：夜まで足りる', ok: result ? result.success : undefined },
             ]} />
             <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               {groups.map(([k, label, opts]) => (

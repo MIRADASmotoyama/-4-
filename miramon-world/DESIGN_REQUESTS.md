@@ -1,12 +1,13 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-02（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（105件）を参照。
+> 最終更新：2026-12-02（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（120件）を参照。
 
 ## 1. 画面デザインの依頼
 
 | 優先度 | 画面 | 現状 | 参考デザイン | 依頼内容 |
 |---|---|---|---|---|
+| A | 第2・3ステージの探索マップ | 第1ステージと同じ建物素材（本部テント・お店・ゲート）を流用しており見た目が似ている | （未提供） | 地域らしさが出る建物・小物（アクアバレー：水車小屋・井戸・橋／ボルトマウンテン：鉱山小屋・送電鉄塔・山小屋）。各768×768 透過、3/4見下ろし。part3a の 13・14 を参照。 |
 | A | 室内背景（自宅・研究所・ミラリンク室・ミラマート） | CSS描画で代用中 | （未提供） | bg/home.jpg・bg/lab.jpg・bg/miralink.jpg・bg/shop.jpg（各1920×1080、中央〜右に UI パネルを置ける余白）。置けば自動で切り替わる。 |
 | A | 進化形（残り） | 第2形態はテックギアのみ、第3形態4体採用 | — | エネルモン第2・第3（他作品に似ないデザイン）、シードモン第3、各ミラモンの第2形態（第1形態と第3形態の中間）。1024×1024 透過、第1形態と同じ向き。 |
 | A | 課題解決ボード（6フェーズ） | 実装済み（デザイン01準拠） | `docs/design/2026-11-30/01_problem_board.png` | フェーズ1（情報の仕分け）・フェーズ3（関係者）・フェーズ5（仲間集め）・フェーズ6（6観点のふり返り）の画面デザイン案。現在は01の部品を流用して実装。 |
@@ -24,26 +25,26 @@
 |---|---|---|
 | 会話 | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 25 |
 | ミラリンク | `bg.miralink` `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` ほか | 15 |
+| 育成・進化 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
 | ステージ出発 | `bg.greenland.before` `region.prologue` `region.stage01` `region.stage02` `region.stage03` `bg.aquavalley.before` ほか | 13 |
 | 図鑑 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
-| 育成・進化 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 探索マップ（同行） | `sprite.mon.tech` `sprite.mon.agri` `sprite.mon.ener` `sprite.mon.logi` `sprite.mon.aqua` `sprite.mon.seed` ほか | 12 |
 | 出会い | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
+| 課題解決プロジェクト（配置・実行・結果） | `fac.pipe` `fac.powerplant` `fac.spring` `fac.tank` `fac.village` `fac.solar` ほか | 10 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
 | ワールドマップ（地域パネル） | `region.prologue` `region.stage01` `region.stage02` `region.stage03` `region.stage04` `region.stage05` ほか | 10 |
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
 | 技術図鑑 | `card.sol.forest` `card.sol.routeA` `tech.cure-link` `tech.cure-logi` | 4 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
+| 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
+| ミラリンク発見演出 | `tech.cure-link` `tech.cure-logi` `fx.discovery` | 3 |
 | 課題解決ボード（フェーズ2〜4） | `card.map.sick` `card.map.waste` `card.map.dark` | 3 |
 | もちもの | `char.tech.guide` `item.berry` `item.pebble` | 3 |
 | ミラマート | `bg.shop` `item.berry` `item.pebble` | 3 |
-| 報酬画面 | `item.berry` `item.pebble` `reward.badge` | 3 |
 | 課題解決ボード（フェーズ4） | `card.sol.forest` `card.sol.routeA` | 2 |
 | 探索マップ | `sprite.npc.chibi` `sprite.hero.walk` | 2 |
-| 課題解決プロジェクト（配置・実行・結果） | `fac.pipe` `fac.powerplant` | 2 |
-| ミラリンク発見演出 | `tech.cure-link` `tech.cure-logi` | 2 |
 | 課題解決ボード | `tech.cure-link` `tech.cure-logi` | 2 |
 | 課題解決ボード（フェーズ3） | `stake.clinic` `stake.plant` | 2 |
 | 図鑑（アイテム） | `item.berry` `item.pebble` | 2 |
@@ -63,6 +64,14 @@
 - **配送センター内部（故障中）** → `public/assets/bg/delivery_inside.jpg`（1920x1080）
 - **施設：水道管** → `public/assets/facilities/pipe.webp`（768x768・透過）
 - **施設：発電所** → `public/assets/facilities/powerplant.webp`（768x768・透過）
+- **施設：わき水（取水口）** → `public/assets/facilities/spring.webp`（768x768・透過）
+- **施設：貯水タンク** → `public/assets/facilities/tank.webp`（768x768・透過）
+- **施設：アクアバレーの村（配水先）** → `public/assets/facilities/village.webp`（768x768・透過）
+- **施設：太陽光発電** → `public/assets/facilities/solar.webp`（768x768・透過）
+- **施設：水力発電所** → `public/assets/facilities/hydro.webp`（768x768・透過）
+- **施設：風力発電** → `public/assets/facilities/wind.webp`（768x768・透過）
+- **施設：蓄電施設** → `public/assets/facilities/battery.webp`（768x768・透過）
+- **施設：ボルトマウンテンの町（夜）** → `public/assets/facilities/town.webp`（768x768・透過）
 - **技術図鑑：遠隔医療** → `public/assets/techs/cure-link.webp`（512x384）
 - **技術図鑑：医療物資輸送** → `public/assets/techs/cure-logi.webp`（512x384）
 - **ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）** → `public/assets/minigame/machine.webp`（512x512・透過）
@@ -70,6 +79,9 @@
 - **地域イラスト：グリーンランド** → `public/assets/regions/stage01.webp`（768x432）
 - **地域イラスト：アクアバレー** → `public/assets/regions/stage02.webp`（768x432）
 - **地域イラスト：ボルトマウンテン** → `public/assets/regions/stage03.webp`（768x432）
+- **エンディングの一枚絵（主人公と仲間たち）** → `public/assets/ending/ending_main.jpg`（1920x1080）
+- **ジオラマ背景：アクアバレー** → `public/assets/bg/diorama_stage02.jpg`（2400x420）
+- **ジオラマ背景：ボルトマウンテン** → `public/assets/bg/diorama_stage03.jpg`（2400x420）
 
 ## 4. 守ってほしいこと
 - 既存キャラクター（主人公・ミラ博士・NPC・ミラモン12体）の顔・配色・特徴を変えない。参考：`design/source-art/`

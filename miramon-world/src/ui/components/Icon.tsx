@@ -164,3 +164,6 @@ export function Icon({ name, size = 36, style, className }: { name: string; size
     </svg>
   );
 }
+
+/** All icon names (used by the icon reference sheet and its test). */
+export const ICON_NAMES = Object.keys(ICONS);

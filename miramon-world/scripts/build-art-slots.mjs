@@ -168,6 +168,16 @@ const fac = [
   ['purifier', '浄水場', 'a small water purification plant with tanks', 'css:water'],
   ['pipe', '水道管', 'a water pipe network with valves', 'icon:wrench'],
   ['powerplant', '発電所', 'a small mountain power plant', 'icon:bolt'],
+  // stage 2 (Aqua Valley) — shown in the diorama strip of the water plan
+  ['spring', 'わき水（取水口）', 'a small clean spring flowing out of mossy rocks with a stone intake', 'img:assets/cards/ev_spring.webp'],
+  ['tank', '貯水タンク', 'a round village water tank on a stone base', 'icon:drop'],
+  ['village', 'アクアバレーの村（配水先）', 'a small riverside village with a water tap square', 'img:assets/cards/stake_residents.webp'],
+  // stage 3 (Volt Mountain) — shown in the diorama strip of the power plan
+  ['solar', '太陽光発電', 'a field of solar panels on a mountain slope', 'img:assets/cards/sol_solar.webp'],
+  ['hydro', '水力発電所', 'a small hydro power station beside a waterfall', 'img:assets/cards/sol_hydro.webp'],
+  ['wind', '風力発電', 'three wind turbines on a grassy ridge', 'img:assets/cards/sol_wind.webp'],
+  ['battery', '蓄電施設', 'a battery storage building with glowing panels', 'img:assets/cards/sol_battery.webp'],
+  ['town', 'ボルトマウンテンの町（夜）', 'a small mountain town at night with warm lit windows', 'img:assets/cards/map_blackout.webp'],
 ];
 for (const [id, name, desc, fb] of fac) add({ id: `fac.${id}`, name: `施設：${name}`, category: 'facility', screens: ['課題解決プロジェクト（配置・実行・結果）'], purpose: '配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）', file: `assets/facilities/${id}.webp`, size: '768x768', aspect: '1:1', transparent: true, pose: '3/4見下ろし・建物の入口が手前', reference: ['assets/buildings/*.webp（同じ視点・画風）', `${D}/04_greenland_food_project.png`], priority: 'A', fallback: fb, prompt: `Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: ${desc}. Isolated on transparent background. ${STYLE}` });
 
@@ -183,6 +193,22 @@ const regions = [['prologue', 'ミラタウン'], ['stage01', 'グリーンラ�
 for (const [id, n] of regions) add({ id: `region.${id}`, name: `地域イラスト：${n}`, category: 'region', screens: ['ワールドマップ（地域パネル）', 'ステージ出発'], purpose: '地域を選んだときの紹介イラスト', file: `assets/regions/${id}.webp`, size: '768x432', aspect: '16:9', reference: [`${D}/05_common_ui.png（ワールドマップ右パネル）`], priority: ['prologue', 'stage01', 'stage02', 'stage03'].includes(id) ? 'A' : 'C', fallback: 'img:assets/bg/title.jpg', prompt: `Scenic illustration of the game region "${n}" showing its landmark and theme, no text. ${STYLE}` });
 const comp = [['kubota', 'クボタ（実在）', 'smart agriculture: autonomous tractor and farm data on a tablet'], ['sakata', 'サカタのタネ（実在）', 'seed breeding: seed packets, a greenhouse and colorful vegetables'], ['nichirei_logi', 'ニチレイロジグループ（実在）', 'cold chain logistics: a refrigerated warehouse and refrigerated trucks'], ['mira_energy', 'ミラエナジー（架空）', 'a fictional clean energy company with solar panels and wind turbines'], ['mira_logitech', 'ミラロジテック（架空）', 'a fictional logistics robot company']];
 for (const [id, n, desc] of comp) add({ id: `company.${id}`, name: `企業図鑑：${n}`, category: 'company', screens: ['企業図鑑'], purpose: '企業が取り組む技術・事業を絵で紹介（実在企業はロゴ・人物・商品を描かない一般的な技術イメージにする）', file: `assets/companies/${id}.webp`, size: '768x432', aspect: '16:9', reference: [`${D}/03_zukan_lab_system.png（企業タブ）`], priority: 'B', fallback: 'icon:company', prompt: `Generic illustration of ${desc}. Do not draw any real company logo, brand name, real person or real product design. ${STYLE}` });
+
+// ---------------------------------------------------------------- effects, ending, diorama backgrounds (2026-12-02 洗い出し)
+const fx = [
+  ['fx.discovery', '技術発見の演出（光・リング）', ['ミラリンク発見演出'], 'assets/fx/discovery.webp', '1024x1024', 'a burst of light rings and sparkles radiating from the center, cyan and gold, no characters'],
+  ['fx.evolve', '進化の演出（光の柱）', ['育成・進化'], 'assets/fx/evolve.webp', '1024x1024', 'a glowing column of light with rising sparkles and leaf/crystal particles, no characters'],
+  ['fx.clear', 'クエストクリアの演出（紙吹雪・リボン）', ['報酬画面', 'プロジェクト成功'], 'assets/fx/clear.webp', '1920x1080', 'colorful confetti, ribbons and stars falling from the top, transparent background'],
+];
+for (const [id, name, screens, file, size, desc] of fx) add({ id, name, category: 'effect', screens, purpose: '演出に重ねる透過画像（現在はCSSアニメーションで代用）', file, size, aspect: size === '1920x1080' ? '16:9' : '1:1', transparent: true, reference: ['artifacts/screenshots/after/（現在の演出）'], priority: 'B', fallback: 'css:effect', prompt: `Game effect overlay on transparent background: ${desc}. ${STYLE}` });
+add({ id: 'ending.illust', name: 'エンディングの一枚絵（主人公と仲間たち）', category: 'ending', screens: ['エンディング（ミラ博士のメッセージ）'], purpose: '体験版クリア時のメインビジュアル', file: 'assets/ending/ending_main.jpg', size: '1920x1080', aspect: '16:9', pose: '主人公（男女どちらでも使えるよう後ろ姿か、男女2人）とミラモン6体が夕日の丘から街を見下ろす', reference: ['design/source-art/characters_sheet.png', 'design/source-art/monsters_sheet.png', 'assets/bg/title.jpg'], priority: 'A', fallback: 'img:assets/chars/dr_mira.webp', prompt: `Heartwarming ending illustration: the protagonist with partner monsters (Techmon, Agrimon, Enermon, Logimon, Aquamon, Frizmon) on a hill at sunset overlooking a revived green town, no text. ${STYLE}` });
+add({ id: 'ending.certificate', name: '冒険修了証の台紙（飾り枠）', category: 'ending', screens: ['エンディング（冒険修了証）'], purpose: '修了証の背景枠（文字はゲーム側で描画）', file: 'assets/ending/certificate_frame.webp', size: '1600x1000', aspect: '8:5', transparent: true, reference: ['artifacts/screenshots/after/40_ending_4.png'], priority: 'B', fallback: 'css:certificate', prompt: `Ornate certificate frame with gold laurel border, small Miramon silhouettes in the corners, empty cream center for text, no text. ${STYLE}` });
+for (const [st, name, desc] of [['stage02', 'アクアバレー', 'a river valley: spring and waterfall on the left, a river through the middle, a village on the right, flat ground strip along the bottom for facilities'], ['stage03', 'ボルトマウンテン', 'a mountain town at dusk: ridge on the left, power line along the middle, town on the right, flat ground strip along the bottom for facilities']]) {
+  add({ id: `diorama.${st}`, name: `ジオラマ背景：${name}`, category: 'background', screens: [`${name}の計画画面（施設の帯）`], purpose: '施設を並べる横長の背景（施設・ミラモンは別画像で上に重ねる）', file: `assets/bg/diorama_${st}.jpg`, size: '2400x420', aspect: '40:7', reference: ['artifacts/screenshots/after/21_s2_result.png', 'artifacts/screenshots/after/31_s3_result.png'], priority: 'A', fallback: 'css:sky', prompt: `Wide panoramic background strip, side view, ${desc}. No characters, no text. ${STYLE}` });
+}
+// required for the main flow (screens every player sees) vs. quality-up extras
+const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);
+for (const x of slots) x.need = REQUIRED.has(x.category) && x.priority !== 'C' ? 'required' : 'quality';
 
 writeFileSync(new URL('../src/data/art-slots.json', import.meta.url), JSON.stringify({ schemaVersion: 1, style: STYLE, slots }, null, 1) + '\n');
 // slim runtime copy for the UI (id → file + fallback) so prompts are not bundled into the game

@@ -30,9 +30,12 @@ export function artSlot(slot: string): ArtSlot | undefined {
   return SLOTS[slot];
 }
 
-export function Art({ slot, size, className, style, fit = 'contain', iconScale = 0.62, badge = false }: {
-  slot: string; size?: number; className?: string; style?: CSSProperties; fit?: 'contain' | 'cover'; iconScale?: number; badge?: boolean;
+export function Art({ slot: slotIn, size, className, style, fit = 'contain', iconScale = 0.62, badge = false }: {
+  /** one slot id, or a preference list: the first slot that has official art is used */
+  slot: string | string[]; size?: number; className?: string; style?: CSSProperties; fit?: 'contain' | 'cover'; iconScale?: number; badge?: boolean;
 }) {
+  const list = Array.isArray(slotIn) ? slotIn : [slotIn];
+  const slot = list.find((x) => hasOfficialArt(x)) ?? list[0];
   const r = resolveArt(slot);
   const box: CSSProperties = { width: size, height: size, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flex: 'none', ...style };
   const pending = r.kind !== 'img' || !r.official;

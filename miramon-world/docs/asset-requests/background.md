@@ -1,4 +1,4 @@
-# 背景（室内・地域・ビフォーアフター）（不足 12件）
+# 背景（室内・地域・ビフォーアフター）（不足 14件）
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
@@ -100,7 +100,35 @@ Background illustration, no characters, no text: the same farmland revived: gree
 Background illustration, no characters, no text: inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-069　ミラマート店内
+## A-069　ジオラマ背景：アクアバレー
+
+- ID：`diorama.stage02`　優先度：A
+- 使う画面：アクアバレーの計画画面（施設の帯）
+- 用途：施設を並べる横長の背景（施設・ミラモンは別画像で上に重ねる）
+- 保存先：`public/assets/bg/` ファイル名 `diorama_stage02.jpg`
+- 解像度：2400x420　縦横比：40:7　透過：不要
+- 参考画像：`artifacts/screenshots/after/21_s2_result.png`、`artifacts/screenshots/after/31_s3_result.png`
+- 現在の仮表示：CSS/SVG で簡易表示（画面例：`artifacts/screenshots/after/—`）
+
+```text
+Wide panoramic background strip, side view, a river valley: spring and waterfall on the left, a river through the middle, a village on the right, flat ground strip along the bottom for facilities. No characters, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+```
+
+## A-070　ジオラマ背景：ボルトマウンテン
+
+- ID：`diorama.stage03`　優先度：A
+- 使う画面：ボルトマウンテンの計画画面（施設の帯）
+- 用途：施設を並べる横長の背景（施設・ミラモンは別画像で上に重ねる）
+- 保存先：`public/assets/bg/` ファイル名 `diorama_stage03.jpg`
+- 解像度：2400x420　縦横比：40:7　透過：不要
+- 参考画像：`artifacts/screenshots/after/21_s2_result.png`、`artifacts/screenshots/after/31_s3_result.png`
+- 現在の仮表示：CSS/SVG で簡易表示（画面例：`artifacts/screenshots/after/—`）
+
+```text
+Wide panoramic background strip, side view, a mountain town at dusk: ridge on the left, power line along the middle, town on the right, flat ground strip along the bottom for facilities. No characters, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+```
+
+## B-071　ミラマート店内
 
 - ID：`bg.shop`　優先度：B
 - 使う画面：ミラマート
@@ -114,7 +142,7 @@ Background illustration, no characters, no text: inside a logistics center with 
 Background illustration, no characters, no text: inside a cheerful general store with shelves of tools, snacks and decorations, warm lights. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-070　アクアバレー（解決前）
+## B-072　アクアバレー（解決前）
 
 - ID：`bg.aquavalley.before`　優先度：B
 - 使う画面：ステージ出発
@@ -128,7 +156,7 @@ Background illustration, no characters, no text: inside a cheerful general store
 Background illustration, no characters, no text: a river valley village with a muddy river and leaking pipes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-071　アクアバレー（解決後）
+## B-073　アクアバレー（解決後）
 
 - ID：`bg.aquavalley.after`　優先度：B
 - 使う画面：結果画面
@@ -142,7 +170,7 @@ Background illustration, no characters, no text: a river valley village with a m
 Background illustration, no characters, no text: the same valley with a clear river, purification plant and happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-072　ボルトマウンテン（解決前）
+## B-074　ボルトマウンテン（解決前）
 
 - ID：`bg.voltmountain.before`　優先度：B
 - 使う画面：ステージ出発
@@ -156,7 +184,7 @@ Background illustration, no characters, no text: the same valley with a clear ri
 Background illustration, no characters, no text: a mountain town at dusk with dark windows and an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-073　ボルトマウンテン（解決後）
+## B-075　ボルトマウンテン（解決後）
 
 - ID：`bg.voltmountain.after`　優先度：B
 - 使う画面：結果画面

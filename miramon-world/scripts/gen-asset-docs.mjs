@@ -75,7 +75,8 @@ let im = `# 2026-11-30 素材パックの割当表（${imp.length}件）\n\n| �
 for (const x of imp) im += `| \`${x.slot}\` | ${slotPri[x.slot] ?? ''} | \`${x.id}\`（${x.pack}） | \`${x.target}\` |\n`;
 writeFileSync(new URL(`${DIR}/import_2026-11-30.md`, root), im);
 
-md += `---\n\n## 2. 不足している素材（${missing.length}件）\n\n`;
+md += `---\n\n## 2. 不足している素材（${missing.length}件：必須 ${missing.filter((x) => x.need === 'required').length}・追加 ${missing.filter((x) => x.need === 'quality').length}）\n\n`;
+md += `- 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：\`${DIR}/production_plan.md\`\n- 全枠の登録一覧（反映済み＋不足）：\`${DIR}/registry.csv\`・\`${DIR}/registry.json\`（ファイル名・保存先・解像度・縦横比・透過・指示文）\n- ChatGPT が作った候補 311枚（パック305＋進化6）の使用状況：\`${DIR}/candidates_status.csv\`\n\n`;
 md += `詳しい指示（使う画面・用途・参考画像・ChatGPT への指示文）はカテゴリ別のファイルにあります。表計算ソフトで編集したい場合は \`${DIR}/missing.csv\`（1行＝1枠）を使ってください。\n\n`;
 md += `| カテゴリ | 件数（A/B/C） | 詳細ファイル |\n|---|---|---|\n`;
 for (const cat of Object.keys(CAT)) {
@@ -106,6 +107,68 @@ for (const cat of Object.keys(CAT)) {
   writeFileSync(new URL(catFile(cat), root), cm);
 }
 writeFileSync(new URL(`${DIR}/missing.csv`, root), csv);
+// ---- full registry (filled + missing) as CSV and JSON
+const filledBy = Object.fromEntries(imp.map((x) => [x.slot, `${x.pack}:${x.id}`]));
+const evo2 = ['agri', 'ener', 'logi', 'aqua', 'seed', 'friz'];
+for (const m of evo2) filledBy[`mon.${m}.2`] = `OfficialStyle_Evolution_01:${m}_2`;
+filledBy['mon.tech.2'] = 'Canva（2026-11-29、正式採用）';
+const NEED = { required: '必須（本編の画面）', quality: '追加（完成度向上）' };
+const reg = slots.map((x) => ({ id: x.id, status: isDone(x) ? 'filled' : 'missing', need: x.need, priority: x.priority, category: CAT[x.category] ?? x.category, name: x.name, file_name: x.file.split('/').pop(), save_path: `public/${x.file}`, size: x.size, aspect: x.aspect, transparent: !!x.transparent, pose: x.pose ?? '', screens: x.screens, purpose: x.purpose, reference: x.reference ?? [], filled_by: filledBy[x.id] ?? (isDone(x) ? '既存' : ''), prompt: x.prompt }));
+writeFileSync(new URL(`${DIR}/registry.json`, root), JSON.stringify({ updated: today, style, slots: reg }, null, 1));
+let rc = '﻿id,status,need,priority,category,name,file_name,save_path,size,aspect,transparent,filled_by\n';
+for (const r of reg) rc += [r.id, r.status, NEED[r.need], r.priority, r.category, r.name, r.file_name, r.save_path, r.size, r.aspect, r.transparent ? 'yes' : 'no', r.filled_by].map(csvq).join(',') + '\n';
+writeFileSync(new URL(`${DIR}/registry.csv`, root), rc);
+// ---- status of every ChatGPT candidate (305 + evolution)
+const candU = new URL('docs/asset-import/candidates_all.csv', root);
+let candUsed = 0, candTotal = 0;
+if (existsSync(candU)) {
+  const usedBy = Object.fromEntries(imp.map((x) => [`${x.pack}:${x.id}`, x.slot]));
+  for (const m of evo2) usedBy[`OfficialStyle_Evolution_01:${m}_2`] = `mon.${m}.2`;
+  let cc = '﻿pack,id,label_ja,category,size,status,used_for_slot\n';
+  for (const line of readFileSync(candU, 'utf8').trim().split(/\r?\n/).slice(1)) {
+    const [pack, id, label, cat, size] = line.split(',');
+    const slot = usedBy[`${pack}:${id}`] ?? '';
+    candTotal++; if (slot) candUsed++;
+    cc += [pack, id, label, cat, size, slot ? 'used' : 'unused', slot].map(csvq).join(',') + '\n';
+  }
+  writeFileSync(new URL(`${DIR}/candidates_status.csv`, root), cc);
+}
+// ---- production plan by group (what ChatGPT should make next)
+const GROUPS = [
+  ['ミラモンの残りの進化形態', (x) => x.category === 'monster-evolution', '第1形態と同じ向き・全身・透過。第2は第1と第3の中間、第3は大きく堂々と（顔・配色・特徴を維持）', 'part2_monsters の原画と monsters_sheet.png'],
+  ['第2・3ステージのジオラマ背景', (x) => x.id.startsWith('diorama.'), '横長パノラマ・下部に施設を並べる平地', 'part3 の 21_s2_result / 31_s3_result'],
+  ['各ステージの施設・設備', (x) => x.category === 'facility', '3/4見下ろし・既存の建物と同じ画風・透過', 'part2b の buildings と facilities'],
+  ['課題解決ボードの不足イラスト', (x) => x.category === 'board-card', 'カード用アイコン・読みやすい単純な構図', 'docs/design/2026-11-30/01_problem_board.png と取り込み済みカード'],
+  ['室内背景（自宅・研究所・ミラリンク装置・ショップ）', (x) => ['bg.home', 'bg.lab', 'bg.miralink', 'bg.shop'].includes(x.id), '1920×1080・UIを置く余白・キャラなし', 'part3 の 03_letter / 05_starter / 17_miralink / 19_shop'],
+  ['ワールドマップ・地域イラスト', (x) => x.id === 'bg.worldmap' || x.category === 'region', '文字なしのイラスト地図・地域ごとの一枚絵', 'part3 の 04_worldmap'],
+  ['解決前後の世界（背景）', (x) => /^bg\.(greenland|aquavalley|voltmountain)\./.test(x.id) || x.id === 'bg.delivery.inside', '1920×1080・解決前と後で同じ構図', 'part3 の 13_s1_restored など'],
+  ['主人公・NPC・ミラモンの歩行スプライト', (x) => x.category === 'sprite', '4方向×4コマのシート・2.5頭身・同じ縮尺', 'part2b の boy_front/back/side と characters_sheet.png'],
+  ['表情差分（NPC・主人公・ミラモン）', (x) => x.category === 'expression', 'バストアップ・喜/困/驚(/考)', 'part2b の characters'],
+  ['ミニゲーム素材', (x) => x.category === 'minigame', '部品単体・透過', 'part3 の 02_delivery_steps・07_repair'],
+  ['アイテム・報酬', (x) => x.category === 'item' || x.category === 'ui', '256px アイコン・透過', 'part2b の items'],
+  ['技術・企業', (x) => x.category === 'tech' || x.category === 'company', '技術の様子が分かる一枚絵（実在企業はロゴ・人物・商品なし）', 'part3 の zukan 技術・企業タブ'],
+  ['技術発見・進化・クリアの演出', (x) => x.category === 'effect', '透過オーバーレイ', 'part3 の 17_miralink・18_evolution・03_reward'],
+  ['エンディング画像', (x) => x.category === 'ending', '一枚絵・修了証の台紙', 'part3 の 40_ending_1〜5'],
+  ['キャラクター追加ポーズ', (x) => x.category === 'character', '透過・既存キャラと同じ画風', 'part2b'],
+];
+let pl = `# 制作計画（ChatGPT で次に作る素材）— ${today}\n\n> 自動生成（\`npm run assets:docs\`）。詳細な指示は各カテゴリのファイル、全件は \`registry.csv\` / \`registry.json\`。\n> **必須**＝本編で必ず通る画面に出る素材、**追加**＝完成度を高める素材（なくても進行できる）。\n\n`;
+pl += `| グループ | 不足（必須/追加） | 保存先フォルダ | サイズ | 画風・条件 | 参考 |\n|---|---|---|---|---|---|\n`;
+for (const [g, f, styleNote, ref] of GROUPS) {
+  const list = missing.filter(f);
+  if (!list.length) { pl += `| ${g} | 0（すべて反映済み） | | | | |\n`; continue; }
+  const dirs = [...new Set(list.map((x) => `public/${x.file.split('/').slice(0, -1).join('/')}/`))].join(' ');
+  const sizes = [...new Set(list.map((x) => x.size))].slice(0, 3).join(' / ');
+  pl += `| ${g} | ${list.length}（${list.filter((x) => x.need === 'required').length}/${list.filter((x) => x.need === 'quality').length}） | ${dirs} | ${sizes} | ${styleNote} | ${ref} |\n`;
+}
+pl += `\n## グループ別の不足一覧\n`;
+for (const [g, f] of GROUPS) {
+  const list = missing.filter(f);
+  if (!list.length) continue;
+  pl += `\n### ${g}（${list.length}）\n\n| 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |\n|---|---|---|---|---|---|\n`;
+  for (const x of list) pl += `| ${x.need === 'required' ? '必須' : '追加'} | ${x.priority} | \`${x.id}\` | ${x.name} | \`public/${x.file}\` | ${x.size}${x.transparent ? '・透過' : ''} |\n`;
+}
+writeFileSync(new URL(`${DIR}/production_plan.md`, root), pl);
+
 md += `\n---\n\n## 3. 音声\nBGM/SE は WebAudio で合成（著作権フリー）。正式BGMを入れる場合は \`public/assets/audio/\` に置き \`src/core/audio.ts\` で差し替え。\n`;
 writeFileSync(new URL('ASSET_REQUESTS.md', root), md);
 
@@ -113,6 +176,7 @@ writeFileSync(new URL('ASSET_REQUESTS.md', root), md);
 const designDir = new URL('docs/design/2026-11-30/', root);
 const ref = (f) => existsSync(new URL(f, designDir)) ? `\`docs/design/2026-11-30/${f}\`` : '（未提供）';
 const screens = [
+  ['第2・3ステージの探索マップ', '第1ステージと同じ建物素材（本部テント・お店・ゲート）を流用しており見た目が似ている', '（未提供）', '地域らしさが出る建物・小物（アクアバレー：水車小屋・井戸・橋／ボルトマウンテン：鉱山小屋・送電鉄塔・山小屋）。各768×768 透過、3/4見下ろし。part3a の 13・14 を参照。', 'A'],
   ['室内背景（自宅・研究所・ミラリンク室・ミラマート）', 'CSS描画で代用中', ref('08_settings_and_interiors.jpg'), 'bg/home.jpg・bg/lab.jpg・bg/miralink.jpg・bg/shop.jpg（各1920×1080、中央〜右に UI パネルを置ける余白）。置けば自動で切り替わる。', 'A'],
   ['進化形（残り）', '第2形態はテックギアのみ、第3形態4体採用', '—', 'エネルモン第2・第3（他作品に似ないデザイン）、シードモン第3、各ミラモンの第2形態（第1形態と第3形態の中間）。1024×1024 透過、第1形態と同じ向き。', 'A'],
   ['課題解決ボード（6フェーズ）', '実装済み（デザイン01準拠）', ref('01_problem_board.png'), 'フェーズ1（情報の仕分け）・フェーズ3（関係者）・フェーズ5（仲間集め）・フェーズ6（6観点のふり返り）の画面デザイン案。現在は01の部品を流用して実装。', 'A'],

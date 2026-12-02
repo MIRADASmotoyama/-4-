@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-02　／　登録スロット **219件**：取得済み **114件**・未作成 **105件**（優先度A 20・B 42・C 43）
+> 最終更新：2026-12-02　／　登録スロット **234件**：取得済み **114件**・未作成 **120件**（優先度A 31・B 46・C 43）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -29,13 +29,17 @@
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。優先度Aの残り 20 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。優先度Aの残り 31 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（105件）
+## 2. 不足している素材（120件：必須 55・追加 65）
+
+- 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
+- 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
+- ChatGPT が作った候補 311枚（パック305＋進化6）の使用状況：`docs/asset-requests/candidates_status.csv`
 
 詳しい指示（使う画面・用途・参考画像・ChatGPT への指示文）はカテゴリ別のファイルにあります。表計算ソフトで編集したい場合は `docs/asset-requests/missing.csv`（1行＝1枠）を使ってください。
 
@@ -46,8 +50,8 @@
 | 探索用スプライト（歩き・ちびキャラ） | 14（1/1/12） | `docs/asset-requests/sprite.md` |
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
 | キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
-| 背景（室内・地域・ビフォーアフター） | 12（7/5/0） | `docs/asset-requests/background.md` |
-| 施設イラスト（配置・実行画面） | 2（2/0/0） | `docs/asset-requests/facility.md` |
+| 背景（室内・地域・ビフォーアフター） | 14（9/5/0） | `docs/asset-requests/background.md` |
+| 施設イラスト（配置・実行画面） | 10（10/0/0） | `docs/asset-requests/facility.md` |
 | アイテム・商品 | 2（0/2/0） | `docs/asset-requests/item.md` |
 | 技術図鑑・ミラリンク発見 | 2（2/0/0） | `docs/asset-requests/tech.md` |
 | 報酬演出 | 1（0/1/0） | `docs/asset-requests/ui.md` |
@@ -72,6 +76,14 @@
 | `bg.delivery.inside` | 配送センター内部（故障中） | `public/assets/bg/delivery_inside.jpg` | 1920x1080 |
 | `fac.pipe` | 施設：水道管 | `public/assets/facilities/pipe.webp` | 768x768・透過 |
 | `fac.powerplant` | 施設：発電所 | `public/assets/facilities/powerplant.webp` | 768x768・透過 |
+| `fac.spring` | 施設：わき水（取水口） | `public/assets/facilities/spring.webp` | 768x768・透過 |
+| `fac.tank` | 施設：貯水タンク | `public/assets/facilities/tank.webp` | 768x768・透過 |
+| `fac.village` | 施設：アクアバレーの村（配水先） | `public/assets/facilities/village.webp` | 768x768・透過 |
+| `fac.solar` | 施設：太陽光発電 | `public/assets/facilities/solar.webp` | 768x768・透過 |
+| `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
+| `fac.wind` | 施設：風力発電 | `public/assets/facilities/wind.webp` | 768x768・透過 |
+| `fac.battery` | 施設：蓄電施設 | `public/assets/facilities/battery.webp` | 768x768・透過 |
+| `fac.town` | 施設：ボルトマウンテンの町（夜） | `public/assets/facilities/town.webp` | 768x768・透過 |
 | `tech.cure-link` | 技術図鑑：遠隔医療 | `public/assets/techs/cure-link.webp` | 512x384 |
 | `tech.cure-logi` | 技術図鑑：医療物資輸送 | `public/assets/techs/cure-logi.webp` | 512x384 |
 | `mg.machine` | ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚） | `public/assets/minigame/machine.webp` | 512x512・透過 |
@@ -79,6 +91,9 @@
 | `region.stage01` | 地域イラスト：グリーンランド | `public/assets/regions/stage01.webp` | 768x432 |
 | `region.stage02` | 地域イラスト：アクアバレー | `public/assets/regions/stage02.webp` | 768x432 |
 | `region.stage03` | 地域イラスト：ボルトマウンテン | `public/assets/regions/stage03.webp` | 768x432 |
+| `ending.illust` | エンディングの一枚絵（主人公と仲間たち） | `public/assets/ending/ending_main.jpg` | 1920x1080 |
+| `diorama.stage02` | ジオラマ背景：アクアバレー | `public/assets/bg/diorama_stage02.jpg` | 2400x420 |
+| `diorama.stage03` | ジオラマ背景：ボルトマウンテン | `public/assets/bg/diorama_stage03.jpg` | 2400x420 |
 
 ---
 
