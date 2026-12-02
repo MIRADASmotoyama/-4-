@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## A-097　地域イラスト：ミラタウン
+## A-091　地域イラスト：ミラタウン
 
 - ID：`region.prologue`　優先度：A
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -16,7 +16,7 @@
 Scenic illustration of the game region "ミラタウン" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-098　地域イラスト：グリーンランド
+## A-092　地域イラスト：グリーンランド
 
 - ID：`region.stage01`　優先度：A
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -30,7 +30,7 @@ Scenic illustration of the game region "ミラタウン" showing its landmark an
 Scenic illustration of the game region "グリーンランド" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-099　地域イラスト：アクアバレー
+## A-093　地域イラスト：アクアバレー
 
 - ID：`region.stage02`　優先度：A
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -44,7 +44,7 @@ Scenic illustration of the game region "グリーンランド" showing its landm
 Scenic illustration of the game region "アクアバレー" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-100　地域イラスト：ボルトマウンテン
+## A-094　地域イラスト：ボルトマウンテン
 
 - ID：`region.stage03`　優先度：A
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -58,7 +58,7 @@ Scenic illustration of the game region "アクアバレー" showing its landmark
 Scenic illustration of the game region "ボルトマウンテン" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-101　地域イラスト：トレードポート
+## C-095　地域イラスト：トレードポート
 
 - ID：`region.stage04`　優先度：C
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -72,7 +72,7 @@ Scenic illustration of the game region "ボルトマウンテン" showing its la
 Scenic illustration of the game region "トレードポート" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-102　地域イラスト：テックシティ・クラフトシティ
+## C-096　地域イラスト：テックシティ・クラフトシティ
 
 - ID：`region.stage05`　優先度：C
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -86,7 +86,7 @@ Scenic illustration of the game region "トレードポート" showing its landm
 Scenic illustration of the game region "テックシティ・クラフトシティ" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-103　地域イラスト：ライフアイランド
+## C-097　地域イラスト：ライフアイランド
 
 - ID：`region.stage06`　優先度：C
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -100,7 +100,7 @@ Scenic illustration of the game region "テックシティ・クラフトシテ�
 Scenic illustration of the game region "ライフアイランド" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-104　地域イラスト：リカバリータウン
+## C-098　地域イラスト：リカバリータウン
 
 - ID：`region.stage07`　優先度：C
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -114,7 +114,7 @@ Scenic illustration of the game region "ライフアイランド" showing its la
 Scenic illustration of the game region "リカバリータウン" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-105　地域イラスト：ミラセントラル
+## C-099　地域イラスト：ミラセントラル
 
 - ID：`region.stage08`　優先度：C
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発
@@ -128,7 +128,7 @@ Scenic illustration of the game region "リカバリータウン" showing its la
 Scenic illustration of the game region "ミラセントラル" showing its landmark and theme, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-106　地域イラスト：ゴールドシティ
+## C-100　地域イラスト：ゴールドシティ
 
 - ID：`region.bonus`　優先度：C
 - 使う画面：ワールドマップ（地域パネル）、ステージ出発

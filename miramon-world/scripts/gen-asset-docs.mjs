@@ -69,7 +69,7 @@ for (const f of readdirSync(new URL(`${DIR}/`, root))) unlinkSync(new URL(`${DIR
 const catFile = (c) => `${DIR}/${c}.md`;
 md += `\n### 2026-11-30 ChatGPT 素材パックの取り込み結果\n\n`;
 md += `- 候補 305 枚（Batch 239・03 66）から **${imp.length} 枠を新規に充足**（Batch ${imp.filter((x) => x.pack === 'AssetPack_Batch').length}・03 ${imp.filter((x) => x.pack === 'AssetPack_03').length}）。未使用の候補 ${305 - imp.length} 枚。優先度Aの残り ${missing.filter((x) => x.priority === 'A').length} 枠。\n`;
-md += `- 進化候補12枚：採用 4（テック・アグリ・ロジ・アクアの第3形態）、保留 8（第2形態候補6は形態差が小さい／エネルモン2枚とシードモン第3は他作品との類似）。\n`;
+md += `- 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 \`docs/asset-import/2026-12-02_evolution01_comparison.jpg\`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。\n`;
 md += `- 割当の一覧：\`${DIR}/import_2026-11-30.md\`（元データ \`docs/asset-import/*.csv\`）\n\n`;
 let im = `# 2026-11-30 素材パックの割当表（${imp.length}件）\n\n| 枠ID | 優先 | 素材ID（パック） | 保存先 |\n|---|---|---|---|\n`;
 for (const x of imp) im += `| \`${x.slot}\` | ${slotPri[x.slot] ?? ''} | \`${x.id}\`（${x.pack}） | \`${x.target}\` |\n`;

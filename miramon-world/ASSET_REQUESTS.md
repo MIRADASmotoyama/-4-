@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-11-30　／　登録スロット **219件**：取得済み **108件**・未作成 **111件**（優先度A 23・B 45・C 43）
+> 最終更新：2026-12-02　／　登録スロット **219件**：取得済み **114件**・未作成 **105件**（優先度A 20・B 42・C 43）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -24,25 +24,25 @@
 | `public/assets/chars/` | 20枚 |
 | `public/assets/facilities/` | 6枚 |
 | `public/assets/items/` | 12枚 |
-| `public/assets/monsters/` | 17枚 |
+| `public/assets/monsters/` | 23枚 |
 | `public/assets/techs/` | 8枚 |
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。優先度Aの残り 23 枠。
-- 進化候補12枚：採用 4（テック・アグリ・ロジ・アクアの第3形態）、保留 8（第2形態候補6は形態差が小さい／エネルモン2枚とシードモン第3は他作品との類似）。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。優先度Aの残り 20 枠。
+- 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（111件）
+## 2. 不足している素材（105件）
 
 詳しい指示（使う画面・用途・参考画像・ChatGPT への指示文）はカテゴリ別のファイルにあります。表計算ソフトで編集したい場合は `docs/asset-requests/missing.csv`（1行＝1枠）を使ってください。
 
 | カテゴリ | 件数（A/B/C） | 詳細ファイル |
 |---|---|---|
 | 課題解決ボードのカード絵 | 8（3/5/0） | `docs/asset-requests/board-card.md` |
-| ミラモン進化形（第2・第3形態） | 19（3/16/0） | `docs/asset-requests/monster-evolution.md` |
+| ミラモン進化形（第2・第3形態） | 13（0/13/0） | `docs/asset-requests/monster-evolution.md` |
 | 探索用スプライト（歩き・ちびキャラ） | 14（1/1/12） | `docs/asset-requests/sprite.md` |
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
 | キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
@@ -62,9 +62,6 @@
 | `card.ev.night` | 証拠カード：夜の停電 | `public/assets/cards/ev_night.webp` | 512x384 |
 | `card.sol.forest` | 解決カード：森を畑にする（よくない案） | `public/assets/cards/sol_forest.webp` | 512x384 |
 | `card.sol.routeA` | 解決カード：森をぬける近道（よくない案） | `public/assets/cards/sol_routeA.webp` | 512x384 |
-| `mon.agri.2` | アグリモン 第2形態「アグリード」 | `public/assets/monsters/agri_2.webp` | 1024x1024 → 長辺720・透過 |
-| `mon.ener.2` | エネルモン 第2形態「ボルティア」 | `public/assets/monsters/ener_2.webp` | 1024x1024 → 長辺720・透過 |
-| `mon.logi.2` | ロジモン 第2形態「ロジダッシュ」 | `public/assets/monsters/logi_2.webp` | 1024x1024 → 長辺720・透過 |
 | `sprite.npc.chibi` | NPC 探索用ちびキャラ（12人・正面） | `public/assets/sprites/npc_<id>_chibi.webp` | 各 360px高・透過 |
 | `bg.home` | 主人公の自宅（室内・朝） | `public/assets/bg/home.jpg` | 1920x1080 |
 | `bg.lab` | ミラモン研究所（室内） | `public/assets/bg/lab.jpg` | 1920x1080 |

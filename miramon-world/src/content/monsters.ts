@@ -46,11 +46,15 @@ export const EVO_RULES: Record<2 | 3, EvoCondition> = {
 
 /** Which evolved-form artwork actually exists. Unavailable forms are shown as "制作中". */
 export const FORM_ART: Partial<Record<MonsterId, number[]>> = {
-  tech: [2, 3], // テックギア（2026-11-30）／第3形態 = AssetPack_03 evolution.tech_stage3（顔・配色が一致）
-  // 2026-11-30 AssetPack_03：第1形態と顔・配色・特徴が一致し、形態差が十分な第3形態のみ採用（第2形態候補は差が小さいため保留）
-  agri: [3],
-  logi: [3],
-  aqua: [3],
+  tech: [2, 3], // テックギア（2026-11-30）／テックカイザー（AssetPack_03）
+  // 第2形態：MIRAMON_OfficialStyle_Evolution_01（2026-12-02、正式原画に合わせて ChatGPT が修正。比較：docs/asset-import/2026-12-02_evolution01_comparison.jpg）
+  // 第3形態：AssetPack_03（2026-11-30）
+  agri: [2, 3],
+  ener: [2],
+  logi: [2, 3],
+  aqua: [2, 3],
+  seed: [2],
+  friz: [2],
 };
 
 export function monsterImage(id: MonsterId, form = 1): string {

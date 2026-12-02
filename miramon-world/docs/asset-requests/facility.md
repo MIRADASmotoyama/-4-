@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## A-080　施設：水道管
+## A-074　施設：水道管
 
 - ID：`fac.pipe`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -17,7 +17,7 @@
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a water pipe network with valves. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-081　施設：発電所
+## A-075　施設：発電所
 
 - ID：`fac.powerplant`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）

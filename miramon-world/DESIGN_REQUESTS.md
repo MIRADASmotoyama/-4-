@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-11-30（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（111件）を参照。
+> 最終更新：2026-12-02（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（105件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -23,11 +23,11 @@
 | 画面 | 差し込み枠（アートスロット） | 件数 |
 |---|---|---|
 | 会話 | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 25 |
-| ミラリンク | `mon.agri.2` `mon.ener.2` `mon.logi.2` `bg.miralink` `mon.ener.3` `mon.aqua.2` ほか | 21 |
-| 図鑑 | `mon.agri.2` `mon.ener.2` `mon.logi.2` `mon.ener.3` `mon.aqua.2` `mon.seed.2` ほか | 19 |
-| 育成・進化 | `mon.agri.2` `mon.ener.2` `mon.logi.2` `mon.ener.3` `mon.aqua.2` `mon.seed.2` ほか | 19 |
-| 探索の同行 | `mon.agri.2` `mon.ener.2` `mon.logi.2` `mon.ener.3` `mon.aqua.2` `mon.seed.2` ほか | 19 |
+| ミラリンク | `bg.miralink` `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` ほか | 15 |
 | ステージ出発 | `bg.greenland.before` `region.prologue` `region.stage01` `region.stage02` `region.stage03` `bg.aquavalley.before` ほか | 13 |
+| 図鑑 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
+| 育成・進化 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
+| 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 探索マップ（同行） | `sprite.mon.tech` `sprite.mon.agri` `sprite.mon.ener` `sprite.mon.logi` `sprite.mon.aqua` `sprite.mon.seed` ほか | 12 |
 | 出会い | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
@@ -53,9 +53,6 @@
 - **証拠カード：夜の停電** → `public/assets/cards/ev_night.webp`（512x384）
 - **解決カード：森を畑にする（よくない案）** → `public/assets/cards/sol_forest.webp`（512x384）
 - **解決カード：森をぬける近道（よくない案）** → `public/assets/cards/sol_routeA.webp`（512x384）
-- **アグリモン 第2形態「アグリード」** → `public/assets/monsters/agri_2.webp`（1024x1024 → 長辺720・透過）
-- **エネルモン 第2形態「ボルティア」** → `public/assets/monsters/ener_2.webp`（1024x1024 → 長辺720・透過）
-- **ロジモン 第2形態「ロジダッシュ」** → `public/assets/monsters/logi_2.webp`（1024x1024 → 長辺720・透過）
 - **NPC 探索用ちびキャラ（12人・正面）** → `public/assets/sprites/npc_<id>_chibi.webp`（各 360px高・透過）
 - **主人公の自宅（室内・朝）** → `public/assets/bg/home.jpg`（1920x1080）
 - **ミラモン研究所（室内）** → `public/assets/bg/lab.jpg`（1920x1080）
