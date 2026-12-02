@@ -1,0 +1,73 @@
+﻿key,purifier,pipe,monitor,route,cost,purified,leak,out,env,overBudget,success,firstPlayOK,dominatedBy,monsters,minimal
+purifier=- pipe=- monitor=- route=A,,,,A,15,0,0.25,30,75,false,false,true,,,false
+purifier=- pipe=- monitor=- route=B,,,,B,30,0,0.25,30,87,false,false,true,,,false
+purifier=- pipe=- monitor=link route=A,,,link,A,35,0,0.2,32,75,false,false,false,,link,false
+purifier=- pipe=- monitor=link route=B,,,link,B,50,0,0.2,32,87,false,false,false,,link,false
+purifier=- pipe=- monitor=dro route=A,,,dro,A,35,0,0.21,31,75,false,false,true,,dro,false
+purifier=- pipe=- monitor=dro route=B,,,dro,B,50,0,0.21,31,87,false,false,true,,dro,false
+purifier=- pipe=gear monitor=- route=A,,gear,,A,40,0,0.05,38,73,false,false,false,,gear,false
+purifier=- pipe=gear monitor=- route=B,,gear,,B,55,0,0.05,38,85,false,false,false,,gear,false
+purifier=- pipe=gear monitor=link route=A,,gear,link,A,60,0,0,40,73,false,false,false,,gear+link,false
+purifier=- pipe=gear monitor=link route=B,,gear,link,B,75,0,0,40,85,false,false,false,,gear+link,false
+purifier=- pipe=gear monitor=dro route=A,,gear,dro,A,60,0,0.01,39,73,false,false,false,,gear+dro,false
+purifier=- pipe=gear monitor=dro route=B,,gear,dro,B,75,0,0.01,39,85,false,false,false,,gear+dro,false
+purifier=- pipe=logi monitor=- route=A,,logi,,A,35,0,0.1,36,74,false,false,true,,logi,false
+purifier=- pipe=logi monitor=- route=B,,logi,,B,50,0,0.1,36,86,false,false,true,,logi,false
+purifier=- pipe=logi monitor=link route=A,,logi,link,A,55,0,0.05,38,74,false,false,false,,logi+link,false
+purifier=- pipe=logi monitor=link route=B,,logi,link,B,70,0,0.05,38,86,false,false,false,,logi+link,false
+purifier=- pipe=logi monitor=dro route=A,,logi,dro,A,55,0,0.06,37,74,false,false,true,,logi+dro,false
+purifier=- pipe=logi monitor=dro route=B,,logi,dro,B,70,0,0.06,37,86,false,false,true,,logi+dro,false
+purifier=aqua pipe=- monitor=- route=A,aqua,,,A,40,100,0.25,100,75,false,false,true,,aqua,false
+purifier=aqua pipe=- monitor=- route=B,aqua,,,B,55,100,0.25,100,87,false,true,true,,aqua,true
+purifier=aqua pipe=- monitor=link route=A,aqua,,link,A,60,100,0.2,100,75,false,false,false,,aqua+link,false
+purifier=aqua pipe=- monitor=link route=B,aqua,,link,B,75,100,0.2,100,87,false,true,false,purifier=aqua pipe=- monitor=- route=B,aqua+link,false
+purifier=aqua pipe=- monitor=dro route=A,aqua,,dro,A,60,100,0.21,100,75,false,false,true,,aqua+dro,false
+purifier=aqua pipe=- monitor=dro route=B,aqua,,dro,B,75,100,0.21,100,87,false,true,true,purifier=aqua pipe=- monitor=- route=B,aqua+dro,false
+purifier=aqua pipe=gear monitor=- route=A,aqua,gear,,A,65,100,0.05,100,73,false,false,false,,aqua+gear,false
+purifier=aqua pipe=gear monitor=- route=B,aqua,gear,,B,80,100,0.05,100,85,false,true,false,purifier=aqua pipe=- monitor=- route=B,aqua+gear,false
+purifier=aqua pipe=gear monitor=link route=A,aqua,gear,link,A,85,100,0,100,73,false,false,false,,aqua+gear+link,false
+purifier=aqua pipe=gear monitor=link route=B,aqua,gear,link,B,100,100,0,100,85,false,true,false,purifier=aqua pipe=- monitor=- route=B,aqua+gear+link,false
+purifier=aqua pipe=gear monitor=dro route=A,aqua,gear,dro,A,85,100,0.01,100,73,false,false,false,,aqua+gear+dro,false
+purifier=aqua pipe=gear monitor=dro route=B,aqua,gear,dro,B,100,100,0.01,100,85,false,true,false,purifier=aqua pipe=- monitor=- route=B,aqua+gear+dro,false
+purifier=aqua pipe=logi monitor=- route=A,aqua,logi,,A,60,100,0.1,100,74,false,false,true,,aqua+logi,false
+purifier=aqua pipe=logi monitor=- route=B,aqua,logi,,B,75,100,0.1,100,86,false,true,true,purifier=aqua pipe=- monitor=- route=B,aqua+logi,false
+purifier=aqua pipe=logi monitor=link route=A,aqua,logi,link,A,80,100,0.05,100,74,false,false,false,,aqua+logi+link,false
+purifier=aqua pipe=logi monitor=link route=B,aqua,logi,link,B,95,100,0.05,100,86,false,true,false,purifier=aqua pipe=- monitor=- route=B,aqua+logi+link,false
+purifier=aqua pipe=logi monitor=dro route=A,aqua,logi,dro,A,80,100,0.06,100,74,false,false,true,,aqua+logi+dro,false
+purifier=aqua pipe=logi monitor=dro route=B,aqua,logi,dro,B,95,100,0.06,100,86,false,true,true,purifier=aqua pipe=- monitor=- route=B,aqua+logi+dro,false
+purifier=tech pipe=- monitor=- route=A,tech,,,A,45,80,0.25,90,75,false,false,true,,tech,false
+purifier=tech pipe=- monitor=- route=B,tech,,,B,60,80,0.25,90,87,false,true,true,purifier=aqua pipe=- monitor=- route=B,tech,true
+purifier=tech pipe=- monitor=link route=A,tech,,link,A,65,80,0.2,96,75,false,false,false,,tech+link,false
+purifier=tech pipe=- monitor=link route=B,tech,,link,B,80,80,0.2,96,87,false,true,false,purifier=aqua pipe=- monitor=- route=B,tech+link,false
+purifier=tech pipe=- monitor=dro route=A,tech,,dro,A,65,80,0.21,94,75,false,false,true,,tech+dro,false
+purifier=tech pipe=- monitor=dro route=B,tech,,dro,B,80,80,0.21,94,87,false,true,true,purifier=aqua pipe=- monitor=- route=B,tech+dro,false
+purifier=tech pipe=gear monitor=- route=A,tech,gear,,A,70,80,0.05,100,73,false,false,false,,tech+gear,false
+purifier=tech pipe=gear monitor=- route=B,tech,gear,,B,85,80,0.05,100,85,false,true,false,purifier=aqua pipe=- monitor=- route=B,tech+gear,false
+purifier=tech pipe=gear monitor=link route=A,tech,gear,link,A,90,80,0,100,73,false,false,false,,tech+gear+link,false
+purifier=tech pipe=gear monitor=link route=B,tech,gear,link,B,105,80,0,100,85,false,true,false,purifier=aqua pipe=- monitor=- route=B,tech+gear+link,false
+purifier=tech pipe=gear monitor=dro route=A,tech,gear,dro,A,90,80,0.01,100,73,false,false,false,,tech+gear+dro,false
+purifier=tech pipe=gear monitor=dro route=B,tech,gear,dro,B,105,80,0.01,100,85,false,true,false,purifier=aqua pipe=- monitor=- route=B,tech+gear+dro,false
+purifier=tech pipe=logi monitor=- route=A,tech,logi,,A,65,80,0.1,100,74,false,false,true,,tech+logi,false
+purifier=tech pipe=logi monitor=- route=B,tech,logi,,B,80,80,0.1,100,86,false,true,true,purifier=aqua pipe=- monitor=- route=B,tech+logi,false
+purifier=tech pipe=logi monitor=link route=A,tech,logi,link,A,85,80,0.05,100,74,false,false,false,,tech+logi+link,false
+purifier=tech pipe=logi monitor=link route=B,tech,logi,link,B,100,80,0.05,100,86,false,true,false,purifier=aqua pipe=- monitor=- route=B,tech+logi+link,false
+purifier=tech pipe=logi monitor=dro route=A,tech,logi,dro,A,85,80,0.06,100,74,false,false,true,,tech+logi+dro,false
+purifier=tech pipe=logi monitor=dro route=B,tech,logi,dro,B,100,80,0.06,100,86,false,true,true,purifier=aqua pipe=- monitor=- route=B,tech+logi+dro,false
+purifier=cure pipe=- monitor=- route=A,cure,,,A,35,60,0.25,75,77,false,false,true,,cure,false
+purifier=cure pipe=- monitor=- route=B,cure,,,B,50,60,0.25,75,89,false,false,true,,cure,false
+purifier=cure pipe=- monitor=link route=A,cure,,link,A,55,60,0.2,80,77,false,false,false,,cure+link,false
+purifier=cure pipe=- monitor=link route=B,cure,,link,B,70,60,0.2,80,89,false,false,false,,cure+link,false
+purifier=cure pipe=- monitor=dro route=A,cure,,dro,A,55,60,0.21,79,77,false,false,true,,cure+dro,false
+purifier=cure pipe=- monitor=dro route=B,cure,,dro,B,70,60,0.21,79,89,false,false,true,,cure+dro,false
+purifier=cure pipe=gear monitor=- route=A,cure,gear,,A,60,60,0.05,95,75,false,false,false,,cure+gear,false
+purifier=cure pipe=gear monitor=- route=B,cure,gear,,B,75,60,0.05,95,87,false,true,false,purifier=aqua pipe=- monitor=- route=B,cure+gear,true
+purifier=cure pipe=gear monitor=link route=A,cure,gear,link,A,80,60,0,100,75,false,false,false,,cure+gear+link,false
+purifier=cure pipe=gear monitor=link route=B,cure,gear,link,B,95,60,0,100,87,false,true,false,purifier=aqua pipe=- monitor=- route=B,cure+gear+link,false
+purifier=cure pipe=gear monitor=dro route=A,cure,gear,dro,A,80,60,0.01,99,75,false,false,false,,cure+gear+dro,false
+purifier=cure pipe=gear monitor=dro route=B,cure,gear,dro,B,95,60,0.01,99,87,false,true,false,purifier=aqua pipe=- monitor=- route=B,cure+gear+dro,false
+purifier=cure pipe=logi monitor=- route=A,cure,logi,,A,55,60,0.1,90,76,false,false,true,,cure+logi,false
+purifier=cure pipe=logi monitor=- route=B,cure,logi,,B,70,60,0.1,90,88,false,true,true,,cure+logi,true
+purifier=cure pipe=logi monitor=link route=A,cure,logi,link,A,75,60,0.05,95,76,false,false,false,,cure+logi+link,false
+purifier=cure pipe=logi monitor=link route=B,cure,logi,link,B,90,60,0.05,95,88,false,true,false,,cure+logi+link,false
+purifier=cure pipe=logi monitor=dro route=A,cure,logi,dro,A,75,60,0.06,94,76,false,false,true,,cure+logi+dro,false
+purifier=cure pipe=logi monitor=dro route=B,cure,logi,dro,B,90,60,0.06,94,88,false,true,true,,cure+logi+dro,false
