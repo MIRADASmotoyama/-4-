@@ -50,4 +50,4 @@
 - 型チェック：エラーなし
 - unit：90件すべて合格（新規 `tests/unit/redesign.test.ts` 26件）
 - E2E 新規 `tests/e2e/redesign.spec.ts`：5/5 合格（プレビュービルド＋講師ツールのビルド :4174）
-- E2E 全体：IMPLEMENTATION_STATUS.md の 2026-12-03 の節に記録
+- E2E 全体：15/15 合格（24.1分。通しプレイ・iPad・セーブ復元を含む）
