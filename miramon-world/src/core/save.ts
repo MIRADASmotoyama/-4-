@@ -2,6 +2,7 @@
 // No network transmission. Only a nickname is stored (no personal data).
 import type { MonsterId, SaveData, Settings } from './types';
 import { DEFAULT_SETTINGS, MONSTER_IDS } from './types';
+import { emptyInquiry, sanitizeInquiry } from './inquiry';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
 export const BACKUP_KEY = 'miramon-world/save/v1.bak';
@@ -48,6 +49,10 @@ export function newSave(): SaveData {
     opened: [],
     boards: {},
     favorites: [],
+    usedActions: {},
+    discovered: [],
+    missions: {},
+    inquiry: emptyInquiry(),
   };
 }
 
@@ -141,6 +146,17 @@ export function sanitize(raw: unknown): SaveData | null {
     }
   }
   out.favorites = isStrArr(raw.favorites) ? raw.favorites.filter((x) => (MONSTER_IDS as string[]).includes(x)).slice(0, 12) : [];
+  // ---- fields added 2026-12-03 (still save v1: missing → defaults)
+  out.usedActions = {};
+  if (isObj(raw.usedActions)) for (const [k, v] of Object.entries(raw.usedActions)) if (isStrArr(v)) out.usedActions[k] = [...new Set(v)].slice(0, 40);
+  out.discovered = isStrArr(raw.discovered) ? [...new Set(raw.discovered)].slice(0, 200) : [];
+  out.missions = {};
+  if (isObj(raw.missions)) {
+    for (const [k, v] of Object.entries(raw.missions)) {
+      if (isObj(v) && isStrArr(v.team)) out.missions[k] = { cleared: v.cleared === true, team: v.team.slice(0, 4), at: Number(v.at) || 0 };
+    }
+  }
+  out.inquiry = sanitizeInquiry(raw.inquiry);
   return out;
 }
 

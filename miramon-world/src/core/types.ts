@@ -72,6 +72,58 @@ export interface SaveData {
   /** problem-solving board progress per stage (added 2026-11-30; older saves get {}) */
   boards: Record<string, BoardState>;
   favorites: string[];
+  /** added 2026-12-03 (older v1 saves get defaults): action ids used in each stage's successful plan */
+  usedActions: Record<string, string[]>;
+  /** business case ids opened in REAL WORLD DISCOVERY */
+  discovered: string[];
+  /** applied missions after a stage clear */
+  missions: Record<string, { cleared: boolean; team: string[]; at: number }>;
+  /** own-solution submissions + research points (teacher-confirmed only) */
+  inquiry: InquiryState;
+}
+
+export type SubmissionStatus = 'draft' | 'pending' | 'needsRevision' | 'approved';
+export interface SubmissionSnapshot { version: number; at: number; status: SubmissionStatus; method: string; reason: string; monsters: string[] }
+export interface Submission {
+  id: string;
+  stageId: string;
+  missionId: string;
+  version: number;
+  status: SubmissionStatus;
+  method: string;
+  reason: string;
+  monsters: string[];
+  /** game = tried with the in-game plan; inquiry = an idea to research (never simulated) */
+  kind: 'game' | 'inquiry';
+  gameResult: string;
+  createdAt: number;
+  updatedAt: number;
+  teacherComment?: string;
+  oral?: boolean;
+  history: SubmissionSnapshot[];
+}
+export interface EvaluationRecord {
+  evaluationId: string;
+  evalVersion: number;
+  submissionId: string;
+  submissionVersion: number;
+  points: Record<string, number>;
+  total: number;
+  delta: number;
+  status: 'approved' | 'needsRevision';
+  comment: string;
+  oral: boolean;
+  at: number;
+  keyId: string;
+}
+export interface InquiryState {
+  submissions: Submission[];
+  /** submissionId -> what has been granted so far (prevents double grants) */
+  ledger: Record<string, { evaluationId: string; evalVersion: number; granted: number }>;
+  evaluations: EvaluationRecord[];
+  rp: number;
+  /** registered teacher public keys (prototype; see TEACHER_REVIEW_DESIGN.md) */
+  teacherKeys: { keyId: string; jwk: JsonWebKey; addedAt: number }[];
 }
 
 export interface StageResultSummary {
@@ -129,7 +181,7 @@ export type Action =
 export type ScreenId =
   | 'title' | 'avatar' | 'story' | 'explore' | 'starter' | 'minigame'
   | 'encounter' | 'board' | 'placement' | 'worldmap' | 'lab' | 'zukan'
-  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending';
+  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending' | 'discovery' | 'mission' | 'inquiry';
 
 export interface DialogueLine {
   /** speaker id (npc id, 'player', 'partner', monster id) or null for narration */

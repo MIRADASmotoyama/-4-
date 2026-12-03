@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "note": "探究ボーナス（研究ポイント=RP）。ミラとは別。RPは自動で付与しない・AIで承認しない。講師の確定だけで付与。進行には不要。",
+  "rpMaxPerSubmission": 30,
+  "criteria": [
+    { "id": "A", "label": "課題に合った解決策", "max": 10, "guide": "解決したい原因に、その方法が合っているか" },
+    { "id": "B", "label": "理由・根拠", "max": 10, "guide": "調べたことや結果を理由にしているか（長さや難しい言葉では評価しない）" },
+    { "id": "C", "label": "役割・独自の工夫", "max": 10, "guide": "ミラモンの役割の組み合わせや、自分なりの工夫があるか（模範解答との一致では評価しない）" }
+  ],
+  "statuses": ["draft", "pending", "needsRevision", "approved"],
+  "limits": { "method": 120, "reason": 160 },
+  "rankThresholds": [
+    { "min": 0, "label": "みならい研究員" },
+    { "min": 10, "label": "研究員" },
+    { "min": 20, "label": "主任研究員" },
+    { "min": 30, "label": "ミラモン博士の助手" }
+  ]
+}
