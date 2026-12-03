@@ -29,6 +29,8 @@ npm run dev          # http://localhost:5173 を開く（--host 0.0.0.0 なの�
 ```bash
 npm run build        # 型チェック + dist/ に静的ファイルを出力
 npm run preview      # http://localhost:4173 でビルド結果を確認
+npm run teacher      # 講師用 評価ツール（試作・開発用）http://localhost:5174/teacher.html
+npm run build:teacher  # 講師ツールを dist-teacher/ にビルド（生徒用 dist/ には含まれない。生徒の端末では開かない）
 ```
 
 `dist/` は相対パス（`base: './'`）で出力されるので、既存 MIRADAS サイトの任意のサブフォルダに置いて使えます（外部公開は別途ご判断ください）。
