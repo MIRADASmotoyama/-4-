@@ -252,3 +252,12 @@ describe('own solutions & teacher-confirmed research points', () => {
     expect(s.discovered).toEqual([]);
   });
 });
+
+describe('action facilities use registered art slots', () => {
+  it('every facilityId is an art slot', async () => {
+    const slots = (await import('../../src/data/art-slots.json')).default as unknown as { slots?: { id: string }[] } | { id: string }[];
+    const list = Array.isArray(slots) ? slots : slots.slots ?? [];
+    const ids = new Set(list.map((s) => s.id));
+    for (const a of ACTIONS) expect(ids.has(a.facilityId), a.facilityId).toBe(true);
+  });
+});

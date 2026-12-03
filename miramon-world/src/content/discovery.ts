@@ -9,7 +9,7 @@ import type { SaveData } from '../core/types';
 export interface BusinessCase {
   companyId: string;
   companyName: string;
-  kind: 'company' | 'public';
+  kind: 'company' | 'public' | 'job';
   businessCaseId: string;
   businessTitle: string;
   industryTags: string[];

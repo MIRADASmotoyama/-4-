@@ -145,6 +145,91 @@
    }
   },
   {
+   "companyId": "job_farming",
+   "companyName": "農家・農業法人などの生産の仕事",
+   "kind": "job",
+   "businessCaseId": "job_farming_production",
+   "businessTitle": "作物を育てて、食料をつくる",
+   "industryTags": [
+    "農業"
+   ],
+   "relatedMonsterIds": [
+    "agri",
+    "seed"
+   ],
+   "relatedCapabilityIds": [
+    "crop_growing",
+    "breeding_research"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_01_grow_agri",
+    "a_01_grow_seed",
+    "a_01_breed_seed"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "食料をたくさん、安定してつくりたい",
+   "providedValue": "野菜や米などの作物を育て、市場やお店に出荷する",
+   "customerType": "市場・お店・食品をつくる会社",
+   "revenueModel": "作物を売る",
+   "explanationForChildren": "アグリモンのように、土や水を整えて作物を育てるのが農家の仕事だよ。会社として農業をしているところ（農業法人）もあるよ。",
+   "detailedExplanation": "農業には、育てる・収穫する・出荷するなどの仕事があり、家族で営む農家や、会社の形の農業法人などがある。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_grow_agri",
+     "a_01_grow_seed",
+     "a_01_breed_seed"
+    ]
+   }
+  },
+  {
+   "companyId": "job_irrigation",
+   "companyName": "農業用の水を管理する仕事",
+   "kind": "job",
+   "businessCaseId": "job_irrigation_water",
+   "businessTitle": "川やため池の水を、畑や田んぼへ送る",
+   "industryTags": [
+    "水",
+    "農業"
+   ],
+   "relatedMonsterIds": [
+    "aqua"
+   ],
+   "relatedCapabilityIds": [
+    "water_supply"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_01_water_aqua"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "雨が少ないと、畑に水が届かない",
+   "providedValue": "用水路やため池を整え、決まった時期に水を配る",
+   "customerType": "農家",
+   "revenueModel": "地域の農家などが費用を出し合う／公共の事業",
+   "explanationForChildren": "アクアモンのように、川やため池から水路を通して畑に水を届ける仕事だよ。",
+   "detailedExplanation": "田畑に水を送る用水路やため池は、地域の農家が集まる団体や市町村などが管理していることが多い。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_water_aqua"
+    ]
+   }
+  },
+  {
    "companyId": "yamato",
    "companyName": "ヤマト運輸",
    "kind": "company",

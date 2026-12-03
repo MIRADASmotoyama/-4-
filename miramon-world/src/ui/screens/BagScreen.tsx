@@ -1,3 +1,4 @@
+import { STATUS_LABEL, rankFor } from '../../core/inquiry';
 import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -96,6 +97,14 @@ export function NotebookScreen() {
           <div className="spacer" />
         </div>
         <CloseBtn onClick={closeOverlay} />
+        {(s.inquiry.submissions.length > 0 || s.stages.stage03 === 'cleared') && (
+          <div className="panel row" style={{ marginBottom: 8, padding: 8, fontSize: 16, fontWeight: 800, gap: 8 }} data-testid="nb-inquiry">
+            <Icon name="hint" size={24} />じぶんの解決策 {s.inquiry.submissions.length}件・研究ポイント {s.inquiry.rp}（{rankFor(s.inquiry.rp)}）
+            {s.inquiry.submissions.slice(-1).map((x) => <span key={x.id} className="chip">{x.method.slice(0, 16)}…：{STATUS_LABEL[x.status]}{x.teacherComment ? `・先生「${x.teacherComment.slice(0, 14)}」` : ''}</span>)}
+            <div className="spacer" />
+            <Btn size="small" onClick={() => openScreen('inquiry', { stage: 'stage03' })} testId="nb-inquiry-open">ひらく</Btn>
+          </div>
+        )}
         {tab === 'stage01' && (
           <div className="panel" style={{ marginBottom: 12, padding: 12, fontSize: 18, fontWeight: 800 }}>
             聞き込み {counts.testimony}/6・調査 {counts.evidence}/7　{s.flags['s1.board'] ? '✓ 課題解決ボード完成' : counts.testimony >= STAGE01_BOARD_REQ.testimony && counts.evidence >= STAGE01_BOARD_REQ.evidence ? '→ プロジェクト本部で課題解決ボードを使おう！' : `（聞き込み${STAGE01_BOARD_REQ.testimony}・調査${STAGE01_BOARD_REQ.evidence}でボードが使えるよ）`}

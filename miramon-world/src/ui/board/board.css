@@ -194,3 +194,17 @@
 .pb > .overlay-dim { z-index: 40; }
 .pb-plan .btn.exec { font-size: 16.5px; gap: 4px; padding: 6px 8px; letter-spacing: 0; }
 .pb-plan .btn.exec .ico { width: 24px; height: 24px; }
+/* guided "one question at a time" strip (stage 1) */
+.pb-guide { flex: none; margin: 0 8px 4px; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 14px; background: #fffbe6; display: flex; flex-direction: column; gap: 4px; }
+.pb-guide.mini { flex-direction: row; align-items: center; gap: 8px; padding: 3px 10px; }
+.pb-guide .gq-head { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.pb-guide .gq-badge { background: #2a5bd7; color: #fff; font-weight: 900; border-radius: 999px; padding: 0 10px; font-size: 14px; }
+.pb-guide .gq-body { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pb-guide .gq-card { border: 2px solid var(--ink); border-radius: 10px; background: #fff; padding: 2px 8px; font-weight: 900; font-size: 15px; }
+.pb-guide .gq-card.blank { background: #ffe27a; min-width: 60px; text-align: center; }
+.pb-guide .gq-arrow { font-weight: 900; color: #2a5bd7; }
+.pb-guide .gq-sep { width: 10px; }
+.pb-guide .gq-choice { border: 3px solid var(--ink); border-radius: 12px; background: #e9f6ff; font-weight: 900; font-size: 15px; padding: 4px 10px; cursor: pointer; font-family: inherit; }
+.pb-guide .gq-choice:hover { background: #fff3b0; }
+.pb-guide .gq-choice.ng { background: #ffd9d2; }
+.pb-step .pb-area { display: block; font-style: normal; font-size: 11px; font-weight: 900; color: #2a5bd7; line-height: 1.1; }

@@ -11,9 +11,11 @@ import { boardFor } from '../../content/boards';
 import { INFO_TAG_LABEL, SORT_BIN_LABEL, type BoardDef, type SortBin } from '../../content/boards/types';
 import {
   PHASES, autoLayout, emptyBoard, evaluateMap, evaluateSolutions, evaluateStakeholders, overall, phase1Done, planSlots,
-  sortCheck, unlockedInfos, type BoardState, type EdgeStatus, type Phase,
-} from '../../core/rules/board';
-import { MONSTER_MAP, MONSTERS } from '../../content/monsters';
+  sortCheck, unlockedInfos, type BoardState, type EdgeStatus, type Phase, areaOf } from '../../core/rules/board';
+import { MONSTER_MAP } from '../../content/monsters';
+import { actionFor, candidatesForSolution, roleOf } from '../../content/actions';
+import { GuidedMap } from './GuidedMap';
+import { chainEdges, type GuidedQuestion } from '../../core/rules/guided';
 import { closeOverlay, openScreen, runActions, saveNow, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
@@ -218,6 +220,16 @@ function Board({ def, stage }: { def: BoardDef; stage: string }) {
       sfx('ng');
     }
   };
+  const onGuided = (q: GuidedQuestion) => {
+    update((d) => { for (const e of chainEdges(q)) if (!d.edges.some((x) => x.id === e.id)) d.edges.push(e); });
+    const ev = evaluateMap(def, stRef.current.edges, st.checks);
+    if (ev.complete) {
+      setStatuses(ev.status);
+      setHints(ev.hints);
+      setTimeout(() => say('全部のつながりが見えたね！ 課題は1つの原因だけで起きていたわけじゃない。右の「次へ」で、だれにどんな影響があるか考えよう。', 'good'), 1400);
+      sfx('fanfare');
+    }
+  };
   const checkStake = () => {
     update((d) => { d.checks += 1; }, false);
     const ev = evaluateStakeholders(def, st.stakeholders);
@@ -297,6 +309,7 @@ function Board({ def, stage }: { def: BoardDef; stage: string }) {
         <span className="pill"><Icon name={phase === 2 ? 'link' : 'hint'} size={22} />{phase === 2 ? '原因と影響のつながり（因果マップ）' : '解決プラン（解決カード → 原因）'}</span>
         <div className="tools">{tools}</div>
       </div>
+      {phase === 2 && def.difficulty === 'easy' && !wide && <GuidedMap def={def} st={st} clues={clues} onCorrect={onGuided} say={say} />}
       <div className="pb-canvas">
         <FlowCanvas def={def} st={st} mode={mode} clues={clues} statuses={statuses} pending={pending} actions={actions} fitKey={fitKey} />
         {wide && <div className="pb-bubble"><img src="assets/chars/dr_mira.webp" alt="" /><RubyText text={msg.text} /></div>}
@@ -321,7 +334,7 @@ function Board({ def, stage }: { def: BoardDef; stage: string }) {
             {PHASES.map((p) => (
               <button type="button" key={p.id} className={`pb-step ${p.id === phase ? 'on' : ''} ${p.id < st.maxPhase || (p.id === 6 && st.done) ? 'done' : ''} ${p.id > st.maxPhase ? 'lock' : ''}`} onClick={() => goPhase(p.id)} data-testid={`phase-${p.id}`} title={`${p.id}. ${p.label}`}>
                 <span className="no">{p.id < st.maxPhase ? '✓' : p.id}</span>
-                <span className="lbl">{p.label}<small>{p.sub}</small></span>
+                <span className="lbl">{(p.id === 1 || areaOf(p.id).phases[0] === p.id) && <em className="pb-area" data-testid={`area-${areaOf(p.id).id}`}>{areaOf(p.id).id}. {areaOf(p.id).label}</em>}{p.label}<small>{p.sub}</small></span>
               </button>
             ))}
             <div className="pb-hintbox"><span className="ttl"><Icon name="hint" size={18} />ヒント</span><div>{phase === 2 ? 'カードは動かしても矢印がついてくるよ。2本指（ホイール）で拡大・縮小。' : phase === 4 ? '1つの原因に、いくつ解決策をつないでもいいよ。' : phase === 1 ? '「〜かも」「悩んでいる」は予想のサイン。' : phase === 3 ? '同じ立場でも、困ることとチャンスの両方があるよ。' : '何度でもボードにもどって考え直せるよ。'}</div></div>
@@ -611,21 +624,33 @@ function SolutionModal({ def, st, id, owned, onClose, update, say }: { def: Boar
             ))}
           </div>
         )}
-        <div style={{ fontSize: 19, fontWeight: 900, margin: '12px 0 6px' }}>担当するミラモンを選ぼう（2体まで）</div>
-        <div className="pick-grid">
-          {MONSTERS.map((m) => {
-            const on = !!placed?.monsters.includes(m.id);
-            const have = owned.includes(m.id);
-            return (
-              <button key={m.id} type="button" className={`pick ${on ? 'on' : ''} ${have ? '' : 'away'}`} onClick={() => toggle(m.id)} data-testid={`mon-pick-${m.id}`} disabled={!placed}>
-                <MonImg id={m.id} silhouette={!seen.includes(m.id)} />
-                <div className="n">{m.name}</div>
-                <div className="s">{m.projectSkill}</div>
-                <div className="s" style={{ color: have ? '#2fb04f' : '#c27c00' }}>{have ? 'なかま' : 'まだ仲間じゃない'}</div>
-              </button>
-            );
-          })}
-        </div>
+        {(() => {
+          const cands = candidatesForSolution(def.stage, id);
+          if (cands.length === 0) return <div className="card" style={{ marginTop: 12, padding: 10, fontWeight: 800 }} data-testid="sol-no-monster">この解決策は、ミラモンの力ではなく「どこに・どうつくるか」を選ぶ案だよ。担当のミラモンはいらないよ。</div>;
+          return (
+            <>
+              <div style={{ fontSize: 19, fontWeight: 900, margin: '12px 0 2px' }}>この仕事ができるミラモン（{cands.length}体）から選ぼう{cands.length > 1 ? '（2体まで）' : ''}</div>
+              <div className="muted" style={{ fontSize: 14, marginBottom: 6 }}>この解決策に関係のある専門の役割をもつミラモンだけが出ているよ。</div>
+              <div className="pick-grid" data-testid="mon-candidates">
+                {cands.map((mid) => {
+                  const m = MONSTER_MAP[mid];
+                  const a = actionFor(def.stage, id, mid);
+                  const on = !!placed?.monsters.includes(m.id);
+                  const have = owned.includes(m.id);
+                  return (
+                    <button key={m.id} type="button" className={`pick ${on ? 'on' : ''} ${have ? '' : 'away'}`} onClick={() => toggle(m.id)} data-testid={`mon-pick-${m.id}`} disabled={!placed}>
+                      <MonImg id={m.id} silhouette={!seen.includes(m.id)} />
+                      <div className="n">{m.name}</div>
+                      <div className="s"><b>{a?.roleType === 'support' ? 'サポート' : '担当'}</b>：{roleOf(m.id)?.role}</div>
+                      <div className="s">{a?.work}</div>
+                      <div className="s" style={{ color: have ? '#2fb04f' : '#c27c00' }}>{have ? 'なかま' : 'まだ仲間じゃない'}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          );
+        })()}
         <div className="row" style={{ marginTop: 12 }}>
           {placed && <Btn size="small" variant="red" onClick={() => { update((d) => { d.solutions = d.solutions.filter((p) => p.id !== id); d.edges = d.edges.filter((e) => e.source !== id); d.pos = d.pos.filter((p) => p.id !== id); }); say(`「${s.title}」をボードから外したよ。`); onClose(); }} testId="btn-sol-remove">ボードから外す</Btn>}
           <div className="spacer" />

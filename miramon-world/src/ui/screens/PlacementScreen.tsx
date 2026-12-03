@@ -5,7 +5,9 @@ import { SLOTS, STAGE01, STAGE01_TECH, compareStage01, optionsFor, simulate, typ
 import { Art, hasOfficialArt } from '../components/Art';
 import { STAGE02, simulate02, type S2Plan, type S2Slot } from '../../core/rules/stage02';
 import { STAGE03, simulate03, BLOCKS, BLOCK_LABEL, type S3Plan } from '../../core/rules/stage03';
-import { MONSTER_MAP } from '../../content/monsters';
+import { MONSTER_MAP, levelForExp } from '../../content/monsters';
+import { usedActionIds } from '../../content/actions';
+import { MonsterWorkButton, MonsterWorkPanel } from '../components/MonsterWork';
 import { TECH_MAP } from '../../content/techs';
 import { closeOverlay, openScreen, runActions, startDialogue } from '../../core/engine';
 import { boardFor } from '../../content/boards';
@@ -166,6 +168,7 @@ function Stage1() {
     setPhase('run');
     sfx('link');
   };
+  const [resTab, setResTab] = useState<'cmp' | 'work'>('cmp');
   const finished = useRef(false);
   const finish = () => {
     if (finished.current) return;
@@ -175,8 +178,9 @@ function Stage1() {
       sv.stageBest.stage01 = { success: true, team: team2, score: { 届いた量: res.delivered, 環境: res.environment, 費用: res.cost }, at: Date.now() };
       for (const id of team2) {
         const m = sv.monsters[id as MonsterId];
-        if (m) { m.exp += 40; }
+        if (m) { m.exp += 40; m.level = levelForExp(m.exp); }
       }
+      sv.usedActions.stage01 = usedActionIds({ stage: 'stage01', team, techs });
     });
     closeOverlay();
     runActions([{ type: 'exp', amount: 10 }, { type: 'fx', kind: 'restore' }]);
@@ -275,6 +279,11 @@ function Stage1() {
                 <div className="pr-life"><Icon name="home" size={26} /><span><b>くらしの変化：</b>{cmp.life}</span></div>
               </div>
               <div className="pr-right">
+                <div className="row" style={{ gap: 6, marginBottom: 4 }}>
+                  <button type="button" className={`tab ${resTab === 'cmp' ? 'on' : ''}`} onClick={() => setResTab('cmp')} data-testid="rtab-cmp">結果のくらべっこ</button>
+                  <button type="button" className={`tab ${resTab === 'work' ? 'on' : ''}`} onClick={() => setResTab('work')} data-testid="rtab-work">ミラモンのはたらき</button>
+                </div>
+                {resTab === 'work' ? <MonsterWorkPanel plan={{ stage: 'stage01', team, techs }} /> : <>
                 <table className="pr-table" data-testid="compare">
                   <thead><tr><th></th><th>解決前</th><th></th><th>解決後</th><th>目標</th></tr></thead>
                   <tbody>{cmp.rows.map((r) => <tr key={r.label}><th>{r.label}</th><td>{r.before}{r.unit}</td><td className="ar">→</td><td className={r.good ? 'good' : 'bad'}>{r.after}{r.unit}</td><td className="goal">{r.goal}</td></tr>)}</tbody>
@@ -283,6 +292,7 @@ function Stage1() {
                 <div className="pr-list ng"><b><Icon name="hint" size={20} />残っている課題</b>
                   {cmp.remaining.length ? <ul data-testid="hints">{cmp.remaining.slice(0, res.success ? 3 : tries > 1 ? 3 : 1).map((x) => <li key={x}>{x}</li>)}</ul> : <div className="muted" data-testid="hints">大きな課題は残っていない！</div>}
                 </div>
+                </>}
               </div>
             </div>
             <div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}>
@@ -351,7 +361,7 @@ function Stage2() {
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
-    store.setSave((sv) => { sv.stageBest.stage02 = { success: true, team: [plan.purifier, plan.pipe, plan.monitor].filter(Boolean) as string[], score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.flags['stage02.cleared'] = true; sv.stages.stage02 = 'cleared'; sv.stages.stage03 = sv.stages.stage03 === 'cleared' ? 'cleared' : 'open'; });
+    store.setSave((sv) => { sv.stageBest.stage02 = { success: true, team: [plan.purifier, plan.pipe, plan.monitor].filter(Boolean) as string[], score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.usedActions.stage02 = usedActionIds({ stage: 'stage02', plan }); sv.flags['stage02.cleared'] = true; sv.stages.stage02 = 'cleared'; sv.stages.stage03 = sv.stages.stage03 === 'cleared' ? 'cleared' : 'open'; });
     closeOverlay();
     runActions([{ type: 'fx', kind: 'restore' }, { type: 'save' }]);
     startDialogue('s2_clear');
@@ -404,7 +414,7 @@ function Stage2() {
             <Btn variant="gold" size="big" disabled={r.overBudget} onClick={() => { setResult(r); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run2">実行！</Btn>
             <BackToBoard stage="stage02" />
             {result && (() => { const b0 = simulate02({ route: 'B' }); const cmp = <CompareMini rows={[['村に届いた水', b0.delivered, result.delivered, result.delivered >= STAGE02.targets.delivered], ['環境指標', 90, result.environment, result.environment >= STAGE02.targets.environment], ['費用', '0ミラ', `${result.cost}ミラ`, !result.overBudget]]} />; return result.success
-              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">安全な水が届いた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }}>きれいにする（浄化）・もれを減らす（水道管）・見張る（センサー）を組み合わせたから届いたよ。</div><div style={{ margin: 10 }}><Btn variant="gold" onClick={finish} testId="btn-finish2">アクアバレーへ</Btn></div></Panel>
+              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">安全な水が届いた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }}>きれいにする（浄化）・もれを減らす（水道管）・見張る（センサー）を組み合わせたから届いたよ。</div><div style={{ margin: 10 }} className="row"><MonsterWorkButton plan={{ stage: 'stage02', plan }} /><Btn variant="gold" onClick={finish} testId="btn-finish2">アクアバレーへ</Btn></div></Panel>
               : <Panel className="pop"><b>改善のヒント</b><ul style={{ paddingLeft: 20 }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>{cmp}</Panel>; })()}
             <div className="muted">※架空の学習モデルです。</div>
           </div>
@@ -439,7 +449,7 @@ function Stage3() {
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
-    store.setSave((sv) => { sv.stageBest.stage03 = { success: true, team: Object.values(plan).filter(Boolean) as string[], score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.flags['stage03.cleared'] = true; sv.stages.stage03 = 'cleared'; });
+    store.setSave((sv) => { sv.stageBest.stage03 = { success: true, team: Object.values(plan).filter(Boolean) as string[], score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.usedActions.stage03 = usedActionIds({ stage: 'stage03', plan }); sv.flags['stage03.cleared'] = true; sv.stages.stage03 = 'cleared'; });
     closeOverlay();
     runActions([{ type: 'fx', kind: 'restore' }, { type: 'save' }]);
     startDialogue('s3_clear');
@@ -497,7 +507,7 @@ function Stage3() {
             <Btn variant="gold" size="big" disabled={r.overBudget || r.duplicate} onClick={() => { setResult(r); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run3">1日を実行！</Btn>
             <BackToBoard stage="stage03" />
             {result && (() => { const b0 = simulate03({}); const cmp = <CompareMini rows={[['電気が足りた割合', `${Math.round(b0.ratio * 100)}%`, `${Math.round(result.ratio * 100)}%`, result.success], ['環境指標', b0.environment, result.environment, result.environment >= 80], ['費用', '0ミラ', `${result.cost}ミラ`, !result.overBudget]]} />; return result.success
-              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">夜も明かりがついた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }}>つくる・ためる・上手に使うを組み合わせたから、夕方と夜も足りたよ。</div><div style={{ margin: 10 }}><Btn variant="gold" onClick={finish} testId="btn-finish3">ボルトマウンテンへ</Btn></div></Panel>
+              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">夜も明かりがついた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }}>つくる・ためる・上手に使うを組み合わせたから、夕方と夜も足りたよ。</div><div style={{ margin: 10 }} className="row"><MonsterWorkButton plan={{ stage: 'stage03', plan }} /><Btn variant="gold" onClick={finish} testId="btn-finish3">ボルトマウンテンへ</Btn></div></Panel>
               : <Panel className="pop"><b>改善のヒント</b><ul style={{ paddingLeft: 20 }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>{cmp}</Panel>; })()}
             <div className="muted">緑＝供給、オレンジ＝必要な量。昼に余った電気は蓄電で夕方・夜に回せるよ。※架空の学習モデル</div>
           </div>

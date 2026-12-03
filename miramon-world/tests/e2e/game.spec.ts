@@ -258,7 +258,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.evaluate(() => {
       const M = (window as any).__MW;
       M.runActions([{ type: 'monster', id: 'aqua' }, { type: 'flag', key: 'p.cleared' }, { type: 'flag', key: 'stage01.cleared' }, { type: 'stage', id: 'stage01', status: 'cleared' }, { type: 'item', id: 'snack', n: 5 }]);
-      M.store.setSave((s: any) => { s.monsters.agri.level = 5; s.monsters.agri.exp = 140; });
+      M.store.setSave((s: any) => { s.monsters.agri.level = 5; s.monsters.agri.exp = 140; s.discovered = ['kubota_smartagri']; }); // real company names appear only after REAL WORLD DISCOVERY
     });
     await page.click('[data-testid=btn-zukan]');
     await page.waitForTimeout(400);

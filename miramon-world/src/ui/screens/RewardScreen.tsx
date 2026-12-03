@@ -41,6 +41,9 @@ export function RewardScreen() {
           </div>
         </div>
         {r.next && <div className="reward-next"><Icon name="map" size={26} />{r.next}</div>}
+        {['stage01', 'stage02', 'stage03'].includes(stage) && s.stages[stage] === 'cleared' && (
+          <div className="reward-door" data-testid="reward-door"><Icon name="globe" size={26} /><span>キミのミラモンの仕事は、現実の世界ではだれがしているのかな？</span><Btn size="small" icon="globe" onClick={() => openScreen('discovery', { stage })} testId="btn-discovery">現実世界への扉</Btn></div>
+        )}
         <Btn variant="gold" onClick={() => (stage === 'stage03' && !s.flags['trial.ending'] ? openScreen('ending') : closeOverlay())} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
       </div>
     </div>

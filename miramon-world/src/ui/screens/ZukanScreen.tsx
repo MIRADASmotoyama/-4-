@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { ATTR_STYLE, MONSTERS, MONSTER_MAP, hasFormArt } from '../../content/monsters';
-import { TECHS, COMPANIES, ISSUES, GAME_COMPANIES } from '../../content/techs';
+import { TECHS, ISSUES, GAME_COMPANIES } from '../../content/techs';
+import { actionsForMonster, capabilityLabel, roleOf, ACTIONS } from '../../content/actions';
+import { caseListForZukan } from './DiscoveryScreen';
 import { Art } from '../components/Art';
 import { store } from '../../core/store';
 import { openScreen } from '../../core/engine';
@@ -124,25 +126,25 @@ export function ZukanScreen() {
                   );
                 })}
               </div>
-              <div className="z-sec"><span className="z-kind real">現実の会社（実在）</span><span className="muted">課題を解決する技術や事業を学ぶための紹介です（広告・投資のすすめではありません）。公式サイトで内容を確認した会社だけを表示しています。</span></div>
+              <div className="z-sec"><span className="z-kind real">現実の会社・仕事</span><span className="muted">ステージをクリアして「現実世界への扉」で見つけると名前が出るよ。会社は公式サイトで確認した内容だけ（広告・投資のすすめではありません）。</span></div>
+              <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>{(['stage01', 'stage02', 'stage03'] as const).filter((st) => s.stages[st] === 'cleared').map((st) => <Btn key={st} size="small" icon="globe" onClick={() => openScreen('discovery', { stage: st })} testId={`zdoor-${st}`}>現実世界への扉（{st === 'stage01' ? 'グリーンランド' : st === 'stage02' ? 'アクアバレー' : 'ボルトマウンテン'}）</Btn>)}</div>
               <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
-                {COMPANIES.filter((c) => c.verified).map((c) => {
-                  const open = s.stages[c.unlock.stage] === 'cleared';
-                  return (
-                    <div key={c.id} className={`card zco real ${open ? '' : 'locked'}`} data-testid={`zco-${c.id}`}>
-                      <Art slot={`company.${c.id}`} size={120} style={{ width: "100%", height: 120, borderRadius: 12, background: "#eef7ee" }} fit="cover" badge iconScale={0.5} />
-                      <div className="row" style={{ marginTop: 6 }}><span className="z-kind real">実在</span><b style={{ fontSize: 20 }}>{open ? c.name : '？？？'}</b></div>
-                      {open ? (
-                        <>
-                          <div className="chip">{c.field}</div>
-                          <div style={{ fontSize: 15, fontWeight: 700, marginTop: 4 }}>{c.summary}</div>
-                          <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>{c.techIds.map((t) => <span key={t} className="chip">関係する技術：{TECHS.find((x) => x.id === t)?.name}</span>)}</div>
-                          <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>公式サイト：{c.url}（確認日 {c.checkedAt}）</div>
-                        </>
-                      ) : <div className="muted">グリーンランドの課題を解決すると見られるよ。</div>}
+                {caseListForZukan(s).map(({ c, found }) => (
+                  <div key={c.businessCaseId} className={`card zco real ${found ? '' : 'locked'}`} data-testid={`zco-${c.companyId}`}>
+                    <div className="row" style={{ marginTop: 2 }}>
+                      {c.kind === 'company' ? <span className="z-kind real">実在</span> : <span className="z-kind game" style={{ background: '#dff5e3' }}>{c.kind === 'public' ? '公共の仕事' : '仕事の種類'}</span>}
+                      <b style={{ fontSize: 19 }}>{found ? c.companyName : '？？？'}</b>
                     </div>
-                  );
-                })}
+                    <div className="row" style={{ gap: 0 }}>{c.relatedMonsterIds.slice(0, 4).map((m) => <MonImg key={m} id={m as MonsterId} silhouette={!s.seen.includes(m as MonsterId)} style={{ width: 40, height: 40, objectFit: 'contain' }} />)}</div>
+                    {found ? (
+                      <>
+                        <div className="chip">{c.businessTitle}</div>
+                        <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{c.explanationForChildren}</div>
+                        {c.verificationStatus === 'verified' && <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>公式サイト：{c.officialSourceUrl}（確認日 {c.sourceCheckedAt}）</div>}
+                      </>
+                    ) : <div className="muted" style={{ fontSize: 14 }}>{c.verificationStatus === 'unverified' ? '公式情報を確認中' : `${c.relatedCapabilityIds.slice(0, 2).map(capabilityLabel).join('・')}の仕事。`}{c.verificationStatus !== 'unverified' && '現実世界への扉で見つけよう。'}</div>}
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -186,6 +188,7 @@ function MonsterDetail({ id }: { id: MonsterId }) {
   }
   const techs = TECHS.filter((t) => t.monsters.includes(id));
   const fav = s.favorites.includes(id);
+  const [guide, setGuide] = useState(false);
   return (
     <Panel style={{ flex: 1, display: 'flex', gap: 18 }}>
       <div style={{ width: 330, textAlign: 'center' }}>
@@ -210,9 +213,12 @@ function MonsterDetail({ id }: { id: MonsterId }) {
         <div className="row"><span className="attr-pill" style={{ background: st.color }}><Icon name={st.icon} size={20} />{m.attribute}</span><span className="muted">No.{String(m.number).padStart(3, '0')}</span>{own && <span className="chip">Lv.{own.level}</span>}</div>
         <div style={{ fontSize: 38, fontWeight: 900 }}>{own ? m.evolutions[own.form - 1].name : m.name}</div>
         <div style={{ fontSize: 17, fontWeight: 700 }}>{m.design}。せいかくは「{m.personality}」。</div>
+        <div className="row"><span className="chip" style={{ background: '#e9f6ff', fontSize: 15 }} data-testid="zrole"><b>専門の役割：</b>{roleOf(id)?.role}</span><Btn size="small" icon="book" variant={guide ? 'gold' : undefined} onClick={() => setGuide((v) => !v)} testId="btn-guide">{guide ? 'プロフィール' : '社会の攻略本'}</Btn></div>
+        {guide ? <SocietyGuide id={id} /> : <>
         <div className="card"><b>冒険スキル：</b>{m.fieldSkill}<br /><b>プロジェクトスキル：</b>{own ? m.evolutions[own.form - 1].skill : m.projectSkill}</div>
         <div className="card"><b>すんでいる所：</b>{m.location}　<b>仲間にする方法：</b>{m.recruitment}</div>
         <div className="card"><b>この子が関わる技術：</b>{techs.map((t) => (s.techs.includes(t.id) ? t.name : '？？？')).join('・')}</div>
+        </>}
         {!own && <div className="muted">まだ仲間ではない。{m.location}で会えるかも。</div>}
         <div className="spacer" />
         <div className="row">
@@ -221,5 +227,31 @@ function MonsterDetail({ id }: { id: MonsterId }) {
         </div>
       </div>
     </Panel>
+  );
+}
+
+const STAGE_NAME: Record<string, string> = { stage01: 'グリーンランド（食料）', stage02: 'アクアバレー（水）', stage03: 'ボルトマウンテン（電気）' };
+/** "社会の攻略本": where this monster's ability helps, its weak points, partners and past work. No company names. */
+function SocietyGuide({ id }: { id: MonsterId }) {
+  const s = useGame().save;
+  const acts = actionsForMonster(id);
+  const stages = [...new Set(acts.map((a) => a.stageId))];
+  const usedHere = Object.entries(s.usedActions).filter(([, ids]) => ids.some((x) => acts.some((a) => a.actionId === x))).map(([st]) => st);
+  return (
+    <div className="card z-guide" data-testid="z-guide" style={{ fontSize: 14, fontWeight: 700, overflowY: 'auto', maxHeight: 300 }}>
+      <div><b>得意なこと：</b>{(roleOf(id)?.capabilities ?? []).map(capabilityLabel).join('・')}</div>
+      {stages.map((st) => {
+        const open = s.stages[st] === 'open' || s.stages[st] === 'cleared';
+        const list = acts.filter((a) => a.stageId === st);
+        return (
+          <div key={st} style={{ marginTop: 4 }}>
+            <b>{open ? STAGE_NAME[st] : '？？？のステージ'}</b>{usedHere.includes(st) && <span className="chip" style={{ background: '#c8f0b8' }}>ここで活やくした</span>}
+            {open ? <ul className="dc-ul" style={{ fontSize: 14 }}>{list.map((a) => <li key={a.actionId}>{a.work}{a.roleType === 'support' ? '（サポート）' : ''}<span className="muted">　弱点：{a.tradeoffs}</span></li>)}</ul> : <div className="muted">まだ行ったことのない場所。</div>}
+          </div>
+        );
+      })}
+      <div style={{ marginTop: 4 }}><b>いっしょに働くことが多い仲間：</b>{[...new Set(ACTIONS.filter((x) => acts.some((a) => a.stageId === x.stageId && a.solutionId === x.solutionId) && x.monsterId !== id && !x.trap).map((x) => x.monsterId))].map((x) => (s.seen.includes(x) ? MONSTER_MAP[x].name : '？？？')).join('・') || 'なし'}</div>
+      <div className="muted" style={{ marginTop: 4 }}>同じ力でも、場所によって役に立つ課題がちがうよ。</div>
+    </div>
   );
 }

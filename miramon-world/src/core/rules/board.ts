@@ -11,6 +11,16 @@ export const PHASES: { id: Phase; label: string; sub: string; icon: string }[] =
   { id: 5, label: '仲間を集める', sub: '足りない力をさがす', icon: 'monster' },
   { id: 6, label: '実行する', sub: 'プロジェクト開始', icon: 'play' },
 ];
+/** The 4 board areas shown to children; the 6 phases stay as the detailed steps. Monsters appear in areas 3–4. */
+export const AREAS = [
+  { id: 1, label: '状況', phases: [1] as Phase[] },
+  { id: 2, label: '課題', phases: [2, 3] as Phase[] },
+  { id: 3, label: '必要な仕事と役割', phases: [4, 5] as Phase[] },
+  { id: 4, label: '実行', phases: [6] as Phase[] },
+];
+export function areaOf(p: Phase) {
+  return AREAS.find((a) => a.phases.includes(p))!;
+}
 
 export interface BoardEdge { id: string; source: string; target: string; kind: 'cause' | 'solution' }
 export interface BoardPos { id: string; x: number; y: number }
