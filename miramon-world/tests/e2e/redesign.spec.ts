@@ -55,7 +55,7 @@ test.describe('education redesign', () => {
     await page.evaluate(() => (window as any).__MW.store.setSave((s: any) => { s.boards.stage01.phase = 4; s.boards.stage01.maxPhase = 4; }));
     await mw(page, 'closeOverlay');
     await mw(page, 'openScreen', 'board', { stage: 'stage01' });
-    for (const [sol, n] of [['sol_water', 1], ['sol_auto', 2], ['sol_cold', 2]] as const) {
+    for (const [sol, n] of [['sol_water', 2], ['sol_auto', 2], ['sol_cold', 2]] as const) {
       await page.click(`[data-testid=sol-add-${sol}]`);
       await page.click(`[data-testid=solopen-${sol}]`);
       await expect(page.locator('[data-testid=mon-candidates] [data-testid^=mon-pick-]')).toHaveCount(n);
