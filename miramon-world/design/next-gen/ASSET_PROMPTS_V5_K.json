@@ -1,0 +1,89 @@
+{
+ "STYLE": "Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+ "prompts": [
+  {
+   "id": "scene.prologue.tech",
+   "file": "public/assets/scenes/prologue_tech.webp",
+   "size": "800x600",
+   "transparent": false,
+   "prompt": "the tech monster repairing a stopped delivery conveyor machine with a small screwdriver, red lamp turning green. Keep the monster exactly as the official reference art. [STYLE]"
+  },
+  {
+   "id": "scene.prologue.ener",
+   "file": "public/assets/scenes/prologue_ener.webp",
+   "size": "800x600",
+   "transparent": false,
+   "prompt": "the electric monster charging a small spare electric delivery cart with sparks from its paws, a courier waiting. Keep the monster exactly as the official reference art. [STYLE]"
+  },
+  {
+   "id": "scene.prologue.logi",
+   "file": "public/assets/scenes/prologue_logi.webp",
+   "size": "800x600",
+   "transparent": false,
+   "prompt": "the logistics monster carrying stacked vegetable boxes out of a delivery center toward a shop. Keep the monster exactly as the official reference art. [STYLE]"
+  },
+  {
+   "id": "scene.prologue.agri",
+   "file": "public/assets/scenes/prologue_agri.webp",
+   "size": "800x600",
+   "transparent": false,
+   "prompt": "the farming monster and a farmer carrying a basket of fresh morning vegetables to a shop. Keep the monster exactly as the official reference art. [STYLE]"
+  },
+  {
+   "id": "icon.local.water",
+   "file": "public/assets/cards/local_water.webp",
+   "size": "512x512",
+   "transparent": false,
+   "prompt": "villagers fixing an old hand water pump together, warm community feeling, no monsters. [STYLE]"
+  },
+  {
+   "id": "icon.local.farm",
+   "file": "public/assets/cards/local_farm.webp",
+   "size": "512x512",
+   "transparent": false,
+   "prompt": "several farmers working by hand in a field with hoes, warm community feeling, no monsters. [STYLE]"
+  },
+  {
+   "id": "icon.local.storage",
+   "file": "public/assets/cards/local_storage.webp",
+   "size": "512x512",
+   "transparent": false,
+   "prompt": "villagers moving crates into a shady wooden storehouse, warm community feeling, no monsters. [STYLE]"
+  },
+  {
+   "id": "icon.local.delivery",
+   "file": "public/assets/cards/local_delivery.webp",
+   "size": "512x512",
+   "transparent": false,
+   "prompt": "a small farm pickup truck loaded with vegetable crates, warm community feeling, no monsters. [STYLE]"
+  },
+  {
+   "id": "bg.recruit.ice_storage",
+   "file": "public/assets/bg/recruit_ice_storage.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "inside an ice cave used as a food storehouse: shelves of vegetables, a stopped cooling machine, warm air haze, no characters. [STYLE]"
+  },
+  {
+   "id": "bg.recruit.seed_quiz",
+   "file": "public/assets/bg/recruit_seed_quiz.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "a hidden forest clearing with little seedling beds and labeled seed pots (no letters), soft sunlight, no characters. [STYLE]"
+  },
+  {
+   "id": "ui.knowledge.book",
+   "file": "public/assets/ui/knowledge_book.webp",
+   "size": "1600x1000",
+   "transparent": false,
+   "prompt": "an open illustrated guidebook frame with two blank cream pages and colorful tabs on the edge, no text. [STYLE]"
+  },
+  {
+   "id": "ui.evo.challenge",
+   "file": "public/assets/ui/evo_challenge.webp",
+   "size": "1200x800",
+   "transparent": false,
+   "prompt": "a glowing question panel frame with light rays and sparkles, empty center, no text. [STYLE]"
+  }
+ ]
+}
