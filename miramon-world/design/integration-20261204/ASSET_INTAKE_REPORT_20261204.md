@@ -125,3 +125,14 @@
 ## 6. Before / After
 `artifacts/screenshots/intake_before/` と `intake_after/` に、同じ手順・同じセーブで撮った 9 画面ずつ（`tests/e2e/intake.spec.ts`）。
 左右に並べた比較画像：`artifacts/screenshots/intake_compare/ba_*.jpg`
+
+## 7. テスト結果（2026-12-04）
+- 型チェック：エラーなし
+- unit：96件すべて合格
+  - 追加したテスト：採用したファイルがあること、保留したもの（work.logi.stage01・ボード用アイコン・技術の図解）が入っていないこと、すべてのミラモンに役割カードがあること
+- E2E 全体：17/17 合格（30.7分、プレビュー用にビルドしたものに対して実行）
+  - 新しく `intake.spec.ts`（9画面の撮影）を追加した
+  - `redesign.spec.ts`：アグリモンは正式シーン、仕事シーンがないミラモンは役割カードになることを確認
+- 試遊用ページ：claude.ai 上の非公開ページ（本人だけが見られる）に、このビルドを置いた
+  - フォントを Google Fonts から読む以外は、同じビルド
+  - 外部への公開・共有はしていない
