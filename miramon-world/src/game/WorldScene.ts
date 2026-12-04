@@ -214,7 +214,7 @@ export class WorldScene extends Phaser.Scene {
     const { c, ctx } = P.makeCanvas(m.width, m.height);
     for (const op of m.ground) {
       switch (op.type) {
-        case 'grass': P.paintGrass(ctx, m.width, m.height, m.seed, op.color); break;
+        case 'grass': if (!op.when || check(op.when)) P.paintGrass(ctx, m.width, m.height, m.seed, op.color, op.biome); break;
         case 'path': P.paintPath(ctx, op.pts, op.w, m.seed + op.pts.length, op.kind ?? 'cobble'); break;
         case 'plaza': P.paintPlaza(ctx, op.x, op.y, op.r); break;
         case 'rect':

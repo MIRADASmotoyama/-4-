@@ -1,3 +1,4 @@
+import { CURRICULUM, LEVEL_NAME, knowledgeLevel } from '../../core/rules/knowledge';
 import { roleCardSlot, scenesFor } from '../../content/workScenes';
 const MISSION_OF: Record<string, string> = { mission: 'm_medicine_village' };
 import { WorkScene } from '../components/MonsterWork';
@@ -15,7 +16,7 @@ import { ITEMS } from '../../content/items';
 import { closeOverlay } from '../../core/engine';
 import type { MonsterId } from '../../core/types';
 
-type Tab = 'mon' | 'tech' | 'issue' | 'company' | 'item';
+type Tab = 'mon' | 'know' | 'tech' | 'issue' | 'company' | 'item';
 const ATTRS = [...new Set(MONSTERS.map((m) => m.attribute))];
 
 export function ZukanScreen() {
@@ -33,7 +34,7 @@ export function ZukanScreen() {
         <div className="sheet-head">
           <span className="panel-title"><Icon name="book" size={30} />ミラモンずかん</span>
           <div className="tabs">
-            {([['mon', 'ミラモン', 'monster'], ['tech', '技術', 'link'], ['issue', '世界の課題', 'globe'], ['company', '企業', 'company'], ['item', 'アイテム', 'bag']] as const).map(([k, l, ic]) => (
+            {([['mon', 'ミラモン', 'monster'], ['know', '社会の攻略本', 'book'], ['tech', '技術', 'link'], ['issue', '世界の課題', 'globe'], ['company', '企業', 'company'], ['item', 'アイテム', 'bag']] as const).map(([k, l, ic]) => (
               <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)} data-testid={`ztab-${k}`}><Icon name={ic} size={24} />{l}</button>
             ))}
           </div>
@@ -94,6 +95,23 @@ export function ZukanScreen() {
                     <div><b style={{ fontSize: 20 }}>{got ? t.name : '？？？'}</b><div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.detail : `ヒント：${t.hint}`}</div></div></div>
                 </div>
               ); })()}
+            </div>
+          )}
+          {tab === 'know' && (
+            <div className="scroll" style={{ flex: 1 }} data-testid="zukan-know">
+              <div className="muted" style={{ marginBottom: 6 }}>仲間になる（出会い）→ 課題解決で活躍（しくみ）→ 進化（産業・社会とのつながり）で、ページが増えていくよ。</div>
+              <div className="grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', alignContent: 'start' }}>
+                {CURRICULUM.map((f) => {
+                  const lv = knowledgeLevel(s, f.monster);
+                  return (
+                    <div key={f.monster} className={`card know-card ${lv ? '' : 'locked'}`} data-testid={`know-${f.monster}`}>
+                      <div className="row"><Icon name={lv ? f.icon : 'lock'} size={30} /><b style={{ fontSize: 19 }}>{lv ? f.field : '？？？'}</b><span className="chip" style={{ marginLeft: 'auto' }}>{lv}/4</span></div>
+                      {lv ? f.levels.slice(0, lv).map((t, i) => <div key={i} className="know-line"><b>{LEVEL_NAME[i]}</b>{t}</div>) : <div className="muted">この分野のミラモンと出会うと読めるよ。</div>}
+                      {lv > 0 && lv < 4 && <div className="muted" style={{ fontSize: 13 }}>次のページ：{lv === 1 ? '課題解決で活躍させよう' : lv === 2 ? '第2形態に進化させよう' : '第3形態に進化させよう'}</div>}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
           {tab === 'issue' && (

@@ -421,7 +421,9 @@ const GROUND_COLORS: Record<GroundKind, string> = {
   wood: '#c99560',
 };
 
-export function paintGrass(ctx: CanvasRenderingContext2D, w: number, h: number, seed = 7, base = GROUND_COLORS.grass) {
+export function paintGrass(ctx: CanvasRenderingContext2D, w: number, h: number, seed = 7, base = GROUND_COLORS.grass, biome: 'meadow' | 'desert' | 'snow' = 'meadow') {
+  if (biome === 'desert') return paintDesert(ctx, w, h, seed, base);
+  if (biome === 'snow') return paintSnow(ctx, w, h, seed, base);
   const R = rng(seed);
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
@@ -448,6 +450,75 @@ export function paintGrass(ctx: CanvasRenderingContext2D, w: number, h: number, 
     const x = R() * w, y = R() * h;
     ctx.fillStyle = cols[Math.floor(R() * cols.length)];
     blob(ctx, x, y, 2.4); ctx.fill();
+  }
+}
+
+/** Dry, cracked sandy ground (Aqua Valley before the water returns). */
+export function paintDesert(ctx: CanvasRenderingContext2D, w: number, h: number, seed = 7, base = '#e8cf8e') {
+  const R = rng(seed);
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < (w * h) / 9000; i++) {
+    const x = R() * w, y = R() * h, r = 50 + R() * 110;
+    ctx.fillStyle = R() > 0.5 ? 'rgba(255,240,200,0.22)' : 'rgba(170,120,60,0.14)';
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  // dunes ripples
+  ctx.strokeStyle = 'rgba(170,125,70,0.35)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < (w * h) / 14000; i++) {
+    const x = R() * w, y = R() * h, l = 30 + R() * 50;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l / 2, y - 6, x + l, y); ctx.stroke();
+  }
+  // cracks
+  ctx.strokeStyle = 'rgba(120,80,40,0.45)';
+  for (let i = 0; i < (w * h) / 22000; i++) {
+    let x = R() * w, y = R() * h;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    for (let k = 0; k < 4; k++) { x += (R() - 0.5) * 26; y += (R() - 0.5) * 18; ctx.lineTo(x, y); }
+    ctx.stroke();
+  }
+  // dry tufts + pebbles
+  for (let i = 0; i < (w * h) / 5000; i++) {
+    const x = R() * w, y = R() * h;
+    if (R() > 0.5) {
+      ctx.strokeStyle = 'rgba(160,130,60,0.7)';
+      ctx.beginPath(); ctx.moveTo(x - 3, y); ctx.lineTo(x - 5, y - 6); ctx.moveTo(x, y); ctx.lineTo(x + 1, y - 7); ctx.moveTo(x + 3, y); ctx.lineTo(x + 6, y - 5); ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(150,120,90,0.6)';
+      blob(ctx, x, y, 2.6); ctx.fill();
+    }
+  }
+}
+
+/** Snowy ground with blue shadows and sparkles (Volt Mountain). */
+export function paintSnow(ctx: CanvasRenderingContext2D, w: number, h: number, seed = 7, base = '#eef5fd') {
+  const R = rng(seed);
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < (w * h) / 8000; i++) {
+    const x = R() * w, y = R() * h, r = 50 + R() * 120;
+    ctx.fillStyle = R() > 0.55 ? 'rgba(255,255,255,0.6)' : 'rgba(140,175,220,0.16)';
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  // footprints of wind (drifts)
+  ctx.strokeStyle = 'rgba(150,180,220,0.4)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < (w * h) / 16000; i++) {
+    const x = R() * w, y = R() * h, l = 40 + R() * 60;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l / 2, y + 8, x + l, y); ctx.stroke();
+  }
+  // a few grass tips poking through
+  for (let i = 0; i < (w * h) / 9000; i++) {
+    const x = R() * w, y = R() * h;
+    ctx.strokeStyle = 'rgba(90,140,90,0.45)';
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 1, y - 6); ctx.stroke();
+  }
+  // sparkles
+  for (let i = 0; i < (w * h) / 7000; i++) {
+    const x = R() * w, y = R() * h;
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    blob(ctx, x, y, 1.8); ctx.fill();
   }
 }
 

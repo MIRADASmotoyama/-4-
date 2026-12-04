@@ -1,5 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { useGame } from './ui/components/common';
+import { LEVEL_NAME, knowledgeText, newKnowledge } from './core/rules/knowledge';
 import { TitleScreen } from './ui/screens/TitleScreen';
 import { AvatarScreen } from './ui/screens/AvatarScreen';
 import { StoryScreen } from './ui/screens/StoryScreen';
@@ -12,7 +13,7 @@ import { Hud, Toasts } from './ui/components/Hud';
 import { PhaserGame, getGame } from './game/PhaserGame';
 import { bus } from './core/bus';
 import { store, check } from './core/store';
-import { runActions, startDialogue, saveNow, openScreen, closeOverlay } from './core/engine';
+import { runActions, startDialogue, saveNow, openScreen, closeOverlay, toast } from './core/engine';
 import { getMap } from './content/maps';
 import { loadSettings } from './core/save';
 import { applyVolume, stopBgm } from './core/audio';
@@ -107,12 +108,26 @@ function Overlay() {
   }
 }
 
+/** Announce newly reached industry knowledge once (short toast; the full text lives in the zukan). */
+function useKnowledgeAnnouncer() {
+  const g = useGame();
+  const { monsters, stageBest } = g.save;
+  useEffect(() => {
+    const fresh = newKnowledge(store.get().save);
+    if (!fresh.length) return;
+    store.setSave((sv) => { sv.knowledge = [...sv.knowledge, ...fresh]; });
+    const top = knowledgeText(fresh[fresh.length - 1]);
+    if (top) toast(`知識を発見！「${top.field.field}」${LEVEL_NAME[top.level - 1]}${fresh.length > 1 ? ` ほか${fresh.length - 1}件` : ''} — 図鑑の「社会の攻略本」で読めるよ`);
+  }, [monsters, stageBest]);
+}
+
 export function App() {
   const g = useGame();
   const { h, scale, portrait } = useStageSize();
   const [forceLandscape, setForce] = useState(false);
   useInteractionRouter();
   useAutosave();
+  useKnowledgeAnnouncer();
   useEffect(() => {
     store.setSettings(loadSettings());
     applyVolume();

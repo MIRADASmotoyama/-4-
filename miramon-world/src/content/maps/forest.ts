@@ -1,4 +1,5 @@
 import type { MapDef } from './types';
+import { recruitNeed, negate } from '../../core/rules/recruit';
 import { forest, scatter } from './helpers';
 
 export const FOREST: MapDef = {
@@ -53,10 +54,11 @@ export const FOREST: MapDef = {
     { id: 'exit_town', kind: 'exit', x: 1960, y: 760, r: 70, label: 'ミラタウンへ', talk: [{ actions: [{ type: 'goto', map: 'town', x: 150, y: 600 }] }] },
     { id: 'forest_sign', kind: 'spot', x: 1860, y: 712, r: 50, label: '看板を読む', talk: [{ dialogue: 'forest_sign' }] },
     { id: 'hut', kind: 'spot', x: 420, y: 540, r: 90, label: '発電小屋をしらべる', talk: [
+      { when: { all: [negate(recruitNeed('ener')), { has: 'ener', not: true }] }, dialogue: 'hut_ener_early' },
       { when: { has: 'ener', not: true }, dialogue: 'hut_ener' },
       { dialogue: 'hut_after' },
     ] },
-    { id: 'wild_ener', kind: 'monster', monster: 'ener', x: 600, y: 610, label: 'エネルモンを見る', when: { has: 'ener', not: true }, alertWhen: { has: 'ener', not: true }, talk: [
+    { id: 'wild_ener', kind: 'monster', monster: 'ener', x: 600, y: 610, label: 'エネルモンを見る', when: { all: [recruitNeed('ener'), { has: 'ener', not: true }] }, alertWhen: { has: 'ener', not: true }, talk: [
       { actions: [{ type: 'open', screen: 'encounter', params: { monster: 'ener', game: 'circuit' } }] },
     ] },
     { id: 'seed_shadow', kind: 'spot', x: 1500, y: 470, r: 70, label: 'ゆれる草むら', marker: 'sparkle', when: { flag: 'forest.seedSeen', not: true }, talk: [{ dialogue: 'seed_shadow' }] },

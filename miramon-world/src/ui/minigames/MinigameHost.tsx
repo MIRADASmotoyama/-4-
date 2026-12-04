@@ -3,13 +3,14 @@ import { RepairGame, GrowGame, CarryGame } from './AbilityGames';
 import { RotateGridGame } from './RotateGrid';
 import { SeedGame, PartsGame, IceGame, HerbGame, GearGame, AntennaGame, BudgetGame } from './RecruitGames';
 import { DeliveryFix } from './DeliveryFix';
+import { QuizRecruit, AbilityBattle } from './RecruitEvents';
 import { closeOverlay, openScreen, runActions, startDialogue, toast, addMonster, gainExp } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
 import { MONSTER_MAP } from '../../content/monsters';
 import { sfx } from '../../core/audio';
 
-export type GameId = 'repair' | 'grow' | 'circuit' | 'carry' | 'pipes' | 'seeds' | 'parts' | 'ice' | 'herbs' | 'gears' | 'antenna' | 'budget' | 'deliveryFix';
+export type GameId = 'repair' | 'grow' | 'circuit' | 'carry' | 'pipes' | 'seeds' | 'parts' | 'ice' | 'herbs' | 'gears' | 'antenna' | 'budget' | 'deliveryFix' | 'quiz_seed' | 'battle_spoil';
 
 export const ABILITY_GAME: Record<string, GameId> = { tech: 'repair', agri: 'grow', ener: 'circuit', logi: 'carry' };
 
@@ -29,6 +30,8 @@ export function renderGame(game: GameId, helper: MonsterId | null, onSuccess: ()
     case 'antenna': return <AntennaGame {...p} />;
     case 'budget': return <BudgetGame {...p} />;
     case 'deliveryFix': return <DeliveryFix onSuccess={onSuccess} onExit={onExit} />;
+    case 'quiz_seed': return <QuizRecruit {...p} id={game} />;
+    case 'battle_spoil': return <AbilityBattle {...p} id={game} />;
   }
 }
 

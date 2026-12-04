@@ -70,6 +70,23 @@ export function findOption(slot: Slot, id: string | undefined): SlotOption | und
   return optionsFor(slot).find((o) => o.id === id);
 }
 
+/** Residents' help / existing equipment (no Miramon needed). Weaker or more expensive than a Miramon. */
+export const isLocal = (id: string | undefined) => !!id && id.startsWith('local_');
+export const LOCAL_INFO = (stage01 as unknown as { local: Record<string, { label: string; who: string }> }).local;
+export const localLabel = (id: string) => LOCAL_INFO[id]?.label ?? id;
+
+/** Level / evolution of each placed monster (levels change the numbers; data: stage01.json levelGrowth). */
+export type Growth = Partial<Record<string, { level: number; form: number }>>;
+const LG = (stage01 as unknown as { levelGrowth: { perLevel: Record<string, number>; form: Record<string, Record<string, number>>; maxLevel: number } }).levelGrowth;
+/** Bonus a monster gets in its slot from level and form (0 for residents' help). */
+export function growthBonus(kind: 'capacity' | 'boost' | 'retention', id: string | undefined, g?: Growth): number {
+  if (!id || isLocal(id) || !g?.[id]) return 0;
+  const { level, form } = g[id]!;
+  const lv = Math.max(0, Math.min(LG.maxLevel, level) - 1);
+  const v = lv * (LG.perLevel[kind] ?? 0) + (LG.form[String(form)]?.[kind] ?? 0);
+  return kind === 'retention' ? Math.round(v * 100) / 100 : v;
+}
+
 /** Which slot(s) a monster can be placed into. */
 export function slotsForMonster(id: string): Slot[] {
   return SLOTS.filter((s) => optionsFor(s).some((o) => o.id === id));
@@ -85,7 +102,7 @@ export function teamFromList(ids: string[]): Team {
   return team;
 }
 
-export function simulate(team: Team, techIds: string[] = []): SimResult {
+export function simulate(team: Team, techIds: string[] = [], growth?: Growth): SimResult {
   const b = stage01.base;
   const w = findOption('water', team.water);
   const f = findOption('farm', team.farm);
@@ -95,10 +112,10 @@ export function simulate(team: Team, techIds: string[] = []): SimResult {
 
   let cost = [w, f, s, d].reduce((a, o) => a + (o?.cost ?? 0), 0);
   let eco = [w, f, s, d].reduce((a, o) => a + (o?.ecoDelta ?? 0), 0);
-  let waterCapacity = w?.capacity ?? b.waterCapacity;
-  let farmBoost = f?.boost ?? 0;
-  let retention = s?.retention ?? b.retention;
-  let deliveryCapacity = d?.capacity ?? b.deliveryCapacity;
+  let waterCapacity = w?.capacity !== undefined ? w.capacity + growthBonus('capacity', team.water, growth) : b.waterCapacity;
+  let farmBoost = f?.boost !== undefined ? f.boost + growthBonus('boost', team.farm, growth) : 0;
+  let retention = s?.retention !== undefined ? Math.min(1, s.retention + growthBonus('retention', team.storage, growth)) : b.retention;
+  let deliveryCapacity = d?.capacity !== undefined ? d.capacity + growthBonus('capacity', team.delivery, growth) : b.deliveryCapacity;
   for (const c of cards) {
     cost += c.cost;
     eco += c.ecoDelta;
@@ -159,9 +176,53 @@ export function compareStage01(res: SimResult): Comparison {
   const min = steps.reduce((a, b) => (b[1] < a[1] ? b : a));
   const why = res.success
     ? `水・生産・保存・配送のどこか1つでも少ないと、届く量はそこで止まってしまう。4つの力をつないだから、${res.delivered}人分が届いたよ。`
-    : `いちばん少なかった「${STEP_LABEL[min[0]]}」（${min[1]}）が、届く量を決めていたよ。そこを強くするミラモンや技術はあるかな？`;
+    : `${failStory(res)}いちばん少なかった「${STEP_LABEL[min[0]]}」（${min[1]}）が、届く量を決めていたよ。`;
   const life = res.delivered >= t.delivered
     ? '市場の棚に野菜が並び、値上げの心配が小さくなった。家計や飲食店の負担も軽くなりそう。'
     : res.delivered > base.delivered ? '前より多く届くようになったけど、まだ食料が足りない家庭がある。' : '暮らしはまだ変わっていない。';
   return { rows, improved, remaining, why, life };
+}
+
+/** One sentence that says where the food got stuck (instead of just "failed"). */
+export function failStory(res: SimResult): string {
+  const goal = stage01.targets.delivered;
+  if (res.overBudget) return 'よい計画だけど、予算が足りなかったよ。';
+  if (res.waterCapacity < goal && res.waterCapacity < STAGE01.base.farmCapacity + res.farmBoost) return '畑はがんばったけれど、水が足りなくて作物が育ちきらなかったよ。';
+  if (res.production < goal) return '水はあったけれど、畑でつくれる量が足りなかったよ。';
+  if (res.preserved < goal) return '食料は十分に作れたけれど、保管しているあいだに傷んでしまったよ。';
+  if (res.delivered < goal) return '食料は十分に作れたけれど、配送能力が足りなかったよ。';
+  if (res.environment < stage01.targets.environment) return '食料は届いたけれど、自然への負担が大きすぎたよ。';
+  return '';
+}
+
+/** Per-part check for the strategy board: is each part of the flow strong enough to reach the goal on its own? */
+export interface PartCheck { slot: Slot; value: number; goal: number; ok: boolean; label: string }
+export function partChecks(res: SimResult): PartCheck[] {
+  const goal = stage01.targets.delivered;
+  const farm = STAGE01.base.farmCapacity + res.farmBoost;
+  return [
+    { slot: 'water', value: res.waterCapacity, goal, ok: res.waterCapacity >= goal, label: `水 ${res.waterCapacity}` },
+    { slot: 'farm', value: farm, goal, ok: farm >= goal, label: `生産 ${farm}` },
+    { slot: 'storage', value: Math.round(res.retention * 100), goal: Math.ceil((goal / stage01.population) * 100), ok: Math.floor(Math.max(res.production, stage01.population) * res.retention) >= goal, label: `保存 ${Math.round(res.retention * 100)}%` },
+    { slot: 'delivery', value: res.deliveryCapacity, goal, ok: res.deliveryCapacity >= goal, label: `配送 ${res.deliveryCapacity}` },
+  ];
+}
+/** The part to improve first after a failure (first weak part along the flow), or null. */
+export function weakSlot(res: SimResult): Slot | null {
+  return partChecks(res).find((c) => !c.ok)?.slot ?? null;
+}
+
+export type Strategy = 'production' | 'water' | 'storage' | 'logistics' | 'cost' | 'tech';
+export const STRATEGY_LABEL: Record<Strategy, string> = {
+  production: '生産力重視', water: '水の確保重視', storage: '保存重視（食品ロスを減らす）', logistics: '物流重視', cost: '費用重視', tech: '技術重視',
+};
+/** Which kind of plan the player made (to explain that different strategies can all work). */
+export function strategyOf(team: Team, techIds: string[], res: SimResult): Strategy {
+  if (techIds.length >= 2) return 'tech';
+  if (res.cost <= 85) return 'cost';
+  const mon = (sl: Slot) => !!team[sl] && !isLocal(team[sl]);
+  if (mon('storage') && !mon('water')) return 'storage';
+  if (mon('delivery') && !mon('farm')) return 'logistics';
+  if (mon('water') && !mon('farm')) return 'water';
+  return 'production';
 }

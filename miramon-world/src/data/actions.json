@@ -29,6 +29,30 @@
    "trap": false
   },
   {
+   "actionId": "a_01_pump_ener",
+   "stageId": "stage01",
+   "solutionId": "sol_water",
+   "monsterId": "ener",
+   "capabilityId": "power_generation",
+   "facilityId": "fac.water",
+   "roleType": "direct",
+   "slot": "water",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 25,
+   "effect": {
+    "waterCapacity": 100
+   },
+   "requiredResources": [
+    "電気"
+   ],
+   "tradeoffs": "ポンプを動かす電気が必要",
+   "work": "電動ポンプに電気を送り、井戸から畑へ水をくみ上げる",
+   "simulated": true,
+   "trap": false
+  },
+  {
    "actionId": "a_01_grow_agri",
    "stageId": "stage01",
    "solutionId": "sol_grow",

@@ -1,5 +1,6 @@
 import type { Condition } from '../../core/types';
 import type { MapDef } from './types';
+import { recruitNeed, negate } from '../../core/rules/recruit';
 import { forest, row, scatter } from './helpers';
 
 const CLEARED: Condition = { flag: 'stage01.cleared' };
@@ -132,14 +133,17 @@ export const GREENLAND: MapDef = {
     // recruit places
     { id: 'cave_crystal', kind: 'door', x: 760, y: 470, r: 90, label: '水晶の洞窟に入る', talk: [
       { when: { has: 'aqua' }, dialogue: 'cave_crystal_done' },
+      { when: negate(recruitNeed('aqua')), dialogue: 'cave_crystal_locked' },
       { actions: [{ type: 'dialogue', id: 'cave_crystal' }] },
     ] },
     { id: 'cave_ice', kind: 'door', x: 2460, y: 580, r: 90, label: '氷の洞窟に入る', talk: [
       { when: { has: 'friz' }, dialogue: 'cave_ice_done' },
+      { when: negate(recruitNeed('friz')), dialogue: 'cave_ice_locked' },
       { actions: [{ type: 'dialogue', id: 'cave_ice' }] },
     ] },
     { id: 'secret_forest', kind: 'door', x: 1760, y: 440, r: 80, label: '秘密の森へ', marker: 'sparkle', talk: [
       { when: { has: 'seed' }, dialogue: 'secret_forest_done' },
+      { when: negate(recruitNeed('seed')), dialogue: 'secret_forest_locked' },
       { actions: [{ type: 'dialogue', id: 'secret_forest' }] },
     ] },
     { id: 'facility', kind: 'door', x: 520, y: 780, r: 70, label: '研究施設に入る', talk: [
@@ -149,9 +153,9 @@ export const GREENLAND: MapDef = {
     ] },
     { id: 'gl_pump', kind: 'spot', x: 1640, y: 580, r: 70, label: 'ポンプをしらべる', talk: [{ dialogue: 'gl_pump' }] },
     // fallback recruits so no starter choice blocks progress
-    { id: 'gl_wild_agri', kind: 'monster', monster: 'agri', x: 980, y: 1250, label: 'アグリモンを見る', when: { has: 'agri', not: true }, alertWhen: { has: 'agri', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'agri', game: 'grow' } }] }] },
-    { id: 'gl_wild_logi', kind: 'monster', monster: 'logi', x: 2440, y: 1340, label: 'ロジモンを見る', when: { has: 'logi', not: true }, alertWhen: { has: 'logi', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'logi', game: 'carry' } }] }] },
-    { id: 'gl_wild_tech', kind: 'monster', monster: 'tech', x: 400, y: 840, label: 'テックモンを見る', when: { has: 'tech', not: true }, alertWhen: { has: 'tech', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'tech', game: 'repair' } }] }] },
+    { id: 'gl_wild_agri', kind: 'monster', monster: 'agri', x: 980, y: 1250, label: 'アグリモンを見る', when: { all: [recruitNeed('agri'), { has: 'agri', not: true }] }, alertWhen: { has: 'agri', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'agri', game: 'grow' } }] }] },
+    { id: 'gl_wild_logi', kind: 'monster', monster: 'logi', x: 2440, y: 1340, label: 'ロジモンを見る', when: { all: [recruitNeed('logi'), { has: 'logi', not: true }] }, alertWhen: { has: 'logi', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'logi', game: 'carry' } }] }] },
+    { id: 'gl_wild_tech', kind: 'monster', monster: 'tech', x: 400, y: 840, label: 'テックモンを見る', when: { all: [recruitNeed('tech'), { has: 'tech', not: true }] }, alertWhen: { has: 'tech', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'tech', game: 'repair' } }] }] },
   ],
   spawns: { gate: { x: 1400, y: 1780 } },
 };

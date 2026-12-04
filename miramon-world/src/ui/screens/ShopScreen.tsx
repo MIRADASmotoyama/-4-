@@ -8,6 +8,14 @@ import { sfx } from '../../core/audio';
 import { CHARACTERS } from '../../content/npcs';
 import { Art, hasOfficialArt } from '../components/Art';
 
+/** Short money tips (financial literacy) shown next to the price. */
+export const MONEY_TIPS = [
+  '「ほしい物」と「必要な物」を分けて考えよう。',
+  '少しずつためると、大きな物も買えるようになるよ。',
+  '買う前に、ほかの使い道とくらべてみよう。',
+  'おさいふのミラと、プロジェクトの予算は別のお金。計画のやり直しでおさいふは減らないよ。',
+];
+
 export function canBuy(mira: number, price: number, n = 1) {
   return price * n <= mira;
 }
@@ -29,7 +37,7 @@ export function ShopScreen() {
     <div className="screen" style={{ background: 'linear-gradient(180deg,#fff3b0 0%,#ffd23f 100%)' }} data-testid="shop">
       {hasOfficialArt('bg.shop') && <Art slot="bg.shop" fit="cover" style={{ position: 'absolute', inset: 0 }} />}
       <div className="sheet">
-        <div className="sheet-head"><span className="panel-title"><Icon name="shop" size={30} />ミラマート</span><div className="spacer" /><Coin value={s.mira} /><div style={{ width: 150 }} /></div>
+        <div className="sheet-head"><span className="panel-title"><Icon name="shop" size={30} />ミラマート</span><div className="spacer" /><b style={{ fontSize: 16 }}>キミのおさいふ</b><Coin value={s.mira} /><div style={{ width: 150 }} /></div>
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           <div style={{ width: 300, position: 'relative' }}>
@@ -53,8 +61,12 @@ export function ShopScreen() {
             <div className="col">
               <div className="row"><Art slot={`item.${it.id}`} size={80} iconScale={0.85} /><div style={{ fontSize: 24, fontWeight: 900 }}>{it.name}</div></div>
               <div style={{ fontSize: 17, fontWeight: 700 }}>{it.desc}</div>
+              {it.effect && <div className="shop-effect" data-testid="shop-effect"><b>買うとどうなる？</b>{it.effect}</div>}
+              {(it.id === 'scope' || it.id === 'map_pin') && (s.items[it.id] ?? 0) > 0 && <div className="muted" style={{ fontSize: 13 }}>もう持っているよ。1つあれば効果があるので、2つ目はいらないね。</div>}
               <div className="row"><Btn size="small" onClick={() => setN(Math.max(1, n - 1))}>－</Btn><div className="big-num" style={{ width: 60, textAlign: 'center' }}>{n}</div><Btn size="small" onClick={() => setN(Math.min(9, n + 1))}>＋</Btn></div>
               <div style={{ fontSize: 20, fontWeight: 900 }}>合計 {total} ミラ</div>
+              <div style={{ fontSize: 15, fontWeight: 800 }} data-testid="shop-after">買ったあとのおさいふ：{Math.max(0, s.mira - total)} ミラ</div>
+              <div className="muted" style={{ fontSize: 13 }} data-testid="shop-tip"><Icon name="hint" size={16} />{MONEY_TIPS[(it.id.length + n) % MONEY_TIPS.length]}</div>
               <Btn variant="gold" onClick={buy} disabled={!canBuy(s.mira, it.price ?? 0, n)} testId="btn-buy">買う</Btn>
               {!canBuy(s.mira, it.price ?? 0, n) && <div className="muted">ミラが足りないよ</div>}
             </div>

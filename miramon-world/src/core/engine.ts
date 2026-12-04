@@ -5,7 +5,7 @@ import { writeSave } from './save';
 import type { Action, MonsterId, OwnedMonster, SaveData, ScreenId } from './types';
 import { MONSTER_MAP, levelForExp } from '../content/monsters';
 import { DIALOGUES } from '../content/dialogues';
-import { CLUE_MAP, STAGE01_BOARD_REQ, STAGE01_EVIDENCE, STAGE01_TESTIMONY } from '../content/clues';
+import { CLUE_MAP, clueToast, STAGE01_BOARD_REQ, STAGE01_EVIDENCE, STAGE01_TESTIMONY } from '../content/clues';
 import { ITEM_MAP } from '../content/items';
 import { sfx } from './audio';
 
@@ -154,7 +154,7 @@ export function runAction(a: Action) {
           sv.clues.push(a.id);
         });
         const c = CLUE_MAP[a.id];
-        toast(`手がかりカード「${c?.title ?? a.id}」をノートに記録した！`);
+        toast(clueToast(c, a.id));
         sfx('clue');
         checkStageProgress();
       }

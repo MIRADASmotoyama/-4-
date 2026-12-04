@@ -56,17 +56,10 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=cause-nopower]'); // wrong first → hint
     await page.click('[data-testid=cause-broken]');
     await page.waitForTimeout(1100);
-    await page.click('[data-testid=borrow-tech]');
-    await page.click('[data-testid=repair-tech]');
-    await page.click('[data-testid=carry-logi]');
-    await page.click('[data-testid=btn-team-ok]');
-    await page.click('[data-testid=btn-scan]');
-    await clickN(page, '[data-testid=part-g1]', 3);
-    await clickN(page, '[data-testid=part-b1]', 3);
-    await clickN(page, '[data-testid=part-c1]', 1);
+    // the partner's own approach (logi: carry the boxes directly — no borrowed helpers)
     await page.screenshot({ path: `${SHOTS}/07_repair.png` });
-    await page.click('[data-testid=btn-start-machine]');
-    await page.waitForTimeout(2400);
+    await page.click('[data-testid=approach-logi]');
+    await page.waitForTimeout(600);
     await clickN(page, '[data-testid=btn-load]', 3);
     await page.waitForTimeout(800);
     await page.click('[data-testid=route-b]');
@@ -81,10 +74,38 @@ test.describe('MIRAMON WORLD — main flow', () => {
     st = (await state(page)) as S;
     expect(st.save.flags['p.cleared']).toBe(true);
     expect(st.save.stages.stage01).toBe('open');
-    expect(st.save.monsters.tech).toBeUndefined(); // borrowed helper returned
+    expect(Object.keys(st.save.monsters)).toEqual(['logi']); // cleared with the partner only
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${SHOTS}/08_town_restored.png` });
     expect(errors).toEqual([]);
+  });
+
+  test('every starter clears the prologue with only its partner (own approach)', async ({ page }) => {
+    test.setTimeout(900_000);
+    for (const s of ['tech', 'agri', 'ener']) {
+      await fresh(page);
+      await newGameToTown(page, 'テスト', s);
+      for (const id of ['clerk', 'farmer_town', 'courier']) await interact(page, id);
+      await interact(page, 'door_delivery');
+      await page.click('[data-testid=cause-broken]');
+      await page.waitForTimeout(1100);
+      const other = s === 'tech' ? 'logi' : 'tech';
+      await page.click(`[data-testid=approach-${other}]`); // someone else's job → explained, no penalty
+      await page.click(`[data-testid=approach-${s}]`);
+      await page.waitForTimeout(900);
+      await solveAbility(page, s);
+      await clickN(page, '[data-testid=btn-load]', 3);
+      await page.waitForTimeout(800);
+      await page.click('[data-testid=route-b]');
+      await page.waitForTimeout(2400);
+      await page.click('[data-testid=btn-delivery-done]');
+      await page.waitForTimeout(500);
+      await advance(page);
+      await page.click('[data-testid=btn-reward-ok]');
+      const st = (await state(page)) as S;
+      expect(st.save.flags['p.cleared'], s).toBe(true);
+      expect(Object.keys(st.save.monsters), s).toEqual([s]);
+    }
   });
 
   test('every starter can finish its ability tutorial (no dead ends)', async ({ page }) => {
@@ -173,8 +194,11 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=btn-joined-ok]');
     await interact(page, 'cave_ice');
     await page.click('[data-testid=btn-recruit]');
-    for (const k of ['right', 'right', 'down', 'down', 'right', 'right', 'up', 'up', 'right', 'right', 'down', 'down', 'down', 'down']) await page.click(`[data-testid=ice-${k}]`);
-    await page.waitForTimeout(2200);
+    // crisis battle: wrong ability first (explains why), then the right kind of work
+    await page.click('[data-testid=battle-agri]');
+    await expect(page.locator('[data-testid=battle-log]')).toContainText('得意');
+    for (let i = 0; i < 3; i++) { await page.click('[data-testid=battle-ally]'); await page.waitForTimeout(1100); }
+    await page.waitForTimeout(1600);
     await page.click('[data-testid=btn-joined-ok]');
     await interact(page, 'gl_wild_logi');
     await page.click('[data-testid=btn-recruit]');
@@ -288,9 +312,19 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=labtab-evo]');
     await page.click('[data-testid=evo-agri]');
     await page.click('[data-testid=btn-evolve]');
+    // evolution challenge: one question; a wrong answer shows the knowledge page as a hint
+    await expect(page.locator('[data-testid=evo-quiz]')).toBeVisible();
+    await page.click('[data-testid=evo-choice-1]');
+    await expect(page.locator('[data-testid=evo-hint]')).toContainText('ヒント');
+    await page.click('[data-testid=evo-choice-0]');
+    await expect(page.locator('[data-testid=evo-learned]')).toContainText('産業');
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${SHOTS}/18_evolution.png` });
     expect((((await state(page)) as S).save.monsters.agri as { form: number }).form).toBe(2);
+    await page.click('[data-testid=close]');
+    await page.evaluate(() => (window as any).__MW.openScreen('zukan', { tab: 'know' }));
+    await expect(page.locator('[data-testid=know-agri]')).toContainText('3/4');
+    await page.screenshot({ path: `${SHOTS}/18b_zukan_knowledge.png` });
     await page.click('[data-testid=close]');
     await page.evaluate(() => (window as any).__MW.openScreen('shop'));
     const before = ((await state(page)) as S).save.mira;

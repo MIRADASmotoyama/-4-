@@ -1,5 +1,6 @@
 import type { Condition } from '../../core/types';
 import type { MapDef } from './types';
+import { recruitNeed } from '../../core/rules/recruit';
 import { forest, row, scatter } from './helpers';
 
 const C2: Condition = { flag: 'stage02.cleared' };
@@ -14,10 +15,12 @@ export const AQUAVALLEY: MapDef = {
   width: 2400,
   height: 1700,
   seed: 202,
-  grass: '#86cf6a',
+  grass: '#e8cf8e',
   bgm: 'field',
   ground: [
-    { type: 'grass', color: '#86cf6a' },
+    // desert valley: dry and cracked until safe water returns (stage 2 clear), then green again
+    { type: 'grass', color: '#e8cf8e', biome: 'desert', when: N2 },
+    { type: 'grass', color: '#a9d67a', when: C2 },
     { type: 'rect', kind: 'drywater', x: 180, y: 260, w: 2040, h: 150, when: N2 },
     { type: 'rect', kind: 'water', x: 180, y: 260, w: 2040, h: 150, when: C2 },
     { type: 'rect', kind: 'water', x: 1900, y: 520, w: 260, h: 160 },
@@ -28,7 +31,8 @@ export const AQUAVALLEY: MapDef = {
     { type: 'path', pts: [[1200, 1250], [1200, 560]], w: 70, kind: 'dirt' },
     { type: 'plaza', x: 1200, y: 1260, r: 190 },
     { type: 'plaza', x: 1200, y: 1600, r: 100 },
-    { type: 'rect', kind: 'field', x: 300, y: 1260, w: 360, h: 200 },
+    { type: 'rect', kind: 'dryfield', x: 300, y: 1260, w: 360, h: 200, when: N2 },
+    { type: 'rect', kind: 'field', x: 300, y: 1260, w: 360, h: 200, when: C2 },
     { type: 'rect', kind: 'sand', x: 1000, y: 470, w: 400, h: 110 },
   ],
   objects: [
@@ -42,11 +46,11 @@ export const AQUAVALLEY: MapDef = {
     ...scatter(31, 'flowers', 260, 1500, 500, 120, 9),
     { prop: 'blossom', x: 380, y: 1560, collider: { w: 40, h: 20 } },
     { prop: 'sign', x: 520, y: 1520, collider: { w: 30, h: 14 }, label: '花の草原' },
-    ...forest(201, 0, 0, 2400, 240, 1.2),
-    ...forest(202, 0, 1620, 1050, 100, 1),
-    ...forest(203, 1350, 1620, 1050, 100, 1),
-    ...forest(204, 0, 420, 160, 1250, 1.1),
-    ...forest(205, 2260, 420, 160, 1250, 1.1),
+    ...forest(201, 0, 0, 2400, 240, 1.2, [], ['bigRock', 'rock', 'tree', 'bush']),
+    ...forest(202, 0, 1620, 1050, 100, 1, [], ['bigRock', 'rock', 'tree', 'bush']),
+    ...forest(203, 1350, 1620, 1050, 100, 1, [], ['bigRock', 'rock', 'tree', 'bush']),
+    ...forest(204, 0, 420, 160, 1250, 1.1, [], ['bigRock', 'rock', 'tree', 'bush']),
+    ...forest(205, 2260, 420, 160, 1250, 1.1, [], ['bigRock', 'rock', 'tree', 'bush']),
     ...forest(206, 1700, 1300, 520, 300, 0.7),
   ],
   interact: [
@@ -62,7 +66,7 @@ export const AQUAVALLEY: MapDef = {
       { when: { all: [{ clue: 'w_village' }, { clue: 'w_river' }, { clue: 'w_spring' }] }, dialogue: 's2_hq_board' },
       { dialogue: 's2_hq_need' },
     ] },
-    { id: 'av_wild_cure', kind: 'monster', monster: 'cure', x: 420, y: 1540, label: 'キュアモンを見る', when: { has: 'cure', not: true }, alertWhen: { has: 'cure', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'cure', game: 'herbs' } }] }] },
+    { id: 'av_wild_cure', kind: 'monster', monster: 'cure', x: 420, y: 1540, label: 'キュアモンを見る', when: { all: [recruitNeed('cure'), { has: 'cure', not: true }] }, alertWhen: { has: 'cure', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'cure', game: 'herbs' } }] }] },
     { id: 'av_wild_aqua', kind: 'monster', monster: 'aqua', x: 2120, y: 700, label: 'アクアモンを見る', when: { has: 'aqua', not: true }, alertWhen: { has: 'aqua', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'aqua', game: 'pipes' } }] }] },
   ],
   spawns: { gate: { x: 1200, y: 1500 } },
@@ -75,10 +79,11 @@ export const VOLTMOUNTAIN: MapDef = {
   width: 2400,
   height: 1700,
   seed: 303,
-  grass: '#9bc96a',
+  grass: '#eef5fd',
   bgm: 'field',
   ground: [
-    { type: 'grass', color: '#9bc96a' },
+    // snowy mountain town
+    { type: 'grass', color: '#eef5fd', biome: 'snow' },
     { type: 'rect', kind: 'stone', x: 900, y: 980, w: 600, h: 320 },
     { type: 'rect', kind: 'water', x: 220, y: 300, w: 380, h: 200 },
     { type: 'path', pts: [[1200, 1690], [1200, 1300]], w: 90 },

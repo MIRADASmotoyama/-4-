@@ -3,6 +3,7 @@
 import type { MonsterId, SaveData, Settings } from './types';
 import { DEFAULT_SETTINGS, MONSTER_IDS } from './types';
 import { emptyInquiry, sanitizeInquiry } from './inquiry';
+import { reachedKnowledge } from './rules/knowledge';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
 export const BACKUP_KEY = 'miramon-world/save/v1.bak';
@@ -53,6 +54,7 @@ export function newSave(): SaveData {
     discovered: [],
     missions: {},
     inquiry: emptyInquiry(),
+    knowledge: [],
   };
 }
 
@@ -157,6 +159,8 @@ export function sanitize(raw: unknown): SaveData | null {
     }
   }
   out.inquiry = sanitizeInquiry(raw.inquiry);
+  // older saves: treat what was already reached as known, so the player is not flooded with discoveries
+  out.knowledge = isStrArr(raw.knowledge) ? [...new Set(raw.knowledge)].slice(0, 100) : reachedKnowledge(out);
   return out;
 }
 

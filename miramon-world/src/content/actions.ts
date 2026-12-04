@@ -5,7 +5,7 @@ import rolesJson from '../data/roles.json';
 import actionsJson from '../data/actions.json';
 import type { MonsterId } from '../core/types';
 import type { BoardDef } from './boards/types';
-import { simulate, type Team, type Slot, SLOTS } from '../core/rules/stage01';
+import { simulate, isLocal, type Team, type Slot, SLOTS } from '../core/rules/stage01';
 import { simulate02, type S2Plan } from '../core/rules/stage02';
 import { simulate03, type S3Plan, BLOCKS, BLOCK_LABEL } from '../core/rules/stage03';
 
@@ -79,7 +79,7 @@ const S3_SLOT: Record<keyof S3Plan, string> = { gen1: 'gen', gen2: 'gen', storag
 
 /** Slot → monster entries of a plan, with the action each placement performs. */
 export function placements(p: StagePlan): { key: string; slot: string; monsterId: string; action?: ActionDef }[] {
-  if (p.stage === 'stage01') return SLOTS.filter((s) => p.team[s]).map((s) => ({ key: s, slot: s, monsterId: p.team[s]!, action: slotAction('stage01', s, p.team[s]!) }));
+  if (p.stage === 'stage01') return SLOTS.filter((s) => p.team[s] && !isLocal(p.team[s])).map((s) => ({ key: s, slot: s, monsterId: p.team[s]!, action: slotAction('stage01', s, p.team[s]!) }));
   if (p.stage === 'stage02') return (['purifier', 'pipe', 'monitor'] as const).filter((s) => p.plan[s]).map((s) => ({ key: s, slot: s, monsterId: p.plan[s]!, action: slotAction('stage02', s, p.plan[s]!) }));
   return (Object.keys(S3_SLOT) as (keyof S3Plan)[]).filter((k) => p.plan[k]).map((k) => ({ key: k, slot: S3_SLOT[k], monsterId: p.plan[k]!, action: slotAction('stage03', S3_SLOT[k], p.plan[k]!) }));
 }

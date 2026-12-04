@@ -37,14 +37,15 @@ describe('roles & connection rules', () => {
     expect(max('stage01')).toBeLessThanOrEqual(2);
     expect(max('stage02')).toBeLessThanOrEqual(3);
     // freedom grows through the plan: number of placement combinations per stage
-    const s1 = SLOTS.reduce((a, s) => a * optionsFor(s).length, 1);
+    // monster choices only (residents' help options are a safety net, not extra freedom)
+    const s1 = SLOTS.reduce((a, s) => a * optionsFor(s).filter((o) => !o.id.startsWith('local_')).length, 1);
     const s2 = STAGE02.slots.purifier.length * STAGE02.slots.pipe.length * STAGE02.slots.monitor.length * 2;
     const s3 = STAGE03.gen.length * STAGE03.gen.length * STAGE03.storage.length * STAGE03.saving.length;
     expect(s1).toBeLessThan(s2);
     expect(s2).toBeLessThan(s3);
   });
   it('placement actions mirror the rule data exactly (cost and effect)', () => {
-    for (const slot of SLOTS) for (const o of optionsFor(slot)) {
+    for (const slot of SLOTS) for (const o of optionsFor(slot).filter((x) => !x.id.startsWith('local_'))) {
       const acts = ACTIONS.filter((a) => a.stageId === 'stage01' && a.slot === slot && a.monsterId === o.id);
       expect(acts.length, `${slot}/${o.id}`).toBeGreaterThan(0);
       for (const a of acts) expect(a.cost).toBe(o.cost);
@@ -62,7 +63,7 @@ describe('roles & connection rules', () => {
   });
   it('the needed monster depends on the cause, not on the problem name', () => {
     const d = BOARDS.stage01;
-    expect(monstersForCause(d, 'rain')).toEqual(['aqua']);
+    expect(monstersForCause(d, 'rain')).toEqual(['aqua', 'ener']); // 水源を整える or 電動ポンプ（2026-12-04）
     expect(monstersForCause(d, 'labor')).toEqual(['tech', 'dro']);
     expect(monstersForCause(d, 'cold')).toContain('friz');
     expect(monstersForCause(d, 'truck')).toEqual(['logi']);

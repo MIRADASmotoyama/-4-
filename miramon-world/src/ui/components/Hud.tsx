@@ -48,9 +48,10 @@ export function Hud() {
           <div className="q">{q.title}</div>
           {questOpen && (
             <ul>
-              {q.steps.map((st, i) => (
-                <li key={i}><span className="check">{st.done ? '✓' : ''}</span><span style={{ textDecoration: st.done ? 'line-through' : 'none', opacity: st.done ? 0.6 : 1 }}>{st.label}</span></li>
-              ))}
+              {q.steps.map((st, i) => {
+                const pin = (s.items.map_pin ?? 0) > 0 && !st.done && q.steps.findIndex((x) => !x.done) === i;
+                return <li key={i} className={pin ? 'pin-next' : ''} data-testid={pin ? 'quest-pin' : undefined}><span className="check">{st.done ? '✓' : pin ? <Icon name="pin" size={16} /> : ''}</span><span style={{ textDecoration: st.done ? 'line-through' : 'none', opacity: st.done ? 0.6 : 1 }}>{st.label}{pin && <b className="pin-tag">次はここ！</b>}</span></li>;
+              })}
             </ul>
           )}
         </div>

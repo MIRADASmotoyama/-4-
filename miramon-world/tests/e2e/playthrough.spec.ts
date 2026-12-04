@@ -91,18 +91,10 @@ test('体験版 通しプレイ：タイトル → 第3ステージ → エン�
   await interact(page, 'door_delivery');
   await page.click('[data-testid=cause-broken]');
   await page.waitForTimeout(1100);
-  await page.click('[data-testid=borrow-tech]');
-  await page.click('[data-testid=borrow-logi]').catch(() => {});
-  await page.click('[data-testid=repair-tech]');
-  await page.click('[data-testid=carry-logi]');
+  await page.click('[data-testid=approach-agri]');
+  await page.waitForTimeout(900);
   await shot(page, '02_delivery_steps');
-  await page.click('[data-testid=btn-team-ok]');
-  await page.click('[data-testid=btn-scan]');
-  await clickN(page, '[data-testid=part-g1]', 3);
-  await clickN(page, '[data-testid=part-b1]', 3);
-  await clickN(page, '[data-testid=part-c1]', 1);
-  await page.click('[data-testid=btn-start-machine]');
-  await page.waitForTimeout(2400);
+  await solveAbility(page, 'agri');
   await clickN(page, '[data-testid=btn-load]', 3);
   await page.waitForTimeout(800);
   await page.click('[data-testid=route-b]');
@@ -133,8 +125,8 @@ test('体験版 通しプレイ：タイトル → 第3ステージ → エン�
   await page.click('[data-testid=btn-joined-ok]');
   await interact(page, 'cave_ice');
   await page.click('[data-testid=btn-recruit]');
-  for (const k of ['right', 'right', 'down', 'down', 'right', 'right', 'up', 'up', 'right', 'right', 'down', 'down', 'down', 'down']) await page.click(`[data-testid=ice-${k}]`);
-  await page.waitForTimeout(2200);
+  for (let i = 0; i < 3; i++) { await page.click('[data-testid=battle-ally]'); await page.waitForTimeout(1100); }
+  await page.waitForTimeout(1600);
   await page.click('[data-testid=btn-joined-ok]');
   await interact(page, 'gl_wild_logi');
   await page.click('[data-testid=btn-recruit]');

@@ -9,7 +9,7 @@ export type PropKey =
 export type ImageKey = 'bld_lab' | 'bld_shop' | 'bld_house' | 'bld_delivery' | 'bld_farm' | 'bld_gate';
 
 export type GroundOp =
-  | { type: 'grass'; color?: string }
+  | { type: 'grass'; color?: string; biome?: 'meadow' | 'desert' | 'snow'; when?: Condition }
   | { type: 'path'; pts: [number, number][]; w: number; kind?: 'cobble' | 'dirt' }
   | { type: 'plaza'; x: number; y: number; r: number }
   | { type: 'rect'; kind: 'field' | 'dryfield' | 'water' | 'drywater' | 'sand' | 'soil' | 'stone' | 'forest' | 'snow' | 'wood'; x: number; y: number; w: number; h: number; when?: Condition }

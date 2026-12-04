@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { ITEMS, ITEM_MAP, FOOD_EXP } from '../../content/items';
-import { CLUES, CLUE_MAP, KIND_LABEL } from '../../content/clues';
+import { CLUES, CLUE_MAP, KIND_LABEL, NODE_LABEL } from '../../content/clues';
 import { closeOverlay, gainExp, openScreen, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
@@ -83,6 +83,11 @@ export function NotebookScreen() {
   const [tab, setTab] = useState<string>(stage);
   const list = CLUES.filter((c) => c.stage === tab);
   const counts = stage01Counts();
+  // auto-sorted note: by kind (fact / data / guess / condition) or by topic (water, farm, ...)
+  const [sortBy, setSortBy] = useState<'kind' | 'node'>('kind');
+  const groupOf = (c: (typeof CLUES)[number]) => (sortBy === 'kind' ? KIND_LABEL[c.kind] : NODE_LABEL[c.node ?? ''] ?? 'そのほか');
+  const groups: [string, typeof list][] = [];
+  for (const c of list) { const k = groupOf(c); const gr = groups.find((x) => x[0] === k); if (gr) gr[1].push(c); else groups.push([k, [c]]); }
   return (
     <div className="screen" style={{ background: 'linear-gradient(180deg,#fff3b0,#f3e2b6)' }} data-testid="notebook">
       <div className="sheet">
@@ -116,8 +121,15 @@ export function NotebookScreen() {
             {boardFor(tab) && s.boards[tab] && <Btn size="small" icon="chart" onClick={() => openScreen('board', { stage: tab })} testId="nb-board">ボードを見る</Btn>}
           </div>
         ); })()}
+        {list.length > 0 && (
+          <div className="row" style={{ gap: 6, marginBottom: 6 }}>
+            <b style={{ fontSize: 15 }}>自動で整理：</b>
+            <button type="button" className={`tab ${sortBy === 'kind' ? 'on' : ''}`} onClick={() => setSortBy('kind')} data-testid="nb-sort-kind">種類べつ（事実・データ・予想・条件）</button>
+            <button type="button" className={`tab ${sortBy === 'node' ? 'on' : ''}`} onClick={() => setSortBy('node')} data-testid="nb-sort-node">話題べつ（水・畑・保管…）</button>
+          </div>
+        )}
         <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: 'repeat(3, 1fr)', alignContent: 'start' }}>
-          {list.map((c) => {
+          {groups.map(([k, cs]) => [<div key={`h-${k}`} className="nb-group" data-testid={`nb-group-${k}`}>{k}（{cs.filter((c) => s.clues.includes(c.id)).length}/{cs.length}）</div>, ...cs.map((c) => {
             const got = s.clues.includes(c.id);
             const art = boardFor(c.stage)?.infos.find((i) => i.clue === c.id)?.art;
             return (
@@ -128,10 +140,10 @@ export function NotebookScreen() {
                     {art && <Art slot={art} size={64} iconScale={0.55} style={{ borderRadius: 10, border: '2px solid #1d2b53', background: '#eef6ff' }} />}
                     <div><div style={{ fontSize: 15, fontWeight: 700 }}>{c.text}</div><div className="muted" style={{ fontSize: 13 }}>出どころ：{c.source}</div></div>
                   </div>
-                ) : <div className="muted" style={{ fontSize: 15, textAlign: 'center', padding: '10px 0' }}>まだ見つけていない手がかり</div>}
+                ) : <div className="muted" style={{ fontSize: 15, textAlign: 'center', padding: '10px 0' }}>まだ見つけていない手がかり{(s.items.scope ?? 0) > 0 && <div className="scope-hint" data-testid={`scope-${c.id}`}><Icon name="scope" size={18} />ミラスコープ：{c.source}を調べてみよう</div>}</div>}
               </div>
             );
-          })}
+          })])}
           {list.length === 0 && <div className="panel">このエリアの手がかりは、現地で集まるよ。</div>}
         </div>
       </div>

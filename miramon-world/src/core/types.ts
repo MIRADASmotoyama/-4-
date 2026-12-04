@@ -80,6 +80,8 @@ export interface SaveData {
   missions: Record<string, { cleared: boolean; team: string[]; at: number }>;
   /** own-solution submissions + research points (teacher-confirmed only) */
   inquiry: InquiryState;
+  /** added 2026-12-04: industry-knowledge ids already announced ("agri:2"); older saves get what they had already reached */
+  knowledge: string[];
 }
 
 export type SubmissionStatus = 'draft' | 'pending' | 'needsRevision' | 'approved';

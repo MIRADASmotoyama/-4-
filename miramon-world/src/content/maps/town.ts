@@ -1,4 +1,5 @@
 import type { MapDef } from './types';
+import { recruitNeed, TOWN_RETURN } from '../../core/rules/recruit';
 import { forest, row, scatter } from './helpers';
 
 const P = { x: 1200, y: 920 }; // plaza center
@@ -134,10 +135,10 @@ export const TOWN: MapDef = {
     ] },
     { id: 'dr_gate', kind: 'npc', char: 'dr_mira', x: 1330, y: 1600, label: '話す', when: { flag: 'p.cleared' }, talk: [{ dialogue: 'dr_gate' }] },
     // recruitable starters (the ones not chosen)
-    { id: 'wild_tech', kind: 'monster', monster: 'tech', x: 1040, y: 660, label: 'テックモンを見る', when: { all: [{ flag: 'p.starter' }, { has: 'tech', not: true }] }, alertWhen: { flag: 'p.starter' }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'tech', game: 'repair' } }] }] },
-    { id: 'wild_agri', kind: 'monster', monster: 'agri', x: 400, y: 1560, label: 'アグリモンを見る', when: { all: [{ flag: 'p.starter' }, { has: 'agri', not: true }] }, alertWhen: { flag: 'p.starter' }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'agri', game: 'grow' } }] }] },
-    { id: 'wild_logi', kind: 'monster', monster: 'logi', x: 1560, y: 1250, label: 'ロジモンを見る', when: { all: [{ flag: 'p.starter' }, { has: 'logi', not: true }] }, alertWhen: { flag: 'p.starter' }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'logi', game: 'carry' } }] }] },
-    { id: 'wild_coin', kind: 'monster', monster: 'coin', x: 2080, y: 900, label: 'コインモンを見る', when: { all: [{ flag: 'p.cleared' }, { has: 'coin', not: true }] }, alertWhen: { flag: 'p.cleared' }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'coin', game: 'budget' } }] }] },
+    { id: 'wild_tech', kind: 'monster', monster: 'tech', x: 1040, y: 660, label: 'テックモンを見る', when: { all: [TOWN_RETURN, { has: 'tech', not: true }] }, alertWhen: { has: 'tech', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'tech', game: 'repair' } }] }] },
+    { id: 'wild_agri', kind: 'monster', monster: 'agri', x: 400, y: 1560, label: 'アグリモンを見る', when: { all: [TOWN_RETURN, { has: 'agri', not: true }] }, alertWhen: { has: 'agri', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'agri', game: 'grow' } }] }] },
+    { id: 'wild_logi', kind: 'monster', monster: 'logi', x: 1560, y: 1250, label: 'ロジモンを見る', when: { all: [TOWN_RETURN, { has: 'logi', not: true }] }, alertWhen: { has: 'logi', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'logi', game: 'carry' } }] }] },
+    { id: 'wild_coin', kind: 'monster', monster: 'coin', x: 2080, y: 900, label: 'コインモンを見る', when: { all: [recruitNeed('coin'), { has: 'coin', not: true }] }, alertWhen: { has: 'coin', not: true }, talk: [{ actions: [{ type: 'open', screen: 'encounter', params: { monster: 'coin', game: 'budget' } }] }] },
     // gather spots
     { id: 'gather_pond', kind: 'spot', x: 470, y: 470, r: 50, label: 'しらべる', marker: 'sparkle', talk: [{ actions: [{ type: 'dialogue', id: 'gather_pond' }] }] },
   ],

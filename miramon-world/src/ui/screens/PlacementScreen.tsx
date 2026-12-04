@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
-import { SLOTS, STAGE01, STAGE01_TECH, compareStage01, optionsFor, simulate, type Slot, type Team } from '../../core/rules/stage01';
+import { SLOTS, STAGE01, STAGE01_TECH, compareStage01, optionsFor, simulate, isLocal, localLabel, growthBonus, strategyOf, STRATEGY_LABEL, partChecks, weakSlot, type Growth, type Slot, type Team } from '../../core/rules/stage01';
+import { RECRUIT_MAP, METHOD_LABEL } from '../../core/rules/recruit';
 import { Art, hasOfficialArt } from '../components/Art';
 import { STAGE02, simulate02, type S2Plan, type S2Slot } from '../../core/rules/stage02';
 import { STAGE03, simulate03, BLOCKS, BLOCK_LABEL, type S3Plan } from '../../core/rules/stage03';
@@ -136,7 +137,7 @@ function Stage1() {
     const pre = boardTeam();
     if (pre) {
       const t: Team = {};
-      for (const sl of SLOTS) { const id = pre[sl]; if (id && optionsFor(sl).some((o) => o.id === id) && owned.includes(id as MonsterId)) t[sl] = id; }
+      for (const sl of SLOTS) { const id = pre[sl]; if (id && optionsFor(sl).some((o) => o.id === id) && (isLocal(id) || owned.includes(id as MonsterId))) t[sl] = id; }
       return t;
     }
     const best = s.stageBest.stage01;
@@ -147,8 +148,12 @@ function Stage1() {
   const [phase, setPhase] = useState<'plan' | 'run' | 'result'>('plan');
   const [step, setStep] = useState(0);
   const [tries, setTries] = useState(0);
-  const res = useMemo(() => simulate(team, techs), [team, techs]);
+  const growth: Growth = useMemo(() => Object.fromEntries(owned.map((id) => [id, { level: s.monsters[id]?.level ?? 1, form: s.monsters[id]?.form ?? 1 }])), [s.monsters]); // eslint-disable-line react-hooks/exhaustive-deps
+  const res = useMemo(() => simulate(team, techs, growth), [team, techs, growth]);
+  const strategy = strategyOf(team, techs, res);
   const cmp = useMemo(() => compareStage01(res), [res]);
+  const checks = partChecks(res);
+  const [focus, setFocus] = useState<Slot | null>(null);
   const usedIds = Object.values(team);
   const availTech = STAGE01_TECH.filter((t) => s.techs.includes(t.id));
   useEffect(() => {
@@ -173,7 +178,7 @@ function Stage1() {
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
-    const team2 = Object.values(team) as string[];
+    const team2 = (Object.values(team) as string[]).filter((id) => !isLocal(id));
     store.setSave((sv) => {
       sv.stageBest.stage01 = { success: true, team: team2, score: { 届いた量: res.delivered, 環境: res.environment, 費用: res.cost }, at: Date.now() };
       for (const id of team2) {
@@ -206,7 +211,7 @@ function Stage1() {
         <CloseBtn onClick={closeOverlay} />
         <div className={`sim-map proj-map ${running ? 'running' : ''}`} data-step={st}>
           {hasOfficialArt(bg) ? <Art slot={bg} fit="cover" className="proj-bg" style={{ position: 'absolute', inset: 0 }} /> : <div className="proj-bg-css" />}
-          <div className="proj-sub">ミラモンの力で「水・生産・保存・配送」をつなぎ、市場に食料を届けよう！</div>
+          <div className="proj-sub">{phase === 'plan' ? <>作戦ボード：<span className="need-ng">赤い場所</span>が、まだ足りない所。タップして力を選ぼう</> : 'ミラモンの力で「水・生産・保存・配送」をつなぎ、市場に食料を届けよう！'}</div>
           <svg viewBox="0 0 1000 380" preserveAspectRatio="none" className="proj-road">
             <path d="M60 268 H960" stroke="#ead7a8" strokeWidth="40" strokeLinecap="round" />
             <path d="M60 268 H960" stroke="#cdb98d" strokeWidth="4" strokeDasharray="20 16" />
@@ -219,13 +224,14 @@ function Stage1() {
             const info = SLOT_INFO[sl];
             const opt = optionsFor(sl).find((o) => o.id === id);
             return (
-              <div key={sl} className="station" style={{ left: `${info.x}%` }}>
+              <div key={sl} className={`station ${focus === sl && phase === 'plan' ? 'focus' : ''}`} style={{ left: `${info.x}%` }}>
+                {phase === 'plan' && (() => { const c = checks.find((x) => x.slot === sl)!; return <div className={`need-badge ${c.ok ? 'ok' : 'ng'}`} data-testid={`need-badge-${sl}`}><Icon name={c.ok ? 'check' : 'hint'} size={18} />{c.label}{c.ok ? '' : '・足りない'}</div>; })()}
                 <Art slot={info.art} size={132} className="fac" iconScale={0.55} />
                 <div className={`well ${id ? 'filled' : ''}`} onClick={() => phase === 'plan' && setPicking(sl)} data-testid={`slot-${sl}`}>
-                  {id ? <MonImg id={id as MonsterId} form={s.monsters[id as MonsterId]?.form} className={running ? 'working' : ''} /> : <span className="plus">＋</span>}
+                  {id ? (isLocal(id) ? <span className="local-help" data-testid={`local-${sl}`}><Art slot={`icon.local.${sl}`} size={60} iconScale={0.9} /></span> : <MonImg id={id as MonsterId} form={s.monsters[id as MonsterId]?.form} className={running ? 'working' : ''} />) : <span className="plus">＋</span>}
                 </div>
                 <div className="nm"><Icon name={info.icon} size={20} />{info.label}</div>
-                <div className="role">{opt ? `${MONSTER_MAP[id as MonsterId].name}：${opt.cost}ミラ` : `（${info.role}）`}</div>
+                <div className="role">{opt ? `${isLocal(id) ? '住民の協力' : MONSTER_MAP[id as MonsterId].name}：${opt.cost}ミラ` : `（${info.role}）`}</div>
                 {sl === 'farm' && st >= 2 && <div className="fx-crops">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="leaf" size={26} style={{ animationDelay: `${i * 0.12}s` }} />)}</div>}
                 {sl === 'storage' && st >= 3 && <div className={`fx-cold ${res.retention > 0.8 ? 'on' : ''}`}>{[0, 1, 2].map((i) => <Icon key={i} name={res.retention > 0.8 ? 'snow' : 'box'} size={24} style={{ animationDelay: `${i * 0.2}s` }} />)}</div>}
               </div>
@@ -242,7 +248,7 @@ function Stage1() {
         </div>
         <div className="row" style={{ marginTop: 12, alignItems: 'stretch' }}>
           <Panel style={{ flex: 1, padding: 14 }}>
-            <Meter label="プロジェクト費用" value={res.cost} max={160} goal={STAGE01.budget} color={res.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE01.budget}ミラ`} />
+            <Meter label="プロジェクト費用（事業予算・おさいふとは別）" value={res.cost} max={160} goal={STAGE01.budget} color={res.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE01.budget}ミラ`} />
             <div className="muted" style={{ fontSize: 15 }}>主な効果：食料の「水 → 生産 → 保存 → 配送 → 市場」のしくみを整える。何回でも試せるよ（キミのミラは減らない）。</div>
             {availTech.length > 0 && phase === 'plan' && (
               <div className="row" style={{ flexWrap: 'wrap', marginTop: 6 }}>
@@ -267,6 +273,7 @@ function Stage1() {
         <div className="overlay-dim" data-testid="proj-result">
           <div className="panel pop proj-result">
             <div className={`ribbon ${res.success ? '' : 'sad'}`} style={{ fontSize: 30 }}>{res.success ? 'プロジェクト成功！' : 'あと少し！ 改善しよう'}</div>
+            {res.success && <div className="chip" style={{ fontSize: 16, margin: '6px auto 0' }} data-testid="strategy"><Icon name="star" size={20} />キミの作戦：{STRATEGY_LABEL[strategy]}（ほかの作戦でも解決できるよ）</div>}
             <div className="pr-body">
               <div className="pr-left">
                 <div className="pr-talk">
@@ -304,7 +311,7 @@ function Stage1() {
               ) : (
                 <>
                   <BackToBoard stage="stage01" />
-                  <Btn variant="gold" onClick={() => setPhase('plan')} testId="btn-retry">計画を見直す</Btn>
+                  <Btn variant="gold" onClick={() => { setFocus(weakSlot(res)); setPhase('plan'); }} testId="btn-retry">作戦ボードで見直す</Btn>
                 </>
               )}
             </div>
@@ -317,15 +324,22 @@ function Stage1() {
             <div style={{ fontSize: 24, fontWeight: 900, marginBottom: 10 }} onClick={(e) => e.stopPropagation()}>{SLOT_INFO[picking].label}に置くミラモン</div>
             <div className="grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }} onClick={(e) => e.stopPropagation()}>
               {optionsFor(picking).map((o) => {
-                const have = owned.includes(o.id as MonsterId);
+                const local = isLocal(o.id);
+                const have = local || owned.includes(o.id as MonsterId);
                 const usedElsewhere = usedIds.includes(o.id) && team[picking] !== o.id;
-                const eff = o.capacity !== undefined ? (picking === 'water' ? `水 ${o.capacity}` : `配送 ${o.capacity}`) : o.boost !== undefined ? `生産 +${o.boost}` : o.retention !== undefined ? `保存率 ${Math.round(o.retention * 100)}%` : '';
+                const kind = o.capacity !== undefined ? 'capacity' : o.boost !== undefined ? 'boost' : 'retention';
+                const bonus = growthBonus(kind, o.id, growth);
+                const eff = o.capacity !== undefined ? (picking === 'water' ? `水 ${o.capacity + bonus}` : `配送 ${o.capacity + bonus}`) : o.boost !== undefined ? `生産 +${o.boost + bonus}` : o.retention !== undefined ? `保存率 ${Math.round(Math.min(1, o.retention + bonus) * 100)}%` : '';
+                const rec = RECRUIT_MAP[o.id as MonsterId];
                 return (
-                  <div key={o.id} className={`card ${have && !usedElsewhere ? 'click' : ''} ${team[picking] === o.id ? 'sel' : ''}`} style={{ opacity: have ? 1 : 0.5 }} data-testid={`pick-${o.id}`}
-                    onClick={() => { if (!have || usedElsewhere) return; setTeam((t) => ({ ...t, [picking]: o.id })); setPicking(null); sfx('ok'); }}>
-                    <MonImg id={o.id as MonsterId} silhouette={!have} className="mon" style={{ height: 110 }} />
-                    <div style={{ fontWeight: 900 }}>{have ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}</div>
-                    <div style={{ fontSize: 14, fontWeight: 800 }}>{have ? `${eff}・${o.cost}ミラ・環境${o.ecoDelta >= 0 ? '+' : ''}${o.ecoDelta}` : `まだ仲間じゃない（${MONSTER_MAP[o.id as MonsterId].location}にいるかも）`}</div>
+                  <div key={o.id} className={`card ${have && !usedElsewhere ? 'click' : ''} ${team[picking] === o.id ? 'sel' : ''} ${local ? 'local-card' : ''}`} style={{ opacity: have ? 1 : 0.55 }} data-testid={`pick-${o.id}`}
+                    onClick={() => { if (!have || usedElsewhere) return; setTeam((t) => ({ ...t, [picking]: o.id })); setPicking(null); setFocus(null); sfx('ok'); }}>
+                    {local ? <div className="local-help big"><Art slot={`icon.local.${picking}`} size={90} iconScale={0.8} /></div> : <MonImg id={o.id as MonsterId} silhouette={!have} className="mon" style={{ height: 110 }} />}
+                    <div style={{ fontWeight: 900 }}>{local ? localLabel(o.id) : have ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}</div>
+                    <div style={{ fontSize: 14, fontWeight: 800 }}>{have ? `${eff}・${o.cost}ミラ・環境${o.ecoDelta >= 0 ? '+' : ''}${o.ecoDelta}` : `まだ仲間じゃない`}</div>
+                    {have && !local && bonus > 0 && <div className="lv-bonus" data-testid={`bonus-${o.id}`}>Lv・進化のボーナス込み</div>}
+                    {local && <div className="muted" style={{ fontSize: 13 }}>ミラモンなしで住民が協力（効果は小さめ）</div>}
+                    {!have && rec && <div className="muted" style={{ fontSize: 13 }} data-testid={`howto-${o.id}`}>出会える場所：{rec.place}（{METHOD_LABEL[rec.method]}）</div>}
                     {usedElsewhere && <div className="muted" style={{ fontSize: 13 }}>ほかの場所に配置中</div>}
                   </div>
                 );

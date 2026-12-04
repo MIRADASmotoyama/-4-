@@ -15,6 +15,14 @@ export interface ClueDef {
 }
 
 export const KIND_LABEL: Record<ClueKind, string> = { fact: '事実', data: 'データ', guess: '予想', constraint: '条件' };
+/** Which part of the problem a clue is about (used to auto-sort the adventure note). */
+export const NODE_LABEL: Record<string, string> = { water: '水', labor: '畑・人手', loss: '保管・配送', price: 'お店・ねだん', household: 'くらし', env: '自然', shortage: '食料不足' };
+/** Short toast shown when a clue is found: what it is and where the note filed it. */
+export function clueToast(c: ClueDef | undefined, id: string): string {
+  if (!c) return `ノートに記録した！（${id}）`;
+  const where = c.node && NODE_LABEL[c.node] ? `「${NODE_LABEL[c.node]}」の話` : '';
+  return `発見！「${c.title}」— ${KIND_LABEL[c.kind]}${where ? `・${where}` : ''}としてノートに記録`;
+}
 
 export const CLUES: ClueDef[] = [
   // prologue

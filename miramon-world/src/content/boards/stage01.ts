@@ -122,7 +122,7 @@ export const BOARD_STAGE01: BoardDef = {
   ],
   minStakeholders: 4,
   solutions: [
-    { id: 'sol_water', title: '水を確保する', text: 'ため池や水路を整えて、畑に水を送る', art: 'card.sol.water', targets: ['rain', 'water'], monsters: ['aqua'], cost: '工事費・中', demerit: '工事に時間と費用がかかる', slot: 'water', tech: 'agri-aqua' },
+    { id: 'sol_water', title: '水を確保する', text: 'ため池や水路を整えたり、ポンプで水をくみ上げたりして、畑に水を送る', art: 'card.sol.water', targets: ['rain', 'water'], monsters: ['aqua', 'ener'], cost: '工事費・中', demerit: '工事に時間と費用がかかる', slot: 'water', tech: 'agri-aqua' },
     { id: 'sol_grow', title: '作物の育成を助ける', text: '土や作物の世話をして収穫量を増やす', art: 'card.sol.grow', targets: ['prod', 'late'], monsters: ['agri', 'seed'], cost: '中', demerit: '水が足りないと効果が出にくい', slot: 'farm' },
     { id: 'sol_auto', title: '農作業の自動化', text: '機械やドローンで世話や見回りをする', art: 'card.sol.auto', targets: ['labor', 'late'], monsters: ['tech', 'dro'], cost: '機械代・高め', demerit: '機械の費用と、使い方を覚える時間が必要', slot: 'farm', tech: 'agri-tech' },
     { id: 'sol_breed', title: '育てやすい品種', text: '少ない水でも育つ作物を研究する', art: 'card.sol.breed', targets: ['water', 'prod'], monsters: ['seed'], cost: '研究費・中', demerit: '新しい品種ができるまで時間がかかる', slot: 'farm' },

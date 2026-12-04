@@ -22,6 +22,18 @@
         "cost": 25,
         "capacity": 110,
         "ecoDelta": 0
+      },
+      {
+        "id": "ener",
+        "cost": 25,
+        "capacity": 100,
+        "ecoDelta": -2
+      },
+      {
+        "id": "local_water",
+        "cost": 30,
+        "capacity": 90,
+        "ecoDelta": 0
       }
     ],
     "farm": [
@@ -48,6 +60,12 @@
         "cost": 30,
         "boost": 45,
         "ecoDelta": 0
+      },
+      {
+        "id": "local_farm",
+        "cost": 30,
+        "boost": 30,
+        "ecoDelta": 0
       }
     ],
     "storage": [
@@ -56,6 +74,12 @@
         "cost": 25,
         "retention": 1.0,
         "ecoDelta": -2
+      },
+      {
+        "id": "local_storage",
+        "cost": 15,
+        "retention": 0.9,
+        "ecoDelta": 0
       }
     ],
     "delivery": [
@@ -64,6 +88,12 @@
         "cost": 20,
         "capacity": 110,
         "ecoDelta": -2
+      },
+      {
+        "id": "local_delivery",
+        "cost": 20,
+        "capacity": 95,
+        "ecoDelta": -3
       }
     ]
   },
@@ -76,7 +106,8 @@
     "delivered": "min(preserved, deliveryCapacity, 100)",
     "environment": "clamp(90 + sum(ecoDelta),0,100)",
     "success": "budget <= 120 && delivered >= 90 && environment >= 80",
-    "retry": "Reset project spend; no personal balance loss."
+    "retry": "Reset project spend; no personal balance loss.",
+    "localOptions": "local_* は住民・既存設備。所持不要。"
   },
   "testCases": [
     {
@@ -144,5 +175,45 @@
       "environment": 85,
       "success": false
     }
-  ]
+  ],
+  "local": {
+    "note": "住民の協力・既存設備（ミラモンなし）。どの相棒でも詰まないための下支え。ミラモンより効果が小さいか、費用が高い。",
+    "local_water": {
+      "label": "村の古いポンプを住民と直す",
+      "who": "村の人たち"
+    },
+    "local_farm": {
+      "label": "農家さんの手作業を増やす",
+      "who": "農家の人たち"
+    },
+    "local_storage": {
+      "label": "日かげの倉庫に入れかえる",
+      "who": "倉庫の人たち"
+    },
+    "local_delivery": {
+      "label": "農家の軽トラックを借りる",
+      "who": "農家の人たち"
+    }
+  },
+  "levelGrowth": {
+    "note": "レベル1から上がるごとの能力アップ（上限レベル10）。進化すると形態ボーナスが加わる。",
+    "perLevel": {
+      "capacity": 2,
+      "boost": 2,
+      "retention": 0.01
+    },
+    "form": {
+      "2": {
+        "capacity": 5,
+        "boost": 5,
+        "retention": 0.03
+      },
+      "3": {
+        "capacity": 10,
+        "boost": 10,
+        "retention": 0.05
+      }
+    },
+    "maxLevel": 10
+  }
 }

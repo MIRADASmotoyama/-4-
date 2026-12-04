@@ -1,17 +1,18 @@
-// Prologue main challenge: find the cause with clue cards, assign Miramon, repair the machine, deliver 30 boxes.
+// Prologue main challenge (2026-12-04 redesign): find the cause with clue cards, then solve it with ONLY the
+// starter partner — each starter has its own way. Residents help with what the partner cannot do. No borrowing.
+import { Art, hasOfficialArt } from '../components/Art';
 import { useState } from 'react';
 import { Btn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { CLUE_MAP } from '../../content/clues';
-import { RepairGame } from './AbilityGames';
+import { RepairGame, GrowGame } from './AbilityGames';
+import { RotateGridGame } from './RotateGrid';
 import { MONSTER_MAP } from '../../content/monsters';
-import { store } from '../../core/store';
-import { addMonster } from '../../core/engine';
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
 import { CHARACTERS } from '../../content/npcs';
 
-const DELIVERY_STEPS = ['配送センターへ行く', '調べる', '手がかりを集める', '原因を考える', 'ミラモンを選ぶ', '部品で修理', '野菜を届ける', '店主のお礼', '報酬'];
+const DELIVERY_STEPS = ['配送センターへ行く', '調べる', '手がかりを集める', '原因を考える', '相棒の力で作戦', '相棒がはたらく', '野菜を届ける', '店主のお礼', '報酬'];
 
 const CAUSES = [
   { id: 'novege', label: '野菜がとれていない', why: 'ゲンさんは「倉庫に30箱ある」と言っていたね。野菜はできているみたい。', clue: 'p_boxes' },
@@ -19,36 +20,48 @@ const CAUSES = [
   { id: 'broken', label: '配送機械がこわれている', why: '', clue: 'p_lamp' },
 ];
 
+/** How each starter solves the stopped delivery. Exported for tests and the recruitment design doc. */
+export const PROLOGUE_APPROACH: Record<string, { label: string; work: string; carrier: 'logi' | 'courier' | 'farmer_town'; after: string }> = {
+  tech: { label: '配送機械を直す', work: 'テックモンが故障した部品を見つけて修理する', carrier: 'courier', after: '機械が直った！ ソラさんのトラックに30箱を積もう。' },
+  ener: { label: '予備の電動カートを充電する', work: 'エネルモンが電気の回路をつないで、止まっていた電動カートを動かす', carrier: 'courier', after: '電動カートが動いた！ ソラさんといっしょに30箱を積もう。' },
+  logi: { label: '箱を運んで直接届ける', work: 'ロジモンが30箱を運び、届け先までの道を考える', carrier: 'logi', after: '機械が直るまで、ロジモンが運ぶ！ 30箱を積もう。' },
+  agri: { label: '畑の朝どれ野菜を直接届ける', work: 'アグリモンがゲンさんの畑で野菜を育てて収穫し、リヤカーで直接お店へ', carrier: 'farmer_town', after: '朝どれ野菜がとれた！ ゲンさんのリヤカーに積もう。' },
+};
+
 export function DeliveryFix({ onSuccess, onExit }: { onSuccess: () => void; onExit: () => void }) {
   const g = useGame();
   const s = g.save;
+  const partner = (s.partner ?? 'tech') as MonsterId;
+  const approach = PROLOGUE_APPROACH[partner] ?? PROLOGUE_APPROACH.tech;
   const [step, setStep] = useState<'cause' | 'team' | 'repair' | 'load' | 'route' | 'done'>('cause');
   const [msg, setMsg] = useState<string>('3つの手がかりから、配送が止まった原因を考えよう。');
-  const [repairer, setRepairer] = useState<MonsterId | null>(null);
-  const [carrier, setCarrier] = useState<MonsterId | null>(null);
   const [loaded, setLoaded] = useState(0);
   const [route, setRoute] = useState<'a' | 'b' | null>(null);
-  const owned = Object.keys(s.monsters) as MonsterId[];
 
   const pickCause = (id: string) => {
     const c = CAUSES.find((x) => x.id === id)!;
-    if (id === 'broken') { sfx('ok'); setMsg('そのとおり！ 野菜も電気もあるのに、機械の故障ランプが光っていた。'); setTimeout(() => setStep('team'), 900); }
+    if (id === 'broken') { sfx('ok'); setMsg(`そのとおり！ 野菜も電気もあるのに、機械の故障ランプが光っていた。${MONSTER_MAP[partner].name}の力で、どう解決できるかな？`); setTimeout(() => setStep('team'), 900); }
     else { sfx('ng'); setMsg(c.why); }
   };
-  const borrow = (id: MonsterId) => {
-    store.setSave((sv) => addMonster(sv, id, true));
-    sfx('get');
-  };
-  const teamOk = repairer === 'tech' && carrier === 'logi';
-  const checkTeam = () => {
-    if (repairer !== 'tech') { setMsg(repairer ? `${MONSTER_MAP[repairer].name}の とくいは「${MONSTER_MAP[repairer].fieldSkill}」。機械を直すのが得意な子は？` : '修理を担当するミラモンを選ぼう。'); sfx('ng'); return; }
-    if (carrier !== 'logi') { setMsg(carrier ? `${MONSTER_MAP[carrier].name}の とくいは「${MONSTER_MAP[carrier].fieldSkill}」。荷物を運ぶのが得意な子は？` : '運ぶのを担当するミラモンを選ぼう。'); sfx('ng'); return; }
+  const pickApproach = (id: string) => {
+    if (id !== partner) {
+      sfx('ng');
+      setMsg(`「${PROLOGUE_APPROACH[id].label}」は${MONSTER_MAP[id as MonsterId].name}の得意な仕事。今の相棒、${MONSTER_MAP[partner].name}の得意は「${MONSTER_MAP[partner].fieldSkill}」だよ。`);
+      return;
+    }
     sfx('ok');
-    setStep('repair');
+    setMsg(approach.work);
+    setTimeout(() => setStep(partner === 'logi' ? 'load' : 'repair'), 700);
+    if (partner === 'logi') setMsg(approach.after);
   };
+  const doneWork = () => { setStep('load'); setMsg(approach.after); };
+  const carrierImg = approach.carrier === 'logi' ? null : CHARACTERS[approach.carrier].portrait;
+  const carrierName = approach.carrier === 'logi' ? 'ロジモン' : CHARACTERS[approach.carrier].name;
 
   if (step === 'repair') {
-    return <RepairGame variant="delivery" helper="tech" onExit={onExit} onSuccess={() => { setStep('load'); setMsg('機械が直った！ 次はロジモンといっしょに、30箱をトラックへ積もう。'); }} />;
+    if (partner === 'agri') return <GrowGame helper="agri" onExit={onExit} onSuccess={doneWork} />;
+    if (partner === 'ener') return <RotateGridGame helper="ener" kind="circuit" onExit={onExit} onSuccess={doneWork} />;
+    return <RepairGame variant="delivery" helper={partner} onExit={onExit} onSuccess={doneWork} />;
   }
 
   return (
@@ -93,35 +106,20 @@ export function DeliveryFix({ onSuccess, onExit }: { onSuccess: () => void; onEx
         )}
         {step === 'team' && (
           <div className="col" style={{ alignItems: 'center', gap: 18 }}>
-            <div className="row" style={{ gap: 30 }}>
-              {([['repair', '修理たんとう', repairer, setRepairer, 'wrench'], ['carry', '運ぶたんとう', carrier, setCarrier, 'truck']] as const).map(([k, label, val, set, ic]) => (
-                <Panel key={k} title={label} icon={ic} style={{ width: 560 }}>
-                  <div className="row" style={{ flexWrap: 'wrap' }}>
-                    {owned.map((id) => (
-                      <div key={id} data-testid={`${k}-${id}`} className={`mini-mon ${val === id ? 'sel' : ''}`} onClick={() => { (set as (v: MonsterId) => void)(id); sfx('click'); }} title={MONSTER_MAP[id].name}>
-                        <MonImg id={id} />
-                        {s.monsters[id]?.borrowed && <span className="lv">かりた</span>}
-                      </div>
-                    ))}
-                  </div>
-                  <div style={{ marginTop: 10, fontSize: 16, fontWeight: 800 }}>{val ? `${MONSTER_MAP[val].name}：${MONSTER_MAP[val].fieldSkill}` : '選んでね'}</div>
-                </Panel>
+            <div className="row" style={{ gap: 14, alignItems: 'center' }}>
+              <MonImg id={partner} form={s.monsters[partner]?.form} style={{ height: 150 }} />
+              <div className="panel" style={{ fontSize: 22, fontWeight: 900, padding: '12px 18px' }}>{MONSTER_MAP[partner].name}の力で、どう解決する？<div className="muted" style={{ fontSize: 15 }}>得意：{MONSTER_MAP[partner].fieldSkill}</div></div>
+            </div>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', width: 1150 }}>
+              {Object.entries(PROLOGUE_APPROACH).map(([id, ap]) => (
+                <div key={id} className={`card click ${id === partner ? 'sel' : ''}`} onClick={() => pickApproach(id)} data-testid={`approach-${id}`} style={{ textAlign: 'center', opacity: id === partner ? 1 : 0.75 }}>
+                  {hasOfficialArt(`scene.prologue.${id}`) && id === partner ? <Art slot={`scene.prologue.${id}`} size={120} style={{ margin: '0 auto', borderRadius: 12 }} /> : <MonImg id={id as MonsterId} silhouette={id !== partner} style={{ height: 90 }} />}
+                  <div style={{ fontWeight: 900, fontSize: 18 }}>{ap.label}</div>
+                  <div className="muted" style={{ fontSize: 14 }}>{id === partner ? '相棒にできること！' : `${MONSTER_MAP[id as MonsterId].fieldSkill}が得意な子の仕事`}</div>
+                </div>
               ))}
             </div>
-            {(!s.monsters.tech || !s.monsters.logi) && (
-              <Panel style={{ width: 1150 }}>
-                <div className="row">
-                  <img src={CHARACTERS.courier.portrait} alt="" style={{ height: 110 }} />
-                  <div style={{ fontSize: 18, fontWeight: 800 }}>ソラ「必要な子がいなければ、研究所と配送センターのミラモンを{'一時'}的に貸してもらえるよ！」</div>
-                  <div className="spacer" />
-                  {!s.monsters.tech && <Btn variant="blue" onClick={() => borrow('tech')} testId="borrow-tech">テックモンを借りる</Btn>}
-                  {!s.monsters.logi && <Btn variant="blue" onClick={() => borrow('logi')} testId="borrow-logi">ロジモンを借りる</Btn>}
-                </div>
-              </Panel>
-            )}
-            <Speech text={msg === '' ? 'それぞれの仕事が得意なミラモンを選ぼう。' : msg} />
-            <Btn variant="gold" size="big" onClick={checkTeam} disabled={!repairer || !carrier} testId="btn-team-ok">このチームで行く！</Btn>
-            <span style={{ display: 'none' }}>{String(teamOk)}</span>
+            <Speech text={msg} />
           </div>
         )}
         {step === 'load' && (
@@ -136,11 +134,12 @@ export function DeliveryFix({ onSuccess, onExit }: { onSuccess: () => void; onEx
                   {Array.from({ length: loaded }).map((_, i) => <div key={i} style={{ width: 15, height: 15, background: '#e0a052', border: '2px solid #1d2b53' }} />)}
                 </div>
               </div>
-              <MonImg id="logi" style={{ position: 'absolute', left: '40%', bottom: 30, height: 150, animation: 'floaty 0.8s infinite' }} />
+              {carrierImg ? <img src={carrierImg} alt="" style={{ position: 'absolute', left: '36%', bottom: 24, height: 190 }} /> : <MonImg id="logi" style={{ position: 'absolute', left: '40%', bottom: 30, height: 150, animation: 'floaty 0.8s infinite' }} />}
+              {carrierImg && <MonImg id={partner} style={{ position: 'absolute', left: '52%', bottom: 30, height: 110, animation: 'floaty 1.2s infinite' }} />}
             </div>
             <div className="col" style={{ width: 340 }}>
               <div className="panel"><div style={{ fontWeight: 900, fontSize: 22 }}>積んだ箱</div><div className="big-num">{loaded} / 30</div></div>
-              <Btn variant="gold" size="big" onClick={() => { setLoaded((l) => Math.min(30, l + 10)); sfx('get'); if (loaded + 10 >= 30) { setTimeout(() => { setStep('route'); setMsg('どちらの道で届けよう？ 地図を見て考えよう。'); }, 600); } }} testId="btn-load">ロジモン、運んで！（10箱）</Btn>
+              <Btn variant="gold" size="big" onClick={() => { setLoaded((l) => Math.min(30, l + 10)); sfx('get'); if (loaded + 10 >= 30) { setTimeout(() => { setStep('route'); setMsg('どちらの道で届けよう？ 地図を見て考えよう。'); }, 600); } }} testId="btn-load">{carrierName}、運んで！（10箱）</Btn>
               <Speech text={msg} />
             </div>
           </div>

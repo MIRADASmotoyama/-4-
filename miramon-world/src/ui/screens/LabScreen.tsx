@@ -1,3 +1,4 @@
+import { FIELD_MAP, LEVEL_NAME, evolutionQuiz } from '../../core/rules/knowledge';
 import { useState } from 'react';
 import { Btn, CloseBtn, HeroImg, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -84,10 +85,25 @@ function EvoTab() {
   const want = g.ui.overlayParams.mon as MonsterId | undefined;
   const [sel, setSel] = useState<MonsterId | null>(want && ids.includes(want) ? want : ids[0] ?? null);
   const [flash, setFlash] = useState(false);
+  const [learned, setLearned] = useState<string | null>(null);
+  const [quiz, setQuiz] = useState<{ form: 2 | 3; msg: string | null } | null>(null);
   if (!sel) return <Panel>まだ仲間がいないよ。</Panel>;
   const m = s.monsters[sel]!;
   const def = MONSTER_MAP[sel];
   const c = evolutionChecks(s, sel);
+  // evolution challenge: one short question about the field, then the evolution and its new knowledge page
+  const field = FIELD_MAP[sel];
+  const startEvolve = () => {
+    if (!c.ok || !c.next) return;
+    if (evolutionQuiz(sel, c.next)) setQuiz({ form: c.next, msg: null });
+    else doEvolve();
+  };
+  const answer = (k: number) => {
+    if (!quiz) return;
+    const qz = evolutionQuiz(sel, quiz.form)!;
+    if (k === qz.answer) { sfx('ok'); setQuiz(null); doEvolve(); }
+    else { sfx('ng'); setQuiz({ ...quiz, msg: `ヒント：${field.levels[quiz.form - 2]}` }); }
+  };
   const doEvolve = () => {
     let ok = false;
     store.setSave((sv) => { ok = evolve(sv, sel); });
@@ -96,7 +112,8 @@ function EvoTab() {
       sfx('evolve');
       setTimeout(() => setFlash(false), 1800);
       const f = store.get().save.monsters[sel]!.form;
-      toast(`${def.name}は ${def.evolutions[f - 1].name} に進化した！ 新しい力「${def.evolutions[f - 1].skill}」`);
+      toast(`${def.name}は ${def.evolutions[f - 1].name} に進化した！ 新しい仕事「${def.evolutions[f - 1].skill}」ができるようになった`);
+      if (field) setLearned(field.levels[f]);
     }
   };
   const train = () => {
@@ -114,7 +131,7 @@ function EvoTab() {
       <div className="scroll" style={{ width: 240 }}>
         <div className="col">
           {ids.map((id) => (
-            <div key={id} className={`mini-mon ${sel === id ? 'sel' : ''}`} onClick={() => setSel(id)} style={{ width: 210, justifyContent: 'flex-start', gap: 8, padding: 4 }} data-testid={`evo-${id}`}>
+            <div key={id} className={`mini-mon ${sel === id ? 'sel' : ''}`} onClick={() => { setSel(id); setLearned(null); setQuiz(null); }} style={{ width: 210, justifyContent: 'flex-start', gap: 8, padding: 4 }} data-testid={`evo-${id}`}>
               <MonImg id={id} form={s.monsters[id]?.form} style={{ width: 80, height: 80 }} /><b>{MONSTER_MAP[id].evolutions[(s.monsters[id]?.form ?? 1) - 1].name}</b>
             </div>
           ))}
@@ -138,6 +155,7 @@ function EvoTab() {
             </div>
           ))}
         </div>
+        {learned && <div className="quiz-msg ok" style={{ marginTop: 10 }} data-testid="evo-learned"><Icon name="book" size={26} /><span><b>新しい知識：</b>{learned}</span></div>}
         <div className="row" style={{ marginTop: 20, alignItems: 'flex-start' }}>
           <Panel style={{ flex: 1 }}>
             <div style={{ fontWeight: 900, fontSize: 20, marginBottom: 6 }}>{c.next ? `第${c.next}形態への進化条件` : 'さいごの姿まで進化したよ！'}</div>
@@ -145,11 +163,23 @@ function EvoTab() {
             <div className="muted" style={{ fontSize: 14, marginTop: 6 }}>経験値は、新しい発見・調査・修理・課題解決・技術開発で手に入るよ。進化すると新しい力が使えるようになる（くり返し作業や課金は必要ありません）。</div>
           </Panel>
           <div className="col" style={{ width: 280 }}>
-            <Btn variant="gold" size="big" disabled={!c.ok} onClick={doEvolve} testId="btn-evolve">進化させる！</Btn>
+            <Btn variant="gold" size="big" disabled={!c.ok} onClick={startEvolve} testId="btn-evolve">進化チャレンジ！</Btn>
             <Btn icon="cookie" onClick={train} testId="btn-feed">おやつをあげる</Btn>
           </div>
         </div>
+        {field && c.next && <div className="muted" style={{ fontSize: 14, marginTop: 6 }} data-testid="evo-know-next">進化すると「{field.field}」の知識「{LEVEL_NAME[c.next]}」が図鑑に増えるよ。進化はしなくてもステージはクリアできます。</div>}
       </Panel>
+      {quiz && (() => { const qz = evolutionQuiz(sel, quiz.form)!; return (
+        <div className="overlay-dim" data-testid="evo-quiz">
+          <Panel className="pop" style={{ width: 720 }}>
+            <div className="row"><MonImg id={sel} form={m.form} style={{ height: 90 }} /><div style={{ fontSize: 22, fontWeight: 900 }}>進化チャレンジ：{field.field}の問題</div></div>
+            <div className="quiz-q" style={{ margin: '10px 0' }}>{qz.q}</div>
+            <div className="quiz-ch">{qz.choices.map((ch, k) => <button key={ch} type="button" className="quiz-btn" onClick={() => answer(k)} data-testid={`evo-choice-${k}`}>{ch}</button>)}</div>
+            {quiz.msg && <div className="quiz-msg ng" data-testid="evo-hint"><Icon name="hint" size={24} /><span>{quiz.msg}</span></div>}
+            <div className="row" style={{ marginTop: 10 }}><div className="spacer" /><Btn size="small" onClick={() => setQuiz(null)} testId="evo-quiz-close">あとで</Btn></div>
+          </Panel>
+        </div>
+      ); })()}
     </>
   );
 }
