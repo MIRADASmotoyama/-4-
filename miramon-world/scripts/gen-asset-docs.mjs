@@ -23,7 +23,7 @@ const CAT = {
   'board-card': '課題解決ボードのカード絵', 'monster-evolution': 'ミラモン進化形（第2・第3形態）', sprite: '探索用スプライト（歩き・ちびキャラ）', expression: '表情差分',
   character: 'キャラクター追加ポーズ', background: '背景（室内・地域・ビフォーアフター）', facility: '施設イラスト（配置・実行画面）', item: 'アイテム・商品', tech: '技術図鑑・ミラリンク発見',
   ui: '報酬演出', minigame: 'ミニゲーム素材', region: '地域イラスト（ワールドマップ）', company: '企業図鑑',
-  effect: '演出（技術発見・進化・クリア）', ending: 'エンディング',
+  effect: '演出（技術発見・進化・クリア）', ending: 'エンディング', 'work-scene': 'ミラモンの仕事・活躍シーン（12体×3）',
 };
 const PRI = { A: 0, B: 1, C: 2 };
 const isDone = (s) => have.has(s.file) || s.status === 'done';
@@ -94,9 +94,12 @@ let csv = '﻿id,priority,category,name,screens,purpose,target_path,size,aspect,
 for (const cat of Object.keys(CAT)) {
   const list = missing.filter((x) => x.category === cat);
   if (!list.length) continue;
-  let cm = `# ${CAT[cat]}（不足 ${list.length}件）\n\n> 自動生成（\`npm run assets:docs\`）。一覧は \`ASSET_REQUESTS.md\`。共通スタイル指示は各指示文の末尾に含まれています。\n\n`;
+  const head = `# ${CAT[cat]}（不足 ${list.length}件）\n\n> 自動生成（\`npm run assets:docs\`）。一覧は \`ASSET_REQUESTS.md\`。共通スタイル指示は各指示文の末尾に含まれています。\n\n`;
+  const parts = [''];
+  let cm = '';
   for (const x of list) {
     n++;
+    if (Buffer.byteLength(cm) > 25000) { parts.push(cm); cm = ''; }
     const dir = x.file.split('/').slice(0, -1).join('/');
     cm += `## ${x.priority}-${String(n).padStart(3, '0')}　${x.name}\n\n`;
     cm += `- ID：\`${x.id}\`　優先度：${x.priority}\n- 使う画面：${x.screens.join('、')}\n- 用途：${x.purpose}\n- 保存先：\`public/${dir}/\` ファイル名 \`${x.file.split('/').pop()}\`\n`;
@@ -105,7 +108,14 @@ for (const cat of Object.keys(CAT)) {
     cm += `\`\`\`text\n${x.prompt}\n\`\`\`\n\n`;
     csv += [x.id, x.priority, CAT[cat], x.name, x.screens.join(' / '), x.purpose, `public/${x.file}`, x.size, x.aspect, x.transparent ? 'yes' : 'no', x.pose ?? '', (x.reference ?? []).join(' / '), fallbackText(x.fallback), x.prompt].map(csvq).join(',') + '\n';
   }
-  writeFileSync(new URL(catFile(cat), root), cm);
+  parts.push(cm);
+  const chunks = parts.filter(Boolean);
+  // keep each file around 30KB or less (CLAUDE.md): split long categories into _part files with a small index
+  if (chunks.length === 1) writeFileSync(new URL(catFile(cat), root), head + chunks[0]);
+  else {
+    chunks.forEach((c, i) => writeFileSync(new URL(`${DIR}/${cat}_part${i + 1}.md`, root), `${head.replace('）\n', `）その${i + 1}\n`)}${c}`));
+    writeFileSync(new URL(catFile(cat), root), `${head}${chunks.map((_, i) => `- \`${DIR}/${cat}_part${i + 1}.md\`\n`).join('')}`);
+  }
 }
 writeFileSync(new URL(`${DIR}/missing.csv`, root), csv);
 // ---- full registry (filled + missing) as CSV and JSON

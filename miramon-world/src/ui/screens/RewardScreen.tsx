@@ -9,6 +9,7 @@ import { ITEM_MAP } from '../../content/items';
 import { MONSTER_MAP } from '../../content/monsters';
 import { closeOverlay, openScreen } from '../../core/engine';
 import { sfx } from '../../core/audio';
+import { StageJourney } from '../components/StageJourney';
 
 export function RewardScreen() {
   const g = useGame();
@@ -41,9 +42,10 @@ export function RewardScreen() {
           </div>
         </div>
         {r.next && <div className="reward-next"><Icon name="map" size={26} />{r.next}</div>}
-        {['stage01', 'stage02', 'stage03'].includes(stage) && s.stages[stage] === 'cleared' && (
+        {['stage01', 'stage02', 'stage03'].includes(stage) && s.stages[stage] === 'cleared' && (<>
+          <StageJourney stage={stage} />
           <div className="reward-door" data-testid="reward-door"><Icon name="globe" size={26} /><span>キミのミラモンの仕事は、現実の世界ではだれがしているのかな？</span><Btn size="small" icon="globe" onClick={() => openScreen('discovery', { stage })} testId="btn-discovery">現実世界への扉</Btn></div>
-        )}
+        </>)}
         <Btn variant="gold" onClick={() => (stage === 'stage03' && !s.flags['trial.ending'] ? openScreen('ending') : closeOverlay())} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
       </div>
     </div>

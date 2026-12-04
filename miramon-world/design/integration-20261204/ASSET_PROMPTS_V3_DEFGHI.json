@@ -1,0 +1,320 @@
+{
+ "STYLE": "Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+ "prompts": [
+  {
+   "id": "mon.ener.3",
+   "file": "public/assets/monsters/ener_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"エネルモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.seed.3",
+   "file": "public/assets/monsters/seed_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"シードモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.dro.2",
+   "file": "public/assets/monsters/dro_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved second form of the existing monster \"ドロモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.dro.3",
+   "file": "public/assets/monsters/dro_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"ドロモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.friz.3",
+   "file": "public/assets/monsters/friz_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"フリズモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.gear.2",
+   "file": "public/assets/monsters/gear_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved second form of the existing monster \"ギアモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.gear.3",
+   "file": "public/assets/monsters/gear_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"ギアモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.coin.2",
+   "file": "public/assets/monsters/coin_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved second form of the existing monster \"コインモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.coin.3",
+   "file": "public/assets/monsters/coin_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"コインモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.cure.2",
+   "file": "public/assets/monsters/cure_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved second form of the existing monster \"キュアモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.cure.3",
+   "file": "public/assets/monsters/cure_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"キュアモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.link.2",
+   "file": "public/assets/monsters/link_2.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved second form of the existing monster \"リンクモン\" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "mon.link.3",
+   "file": "public/assets/monsters/link_3.webp",
+   "size": "1024x1024 → 長辺720",
+   "transparent": true,
+   "prompt": "Evolved final third form of the existing monster \"リンクモン\" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. [STYLE]"
+  },
+  {
+   "id": "bg.home",
+   "file": "public/assets/bg/home.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: cozy kid bedroom in the morning, big window with a green valley town, wooden shelves, bed, desk with a sealed letter, warm sunlight. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.lab",
+   "file": "public/assets/bg/lab.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: bright monster research lab interior under a glass dome, holographic monitors, capsule tubes, plants, blue-white palette. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.miralink",
+   "file": "public/assets/bg/miralink.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: a futuristic lab room with two glowing capsule pods facing each other and a central link core, empty of characters. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.shop",
+   "file": "public/assets/bg/shop.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: inside a cheerful general store with shelves of tools, snacks and decorations, warm lights. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.worldmap",
+   "file": "public/assets/bg/worldmap.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: illustrated fantasy adventure map of one big island: a starting town, green farmland, a water valley with waterfall, a volcanic power mountain, a harbor, a tech city, a life island, a recovery town, a central future city, a golden city; no labels. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.greenland.before",
+   "file": "public/assets/bg/greenland_before.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: farmland region with dry cracked fields, a dried channel, an almost empty market. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.greenland.after",
+   "file": "public/assets/bg/greenland_after.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: the same farmland revived: green fields, flowing channels with a water wheel, trucks, a busy market. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.aquavalley.before",
+   "file": "public/assets/bg/aquavalley_before.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: a river valley village with a muddy river and leaking pipes. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.aquavalley.after",
+   "file": "public/assets/bg/aquavalley_after.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: the same valley with a clear river, purification plant and happy villagers. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.voltmountain.before",
+   "file": "public/assets/bg/voltmountain_before.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: a mountain town at dusk with dark windows and an old power plant. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.voltmountain.after",
+   "file": "public/assets/bg/voltmountain_after.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: the same town lit at night, solar panels and wind turbines. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "bg.delivery.inside",
+   "file": "public/assets/bg/delivery_inside.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Background illustration, no characters, no text: inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes. Leave calm areas for UI panels. [STYLE]"
+  },
+  {
+   "id": "tech.cure-link",
+   "file": "public/assets/techs/cure-link.webp",
+   "size": "512x384",
+   "transparent": false,
+   "prompt": "Illustration of the real-world technology \"遠隔医療\" shown in a friendly game world (no text), e.g. machines and people using it. [STYLE]"
+  },
+  {
+   "id": "tech.cure-logi",
+   "file": "public/assets/techs/cure-logi.webp",
+   "size": "512x384",
+   "transparent": false,
+   "prompt": "Illustration of the real-world technology \"医療物資輸送\" shown in a friendly game world (no text), e.g. machines and people using it. [STYLE]"
+  },
+  {
+   "id": "reward.badge",
+   "file": "public/assets/ui/reward_set.webp",
+   "size": "1024x512",
+   "transparent": true,
+   "prompt": "Set of reward decorations on transparent background: a golden ribbon banner, a medal, an open treasure chest with light, EXP gem, coin pile. [STYLE]"
+  },
+  {
+   "id": "region.prologue",
+   "file": "public/assets/regions/prologue.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"ミラタウン\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage01",
+   "file": "public/assets/regions/stage01.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"グリーンランド\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage02",
+   "file": "public/assets/regions/stage02.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"アクアバレー\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage03",
+   "file": "public/assets/regions/stage03.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"ボルトマウンテン\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage04",
+   "file": "public/assets/regions/stage04.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"トレードポート\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage05",
+   "file": "public/assets/regions/stage05.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"テックシティ・クラフトシティ\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage06",
+   "file": "public/assets/regions/stage06.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"ライフアイランド\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage07",
+   "file": "public/assets/regions/stage07.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"リカバリータウン\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.stage08",
+   "file": "public/assets/regions/stage08.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"ミラセントラル\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "region.bonus",
+   "file": "public/assets/regions/bonus.webp",
+   "size": "768x432",
+   "transparent": false,
+   "prompt": "Scenic illustration of the game region \"ゴールドシティ\" showing its landmark and theme, no text. [STYLE]"
+  },
+  {
+   "id": "fx.discovery",
+   "file": "public/assets/fx/discovery.webp",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Game effect overlay on transparent background: a burst of light rings and sparkles radiating from the center, cyan and gold, no characters. [STYLE]"
+  },
+  {
+   "id": "fx.evolve",
+   "file": "public/assets/fx/evolve.webp",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Game effect overlay on transparent background: a glowing column of light with rising sparkles and leaf/crystal particles, no characters. [STYLE]"
+  },
+  {
+   "id": "fx.clear",
+   "file": "public/assets/fx/clear.webp",
+   "size": "1920x1080",
+   "transparent": true,
+   "prompt": "Game effect overlay on transparent background: colorful confetti, ribbons and stars falling from the top, transparent background. [STYLE]"
+  },
+  {
+   "id": "ending.illust",
+   "file": "public/assets/ending/ending_main.jpg",
+   "size": "1920x1080",
+   "transparent": false,
+   "prompt": "Heartwarming ending illustration: the protagonist with partner monsters (Techmon, Agrimon, Enermon, Logimon, Aquamon, Frizmon) on a hill at sunset overlooking a revived green town, no text. [STYLE]"
+  },
+  {
+   "id": "ending.certificate",
+   "file": "public/assets/ending/certificate_frame.webp",
+   "size": "1600x1000",
+   "transparent": true,
+   "prompt": "Ornate certificate frame with gold laurel border, small Miramon silhouettes in the corners, empty cream center for text, no text. [STYLE]"
+  },
+  {
+   "id": "diorama.stage02",
+   "file": "public/assets/bg/diorama_stage02.jpg",
+   "size": "2400x420",
+   "transparent": false,
+   "prompt": "Wide panoramic background strip, side view, a river valley: spring and waterfall on the left, a river through the middle, a village on the right, flat ground strip along the bottom for facilities. No characters, no text. [STYLE]"
+  },
+  {
+   "id": "diorama.stage03",
+   "file": "public/assets/bg/diorama_stage03.jpg",
+   "size": "2400x420",
+   "transparent": false,
+   "prompt": "Wide panoramic background strip, side view, a mountain town at dusk: ridge on the left, power line along the middle, town on the right, flat ground strip along the bottom for facilities. No characters, no text. [STYLE]"
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "schemaVersion": 1,
+ "note": "ミラモンの仕事・活躍シーン（12体×3）。stageXX＝ゲームで実際に行う行動（actions.json）、mission＝応用ミッション、zukan＝図鑑・現実世界への扉の代表シーン。正式立ち絵・正式名・配色は変えない。",
+ "scenes": [
+  {
+   "id": "work.aqua.stage01",
+   "monsterId": "aqua",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_water_aqua"
+   ],
+   "scene": "水源から水路へ水を送り、畑まで届けている（水しぶき・流れる水路・遠くに畑）",
+   "prompt": "Aquamon guiding a stream of water from a reservoir along a stone irrigation channel toward green farm fields",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.aqua.stage02",
+   "monsterId": "aqua",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_purify_aqua"
+   ],
+   "scene": "にごった川の水をろ過装置に通し、すんだ水にしている（左は茶色、右は透明）",
+   "prompt": "Aquamon pouring muddy river water into a filtration tank, clear water flowing out the other side",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.aqua.stage03",
+   "monsterId": "aqua",
+   "context": "stage03",
+   "actionIds": [
+    "a_03_hydro_aqua"
+   ],
+   "scene": "川の流れで小さな水力発電の水車を回している",
+   "prompt": "Aquamon directing a river current to spin a small hydroelectric water wheel",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.agri.stage01",
+   "monsterId": "agri",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_grow_agri"
+   ],
+   "scene": "畑で作物の世話をして、たくさん収穫している（HQ Work Pack の高品質収穫シーンの採用候補）",
+   "prompt": "Agrimon harvesting plenty of ripe vegetables in a lush field, baskets filling up",
+   "priority": "P1",
+   "diff": "HQ Work Pack に該当シーンあり（未受領）。受領後に品質確認して採用"
+  },
+  {
+   "id": "work.agri.zukan",
+   "monsterId": "agri",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "苗を植え、水やりをしている（図鑑の「得意なこと」用）",
+   "prompt": "Agrimon planting seedlings in neat rows and watering them",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.agri.zukan2",
+   "monsterId": "agri",
+   "context": "zukan2",
+   "actionIds": [],
+   "scene": "収穫した野菜を箱に詰めて、出荷の準備をしている",
+   "prompt": "Agrimon packing freshly harvested vegetables into crates for shipping",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.seed.stage01",
+   "monsterId": "seed",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_grow_seed",
+    "a_01_breed_seed"
+   ],
+   "scene": "少ない水でも育つ苗を、畑に植えて育てている",
+   "prompt": "Seedmon planting drought-resistant seedlings in a dry field, the sprouts growing strong",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.seed.zukan",
+   "monsterId": "seed",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "研究室で2種類の苗を比べ、記録をつけている",
+   "prompt": "Seedmon in a small greenhouse lab comparing two seedlings and writing notes on a clipboard",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.seed.zukan2",
+   "monsterId": "seed",
+   "context": "zukan2",
+   "actionIds": [],
+   "scene": "種を仕分けして、袋に分けている",
+   "prompt": "Seedmon sorting seeds into labeled-free small pouches on a wooden table",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.tech.stage01",
+   "monsterId": "tech",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_auto_tech",
+    "a_01_data_tech"
+   ],
+   "scene": "タブレットで畑のデータを見て、自動の農業機械を動かしている",
+   "prompt": "Techmon holding a tablet showing crop charts while directing an automated farm machine",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.tech.stage02",
+   "monsterId": "tech",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_purify_tech"
+   ],
+   "scene": "浄水装置の操作パネルを動かし、水質の数値を記録している",
+   "prompt": "Techmon operating a water purifier control panel, checking water-quality gauges",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.tech.stage03",
+   "monsterId": "tech",
+   "context": "stage03",
+   "actionIds": [
+    "a_03_battery_tech",
+    "a_03_smart_tech"
+   ],
+   "scene": "大型バッテリーに電気をため、電気の流れを画面で調整している",
+   "prompt": "Techmon managing a large battery bank and a smart power control screen",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.dro.stage01",
+   "monsterId": "dro",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_auto_dro"
+   ],
+   "scene": "空から畑を見回り、水やりが必要な場所を見つけている",
+   "prompt": "Dromon flying over farm fields scanning the crops with a light beam",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.dro.stage02",
+   "monsterId": "dro",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_monitor_dro"
+   ],
+   "scene": "空から水道管を見回り、もれている場所を見つけている",
+   "prompt": "Dromon flying along a water pipeline spotting a small leak",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.dro.mission",
+   "monsterId": "dro",
+   "context": "mission",
+   "actionIds": [],
+   "scene": "せまい山道の上を飛んで、小さな箱（くすり）を運んでいる",
+   "prompt": "Dromon carrying a small cooled medicine box over a narrow mountain path",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.friz.stage01",
+   "monsterId": "friz",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_cold_friz"
+   ],
+   "scene": "倉庫を冷やして、野菜を新鮮なまま守っている（冷気・霜）",
+   "prompt": "Frizmon cooling a vegetable storage room with frosty air, crates staying fresh",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.friz.mission",
+   "monsterId": "friz",
+   "context": "mission",
+   "actionIds": [],
+   "scene": "保冷ボックスを冷やしたまま、くすりを守っている",
+   "prompt": "Frizmon keeping a medicine cooler box cold with a gentle frosty breath",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.friz.zukan",
+   "monsterId": "friz",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "冷凍庫の中で、食べ物を凍らせて保存している",
+   "prompt": "Frizmon freezing food packages neatly in a walk-in freezer",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.ener.stage01",
+   "monsterId": "ener",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_cold_ener"
+   ],
+   "scene": "倉庫の冷蔵庫に電気を送っている（サポート役）",
+   "prompt": "Enermon sending electricity through a cable to a storage refrigerator",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.ener.stage03",
+   "monsterId": "ener",
+   "context": "stage03",
+   "actionIds": [
+    "a_03_solar_ener"
+   ],
+   "scene": "太陽光パネルの前で、昼の光を電気に変えている",
+   "prompt": "Enermon in front of solar panels at noon, sunlight turning into sparks of power",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.ener.zukan",
+   "monsterId": "ener",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "発電した電気を町の電線へ送り出している",
+   "prompt": "Enermon sending power from a small generator into town power lines",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.logi.stage01",
+   "monsterId": "logi",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_logi_logi"
+   ],
+   "scene": "配送ルートの地図を見ながら、トラックで市場へ野菜を運んでいる",
+   "prompt": "Logimon loading vegetable crates onto a delivery truck heading to a market, a route map nearby",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.logi.stage02",
+   "monsterId": "logi",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_pipe_logi"
+   ],
+   "scene": "水を送る道すじ（パイプの経路）を整えて、村までつないでいる",
+   "prompt": "Logimon laying out a pipeline route toward a village",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.logi.mission",
+   "monsterId": "logi",
+   "context": "mission",
+   "actionIds": [],
+   "scene": "山の村へ、くすりの箱を運んでいる",
+   "prompt": "Logimon carrying a medicine box along a winding mountain road to a village",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.link.stage01",
+   "monsterId": "link",
+   "context": "stage01",
+   "actionIds": [
+    "a_01_data_link"
+   ],
+   "scene": "農家・倉庫・市場を通信でつなぎ、情報を共有している（サポート役）",
+   "prompt": "Linkmon connecting a farm, a warehouse and a market with glowing signal lines",
+   "priority": "P1",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.link.stage02",
+   "monsterId": "link",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_monitor_link"
+   ],
+   "scene": "センサーの情報を集め、水道のもれを知らせている",
+   "prompt": "Linkmon collecting signals from pipe sensors and sending an alert",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.link.stage03",
+   "monsterId": "link",
+   "context": "stage03",
+   "actionIds": [
+    "a_03_battery_link",
+    "a_03_shift_link"
+   ],
+   "scene": "町の家々に「昼に使ってね」と知らせ、地域のバッテリーをつないでいる",
+   "prompt": "Linkmon sending messages to houses and linking neighborhood batteries",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.cure.stage02",
+   "monsterId": "cure",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_purify_cure"
+   ],
+   "scene": "水を調べて、病気のもとを取りのぞいている（試験管・水質チェック）",
+   "prompt": "Curemon testing a water sample with a test tube, removing germs",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.cure.mission",
+   "monsterId": "cure",
+   "context": "mission",
+   "actionIds": [],
+   "scene": "村の人の体調を見て、くすりをわたしている",
+   "prompt": "Curemon gently checking a villager's health and handing over medicine",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.cure.zukan",
+   "monsterId": "cure",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "手洗いや消毒で、衛生を守っている",
+   "prompt": "Curemon teaching handwashing and disinfecting a clinic counter",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.gear.stage02",
+   "monsterId": "gear",
+   "context": "stage02",
+   "actionIds": [
+    "a_02_pipe_gear"
+   ],
+   "scene": "こわれた水道管をレンチで直し、もれを止めている",
+   "prompt": "Gearmon repairing a broken water pipe with a wrench, the leak stopping",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.gear.stage03",
+   "monsterId": "gear",
+   "context": "stage03",
+   "actionIds": [
+    "a_03_wind_gear"
+   ],
+   "scene": "風車を組み立てて、羽根を取りつけている",
+   "prompt": "Gearmon assembling a wind turbine and attaching its blades",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.gear.zukan",
+   "monsterId": "gear",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "工房で機械を組み立てている",
+   "prompt": "Gearmon building a machine in a workshop full of gears and tools",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.coin.stage03",
+   "monsterId": "coin",
+   "context": "stage03",
+   "actionIds": [
+    "a_03_save_coin"
+   ],
+   "scene": "省エネの計画表を見ながら、電気代と使う量を減らす相談をしている",
+   "prompt": "Coinmon holding a budget plan chart showing reduced power use and cost",
+   "priority": "P2",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.coin.zukan",
+   "monsterId": "coin",
+   "context": "zukan",
+   "actionIds": [],
+   "scene": "予算の計画を立て、コインを用途ごとに分けている",
+   "prompt": "Coinmon sorting coins into labeled-free jars for different uses, planning a budget",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  },
+  {
+   "id": "work.coin.zukan2",
+   "monsterId": "coin",
+   "context": "zukan2",
+   "actionIds": [],
+   "scene": "2つの案の費用をくらべている（天びん）",
+   "prompt": "Coinmon comparing the costs of two plans on a balance scale",
+   "priority": "P3",
+   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+  }
+ ]
+}

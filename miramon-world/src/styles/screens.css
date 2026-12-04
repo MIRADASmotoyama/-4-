@@ -435,3 +435,18 @@
 .inq-input { font-family: inherit; font-size: 17px; font-weight: 700; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 10px; width: 100%; box-sizing: border-box; }
 .inq-code { font-family: monospace; font-size: 12px; width: 100%; height: 56px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 8px; }
 .pick.mini { display: flex; align-items: center; gap: 4px; padding: 2px 8px; font-weight: 800; font-size: 14px; }
+.ws-wrap{display:contents}
+/* stage journey (8 steps) */
+.sj{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.sj-step{display:flex;align-items:center;gap:4px;padding:3px 7px 3px 4px;border:2px solid #1d2b53;border-radius:12px;background:#fff;font-weight:800;font-size:13px;line-height:1.1}
+.sj-step .no{width:22px;height:22px;border-radius:50%;background:#dfe8f5;display:flex;align-items:center;justify-content:center;flex:none}
+.sj-step small{display:block;font-size:10px;color:#5a6785;font-weight:700}
+.sj-step.d{background:#e6f7dc}.sj-step.d .no{background:#5cc86a;color:#fff}
+.sj-step.c{background:#fff4c2;box-shadow:0 0 0 2px #f5c518}.sj-step.c .no{background:#f5c518}
+.sj-step.l{opacity:.5;border-style:dashed}
+.sj-mini{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;background:#fff;border:2px solid #1d2b53;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.sj-dots{display:flex;gap:2px}.sj-dots i{width:9px;height:9px;border-radius:50%;background:#dfe8f5;border:1px solid #1d2b53}
+.sj-dots i.d{background:#5cc86a}.sj-dots i.c{background:#f5c518}.sj-dots i.l{opacity:.4}
+.sj-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pb-head .sj-mini{padding:2px 6px;gap:4px;flex:none}
+@media (max-width:1150px){.pb-head .sj-mini .sj-n{display:none}.pb-head .sj-dots i{width:8px;height:8px}}

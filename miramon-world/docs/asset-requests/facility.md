@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## A-076　施設：発電所
+## A-088　施設：発電所
 
 - ID：`fac.powerplant`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -17,7 +17,7 @@
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small mountain power plant. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-077　施設：太陽光発電
+## A-089　施設：太陽光発電
 
 - ID：`fac.solar`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -32,7 +32,7 @@ Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD bu
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a field of solar panels on a mountain slope. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-078　施設：水力発電所
+## A-090　施設：水力発電所
 
 - ID：`fac.hydro`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -47,7 +47,7 @@ Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD bu
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small hydro power station beside a waterfall. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-079　施設：風力発電
+## A-091　施設：風力発電
 
 - ID：`fac.wind`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -62,7 +62,7 @@ Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD bu
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: three wind turbines on a grassy ridge. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-080　施設：蓄電施設
+## A-092　施設：蓄電施設
 
 - ID：`fac.battery`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -77,7 +77,7 @@ Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD bu
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a battery storage building with glowing panels. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-081　施設：ボルトマウンテンの町（夜）
+## A-093　施設：ボルトマウンテンの町（夜）
 
 - ID：`fac.town`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）

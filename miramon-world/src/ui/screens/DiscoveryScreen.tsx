@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Btn, CloseBtn, MonImg, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { Art } from '../components/Art';
+import { WorkScene } from '../components/MonsterWork';
+import { StageJourney } from '../components/StageJourney';
 import { boardFor } from '../../content/boards';
 import { MONSTER_MAP } from '../../content/monsters';
 import { ACTIONS } from '../../content/actions';
@@ -79,6 +81,7 @@ export function DiscoveryScreen() {
   const pages = ['課題', 'ミラモンの仕事', 'なぜ必要？', '現実の仕事', '会社・公共の仕事', '必要なもの', '次の問い'];
   useEffect(() => {
     if (page !== 4) return;
+    if (!store.get().save.flags[`disc.${stage}`]) store.setSave((sv) => { sv.flags[`disc.${stage}`] = true; });
     const ids = cases.filter(caseVisible).map((c) => c.businessCaseId);
     if (ids.some((id) => !store.get().save.discovered.includes(id))) store.setSave((sv) => { sv.discovered = [...new Set([...sv.discovered, ...ids])]; });
   }, [page, cases]);
@@ -104,6 +107,7 @@ export function DiscoveryScreen() {
           <div className="row dc-dots">{pages.map((p, i) => <button key={p} type="button" className={`tab ${i === page ? 'on' : ''}`} onClick={() => setPage(i)} data-testid={`disc-page-${i}`}>{i + 1}. {p}</button>)}</div>
         </div>
         <CloseBtn onClick={close} />
+        <StageJourney stage={stage} />
         <div className="scroll dc-body">
           {page === 0 && (
             <div className="dc-sec">
@@ -118,7 +122,7 @@ export function DiscoveryScreen() {
               <div className="dc-grid">
                 {steps.map((x, i) => (
                   <div key={i} className="card dc-mon" data-testid={`disc-mon-${x.monsterId}`}>
-                    <MonImg id={x.monsterId as MonsterId} style={{ width: 80, height: 80, objectFit: 'contain' }} />
+                    <WorkScene monsterId={x.monsterId} context={stage} w={120} h={90}><MonImg id={x.monsterId as MonsterId} style={{ width: 80, height: 80, objectFit: 'contain' }} /></WorkScene>
                     <div><b>{MONSTER_MAP[x.monsterId as MonsterId]?.name}</b>{x.support && <span className="chip">サポート</span>}<div className="chip">{x.role}</div><div style={{ fontWeight: 800 }}>{x.work}</div></div>
                   </div>
                 ))}
@@ -220,6 +224,7 @@ export function MissionScreen() {
                 {res.met.map((r) => <li key={r.id} className={r.ok ? 'ok' : 'ng'}>{r.ok ? '◯' : '×'} {r.label}{r.ok ? `（${r.by.map((b) => MONSTER_MAP[b as MonsterId].name).join('・')}）` : `：${r.hint}`}</li>)}
                 {res.bonus.filter((b) => b.ok).map((b) => <li key={b.id} className="ok">＋ {b.label}（{b.by.map((x) => MONSTER_MAP[x as MonsterId].name).join('・')}）</li>)}
               </ul>
+              {res.success && <div className="row" style={{ gap: 6 }}>{team.map((mid) => <WorkScene key={mid} monsterId={mid} context="mission" w={120} h={90}><span /></WorkScene>)}</div>}
               {res.success && <div style={{ fontWeight: 800 }}>{m.learning}</div>}
               <div className="muted" style={{ fontSize: 13 }}>答えは1つではないよ。ほかのチームでも試してみよう。</div>
             </div>

@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-02　／　登録スロット **234件**：取得済み **118件**・未作成 **116件**（優先度A 27・B 46・C 43）
+> 最終更新：2026-12-04　／　登録スロット **282件**：取得済み **118件**・未作成 **164件**（優先度A 36・B 71・C 57）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -29,13 +29,13 @@
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 27 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 36 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（116件：必須 51・追加 65）
+## 2. 不足している素材（164件：必須 51・追加 113）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -47,7 +47,7 @@
 |---|---|---|
 | 課題解決ボードのカード絵 | 8（3/5/0） | `docs/asset-requests/board-card.md` |
 | ミラモン進化形（第2・第3形態） | 13（0/13/0） | `docs/asset-requests/monster-evolution.md` |
-| 探索用スプライト（歩き・ちびキャラ） | 14（1/1/12） | `docs/asset-requests/sprite.md` |
+| 探索用スプライト（歩き・ちびキャラ） | 26（1/13/12） | `docs/asset-requests/sprite.md` |
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
 | キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
 | 背景（室内・地域・ビフォーアフター） | 14（9/5/0） | `docs/asset-requests/background.md` |
@@ -60,6 +60,7 @@
 | 企業図鑑 | 5（0/5/0） | `docs/asset-requests/company.md` |
 | 演出（技術発見・進化・クリア） | 3（0/3/0） | `docs/asset-requests/effect.md` |
 | エンディング | 2（1/1/0） | `docs/asset-requests/ending.md` |
+| ミラモンの仕事・活躍シーン（12体×3） | 36（9/13/14） | `docs/asset-requests/work-scene.md` |
 
 ### 優先度A（まず作ってほしいもの）
 
@@ -92,6 +93,15 @@
 | `ending.illust` | エンディングの一枚絵（主人公と仲間たち） | `public/assets/ending/ending_main.jpg` | 1920x1080 |
 | `diorama.stage02` | ジオラマ背景：アクアバレー | `public/assets/bg/diorama_stage02.jpg` | 2400x420 |
 | `diorama.stage03` | ジオラマ背景：ボルトマウンテン | `public/assets/bg/diorama_stage03.jpg` | 2400x420 |
+| `work.aqua.stage01` | 仕事シーン：aqua（グリーンランド） | `public/assets/work/aqua_stage01.webp` | 1200x900 |
+| `work.agri.stage01` | 仕事シーン：agri（グリーンランド） | `public/assets/work/agri_stage01.webp` | 1200x900 |
+| `work.seed.stage01` | 仕事シーン：seed（グリーンランド） | `public/assets/work/seed_stage01.webp` | 1200x900 |
+| `work.tech.stage01` | 仕事シーン：tech（グリーンランド） | `public/assets/work/tech_stage01.webp` | 1200x900 |
+| `work.dro.stage01` | 仕事シーン：dro（グリーンランド） | `public/assets/work/dro_stage01.webp` | 1200x900 |
+| `work.friz.stage01` | 仕事シーン：friz（グリーンランド） | `public/assets/work/friz_stage01.webp` | 1200x900 |
+| `work.ener.stage01` | 仕事シーン：ener（グリーンランド） | `public/assets/work/ener_stage01.webp` | 1200x900 |
+| `work.logi.stage01` | 仕事シーン：logi（グリーンランド） | `public/assets/work/logi_stage01.webp` | 1200x900 |
+| `work.link.stage01` | 仕事シーン：link（グリーンランド） | `public/assets/work/link_stage01.webp` | 1200x900 |
 
 ---
 

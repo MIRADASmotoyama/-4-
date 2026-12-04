@@ -7,7 +7,22 @@
 - 技術：Phaser 4.2.1 / React 19.3 / TypeScript 7 / Vite 8.4 / Vitest 5 / Playwright 1.65（ロックファイル `package-lock.json`）
 - 起動：`cd miramon-world && npm install && npm run dev` → http://localhost:5173
 
-## 2026-12-03 教育設計・企業連携・探究評価（追加指示）— 最新
+## 2026-12-04 開発統合・次期実装指示 — 最新
+
+詳細：`design/integration-20261204/STATUS_20261204.md`
+
+- ChatGPT の素材パック4つ（Work Roles 59、Expansion 61、Volt Facilities、HQ Work）は、開発環境に**未着**。採用した素材はゼロ。
+  - 受け入れ口：`ASSET_PACK_INTAKE.md`、`scripts/review-asset-pack.py`（品質の判定 A/B/C、上書きの検出）
+- 新しく実装したもの
+  - 8段階の冒険の道のり：`src/content/journey.ts`、`StageJourney.tsx`。ボード（点の表示）、報酬画面、現実世界への扉に表示する。
+  - ミラモンの仕事シーンの枠：`work.<id>.<context>` を36枠（`src/data/work-scenes.json`）。作業ポーズは `sprite.work.<id>` を12枠。
+    - 組み込み先：結果「ミラモンのはたらき」、扉 p2、応用ミッション、図鑑
+    - 画像が届くまでは、今の表示のまま。
+- A〜I の画像依頼：124件（`design/integration-20261204/ASSET_REQUESTS_V3*`、`node scripts/gen-asset-requests-v3.mjs`）
+- 講師評価は、引き続き**試作**（本番用としては完成扱いにしない）。
+- push・デプロイはしていない。
+
+## 2026-12-03 教育設計・企業連携・探究評価（追加指示）
 
 詳細：`design/core-redesign/CORE_REDESIGN_IMPLEMENTATION_STATUS.md`（実装状況の表）／`CORE_DESIGN_V2.md`（設計）。
 

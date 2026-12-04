@@ -1,7 +1,7 @@
 // Source of truth for every illustration slot the UI can show.
 // Run: node scripts/build-art-slots.mjs  → writes src/data/art-slots.json
 // Each slot: where the final ChatGPT-made image goes, what the UI shows until then (fallback), and the generation prompt.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const STYLE = 'Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.';
 const D = 'docs/design/2026-11-30';
@@ -206,6 +206,25 @@ add({ id: 'ending.certificate', name: '冒険修了証の台紙（飾り枠）',
 for (const [st, name, desc] of [['stage02', 'アクアバレー', 'a river valley: spring and waterfall on the left, a river through the middle, a village on the right, flat ground strip along the bottom for facilities'], ['stage03', 'ボルトマウンテン', 'a mountain town at dusk: ridge on the left, power line along the middle, town on the right, flat ground strip along the bottom for facilities']]) {
   add({ id: `diorama.${st}`, name: `ジオラマ背景：${name}`, category: 'background', screens: [`${name}の計画画面（施設の帯）`], purpose: '施設を並べる横長の背景（施設・ミラモンは別画像で上に重ねる）', file: `assets/bg/diorama_${st}.jpg`, size: '2400x420', aspect: '40:7', reference: ['artifacts/screenshots/after/21_s2_result.png', 'artifacts/screenshots/after/31_s3_result.png'], priority: 'A', fallback: 'css:sky', prompt: `Wide panoramic background strip, side view, ${desc}. No characters, no text. ${STYLE}` });
 }
+// ---------------------------------------------------------------- monster work scenes (12×3, src/data/work-scenes.json)
+const CTX = { stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン', mission: '応用ミッション', zukan: '図鑑', zukan2: '図鑑' };
+const WS = JSON.parse(readFileSync(new URL('../src/data/work-scenes.json', import.meta.url), 'utf8')).scenes;
+for (const w of WS) add({
+  id: w.id, name: `仕事シーン：${w.monsterId}（${CTX[w.context] ?? w.context}）`, category: 'work-scene',
+  screens: w.context.startsWith('stage') ? ['結果「ミラモンのはたらき」', '現実世界への扉 p2', '図鑑「社会の攻略本」'] : w.context === 'mission' ? ['応用ミッションの結果'] : ['図鑑「社会の攻略本」', '現実世界への扉'],
+  purpose: `ミラモンが仕事をしている場面：${w.scene}`, file: `assets/work/${w.monsterId}_${w.context}.webp`, size: '1200x900', aspect: '4:3',
+  reference: [`public/assets/monsters/${w.monsterId}.webp（正式原画・上書き禁止）`], priority: w.priority === 'P1' ? 'A' : w.priority === 'P2' ? 'B' : 'C',
+  fallback: `img:assets/monsters/${w.monsterId}.webp`,
+  prompt: `Work scene for a kids' educational game: ${w.prompt}. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. ${STYLE}`,
+});
+// ---------------------------------------------------------------- monster work poses (transparent sprite, 1 per monster)
+const POSE = { tech: 'typing on a floating holographic tablet', agri: 'holding a hoe and a basket of vegetables', ener: 'raising both paws with crackling electric sparks', logi: 'carrying a stack of delivery boxes', aqua: 'spraying a gentle arc of water', seed: 'holding up a young sprout in a pot', dro: 'hovering and scanning with a light beam', friz: 'blowing a cold frosty breath', gear: 'tightening a bolt with a big wrench', coin: 'holding a budget clipboard and a coin', cure: 'holding a test tube and a first-aid kit', link: 'sending signal waves from its antenna' };
+for (const [id, pose] of Object.entries(POSE)) add({
+  id: `sprite.work.${id}`, name: `作業ポーズ：${id}（透過・1枚）`, category: 'sprite', screens: ['結果「ミラモンのはたらき」（施設の上に重ねる）', '計画画面のジオラマ'],
+  purpose: '施設の絵の上に重ねる、仕事中のポーズ（背景なし）', file: `assets/sprites/work_${id}.webp`, size: '512x512', aspect: '1:1', transparent: true,
+  reference: [`public/assets/monsters/${id}.webp（正式原画・上書き禁止）`], priority: 'B', fallback: `img:assets/monsters/${id}.webp`,
+  prompt: `Full-body work pose of the monster from the reference art, ${pose}, transparent background, same official design and colors, no background, no text. ${STYLE}`,
+});
 // required for the main flow (screens every player sees) vs. quality-up extras
 const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);
 for (const x of slots) x.need = REQUIRED.has(x.category) && x.priority !== 'C' ? 'required' : 'quality';

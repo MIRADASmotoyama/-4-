@@ -20,6 +20,7 @@ import { closeOverlay, openScreen, runActions, saveNow, toast } from '../../core
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
 import type { MonsterId } from '../../core/types';
+import { StageJourney } from '../components/StageJourney';
 
 const REGION: Record<string, { name: string; stage: string; flag: string; before: string; after: string }> = {
   stage01: { name: 'グリーンランド', stage: '第1ステージ', flag: 's1', before: 'bg.greenland.before', after: 'bg.greenland.after' },
@@ -325,6 +326,7 @@ function Board({ def, stage }: { def: BoardDef; stage: string }) {
       <div className="pb-wrap">
         <div className="pb-head">
           <div className="pb-loc"><Icon name="pin" size={26} />{region.name}<span className="st">{region.stage}</span></div>
+          <StageJourney stage={stage} compact />
           <div className="pb-title" title={def.title}><Icon name="gear" size={40} className="gear l" /><Icon name="chart" size={34} />課題解決ボード<Icon name="gear" size={40} className="gear r" /></div>
           <div className="pb-help"><Icon name="hint" size={28} /><span>{HELP[phase]}</span><button type="button" onClick={() => setHelp(true)} data-testid="btn-help">?</button></div>
           <Btn size="small" icon="close" onClick={close} testId="close" className="pb-close">とじる</Btn>

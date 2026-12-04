@@ -1,4 +1,4 @@
-# 制作計画（ChatGPT で次に作る素材）— 2026-12-02
+# 制作計画（ChatGPT で次に作る素材）— 2026-12-04
 
 > 自動生成（`npm run assets:docs`）。詳細な指示は各カテゴリのファイル、全件は `registry.csv` / `registry.json`。
 > **必須**＝本編で必ず通る画面に出る素材、**追加**＝完成度を高める素材（なくても進行できる）。
@@ -12,7 +12,7 @@
 | 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 4（4/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
 | ワールドマップ・地域イラスト | 11（5/6） | public/assets/bg/ public/assets/regions/ | 1920x1080 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
 | 解決前後の世界（背景） | 7（7/0） | public/assets/bg/ | 1920x1080 | 1920×1080・解決前と後で同じ構図 | part3 の 13_s1_restored など |
-| 主人公・NPC・ミラモンの歩行スプライト | 14（0/14） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 各コマ 192x192 × 4方向 × 4コマ（シート 768x768） | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
+| 主人公・NPC・ミラモンの歩行スプライト | 26（0/26） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 512x512 | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
 | ミニゲーム素材 | 10（0/10） | public/assets/minigame/ | 512x512 | 部品単体・透過 | part3 の 02_delivery_steps・07_repair |
 | アイテム・報酬 | 3（2/1） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 | 256px アイコン・透過 | part2b の items |
@@ -109,12 +109,24 @@
 | 必須 | B | `bg.voltmountain.before` | ボルトマウンテン（解決前） | `public/assets/bg/voltmountain_before.jpg` | 1920x1080 |
 | 必須 | B | `bg.voltmountain.after` | ボルトマウンテン（解決後） | `public/assets/bg/voltmountain_after.jpg` | 1920x1080 |
 
-### 主人公・NPC・ミラモンの歩行スプライト（14）
+### 主人公・NPC・ミラモンの歩行スプライト（26）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 追加 | A | `sprite.npc.chibi` | NPC 探索用ちびキャラ（12人・正面） | `public/assets/sprites/npc_<id>_chibi.webp` | 各 360px高・透過 |
 | 追加 | B | `sprite.hero.walk` | 主人公 移動スプライト（男女・4方向×4コマ） | `public/assets/sprites/hero_{boy|girl}_walk.webp` | 各コマ 256x320 × 4方向 × 4コマ・透過 |
+| 追加 | B | `sprite.work.tech` | 作業ポーズ：tech（透過・1枚） | `public/assets/sprites/work_tech.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.agri` | 作業ポーズ：agri（透過・1枚） | `public/assets/sprites/work_agri.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.ener` | 作業ポーズ：ener（透過・1枚） | `public/assets/sprites/work_ener.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.logi` | 作業ポーズ：logi（透過・1枚） | `public/assets/sprites/work_logi.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.aqua` | 作業ポーズ：aqua（透過・1枚） | `public/assets/sprites/work_aqua.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.seed` | 作業ポーズ：seed（透過・1枚） | `public/assets/sprites/work_seed.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.dro` | 作業ポーズ：dro（透過・1枚） | `public/assets/sprites/work_dro.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.friz` | 作業ポーズ：friz（透過・1枚） | `public/assets/sprites/work_friz.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.gear` | 作業ポーズ：gear（透過・1枚） | `public/assets/sprites/work_gear.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.coin` | 作業ポーズ：coin（透過・1枚） | `public/assets/sprites/work_coin.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.cure` | 作業ポーズ：cure（透過・1枚） | `public/assets/sprites/work_cure.webp` | 512x512・透過 |
+| 追加 | B | `sprite.work.link` | 作業ポーズ：link（透過・1枚） | `public/assets/sprites/work_link.webp` | 512x512・透過 |
 | 追加 | C | `sprite.mon.tech` | テックモン 探索用スプライト（4方向・歩き） | `public/assets/sprites/mon_tech_walk.webp` | 各コマ 192x192 × 4方向 × 4コマ（シート 768x768）・透過 |
 | 追加 | C | `sprite.mon.agri` | アグリモン 探索用スプライト（4方向・歩き） | `public/assets/sprites/mon_agri_walk.webp` | 各コマ 192x192 × 4方向 × 4コマ（シート 768x768）・透過 |
 | 追加 | C | `sprite.mon.ener` | エネルモン 探索用スプライト（4方向・歩き） | `public/assets/sprites/mon_ener_walk.webp` | 各コマ 192x192 × 4方向 × 4コマ（シート 768x768）・透過 |

@@ -1,3 +1,5 @@
+import { scenesFor } from '../../content/workScenes';
+import { WorkScene } from '../components/MonsterWork';
 import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -240,6 +242,7 @@ function SocietyGuide({ id }: { id: MonsterId }) {
   return (
     <div className="card z-guide" data-testid="z-guide" style={{ fontSize: 14, fontWeight: 700, overflowY: 'auto', maxHeight: 300 }}>
       <div><b>得意なこと：</b>{(roleOf(id)?.capabilities ?? []).map(capabilityLabel).join('・')}</div>
+      <div className="row" style={{ gap: 6 }}>{scenesFor(id).filter((w) => !w.context.startsWith('stage') || s.stages[w.context] === 'open' || s.stages[w.context] === 'cleared').map((w) => <WorkScene key={w.id} monsterId={id} context={w.context} w={96} h={72}><span /></WorkScene>)}</div>
       {stages.map((st) => {
         const open = s.stages[st] === 'open' || s.stages[st] === 'cleared';
         const list = acts.filter((a) => a.stageId === st);
