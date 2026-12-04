@@ -34,11 +34,11 @@ export function ZukanScreen() {
         <div className="sheet-head">
           <span className="panel-title"><Icon name="book" size={30} />ミラモンずかん</span>
           <div className="tabs">
-            {([['mon', 'ミラモン', 'monster'], ['know', '社会の攻略本', 'book'], ['tech', '技術', 'link'], ['issue', '世界の課題', 'globe'], ['company', '企業', 'company'], ['item', 'アイテム', 'bag']] as const).map(([k, l, ic]) => (
+            {([['mon', 'ミラモン', 'monster'], ['know', '攻略本', 'book'], ['tech', '技術', 'link'], ['issue', '世界の課題', 'globe'], ['company', '企業', 'company'], ['item', 'アイテム', 'bag']] as const).map(([k, l, ic]) => (
               <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)} data-testid={`ztab-${k}`}><Icon name={ic} size={24} />{l}</button>
             ))}
           </div>
-          <div className="chip" style={{ fontSize: 15 }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
+          <div className="chip z-count" style={{ fontSize: 15 }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
         </div>
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
@@ -99,7 +99,7 @@ export function ZukanScreen() {
           )}
           {tab === 'know' && (
             <div className="scroll" style={{ flex: 1 }} data-testid="zukan-know">
-              <div className="muted" style={{ marginBottom: 6 }}>仲間になる（出会い）→ 課題解決で活躍（しくみ）→ 進化（産業・社会とのつながり）で、ページが増えていくよ。</div>
+              <div className="muted" style={{ marginBottom: 6 }}><b>社会の攻略本</b>：仲間になる（出会い）→ 課題解決で活躍（しくみ）→ 進化（産業・社会とのつながり）で、ページが増えていくよ。</div>
               <div className="grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', alignContent: 'start' }}>
                 {CURRICULUM.map((f) => {
                   const lv = knowledgeLevel(s, f.monster);

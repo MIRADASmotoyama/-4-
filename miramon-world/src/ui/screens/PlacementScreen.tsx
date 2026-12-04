@@ -248,8 +248,8 @@ function Stage1() {
         </div>
         <div className="row" style={{ marginTop: 12, alignItems: 'stretch' }}>
           <Panel style={{ flex: 1, padding: 14 }}>
-            <Meter label="プロジェクト費用（事業予算・おさいふとは別）" value={res.cost} max={160} goal={STAGE01.budget} color={res.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE01.budget}ミラ`} />
-            <div className="muted" style={{ fontSize: 15 }}>主な効果：食料の「水 → 生産 → 保存 → 配送 → 市場」のしくみを整える。何回でも試せるよ（キミのミラは減らない）。</div>
+            <Meter label="事業予算" value={res.cost} max={160} goal={STAGE01.budget} color={res.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE01.budget}ミラ`} />
+            <div className="muted" style={{ fontSize: 15 }}>主な効果：食料の「水 → 生産 → 保存 → 配送 → 市場」のしくみを整える。事業予算はキミのおさいふとは別のお金。何回でも試せるよ（おさいふのミラは減らない）。</div>
             {availTech.length > 0 && phase === 'plan' && (
               <div className="row" style={{ flexWrap: 'wrap', marginTop: 6 }}>
                 <b>技術カード：</b>

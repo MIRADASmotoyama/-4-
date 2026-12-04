@@ -117,7 +117,7 @@ function useKnowledgeAnnouncer() {
     if (!fresh.length) return;
     store.setSave((sv) => { sv.knowledge = [...sv.knowledge, ...fresh]; });
     const top = knowledgeText(fresh[fresh.length - 1]);
-    if (top) toast(`知識を発見！「${top.field.field}」${LEVEL_NAME[top.level - 1]}${fresh.length > 1 ? ` ほか${fresh.length - 1}件` : ''} — 図鑑の「社会の攻略本」で読めるよ`);
+    if (top) toast(`知識を発見！「${top.field.field}」${LEVEL_NAME[top.level - 1]}${fresh.length > 1 ? ` ほか${fresh.length - 1}件` : ''} — 図鑑の「攻略本」で読めるよ`);
   }, [monsters, stageBest]);
 }
 
