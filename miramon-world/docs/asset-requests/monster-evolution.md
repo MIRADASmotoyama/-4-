@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## B-009　エネルモン 第3形態「ライジンボルト」
+## B-013　エネルモン 第3形態「ライジンボルト」
 
 - ID：`mon.ener.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -17,7 +17,7 @@
 Evolved final third form of the existing monster "エネルモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-010　シードモン 第3形態「フローラジェネシス」
+## B-014　シードモン 第3形態「フローラジェネシス」
 
 - ID：`mon.seed.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -32,7 +32,7 @@ Evolved final third form of the existing monster "エネルモン" (keep the sam
 Evolved final third form of the existing monster "シードモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-011　ドロモン 第2形態「ドロフライ」
+## B-015　ドロモン 第2形態「ドロフライ」
 
 - ID：`mon.dro.2`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -47,7 +47,7 @@ Evolved final third form of the existing monster "シードモン" (keep the sam
 Evolved second form of the existing monster "ドロモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-012　ドロモン 第3形態「ドロスカイ」
+## B-016　ドロモン 第3形態「ドロスカイ」
 
 - ID：`mon.dro.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -62,7 +62,7 @@ Evolved second form of the existing monster "ドロモン" (keep the same face, 
 Evolved final third form of the existing monster "ドロモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-013　フリズモン 第3形態「グレイシア」
+## B-017　フリズモン 第3形態「グレイシア」
 
 - ID：`mon.friz.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -77,7 +77,7 @@ Evolved final third form of the existing monster "ドロモン" (keep the same f
 Evolved final third form of the existing monster "フリズモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-014　ギアモン 第2形態「ギアロック」
+## B-018　ギアモン 第2形態「ギアロック」
 
 - ID：`mon.gear.2`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -92,7 +92,7 @@ Evolved final third form of the existing monster "フリズモン" (keep the sam
 Evolved second form of the existing monster "ギアモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-015　ギアモン 第3形態「ギアタイタン」
+## B-019　ギアモン 第3形態「ギアタイタン」
 
 - ID：`mon.gear.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -107,7 +107,7 @@ Evolved second form of the existing monster "ギアモン" (keep the same face, 
 Evolved final third form of the existing monster "ギアモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-016　コインモン 第2形態「ゴルディア」
+## B-020　コインモン 第2形態「ゴルディア」
 
 - ID：`mon.coin.2`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -122,7 +122,7 @@ Evolved final third form of the existing monster "ギアモン" (keep the same f
 Evolved second form of the existing monster "コインモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-017　コインモン 第3形態「トレジャーレオン」
+## B-021　コインモン 第3形態「トレジャーレオン」
 
 - ID：`mon.coin.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -137,7 +137,7 @@ Evolved second form of the existing monster "コインモン" (keep the same fac
 Evolved final third form of the existing monster "コインモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-018　キュアモン 第2形態「キュアベル」
+## B-022　キュアモン 第2形態「キュアベル」
 
 - ID：`mon.cure.2`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -152,7 +152,7 @@ Evolved final third form of the existing monster "コインモン" (keep the sam
 Evolved second form of the existing monster "キュアモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-019　キュアモン 第3形態「セラフィキュア」
+## B-023　キュアモン 第3形態「セラフィキュア」
 
 - ID：`mon.cure.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -167,7 +167,7 @@ Evolved second form of the existing monster "キュアモン" (keep the same fac
 Evolved final third form of the existing monster "キュアモン" (keep the same face, colors and key features): majestic final form, larger, glowing accents, heroic pose, still cute and friendly. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-020　リンクモン 第2形態「リンクウィング」
+## B-024　リンクモン 第2形態「リンクウィング」
 
 - ID：`mon.link.2`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行
@@ -182,7 +182,7 @@ Evolved final third form of the existing monster "キュアモン" (keep the sam
 Evolved second form of the existing monster "リンクモン" (keep the same face, colors and key features): a bit taller and stronger, more detailed armor/leaves/fur, confident pose. Full body, facing 3/4 toward the viewer, isolated on a transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-021　リンクモン 第3形態「スカイリンク」
+## B-025　リンクモン 第3形態「スカイリンク」
 
 - ID：`mon.link.3`　優先度：B
 - 使う画面：図鑑、育成・進化、ミラリンク、探索の同行

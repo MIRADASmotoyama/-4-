@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-04　／　登録スロット **302件**：取得済み **156件**・未作成 **146件**（優先度A 28・B 71・C 47）
+> 最終更新：2026-12-04　／　登録スロット **314件**：取得済み **156件**・未作成 **158件**（優先度A 41・B 70・C 47）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -34,13 +34,13 @@
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 28 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 41 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（146件：必須 44・追加 102）
+## 2. 不足している素材（158件：必須 50・追加 108）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -50,22 +50,22 @@
 
 | カテゴリ | 件数（A/B/C） | 詳細ファイル |
 |---|---|---|
-| 課題解決ボードのカード絵 | 8（3/5/0） | `docs/asset-requests/board-card.md` |
+| 課題解決ボードのカード絵 | 12（7/5/0） | `docs/asset-requests/board-card.md` |
 | ミラモン進化形（第2・第3形態） | 13（0/13/0） | `docs/asset-requests/monster-evolution.md` |
 | 探索用スプライト（歩き・ちびキャラ） | 26（1/13/12） | `docs/asset-requests/sprite.md` |
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
 | キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
-| 背景（室内・地域・ビフォーアフター） | 14（9/5/0） | `docs/asset-requests/background.md` |
+| 背景（室内・地域・ビフォーアフター） | 16（14/2/0） | `docs/asset-requests/background.md` |
 | 施設イラスト（配置・実行画面） | 3（3/0/0） | `docs/asset-requests/facility.md` |
 | アイテム・商品 | 2（0/2/0） | `docs/asset-requests/item.md` |
 | 技術図鑑・ミラリンク発見 | 2（2/0/0） | `docs/asset-requests/tech.md` |
-| 報酬演出 | 1（0/1/0） | `docs/asset-requests/ui.md` |
+| 報酬演出 | 3（0/3/0） | `docs/asset-requests/ui.md` |
 | ミニゲーム素材 | 10（1/9/0） | `docs/asset-requests/minigame.md` |
 | 地域イラスト（ワールドマップ） | 6（0/0/6） | `docs/asset-requests/region.md` |
 | 企業図鑑 | 5（0/5/0） | `docs/asset-requests/company.md` |
 | 演出（技術発見・進化・クリア） | 3（0/3/0） | `docs/asset-requests/effect.md` |
 | エンディング | 2（1/1/0） | `docs/asset-requests/ending.md` |
-| ミラモンの仕事・活躍シーン（12体×3） | 25（8/13/4） | `docs/asset-requests/work-scene.md` |
+| ミラモンの仕事・活躍シーン（12体×3） | 29（12/13/4） | `docs/asset-requests/work-scene.md` |
 
 ### 優先度A（まず作ってほしいもの）
 
@@ -81,6 +81,10 @@
 | `bg.worldmap` | ワールドマップ（イラスト地図） | `public/assets/bg/worldmap.jpg` | 1920x1080 |
 | `bg.greenland.before` | グリーンランド（解決前） | `public/assets/bg/greenland_before.jpg` | 1920x1080 |
 | `bg.greenland.after` | グリーンランド（解決後） | `public/assets/bg/greenland_after.jpg` | 1920x1080 |
+| `bg.aquavalley.before` | アクアバレー（解決前） | `public/assets/bg/aquavalley_before.jpg` | 1920x1080 |
+| `bg.aquavalley.after` | アクアバレー（解決後） | `public/assets/bg/aquavalley_after.jpg` | 1920x1080 |
+| `bg.voltmountain.before` | ボルトマウンテン（解決前） | `public/assets/bg/voltmountain_before.jpg` | 1920x1080 |
+| `bg.voltmountain.after` | ボルトマウンテン（解決後） | `public/assets/bg/voltmountain_after.jpg` | 1920x1080 |
 | `bg.delivery.inside` | 配送センター内部（故障中） | `public/assets/bg/delivery_inside.jpg` | 1920x1080 |
 | `fac.powerplant` | 施設：発電所 | `public/assets/facilities/powerplant.webp` | 768x768・透過 |
 | `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
@@ -99,6 +103,15 @@
 | `work.ener.stage01` | 仕事シーン：ener（グリーンランド） | `public/assets/work/ener_stage01.webp` | 1600x900 |
 | `work.logi.stage01` | 仕事シーン：logi（グリーンランド） | `public/assets/work/logi_stage01.webp` | 1600x900 |
 | `work.link.stage01` | 仕事シーン：link（グリーンランド） | `public/assets/work/link_stage01.webp` | 1600x900 |
+| `scene.prologue.tech` | プロローグ：配送機械を直すテックモン | `public/assets/scenes/prologue_tech.webp` | 800x600 |
+| `scene.prologue.ener` | プロローグ：電動カートを充電するエネモン | `public/assets/scenes/prologue_ener.webp` | 800x600 |
+| `scene.prologue.logi` | プロローグ：箱を運んで直接届けるロジモン | `public/assets/scenes/prologue_logi.webp` | 800x600 |
+| `scene.prologue.agri` | プロローグ：朝どれ野菜を届けるアグリモン | `public/assets/scenes/prologue_agri.webp` | 800x600 |
+| `icon.local.water` | 村の人の協力：村の古いポンプを住民と直す | `public/assets/cards/local_water.webp` | 512x512 |
+| `icon.local.farm` | 村の人の協力：農家さんの手作業を増やす | `public/assets/cards/local_farm.webp` | 512x512 |
+| `icon.local.storage` | 村の人の協力：日かげの倉庫に入れかえる | `public/assets/cards/local_storage.webp` | 512x512 |
+| `icon.local.delivery` | 村の人の協力：農家の軽トラックを借りる | `public/assets/cards/local_delivery.webp` | 512x512 |
+| `bg.recruit.ice_storage` | 課題解決バトル：氷の洞窟の食料庫 | `public/assets/bg/recruit_ice_storage.jpg` | 1920x1080 |
 
 ---
 

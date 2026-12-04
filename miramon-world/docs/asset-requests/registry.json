@@ -3800,7 +3800,7 @@
    "id": "bg.aquavalley.before",
    "status": "missing",
    "need": "required",
-   "priority": "B",
+   "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
    "name": "アクアバレー（解決前）",
    "file_name": "aquavalley_before.jpg",
@@ -3818,13 +3818,13 @@
     "assets/bg/title.jpg（色調）"
    ],
    "filled_by": "",
-   "prompt": "Background illustration, no characters, no text: a river valley village with a muddy river and leaking pipes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+   "prompt": "Background illustration, no characters, no text: a dry DESERT river valley: sandy cracked ground, a muddy shrinking river, leaking pipes, a small village with water jugs. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "bg.aquavalley.after",
    "status": "missing",
    "need": "required",
-   "priority": "B",
+   "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
    "name": "アクアバレー（解決後）",
    "file_name": "aquavalley_after.jpg",
@@ -3842,13 +3842,13 @@
     "assets/bg/title.jpg（色調）"
    ],
    "filled_by": "",
-   "prompt": "Background illustration, no characters, no text: the same valley with a clear river, purification plant and happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+   "prompt": "Background illustration, no characters, no text: the same valley turned green again: clear river, purification plant, green fields along the water, happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "bg.voltmountain.before",
    "status": "missing",
    "need": "required",
-   "priority": "B",
+   "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
    "name": "ボルトマウンテン（解決前）",
    "file_name": "voltmountain_before.jpg",
@@ -3866,13 +3866,13 @@
     "assets/bg/title.jpg（色調）"
    ],
    "filled_by": "",
-   "prompt": "Background illustration, no characters, no text: a mountain town at dusk with dark windows and an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+   "prompt": "Background illustration, no characters, no text: a SNOWY mountain town at dusk: snow on roofs and pine trees, dark windows, an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "bg.voltmountain.after",
    "status": "missing",
    "need": "required",
-   "priority": "B",
+   "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
    "name": "ボルトマウンテン（解決後）",
    "file_name": "voltmountain_after.jpg",
@@ -3890,7 +3890,7 @@
     "assets/bg/title.jpg（色調）"
    ],
    "filled_by": "",
-   "prompt": "Background illustration, no characters, no text: the same town lit at night, solar panels and wind turbines. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+   "prompt": "Background illustration, no characters, no text: the same snowy town lit at night, solar panels and wind turbines on the snowy slope. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "bg.delivery.inside",
@@ -7319,6 +7319,282 @@
    ],
    "filled_by": "",
    "prompt": "Full-body work pose of the monster from the reference art, sending signal waves from its antenna, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "scene.prologue.tech",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "ミラモンの仕事・活躍シーン（12体×3）",
+   "name": "プロローグ：配送機械を直すテックモン",
+   "file_name": "prologue_tech.webp",
+   "save_path": "public/assets/scenes/prologue_tech.webp",
+   "size": "800x600",
+   "aspect": "4:3",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "配送センターの解決（相棒ごとの解き方カード）"
+   ],
+   "purpose": "相棒によって解き方が違うことを見せる",
+   "reference": [
+    "public/assets/monsters/tech.webp（正式原画・上書き禁止）"
+   ],
+   "filled_by": "",
+   "prompt": "the tech monster repairing a stopped delivery conveyor machine with a small screwdriver, red lamp turning green. Keep the monster exactly as the official reference art. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "scene.prologue.ener",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "ミラモンの仕事・活躍シーン（12体×3）",
+   "name": "プロローグ：電動カートを充電するエネモン",
+   "file_name": "prologue_ener.webp",
+   "save_path": "public/assets/scenes/prologue_ener.webp",
+   "size": "800x600",
+   "aspect": "4:3",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "配送センターの解決（相棒ごとの解き方カード）"
+   ],
+   "purpose": "相棒によって解き方が違うことを見せる",
+   "reference": [
+    "public/assets/monsters/ener.webp（正式原画・上書き禁止）"
+   ],
+   "filled_by": "",
+   "prompt": "the electric monster charging a small spare electric delivery cart with sparks from its paws, a courier waiting. Keep the monster exactly as the official reference art. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "scene.prologue.logi",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "ミラモンの仕事・活躍シーン（12体×3）",
+   "name": "プロローグ：箱を運んで直接届けるロジモン",
+   "file_name": "prologue_logi.webp",
+   "save_path": "public/assets/scenes/prologue_logi.webp",
+   "size": "800x600",
+   "aspect": "4:3",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "配送センターの解決（相棒ごとの解き方カード）"
+   ],
+   "purpose": "相棒によって解き方が違うことを見せる",
+   "reference": [
+    "public/assets/monsters/logi.webp（正式原画・上書き禁止）"
+   ],
+   "filled_by": "",
+   "prompt": "the logistics monster carrying stacked vegetable boxes out of a delivery center toward a shop. Keep the monster exactly as the official reference art. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "scene.prologue.agri",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "ミラモンの仕事・活躍シーン（12体×3）",
+   "name": "プロローグ：朝どれ野菜を届けるアグリモン",
+   "file_name": "prologue_agri.webp",
+   "save_path": "public/assets/scenes/prologue_agri.webp",
+   "size": "800x600",
+   "aspect": "4:3",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "配送センターの解決（相棒ごとの解き方カード）"
+   ],
+   "purpose": "相棒によって解き方が違うことを見せる",
+   "reference": [
+    "public/assets/monsters/agri.webp（正式原画・上書き禁止）"
+   ],
+   "filled_by": "",
+   "prompt": "the farming monster and a farmer carrying a basket of fresh morning vegetables to a shop. Keep the monster exactly as the official reference art. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "icon.local.water",
+   "status": "missing",
+   "need": "required",
+   "priority": "A",
+   "category": "課題解決ボードのカード絵",
+   "name": "村の人の協力：村の古いポンプを住民と直す",
+   "file_name": "local_water.webp",
+   "save_path": "public/assets/cards/local_water.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "作戦ボード（第1ステージ）"
+   ],
+   "purpose": "ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）",
+   "reference": [
+    "docs/design/2026-11-30/"
+   ],
+   "filled_by": "",
+   "prompt": "villagers fixing an old hand water pump together, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "icon.local.farm",
+   "status": "missing",
+   "need": "required",
+   "priority": "A",
+   "category": "課題解決ボードのカード絵",
+   "name": "村の人の協力：農家さんの手作業を増やす",
+   "file_name": "local_farm.webp",
+   "save_path": "public/assets/cards/local_farm.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "作戦ボード（第1ステージ）"
+   ],
+   "purpose": "ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）",
+   "reference": [
+    "docs/design/2026-11-30/"
+   ],
+   "filled_by": "",
+   "prompt": "several farmers working by hand in a field with hoes, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "icon.local.storage",
+   "status": "missing",
+   "need": "required",
+   "priority": "A",
+   "category": "課題解決ボードのカード絵",
+   "name": "村の人の協力：日かげの倉庫に入れかえる",
+   "file_name": "local_storage.webp",
+   "save_path": "public/assets/cards/local_storage.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "作戦ボード（第1ステージ）"
+   ],
+   "purpose": "ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）",
+   "reference": [
+    "docs/design/2026-11-30/"
+   ],
+   "filled_by": "",
+   "prompt": "villagers moving crates into a shady wooden storehouse, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "icon.local.delivery",
+   "status": "missing",
+   "need": "required",
+   "priority": "A",
+   "category": "課題解決ボードのカード絵",
+   "name": "村の人の協力：農家の軽トラックを借りる",
+   "file_name": "local_delivery.webp",
+   "save_path": "public/assets/cards/local_delivery.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "作戦ボード（第1ステージ）"
+   ],
+   "purpose": "ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）",
+   "reference": [
+    "docs/design/2026-11-30/"
+   ],
+   "filled_by": "",
+   "prompt": "a small farm pickup truck loaded with vegetable crates, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "bg.recruit.ice_storage",
+   "status": "missing",
+   "need": "required",
+   "priority": "A",
+   "category": "背景（室内・地域・ビフォーアフター）",
+   "name": "課題解決バトル：氷の洞窟の食料庫",
+   "file_name": "recruit_ice_storage.jpg",
+   "save_path": "public/assets/bg/recruit_ice_storage.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "フリズモン加入（課題解決バトル）"
+   ],
+   "purpose": "攻撃しないバトルの背景（食料庫の危機）",
+   "reference": [
+    "assets/bg/title.jpg（色調）"
+   ],
+   "filled_by": "",
+   "prompt": "inside an ice cave used as a food storehouse: shelves of vegetables, a stopped cooling machine, warm air haze, no characters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "bg.recruit.seed_quiz",
+   "status": "missing",
+   "need": "required",
+   "priority": "B",
+   "category": "背景（室内・地域・ビフォーアフター）",
+   "name": "クイズ：秘密の森の苗畑",
+   "file_name": "recruit_seed_quiz.jpg",
+   "save_path": "public/assets/bg/recruit_seed_quiz.jpg",
+   "size": "1920x1080",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "シードモン加入（クイズ）"
+   ],
+   "purpose": "クイズの背景",
+   "reference": [
+    "assets/bg/title.jpg（色調）"
+   ],
+   "filled_by": "",
+   "prompt": "a hidden forest clearing with little seedling beds and labeled seed pots (no letters), soft sunlight, no characters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "ui.knowledge.book",
+   "status": "missing",
+   "need": "quality",
+   "priority": "B",
+   "category": "報酬演出",
+   "name": "図鑑「社会の攻略本」の本の枠",
+   "file_name": "knowledge_book.webp",
+   "save_path": "public/assets/ui/knowledge_book.webp",
+   "size": "1600x1000",
+   "aspect": "16:10",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：社会の攻略本"
+   ],
+   "purpose": "12分野の知識ページの背景（開いた本）",
+   "reference": [
+    "docs/design/2026-11-30/"
+   ],
+   "filled_by": "",
+   "prompt": "an open illustrated guidebook frame with two blank cream pages and colorful tabs on the edge, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "ui.evo.challenge",
+   "status": "missing",
+   "need": "quality",
+   "priority": "B",
+   "category": "報酬演出",
+   "name": "進化チャレンジの枠（光る問題パネル）",
+   "file_name": "evo_challenge.webp",
+   "save_path": "public/assets/ui/evo_challenge.webp",
+   "size": "1200x800",
+   "aspect": "3:2",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "研究所：進化チャレンジ"
+   ],
+   "purpose": "1問チャレンジの演出",
+   "reference": [
+    "assets/fx/evolve.webp"
+   ],
+   "filled_by": "",
+   "prompt": "a glowing question panel frame with light rays and sparkles, empty center, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   }
  ]
 }

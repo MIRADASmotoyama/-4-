@@ -8,14 +8,14 @@
 | ミラモンの残りの進化形態 | 13（13/0） | public/assets/monsters/ | 1024x1024 → 長辺720 | 第1形態と同じ向き・全身・透過。第2は第1と第3の中間、第3は大きく堂々と（顔・配色・特徴を維持） | part2_monsters の原画と monsters_sheet.png |
 | 第2・3ステージのジオラマ背景 | 2（2/0） | public/assets/bg/ | 2400x420 | 横長パノラマ・下部に施設を並べる平地 | part3 の 21_s2_result / 31_s3_result |
 | 各ステージの施設・設備 | 3（3/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
-| 課題解決ボードの不足イラスト | 8（8/0） | public/assets/cards/ | 512x384 / 256x256 / 384x384 | カード用アイコン・読みやすい単純な構図 | docs/design/2026-11-30/01_problem_board.png と取り込み済みカード |
+| 課題解決ボードの不足イラスト | 12（12/0） | public/assets/cards/ | 512x384 / 512x512 / 256x256 | カード用アイコン・読みやすい単純な構図 | docs/design/2026-11-30/01_problem_board.png と取り込み済みカード |
 | 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 4（4/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
 | ワールドマップ・地域イラスト | 7（1/6） | public/assets/bg/ public/assets/regions/ | 1920x1080 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
 | 解決前後の世界（背景） | 7（7/0） | public/assets/bg/ | 1920x1080 | 1920×1080・解決前と後で同じ構図 | part3 の 13_s1_restored など |
 | 主人公・NPC・ミラモンの歩行スプライト | 26（0/26） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 512x512 | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
 | ミニゲーム素材 | 10（0/10） | public/assets/minigame/ | 512x512 | 部品単体・透過 | part3 の 02_delivery_steps・07_repair |
-| アイテム・報酬 | 3（2/1） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 | 256px アイコン・透過 | part2b の items |
+| アイテム・報酬 | 5（2/3） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 / 1600x1000 | 256px アイコン・透過 | part2b の items |
 | 技術・企業 | 7（2/5） | public/assets/techs/ public/assets/companies/ | 512x384 / 768x432 | 技術の様子が分かる一枚絵（実在企業はロゴ・人物・商品なし） | part3 の zukan 技術・企業タブ |
 | 技術発見・進化・クリアの演出 | 3（0/3） | public/assets/fx/ | 1024x1024 / 1920x1080 | 透過オーバーレイ | part3 の 17_miralink・18_evolution・03_reward |
 | エンディング画像 | 2（2/0） | public/assets/ending/ | 1920x1080 / 1600x1000 | 一枚絵・修了証の台紙 | part3 の 40_ending_1〜5 |
@@ -56,13 +56,17 @@
 | 必須 | A | `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
 | 必須 | A | `fac.town` | 施設：ボルトマウンテンの町（夜） | `public/assets/facilities/town.webp` | 768x768・透過 |
 
-### 課題解決ボードの不足イラスト（8）
+### 課題解決ボードの不足イラスト（12）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 必須 | A | `card.ev.night` | 証拠カード：夜の停電 | `public/assets/cards/ev_night.webp` | 512x384 |
 | 必須 | A | `card.sol.forest` | 解決カード：森を畑にする（よくない案） | `public/assets/cards/sol_forest.webp` | 512x384 |
 | 必須 | A | `card.sol.routeA` | 解決カード：森をぬける近道（よくない案） | `public/assets/cards/sol_routeA.webp` | 512x384 |
+| 必須 | A | `icon.local.water` | 村の人の協力：村の古いポンプを住民と直す | `public/assets/cards/local_water.webp` | 512x512 |
+| 必須 | A | `icon.local.farm` | 村の人の協力：農家さんの手作業を増やす | `public/assets/cards/local_farm.webp` | 512x512 |
+| 必須 | A | `icon.local.storage` | 村の人の協力：日かげの倉庫に入れかえる | `public/assets/cards/local_storage.webp` | 512x512 |
+| 必須 | A | `icon.local.delivery` | 村の人の協力：農家の軽トラックを借りる | `public/assets/cards/local_delivery.webp` | 512x512 |
 | 必須 | B | `card.map.sick` | 因果マップのカード：体調をくずす | `public/assets/cards/map_sick.webp` | 256x256・透過 |
 | 必須 | B | `card.map.waste` | 因果マップのカード：ムダ | `public/assets/cards/map_waste.webp` | 256x256・透過 |
 | 必須 | B | `card.map.dark` | 因果マップのカード：夜道が暗い | `public/assets/cards/map_dark.webp` | 256x256・透過 |
@@ -96,11 +100,11 @@
 |---|---|---|---|---|---|
 | 必須 | A | `bg.greenland.before` | グリーンランド（解決前） | `public/assets/bg/greenland_before.jpg` | 1920x1080 |
 | 必須 | A | `bg.greenland.after` | グリーンランド（解決後） | `public/assets/bg/greenland_after.jpg` | 1920x1080 |
+| 必須 | A | `bg.aquavalley.before` | アクアバレー（解決前） | `public/assets/bg/aquavalley_before.jpg` | 1920x1080 |
+| 必須 | A | `bg.aquavalley.after` | アクアバレー（解決後） | `public/assets/bg/aquavalley_after.jpg` | 1920x1080 |
+| 必須 | A | `bg.voltmountain.before` | ボルトマウンテン（解決前） | `public/assets/bg/voltmountain_before.jpg` | 1920x1080 |
+| 必須 | A | `bg.voltmountain.after` | ボルトマウンテン（解決後） | `public/assets/bg/voltmountain_after.jpg` | 1920x1080 |
 | 必須 | A | `bg.delivery.inside` | 配送センター内部（故障中） | `public/assets/bg/delivery_inside.jpg` | 1920x1080 |
-| 必須 | B | `bg.aquavalley.before` | アクアバレー（解決前） | `public/assets/bg/aquavalley_before.jpg` | 1920x1080 |
-| 必須 | B | `bg.aquavalley.after` | アクアバレー（解決後） | `public/assets/bg/aquavalley_after.jpg` | 1920x1080 |
-| 必須 | B | `bg.voltmountain.before` | ボルトマウンテン（解決前） | `public/assets/bg/voltmountain_before.jpg` | 1920x1080 |
-| 必須 | B | `bg.voltmountain.after` | ボルトマウンテン（解決後） | `public/assets/bg/voltmountain_after.jpg` | 1920x1080 |
 
 ### 主人公・NPC・ミラモンの歩行スプライト（26）
 
@@ -178,13 +182,15 @@
 | 追加 | B | `mg.ice` | ミニゲーム素材：氷の結晶 | `public/assets/minigame/ice.webp` | 512x512・透過 |
 | 追加 | B | `mg.drone_parts` | ミニゲーム素材：ドローン部品 | `public/assets/minigame/drone_parts.webp` | 512x512・透過 |
 
-### アイテム・報酬（3）
+### アイテム・報酬（5）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 必須 | B | `item.berry` | アイテム：ミラベリー | `public/assets/items/berry.webp` | 256x256・透過 |
 | 必須 | B | `item.pebble` | アイテム：きらきら小石 | `public/assets/items/pebble.webp` | 256x256・透過 |
 | 追加 | B | `reward.badge` | クエストクリア報酬（リボン・メダル・宝箱） | `public/assets/ui/reward_set.webp` | 1024x512・透過 |
+| 追加 | B | `ui.knowledge.book` | 図鑑「社会の攻略本」の本の枠 | `public/assets/ui/knowledge_book.webp` | 1600x1000 |
+| 追加 | B | `ui.evo.challenge` | 進化チャレンジの枠（光る問題パネル） | `public/assets/ui/evo_challenge.webp` | 1200x800 |
 
 ### 技術・企業（7）
 

@@ -152,10 +152,10 @@ const bgs = [
   ['bg.worldmap', 'ワールドマップ（イラスト地図）', ['ワールドマップ'], 'assets/bg/worldmap.jpg', 'illustrated fantasy adventure map of one big island: a starting town, green farmland, a water valley with waterfall, a volcanic power mountain, a harbor, a tech city, a life island, a recovery town, a central future city, a golden city; no labels', 'A'],
   ['bg.greenland.before', 'グリーンランド（解決前）', ['ステージ出発', '結果画面'], 'assets/bg/greenland_before.jpg', 'farmland region with dry cracked fields, a dried channel, an almost empty market', 'A'],
   ['bg.greenland.after', 'グリーンランド（解決後）', ['結果画面', '住民のお礼'], 'assets/bg/greenland_after.jpg', 'the same farmland revived: green fields, flowing channels with a water wheel, trucks, a busy market', 'A'],
-  ['bg.aquavalley.before', 'アクアバレー（解決前）', ['ステージ出発'], 'assets/bg/aquavalley_before.jpg', 'a river valley village with a muddy river and leaking pipes', 'B'],
-  ['bg.aquavalley.after', 'アクアバレー（解決後）', ['結果画面'], 'assets/bg/aquavalley_after.jpg', 'the same valley with a clear river, purification plant and happy villagers', 'B'],
-  ['bg.voltmountain.before', 'ボルトマウンテン（解決前）', ['ステージ出発'], 'assets/bg/voltmountain_before.jpg', 'a mountain town at dusk with dark windows and an old power plant', 'B'],
-  ['bg.voltmountain.after', 'ボルトマウンテン（解決後）', ['結果画面'], 'assets/bg/voltmountain_after.jpg', 'the same town lit at night, solar panels and wind turbines', 'B'],
+  ['bg.aquavalley.before', 'アクアバレー（解決前）', ['ステージ出発'], 'assets/bg/aquavalley_before.jpg', 'a dry DESERT river valley: sandy cracked ground, a muddy shrinking river, leaking pipes, a small village with water jugs', 'A'],
+  ['bg.aquavalley.after', 'アクアバレー（解決後）', ['結果画面'], 'assets/bg/aquavalley_after.jpg', 'the same valley turned green again: clear river, purification plant, green fields along the water, happy villagers', 'A'],
+  ['bg.voltmountain.before', 'ボルトマウンテン（解決前）', ['ステージ出発'], 'assets/bg/voltmountain_before.jpg', 'a SNOWY mountain town at dusk: snow on roofs and pine trees, dark windows, an old power plant', 'A'],
+  ['bg.voltmountain.after', 'ボルトマウンテン（解決後）', ['結果画面'], 'assets/bg/voltmountain_after.jpg', 'the same snowy town lit at night, solar panels and wind turbines on the snowy slope', 'A'],
   ['bg.delivery.inside', '配送センター内部（故障中）', ['配送センター調査'], 'assets/bg/delivery_inside.jpg', 'inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes', 'A'],
 ];
 for (const [id, name, screens, file, desc, pr] of bgs) add({ id, name, category: 'background', screens, purpose: '画面背景（UIはこの上に重ねる）', file, size: '1920x1080', aspect: '16:9', reference: [`${D}/`, 'assets/bg/title.jpg（色調）'], priority: pr, fallback: id === 'bg.worldmap' ? 'css:worldmap' : 'img:assets/bg/title.jpg', prompt: `Background illustration, no characters, no text: ${desc}. Leave calm areas for UI panels. ${STYLE}` });
@@ -244,6 +244,35 @@ for (const [id, pose] of Object.entries(POSE)) add({
   reference: [`public/assets/monsters/${id}.webp（正式原画・上書き禁止）`], priority: 'B', fallback: `img:assets/monsters/${id}.webp`,
   prompt: `Full-body work pose of the monster from the reference art, ${pose}, transparent background, same official design and colors, no background, no text. ${STYLE}`,
 });
+// ---------------------------------------------------------------- next-gen RPG redesign (2026-12-04)
+const APPROACH = [
+  ['tech', '配送機械を直すテックモン', 'the tech monster repairing a stopped delivery conveyor machine with a small screwdriver, red lamp turning green'],
+  ['ener', '電動カートを充電するエネモン', 'the electric monster charging a small spare electric delivery cart with sparks from its paws, a courier waiting'],
+  ['logi', '箱を運んで直接届けるロジモン', 'the logistics monster carrying stacked vegetable boxes out of a delivery center toward a shop'],
+  ['agri', '朝どれ野菜を届けるアグリモン', 'the farming monster and a farmer carrying a basket of fresh morning vegetables to a shop'],
+];
+for (const [id, name, desc] of APPROACH) add({
+  id: `scene.prologue.${id}`, name: `プロローグ：${name}`, category: 'work-scene', screens: ['配送センターの解決（相棒ごとの解き方カード）'],
+  purpose: '相棒によって解き方が違うことを見せる', file: `assets/scenes/prologue_${id}.webp`, size: '800x600', aspect: '4:3', priority: 'A',
+  reference: [`public/assets/monsters/${id}.webp（正式原画・上書き禁止）`], fallback: `img:assets/monsters/${id}.webp`,
+  prompt: `${desc}. Keep the monster exactly as the official reference art. ${STYLE}`,
+});
+const LOCAL = [
+  ['water', '村の古いポンプを住民と直す', 'villagers fixing an old hand water pump together'],
+  ['farm', '農家さんの手作業を増やす', 'several farmers working by hand in a field with hoes'],
+  ['storage', '日かげの倉庫に入れかえる', 'villagers moving crates into a shady wooden storehouse'],
+  ['delivery', '農家の軽トラックを借りる', 'a small farm pickup truck loaded with vegetable crates'],
+];
+for (const [id, name, desc] of LOCAL) add({
+  id: `icon.local.${id}`, name: `村の人の協力：${name}`, category: 'board-card', screens: ['作戦ボード（第1ステージ）'],
+  purpose: 'ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）', file: `assets/cards/local_${id}.webp`, size: '512x512', aspect: '1:1', priority: 'A',
+  reference: ['docs/design/2026-11-30/'], fallback: 'icon:home', prompt: `${desc}, warm community feeling, no monsters. ${STYLE}`,
+});
+add({ id: 'bg.recruit.ice_storage', name: '課題解決バトル：氷の洞窟の食料庫', category: 'background', screens: ['フリズモン加入（課題解決バトル）'], purpose: '攻撃しないバトルの背景（食料庫の危機）', file: 'assets/bg/recruit_ice_storage.jpg', size: '1920x1080', aspect: '16:9', priority: 'A', reference: ['assets/bg/title.jpg（色調）'], fallback: 'icon:snow', prompt: `inside an ice cave used as a food storehouse: shelves of vegetables, a stopped cooling machine, warm air haze, no characters. ${STYLE}` });
+add({ id: 'bg.recruit.seed_quiz', name: 'クイズ：秘密の森の苗畑', category: 'background', screens: ['シードモン加入（クイズ）'], purpose: 'クイズの背景', file: 'assets/bg/recruit_seed_quiz.jpg', size: '1920x1080', aspect: '16:9', priority: 'B', reference: ['assets/bg/title.jpg（色調）'], fallback: 'icon:leaf', prompt: `a hidden forest clearing with little seedling beds and labeled seed pots (no letters), soft sunlight, no characters. ${STYLE}` });
+add({ id: 'ui.knowledge.book', name: '図鑑「社会の攻略本」の本の枠', category: 'ui', screens: ['図鑑：社会の攻略本'], purpose: '12分野の知識ページの背景（開いた本）', file: 'assets/ui/knowledge_book.webp', size: '1600x1000', aspect: '16:10', priority: 'B', reference: ['docs/design/2026-11-30/'], fallback: 'icon:book', prompt: `an open illustrated guidebook frame with two blank cream pages and colorful tabs on the edge, no text. ${STYLE}` });
+add({ id: 'ui.evo.challenge', name: '進化チャレンジの枠（光る問題パネル）', category: 'ui', screens: ['研究所：進化チャレンジ'], purpose: '1問チャレンジの演出', file: 'assets/ui/evo_challenge.webp', size: '1200x800', aspect: '3:2', priority: 'B', reference: ['assets/fx/evolve.webp'], fallback: 'icon:up', prompt: `a glowing question panel frame with light rays and sparkles, empty center, no text. ${STYLE}` });
+
 // required for the main flow (screens every player sees) vs. quality-up extras
 const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);
 for (const x of slots) x.need = REQUIRED.has(x.category) && x.priority !== 'C' ? 'required' : 'quality';

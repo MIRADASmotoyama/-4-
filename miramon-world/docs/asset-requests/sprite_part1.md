@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## A-022　NPC 探索用ちびキャラ（12人・正面）
+## A-026　NPC 探索用ちびキャラ（12人・正面）
 
 - ID：`sprite.npc.chibi`　優先度：A
 - 使う画面：探索マップ
@@ -17,7 +17,7 @@
 Lineup sheet of 6 super-deformed chibi (2.5 heads tall) map sprites, front view, evenly spaced, transparent or white background, each matching these existing characters' outfits: ミラ博士, お母さん, 店員ハナ, 農家ゲン, 配送係ソラ, 助手カイ, 農家ミドリ, 農業会社タケダ, 配送担当アカネ, 市場マル, ウメおばあちゃん, 研究者シズク (split into two sheets of 6). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-023　主人公 移動スプライト（男女・4方向×4コマ）
+## B-027　主人公 移動スプライト（男女・4方向×4コマ）
 
 - ID：`sprite.hero.walk`　優先度：B
 - 使う画面：探索マップ
@@ -32,7 +32,7 @@ Lineup sheet of 6 super-deformed chibi (2.5 heads tall) map sprites, front view,
 Sprite sheet 4x4 (front, back, left, right × 4 walking frames) of the existing chibi protagonist (spiky brown hair, goggles, red hooded jacket, white star T-shirt, dark shorts, backpack, red sneakers), top-down RPG 3/4 view, transparent background. Keep red jacket and brown hair exactly (recolored in game). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-024　作業ポーズ：tech（透過・1枚）
+## B-028　作業ポーズ：tech（透過・1枚）
 
 - ID：`sprite.work.tech`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -46,7 +46,7 @@ Sprite sheet 4x4 (front, back, left, right × 4 walking frames) of the existing 
 Full-body work pose of the monster from the reference art, typing on a floating holographic tablet, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-025　作業ポーズ：agri（透過・1枚）
+## B-029　作業ポーズ：agri（透過・1枚）
 
 - ID：`sprite.work.agri`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -60,7 +60,7 @@ Full-body work pose of the monster from the reference art, typing on a floating 
 Full-body work pose of the monster from the reference art, holding a hoe and a basket of vegetables, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-026　作業ポーズ：ener（透過・1枚）
+## B-030　作業ポーズ：ener（透過・1枚）
 
 - ID：`sprite.work.ener`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -74,7 +74,7 @@ Full-body work pose of the monster from the reference art, holding a hoe and a b
 Full-body work pose of the monster from the reference art, raising both paws with crackling electric sparks, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-027　作業ポーズ：logi（透過・1枚）
+## B-031　作業ポーズ：logi（透過・1枚）
 
 - ID：`sprite.work.logi`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -88,7 +88,7 @@ Full-body work pose of the monster from the reference art, raising both paws wit
 Full-body work pose of the monster from the reference art, carrying a stack of delivery boxes, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-028　作業ポーズ：aqua（透過・1枚）
+## B-032　作業ポーズ：aqua（透過・1枚）
 
 - ID：`sprite.work.aqua`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -102,7 +102,7 @@ Full-body work pose of the monster from the reference art, carrying a stack of d
 Full-body work pose of the monster from the reference art, spraying a gentle arc of water, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-029　作業ポーズ：seed（透過・1枚）
+## B-033　作業ポーズ：seed（透過・1枚）
 
 - ID：`sprite.work.seed`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -116,7 +116,7 @@ Full-body work pose of the monster from the reference art, spraying a gentle arc
 Full-body work pose of the monster from the reference art, holding up a young sprout in a pot, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-030　作業ポーズ：dro（透過・1枚）
+## B-034　作業ポーズ：dro（透過・1枚）
 
 - ID：`sprite.work.dro`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -130,7 +130,7 @@ Full-body work pose of the monster from the reference art, holding up a young sp
 Full-body work pose of the monster from the reference art, hovering and scanning with a light beam, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-031　作業ポーズ：friz（透過・1枚）
+## B-035　作業ポーズ：friz（透過・1枚）
 
 - ID：`sprite.work.friz`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -144,7 +144,7 @@ Full-body work pose of the monster from the reference art, hovering and scanning
 Full-body work pose of the monster from the reference art, blowing a cold frosty breath, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-032　作業ポーズ：gear（透過・1枚）
+## B-036　作業ポーズ：gear（透過・1枚）
 
 - ID：`sprite.work.gear`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -158,7 +158,7 @@ Full-body work pose of the monster from the reference art, blowing a cold frosty
 Full-body work pose of the monster from the reference art, tightening a bolt with a big wrench, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-033　作業ポーズ：coin（透過・1枚）
+## B-037　作業ポーズ：coin（透過・1枚）
 
 - ID：`sprite.work.coin`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -172,7 +172,7 @@ Full-body work pose of the monster from the reference art, tightening a bolt wit
 Full-body work pose of the monster from the reference art, holding a budget clipboard and a coin, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-034　作業ポーズ：cure（透過・1枚）
+## B-038　作業ポーズ：cure（透過・1枚）
 
 - ID：`sprite.work.cure`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -186,7 +186,7 @@ Full-body work pose of the monster from the reference art, holding a budget clip
 Full-body work pose of the monster from the reference art, holding a test tube and a first-aid kit, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-035　作業ポーズ：link（透過・1枚）
+## B-039　作業ポーズ：link（透過・1枚）
 
 - ID：`sprite.work.link`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」（施設の上に重ねる）、計画画面のジオラマ
@@ -200,7 +200,7 @@ Full-body work pose of the monster from the reference art, holding a test tube a
 Full-body work pose of the monster from the reference art, sending signal waves from its antenna, transparent background, same official design and colors, no background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-036　テックモン 探索用スプライト（4方向・歩き）
+## C-040　テックモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.tech`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -215,7 +215,7 @@ Full-body work pose of the monster from the reference art, sending signal waves 
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "テックモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-037　アグリモン 探索用スプライト（4方向・歩き）
+## C-041　アグリモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.agri`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -230,7 +230,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "アグリモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-038　エネルモン 探索用スプライト（4方向・歩き）
+## C-042　エネルモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.ener`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -245,7 +245,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "エネルモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-039　ロジモン 探索用スプライト（4方向・歩き）
+## C-043　ロジモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.logi`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -260,7 +260,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "ロジモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-040　アクアモン 探索用スプライト（4方向・歩き）
+## C-044　アクアモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.aqua`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -275,7 +275,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "アクアモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-041　シードモン 探索用スプライト（4方向・歩き）
+## C-045　シードモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.seed`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -290,7 +290,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "シードモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-042　ドロモン 探索用スプライト（4方向・歩き）
+## C-046　ドロモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.dro`　優先度：C
 - 使う画面：探索マップ（同行）
@@ -305,7 +305,7 @@ Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames
 Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of "ドロモン", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-043　フリズモン 探索用スプライト（4方向・歩き）
+## C-047　フリズモン 探索用スプライト（4方向・歩き）
 
 - ID：`sprite.mon.friz`　優先度：C
 - 使う画面：探索マップ（同行）

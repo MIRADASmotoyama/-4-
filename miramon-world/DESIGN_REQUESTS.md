@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-04（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（146件）を参照。
+> 最終更新：2026-12-04（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（158件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -42,12 +42,12 @@
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
 | 技術図鑑 | `card.sol.forest` `card.sol.routeA` `tech.cure-link` `tech.cure-logi` | 4 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
+| 配送センターの解決（相棒ごとの解き方カード） | `scene.prologue.tech` `scene.prologue.ener` `scene.prologue.logi` `scene.prologue.agri` | 4 |
+| 作戦ボード（第1ステージ） | `icon.local.water` `icon.local.farm` `icon.local.storage` `icon.local.delivery` | 4 |
 | 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
 | 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
 | 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.hydro` `fac.town` | 3 |
 | ミラリンク発見演出 | `tech.cure-link` `tech.cure-logi` `fx.discovery` | 3 |
-| 課題解決ボード（フェーズ2〜4） | `card.map.sick` `card.map.waste` `card.map.dark` | 3 |
-| もちもの | `char.tech.guide` `item.berry` `item.pebble` | 3 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 
@@ -61,6 +61,10 @@
 - **ワールドマップ（イラスト地図）** → `public/assets/bg/worldmap.jpg`（1920x1080）
 - **グリーンランド（解決前）** → `public/assets/bg/greenland_before.jpg`（1920x1080）
 - **グリーンランド（解決後）** → `public/assets/bg/greenland_after.jpg`（1920x1080）
+- **アクアバレー（解決前）** → `public/assets/bg/aquavalley_before.jpg`（1920x1080）
+- **アクアバレー（解決後）** → `public/assets/bg/aquavalley_after.jpg`（1920x1080）
+- **ボルトマウンテン（解決前）** → `public/assets/bg/voltmountain_before.jpg`（1920x1080）
+- **ボルトマウンテン（解決後）** → `public/assets/bg/voltmountain_after.jpg`（1920x1080）
 - **配送センター内部（故障中）** → `public/assets/bg/delivery_inside.jpg`（1920x1080）
 - **施設：発電所** → `public/assets/facilities/powerplant.webp`（768x768・透過）
 - **施設：水力発電所** → `public/assets/facilities/hydro.webp`（768x768・透過）
@@ -79,6 +83,15 @@
 - **仕事シーン：ener（グリーンランド）** → `public/assets/work/ener_stage01.webp`（1600x900）
 - **仕事シーン：logi（グリーンランド）** → `public/assets/work/logi_stage01.webp`（1600x900）
 - **仕事シーン：link（グリーンランド）** → `public/assets/work/link_stage01.webp`（1600x900）
+- **プロローグ：配送機械を直すテックモン** → `public/assets/scenes/prologue_tech.webp`（800x600）
+- **プロローグ：電動カートを充電するエネモン** → `public/assets/scenes/prologue_ener.webp`（800x600）
+- **プロローグ：箱を運んで直接届けるロジモン** → `public/assets/scenes/prologue_logi.webp`（800x600）
+- **プロローグ：朝どれ野菜を届けるアグリモン** → `public/assets/scenes/prologue_agri.webp`（800x600）
+- **村の人の協力：村の古いポンプを住民と直す** → `public/assets/cards/local_water.webp`（512x512）
+- **村の人の協力：農家さんの手作業を増やす** → `public/assets/cards/local_farm.webp`（512x512）
+- **村の人の協力：日かげの倉庫に入れかえる** → `public/assets/cards/local_storage.webp`（512x512）
+- **村の人の協力：農家の軽トラックを借りる** → `public/assets/cards/local_delivery.webp`（512x512）
+- **課題解決バトル：氷の洞窟の食料庫** → `public/assets/bg/recruit_ice_storage.jpg`（1920x1080）
 
 ## 4. 守ってほしいこと
 - 既存キャラクター（主人公・ミラ博士・NPC・ミラモン12体）の顔・配色・特徴を変えない。参考：`design/source-art/`

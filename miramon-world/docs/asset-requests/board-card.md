@@ -1,4 +1,4 @@
-# 課題解決ボードのカード絵（不足 8件）
+# 課題解決ボードのカード絵（不足 12件）
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
@@ -44,7 +44,63 @@ Card illustration of a solution idea: a forest being cut down for fields, sad an
 Card illustration of a solution idea: a pipe through a cut forest. Optimistic, clear, kids friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-004　因果マップのカード：体調をくずす
+## A-004　村の人の協力：村の古いポンプを住民と直す
+
+- ID：`icon.local.water`　優先度：A
+- 使う画面：作戦ボード（第1ステージ）
+- 用途：ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）
+- 保存先：`public/assets/cards/` ファイル名 `local_water.webp`
+- 解像度：512x512　縦横比：1:1　透過：不要
+- 参考画像：`docs/design/2026-11-30/`
+- 現在の仮表示：UIアイコン（home）を表示（画面例：`artifacts/screenshots/after/—`）
+
+```text
+villagers fixing an old hand water pump together, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+```
+
+## A-005　村の人の協力：農家さんの手作業を増やす
+
+- ID：`icon.local.farm`　優先度：A
+- 使う画面：作戦ボード（第1ステージ）
+- 用途：ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）
+- 保存先：`public/assets/cards/` ファイル名 `local_farm.webp`
+- 解像度：512x512　縦横比：1:1　透過：不要
+- 参考画像：`docs/design/2026-11-30/`
+- 現在の仮表示：UIアイコン（home）を表示（画面例：`artifacts/screenshots/after/—`）
+
+```text
+several farmers working by hand in a field with hoes, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+```
+
+## A-006　村の人の協力：日かげの倉庫に入れかえる
+
+- ID：`icon.local.storage`　優先度：A
+- 使う画面：作戦ボード（第1ステージ）
+- 用途：ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）
+- 保存先：`public/assets/cards/` ファイル名 `local_storage.webp`
+- 解像度：512x512　縦横比：1:1　透過：不要
+- 参考画像：`docs/design/2026-11-30/`
+- 現在の仮表示：UIアイコン（home）を表示（画面例：`artifacts/screenshots/after/—`）
+
+```text
+villagers moving crates into a shady wooden storehouse, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+```
+
+## A-007　村の人の協力：農家の軽トラックを借りる
+
+- ID：`icon.local.delivery`　優先度：A
+- 使う画面：作戦ボード（第1ステージ）
+- 用途：ミラモンがいなくても選べる「住民の協力」の絵（ミラモンより効果が小さい）
+- 保存先：`public/assets/cards/` ファイル名 `local_delivery.webp`
+- 解像度：512x512　縦横比：1:1　透過：不要
+- 参考画像：`docs/design/2026-11-30/`
+- 現在の仮表示：UIアイコン（home）を表示（画面例：`artifacts/screenshots/after/—`）
+
+```text
+a small farm pickup truck loaded with vegetable crates, warm community feeling, no monsters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+```
+
+## B-008　因果マップのカード：体調をくずす
 
 - ID：`card.map.sick`　優先度：B
 - 使う画面：課題解決ボード（フェーズ2〜4）
@@ -58,7 +114,7 @@ Card illustration of a solution idea: a pipe through a cut forest. Optimistic, c
 Square icon-style illustration on transparent background: a sick child resting. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-005　因果マップのカード：ムダ
+## B-009　因果マップのカード：ムダ
 
 - ID：`card.map.waste`　優先度：B
 - 使う画面：課題解決ボード（フェーズ2〜4）
@@ -72,7 +128,7 @@ Square icon-style illustration on transparent background: a sick child resting. 
 Square icon-style illustration on transparent background: lights on in empty rooms. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-006　因果マップのカード：夜道が暗い
+## B-010　因果マップのカード：夜道が暗い
 
 - ID：`card.map.dark`　優先度：B
 - 使う画面：課題解決ボード（フェーズ2〜4）
@@ -86,7 +142,7 @@ Square icon-style illustration on transparent background: lights on in empty roo
 Square icon-style illustration on transparent background: a dark road with a kid holding a flashlight. Bold shapes readable at 96px. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-007　関係者：診療所
+## B-011　関係者：診療所
 
 - ID：`stake.clinic`　優先度：B
 - 使う画面：課題解決ボード（フェーズ3）
@@ -100,7 +156,7 @@ Square icon-style illustration on transparent background: a dark road with a kid
 Bust-up character illustration on transparent background: a kind village doctor, friendly expression. Same character art style as the existing MIRAMON WORLD NPC portraits. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-008　関係者：発電所
+## B-012　関係者：発電所
 
 - ID：`stake.plant`　優先度：B
 - 使う画面：課題解決ボード（フェーズ3）

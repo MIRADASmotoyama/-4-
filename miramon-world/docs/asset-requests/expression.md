@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## C-048　テックモン 表情差分（喜・困・驚・考）
+## C-052　テックモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.tech`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -16,7 +16,7 @@
 Expression sheet of "テックモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-049　アグリモン 表情差分（喜・困・驚・考）
+## C-053　アグリモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.agri`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -30,7 +30,7 @@ Expression sheet of "テックモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "アグリモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-050　エネルモン 表情差分（喜・困・驚・考）
+## C-054　エネルモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.ener`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -44,7 +44,7 @@ Expression sheet of "アグリモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "エネルモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-051　ロジモン 表情差分（喜・困・驚・考）
+## C-055　ロジモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.logi`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -58,7 +58,7 @@ Expression sheet of "エネルモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "ロジモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-052　アクアモン 表情差分（喜・困・驚・考）
+## C-056　アクアモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.aqua`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -72,7 +72,7 @@ Expression sheet of "ロジモン" bust-up, 4 panels in a row: happy, worried, s
 Expression sheet of "アクアモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-053　シードモン 表情差分（喜・困・驚・考）
+## C-057　シードモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.seed`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -86,7 +86,7 @@ Expression sheet of "アクアモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "シードモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-054　ドロモン 表情差分（喜・困・驚・考）
+## C-058　ドロモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.dro`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -100,7 +100,7 @@ Expression sheet of "シードモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "ドロモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-055　フリズモン 表情差分（喜・困・驚・考）
+## C-059　フリズモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.friz`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -114,7 +114,7 @@ Expression sheet of "ドロモン" bust-up, 4 panels in a row: happy, worried, s
 Expression sheet of "フリズモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-056　ギアモン 表情差分（喜・困・驚・考）
+## C-060　ギアモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.gear`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -128,7 +128,7 @@ Expression sheet of "フリズモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "ギアモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-057　コインモン 表情差分（喜・困・驚・考）
+## C-061　コインモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.coin`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -142,7 +142,7 @@ Expression sheet of "ギアモン" bust-up, 4 panels in a row: happy, worried, s
 Expression sheet of "コインモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-058　キュアモン 表情差分（喜・困・驚・考）
+## C-062　キュアモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.cure`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -156,7 +156,7 @@ Expression sheet of "コインモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "キュアモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-059　リンクモン 表情差分（喜・困・驚・考）
+## C-063　リンクモン 表情差分（喜・困・驚・考）
 
 - ID：`face.mon.link`　優先度：C
 - 使う画面：会話、出会い、ミニゲーム
@@ -170,7 +170,7 @@ Expression sheet of "キュアモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet of "リンクモン" bust-up, 4 panels in a row: happy, worried, surprised, thinking. Same design as the reference, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-060　ミラ博士 表情差分
+## C-064　ミラ博士 表情差分
 
 - ID：`face.npc.dr_mira`　優先度：C
 - 使う画面：会話
@@ -184,7 +184,7 @@ Expression sheet of "リンクモン" bust-up, 4 panels in a row: happy, worried
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "ミラ博士", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-061　お母さん 表情差分
+## C-065　お母さん 表情差分
 
 - ID：`face.npc.mother`　優先度：C
 - 使う画面：会話
@@ -198,7 +198,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "お母さん", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-062　店員ハナ 表情差分
+## C-066　店員ハナ 表情差分
 
 - ID：`face.npc.clerk`　優先度：C
 - 使う画面：会話
@@ -212,7 +212,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "店員ハナ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-063　農家ゲン 表情差分
+## C-067　農家ゲン 表情差分
 
 - ID：`face.npc.farmer`　優先度：C
 - 使う画面：会話
@@ -226,7 +226,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "農家ゲン", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-064　配送係ソラ 表情差分
+## C-068　配送係ソラ 表情差分
 
 - ID：`face.npc.courier`　優先度：C
 - 使う画面：会話
@@ -240,7 +240,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "配送係ソラ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-065　助手カイ 表情差分
+## C-069　助手カイ 表情差分
 
 - ID：`face.npc.assistant`　優先度：C
 - 使う画面：会話
@@ -254,7 +254,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "助手カイ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-066　農家ミドリ 表情差分
+## C-070　農家ミドリ 表情差分
 
 - ID：`face.npc.farmerw`　優先度：C
 - 使う画面：会話
@@ -268,7 +268,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "農家ミドリ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-067　農業会社タケダ 表情差分
+## C-071　農業会社タケダ 表情差分
 
 - ID：`face.npc.manager`　優先度：C
 - 使う画面：会話
@@ -282,7 +282,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "農業会社タケダ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-068　配送担当アカネ 表情差分
+## C-072　配送担当アカネ 表情差分
 
 - ID：`face.npc.driver`　優先度：C
 - 使う画面：会話
@@ -296,7 +296,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "配送担当アカネ", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-069　市場マル 表情差分
+## C-073　市場マル 表情差分
 
 - ID：`face.npc.seller`　優先度：C
 - 使う画面：会話
@@ -310,7 +310,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "市場マル", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-070　ウメおばあちゃん 表情差分
+## C-074　ウメおばあちゃん 表情差分
 
 - ID：`face.npc.grandma`　優先度：C
 - 使う画面：会話
@@ -324,7 +324,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "ウメおばあちゃん", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-071　研究者シズク 表情差分
+## C-075　研究者シズク 表情差分
 
 - ID：`face.npc.researcher`　優先度：C
 - 使う画面：会話
@@ -338,7 +338,7 @@ Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing 
 Expression sheet (bust-up, 3 panels: happy, worried, surprised) of the existing character "研究者シズク", same outfit and art style, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-072　主人公 表情差分（男女・喜/困/驚/考）
+## C-076　主人公 表情差分（男女・喜/困/驚/考）
 
 - ID：`face.hero`　優先度：C
 - 使う画面：会話、HUD
