@@ -2,12 +2,15 @@
 
 ## 対象と状態（2026-12-04）
 
-| パック | 点数 | この環境にあるか |
+| パック | 点数 | 状態（2026-12-04 受領） |
 |---|---|---|
-| Work Roles Asset Pack | 59 | なし（未受領） |
-| Expansion Assets Pack | 61 | なし（未受領） |
-| Volt Facilities Pack | ？ | なし（未受領） |
-| HQ Work Pack（アグリモンの収穫シーン） | ？ | なし（未受領） |
+| Work Roles Asset Pack | 59 | 受領・確認済み。24 採用（役割カード 12・職場の場面 12）、35 保留 |
+| Expansion Assets Pack | 61 | 受領・確認済み。10 採用（地域 4・前後比較 6）、51 保留 |
+| Volt Facilities Pack | 4 | 受領・確認済み。3 採用（太陽光・風力・蓄電）、変電所は保留 |
+| HQ Work Pack 01（アグリモンの収穫シーン） | 1 | 受領・確認済み。`work.agri.stage01` に採用 |
+| HQ Work Pack 02（ロジモン） | 1 | 受領。正式原画と不一致のため**採用保留** |
+
+結果のくわしい内容：`ASSET_INTAKE_REPORT_20261204.md`
 
 渡し方は次のどれか。
 - リポジトリの `design/incoming/<パック名>/` にコミットする（画像と manifest.json）。

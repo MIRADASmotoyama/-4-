@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-04（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（164件）を参照。
+> 最終更新：2026-12-04（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（146件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -23,13 +23,12 @@
 
 | 画面 | 差し込み枠（アートスロット） | 件数 |
 |---|---|---|
-| 図鑑「社会の攻略本」 | `work.aqua.stage01` `work.agri.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` ほか | 32 |
 | 会話 | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 25 |
-| 結果「ミラモンのはたらき」 | `work.aqua.stage01` `work.agri.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` ほか | 22 |
-| 現実世界への扉 p2 | `work.aqua.stage01` `work.agri.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` ほか | 22 |
+| 結果「ミラモンのはたらき」 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
+| 現実世界への扉 p2 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
+| 図鑑「社会の攻略本」 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
 | ミラリンク | `bg.miralink` `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` ほか | 15 |
 | 育成・進化 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
-| ステージ出発 | `bg.greenland.before` `region.prologue` `region.stage01` `region.stage02` `region.stage03` `bg.aquavalley.before` ほか | 13 |
 | 図鑑 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 結果「ミラモンのはたらき」（施設の上に重ねる） | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
@@ -38,16 +37,17 @@
 | 出会い | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
-| ワールドマップ（地域パネル） | `region.prologue` `region.stage01` `region.stage02` `region.stage03` `region.stage04` `region.stage05` ほか | 10 |
-| 現実世界への扉 | `work.agri.zukan` `work.agri.zukan2` `work.seed.zukan` `work.seed.zukan2` `work.friz.zukan` `work.ener.zukan` ほか | 10 |
-| 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.solar` `fac.hydro` `fac.wind` `fac.battery` `fac.town` | 6 |
+| ステージ出発 | `bg.greenland.before` `bg.aquavalley.before` `bg.voltmountain.before` `region.stage04` `region.stage05` `region.stage06` ほか | 9 |
+| ワールドマップ（地域パネル） | `region.stage04` `region.stage05` `region.stage06` `region.stage07` `region.stage08` `region.bonus` | 6 |
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
 | 技術図鑑 | `card.sol.forest` `card.sol.routeA` `tech.cure-link` `tech.cure-logi` | 4 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
 | 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
 | 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
+| 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.hydro` `fac.town` | 3 |
 | ミラリンク発見演出 | `tech.cure-link` `tech.cure-logi` `fx.discovery` | 3 |
 | 課題解決ボード（フェーズ2〜4） | `card.map.sick` `card.map.waste` `card.map.dark` | 3 |
+| もちもの | `char.tech.guide` `item.berry` `item.pebble` | 3 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 
@@ -63,30 +63,22 @@
 - **グリーンランド（解決後）** → `public/assets/bg/greenland_after.jpg`（1920x1080）
 - **配送センター内部（故障中）** → `public/assets/bg/delivery_inside.jpg`（1920x1080）
 - **施設：発電所** → `public/assets/facilities/powerplant.webp`（768x768・透過）
-- **施設：太陽光発電** → `public/assets/facilities/solar.webp`（768x768・透過）
 - **施設：水力発電所** → `public/assets/facilities/hydro.webp`（768x768・透過）
-- **施設：風力発電** → `public/assets/facilities/wind.webp`（768x768・透過）
-- **施設：蓄電施設** → `public/assets/facilities/battery.webp`（768x768・透過）
 - **施設：ボルトマウンテンの町（夜）** → `public/assets/facilities/town.webp`（768x768・透過）
 - **技術図鑑：遠隔医療** → `public/assets/techs/cure-link.webp`（512x384）
 - **技術図鑑：医療物資輸送** → `public/assets/techs/cure-logi.webp`（512x384）
 - **ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）** → `public/assets/minigame/machine.webp`（512x512・透過）
-- **地域イラスト：ミラタウン** → `public/assets/regions/prologue.webp`（768x432）
-- **地域イラスト：グリーンランド** → `public/assets/regions/stage01.webp`（768x432）
-- **地域イラスト：アクアバレー** → `public/assets/regions/stage02.webp`（768x432）
-- **地域イラスト：ボルトマウンテン** → `public/assets/regions/stage03.webp`（768x432）
 - **エンディングの一枚絵（主人公と仲間たち）** → `public/assets/ending/ending_main.jpg`（1920x1080）
 - **ジオラマ背景：アクアバレー** → `public/assets/bg/diorama_stage02.jpg`（2400x420）
 - **ジオラマ背景：ボルトマウンテン** → `public/assets/bg/diorama_stage03.jpg`（2400x420）
-- **仕事シーン：aqua（グリーンランド）** → `public/assets/work/aqua_stage01.webp`（1200x900）
-- **仕事シーン：agri（グリーンランド）** → `public/assets/work/agri_stage01.webp`（1200x900）
-- **仕事シーン：seed（グリーンランド）** → `public/assets/work/seed_stage01.webp`（1200x900）
-- **仕事シーン：tech（グリーンランド）** → `public/assets/work/tech_stage01.webp`（1200x900）
-- **仕事シーン：dro（グリーンランド）** → `public/assets/work/dro_stage01.webp`（1200x900）
-- **仕事シーン：friz（グリーンランド）** → `public/assets/work/friz_stage01.webp`（1200x900）
-- **仕事シーン：ener（グリーンランド）** → `public/assets/work/ener_stage01.webp`（1200x900）
-- **仕事シーン：logi（グリーンランド）** → `public/assets/work/logi_stage01.webp`（1200x900）
-- **仕事シーン：link（グリーンランド）** → `public/assets/work/link_stage01.webp`（1200x900）
+- **仕事シーン：aqua（グリーンランド）** → `public/assets/work/aqua_stage01.webp`（1600x900）
+- **仕事シーン：seed（グリーンランド）** → `public/assets/work/seed_stage01.webp`（1600x900）
+- **仕事シーン：tech（グリーンランド）** → `public/assets/work/tech_stage01.webp`（1600x900）
+- **仕事シーン：dro（グリーンランド）** → `public/assets/work/dro_stage01.webp`（1600x900）
+- **仕事シーン：friz（グリーンランド）** → `public/assets/work/friz_stage01.webp`（1600x900）
+- **仕事シーン：ener（グリーンランド）** → `public/assets/work/ener_stage01.webp`（1600x900）
+- **仕事シーン：logi（グリーンランド）** → `public/assets/work/logi_stage01.webp`（1600x900）
+- **仕事シーン：link（グリーンランド）** → `public/assets/work/link_stage01.webp`（1600x900）
 
 ## 4. 守ってほしいこと
 - 既存キャラクター（主人公・ミラ博士・NPC・ミラモン12体）の顔・配色・特徴を変えない。参考：`design/source-art/`

@@ -1,4 +1,5 @@
-import { scenesFor } from '../../content/workScenes';
+import { roleCardSlot, scenesFor } from '../../content/workScenes';
+const MISSION_OF: Record<string, string> = { mission: 'm_medicine_village' };
 import { WorkScene } from '../components/MonsterWork';
 import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
@@ -7,7 +8,7 @@ import { ATTR_STYLE, MONSTERS, MONSTER_MAP, hasFormArt } from '../../content/mon
 import { TECHS, ISSUES, GAME_COMPANIES } from '../../content/techs';
 import { actionsForMonster, capabilityLabel, roleOf, ACTIONS } from '../../content/actions';
 import { caseListForZukan } from './DiscoveryScreen';
-import { Art } from '../components/Art';
+import { Art, hasOfficialArt } from '../components/Art';
 import { store } from '../../core/store';
 import { openScreen } from '../../core/engine';
 import { ITEMS } from '../../content/items';
@@ -242,7 +243,10 @@ function SocietyGuide({ id }: { id: MonsterId }) {
   return (
     <div className="card z-guide" data-testid="z-guide" style={{ fontSize: 14, fontWeight: 700, overflowY: 'auto', maxHeight: 300 }}>
       <div><b>得意なこと：</b>{(roleOf(id)?.capabilities ?? []).map(capabilityLabel).join('・')}</div>
-      <div className="row" style={{ gap: 6 }}>{scenesFor(id).filter((w) => !w.context.startsWith('stage') || s.stages[w.context] === 'open' || s.stages[w.context] === 'cleared').map((w) => <WorkScene key={w.id} monsterId={id} context={w.context} w={96} h={72}><span /></WorkScene>)}</div>
+      <div className="row" style={{ gap: 6, flexWrap: 'wrap' }} data-testid="z-scenes">
+        {hasOfficialArt(roleCardSlot(id)) && <Art slot={roleCardSlot(id)} fit="cover" style={{ width: 160, height: 120, borderRadius: 10, border: '2px solid #1d2b53' }} />}
+        {scenesFor(id).filter((w) => (w.context.startsWith('stage') ? s.stages[w.context] === 'open' || s.stages[w.context] === 'cleared' : !!s.missions[MISSION_OF[w.context] ?? '']?.cleared)).map((w) => <WorkScene key={w.id} monsterId={id} context={w.context} w={160} h={90}><span /></WorkScene>)}
+      </div>
       {stages.map((st) => {
         const open = s.stages[st] === 'open' || s.stages[st] === 'cleared';
         const list = acts.filter((a) => a.stageId === st);

@@ -365,7 +365,13 @@ function Board({ def, stage }: { def: BoardDef; stage: string }) {
   );
 }
 
-function BeforeAfter({ slot, label, icon }: { slot: string; label: string; icon: string }) {
+/** Small "完成イメージ" pictures: the full before/after background when it exists, else the simple diagram (Expansion pack). */
+const COMPARE_OF: Record<string, string> = {
+  'bg.greenland.before': 'compare.food.before', 'bg.greenland.after': 'compare.food.after', 'bg.aquavalley.before': 'compare.water.before',
+  'bg.aquavalley.after': 'compare.water.after', 'bg.voltmountain.before': 'compare.power.before', 'bg.voltmountain.after': 'compare.power.after',
+};
+function BeforeAfter({ slot: main, label, icon }: { slot: string; label: string; icon: string }) {
+  const slot = hasOfficialArt(main) || !COMPARE_OF[main] || !hasOfficialArt(COMPARE_OF[main]) ? main : COMPARE_OF[main];
   return (
     <div className="pic" data-art={slot}>
       {hasOfficialArt(slot) ? <Art slot={slot} fit="cover" style={{ width: '100%', height: '100%' }} /> : (

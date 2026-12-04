@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## A-096　技術図鑑：遠隔医療
+## A-093　技術図鑑：遠隔医療
 
 - ID：`tech.cure-link`　優先度：A
 - 使う画面：技術図鑑、ミラリンク発見演出、課題解決ボード
@@ -16,7 +16,7 @@
 Illustration of the real-world technology "遠隔医療" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-097　技術図鑑：医療物資輸送
+## A-094　技術図鑑：医療物資輸送
 
 - ID：`tech.cure-logi`　優先度：A
 - 使う画面：技術図鑑、ミラリンク発見演出、課題解決ボード

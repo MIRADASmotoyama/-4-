@@ -7,10 +7,10 @@
 |---|---|---|---|---|---|
 | ミラモンの残りの進化形態 | 13（13/0） | public/assets/monsters/ | 1024x1024 → 長辺720 | 第1形態と同じ向き・全身・透過。第2は第1と第3の中間、第3は大きく堂々と（顔・配色・特徴を維持） | part2_monsters の原画と monsters_sheet.png |
 | 第2・3ステージのジオラマ背景 | 2（2/0） | public/assets/bg/ | 2400x420 | 横長パノラマ・下部に施設を並べる平地 | part3 の 21_s2_result / 31_s3_result |
-| 各ステージの施設・設備 | 6（6/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
+| 各ステージの施設・設備 | 3（3/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
 | 課題解決ボードの不足イラスト | 8（8/0） | public/assets/cards/ | 512x384 / 256x256 / 384x384 | カード用アイコン・読みやすい単純な構図 | docs/design/2026-11-30/01_problem_board.png と取り込み済みカード |
 | 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 4（4/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
-| ワールドマップ・地域イラスト | 11（5/6） | public/assets/bg/ public/assets/regions/ | 1920x1080 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
+| ワールドマップ・地域イラスト | 7（1/6） | public/assets/bg/ public/assets/regions/ | 1920x1080 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
 | 解決前後の世界（背景） | 7（7/0） | public/assets/bg/ | 1920x1080 | 1920×1080・解決前と後で同じ構図 | part3 の 13_s1_restored など |
 | 主人公・NPC・ミラモンの歩行スプライト | 26（0/26） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 512x512 | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
@@ -48,15 +48,12 @@
 | 必須 | A | `diorama.stage02` | ジオラマ背景：アクアバレー | `public/assets/bg/diorama_stage02.jpg` | 2400x420 |
 | 必須 | A | `diorama.stage03` | ジオラマ背景：ボルトマウンテン | `public/assets/bg/diorama_stage03.jpg` | 2400x420 |
 
-### 各ステージの施設・設備（6）
+### 各ステージの施設・設備（3）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 必須 | A | `fac.powerplant` | 施設：発電所 | `public/assets/facilities/powerplant.webp` | 768x768・透過 |
-| 必須 | A | `fac.solar` | 施設：太陽光発電 | `public/assets/facilities/solar.webp` | 768x768・透過 |
 | 必須 | A | `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
-| 必須 | A | `fac.wind` | 施設：風力発電 | `public/assets/facilities/wind.webp` | 768x768・透過 |
-| 必須 | A | `fac.battery` | 施設：蓄電施設 | `public/assets/facilities/battery.webp` | 768x768・透過 |
 | 必須 | A | `fac.town` | 施設：ボルトマウンテンの町（夜） | `public/assets/facilities/town.webp` | 768x768・透過 |
 
 ### 課題解決ボードの不足イラスト（8）
@@ -81,15 +78,11 @@
 | 必須 | A | `bg.miralink` | ミラリンク装置の部屋 | `public/assets/bg/miralink.jpg` | 1920x1080 |
 | 必須 | B | `bg.shop` | ミラマート店内 | `public/assets/bg/shop.jpg` | 1920x1080 |
 
-### ワールドマップ・地域イラスト（11）
+### ワールドマップ・地域イラスト（7）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 必須 | A | `bg.worldmap` | ワールドマップ（イラスト地図） | `public/assets/bg/worldmap.jpg` | 1920x1080 |
-| 必須 | A | `region.prologue` | 地域イラスト：ミラタウン | `public/assets/regions/prologue.webp` | 768x432 |
-| 必須 | A | `region.stage01` | 地域イラスト：グリーンランド | `public/assets/regions/stage01.webp` | 768x432 |
-| 必須 | A | `region.stage02` | 地域イラスト：アクアバレー | `public/assets/regions/stage02.webp` | 768x432 |
-| 必須 | A | `region.stage03` | 地域イラスト：ボルトマウンテン | `public/assets/regions/stage03.webp` | 768x432 |
 | 追加 | C | `region.stage04` | 地域イラスト：トレードポート | `public/assets/regions/stage04.webp` | 768x432 |
 | 追加 | C | `region.stage05` | 地域イラスト：テックシティ・クラフトシティ | `public/assets/regions/stage05.webp` | 768x432 |
 | 追加 | C | `region.stage06` | 地域イラスト：ライフアイランド | `public/assets/regions/stage06.webp` | 768x432 |

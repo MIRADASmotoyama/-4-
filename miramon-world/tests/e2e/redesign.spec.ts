@@ -224,7 +224,7 @@ test.describe('education redesign', () => {
     expect(body.includes('講師用 評価ツール')).toBe(false);
   });
 
-  test('8-step journey follows the save; work scenes fall back to official art until delivered', async ({ page }) => {
+  test('8-step journey follows the save; work scenes use delivered art, else role cards', async ({ page }) => {
     await boot(page, baseSave({ boards: { stage01: { phase: 2, maxPhase: 2, sorted: ALL_SORTED, sortMistakes: 0, pos: [], edges: [], stakeholders: {}, solutions: [], checks: 0, done: false } } }));
     await mw(page, 'openScreen', 'board', { stage: 'stage01' });
     await expect(page.locator('[data-testid=journey]')).toHaveAttribute('data-current', '3');
@@ -246,9 +246,10 @@ test.describe('education redesign', () => {
     await page.screenshot({ path: `${SHOTS}/r13_journey_reward.png` });
     await page.click('[data-testid=btn-discovery]');
     await page.click('[data-testid=disc-next]');
-    // work scene slot is wired; image not delivered yet → current composition (official standing art)
-    await expect(page.locator('[data-scene="work.aqua.stage01"]')).toHaveAttribute('data-scene-state', 'fallback');
-    await expect(page.locator('[data-scene="work.agri.stage01"] img')).toHaveCount(1);
+    // work scenes: agri (HQ Work 01) is official; aqua has no scene yet → its role card (Work Roles pack); never a missing image
+    await expect(page.locator('[data-art="work.agri.stage01"]')).toHaveAttribute('data-art-state', 'official');
+    await expect(page.locator('[data-scene="work.aqua.stage01"]')).toHaveAttribute('data-scene-state', 'rolecard');
+    await expect(page.locator('[data-testid=discovery] img')).not.toHaveCount(0);
     for (let i = 0; i < 3; i++) await page.click('[data-testid=disc-next]');
     await expect(page.locator('[data-testid=discovery] [data-testid=journey]')).toHaveAttribute('data-current', '0');
     expect((await save(page)).flags['disc.stage01']).toBe(true);

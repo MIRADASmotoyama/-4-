@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-04　／　登録スロット **282件**：取得済み **118件**・未作成 **164件**（優先度A 36・B 71・C 57）
+> 最終更新：2026-12-04　／　登録スロット **302件**：取得済み **156件**・未作成 **146件**（優先度A 28・B 71・C 47）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -22,20 +22,25 @@
 | `public/assets/buildings/` | 6枚 |
 | `public/assets/cards/` | 77枚 |
 | `public/assets/chars/` | 20枚 |
-| `public/assets/facilities/` | 10枚 |
+| `public/assets/compare/` | 6枚 |
+| `public/assets/facilities/` | 13枚 |
 | `public/assets/items/` | 12枚 |
+| `public/assets/jobs/` | 12枚 |
 | `public/assets/monsters/` | 23枚 |
+| `public/assets/regions/` | 4枚 |
+| `public/assets/roles/` | 12枚 |
 | `public/assets/techs/` | 8枚 |
+| `public/assets/work/` | 1枚 |
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 36 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 28 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（164件：必須 51・追加 113）
+## 2. 不足している素材（146件：必須 44・追加 102）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -51,16 +56,16 @@
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
 | キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
 | 背景（室内・地域・ビフォーアフター） | 14（9/5/0） | `docs/asset-requests/background.md` |
-| 施設イラスト（配置・実行画面） | 6（6/0/0） | `docs/asset-requests/facility.md` |
+| 施設イラスト（配置・実行画面） | 3（3/0/0） | `docs/asset-requests/facility.md` |
 | アイテム・商品 | 2（0/2/0） | `docs/asset-requests/item.md` |
 | 技術図鑑・ミラリンク発見 | 2（2/0/0） | `docs/asset-requests/tech.md` |
 | 報酬演出 | 1（0/1/0） | `docs/asset-requests/ui.md` |
 | ミニゲーム素材 | 10（1/9/0） | `docs/asset-requests/minigame.md` |
-| 地域イラスト（ワールドマップ） | 10（4/0/6） | `docs/asset-requests/region.md` |
+| 地域イラスト（ワールドマップ） | 6（0/0/6） | `docs/asset-requests/region.md` |
 | 企業図鑑 | 5（0/5/0） | `docs/asset-requests/company.md` |
 | 演出（技術発見・進化・クリア） | 3（0/3/0） | `docs/asset-requests/effect.md` |
 | エンディング | 2（1/1/0） | `docs/asset-requests/ending.md` |
-| ミラモンの仕事・活躍シーン（12体×3） | 36（9/13/14） | `docs/asset-requests/work-scene.md` |
+| ミラモンの仕事・活躍シーン（12体×3） | 25（8/13/4） | `docs/asset-requests/work-scene.md` |
 
 ### 優先度A（まず作ってほしいもの）
 
@@ -78,30 +83,22 @@
 | `bg.greenland.after` | グリーンランド（解決後） | `public/assets/bg/greenland_after.jpg` | 1920x1080 |
 | `bg.delivery.inside` | 配送センター内部（故障中） | `public/assets/bg/delivery_inside.jpg` | 1920x1080 |
 | `fac.powerplant` | 施設：発電所 | `public/assets/facilities/powerplant.webp` | 768x768・透過 |
-| `fac.solar` | 施設：太陽光発電 | `public/assets/facilities/solar.webp` | 768x768・透過 |
 | `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
-| `fac.wind` | 施設：風力発電 | `public/assets/facilities/wind.webp` | 768x768・透過 |
-| `fac.battery` | 施設：蓄電施設 | `public/assets/facilities/battery.webp` | 768x768・透過 |
 | `fac.town` | 施設：ボルトマウンテンの町（夜） | `public/assets/facilities/town.webp` | 768x768・透過 |
 | `tech.cure-link` | 技術図鑑：遠隔医療 | `public/assets/techs/cure-link.webp` | 512x384 |
 | `tech.cure-logi` | 技術図鑑：医療物資輸送 | `public/assets/techs/cure-logi.webp` | 512x384 |
 | `mg.machine` | ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚） | `public/assets/minigame/machine.webp` | 512x512・透過 |
-| `region.prologue` | 地域イラスト：ミラタウン | `public/assets/regions/prologue.webp` | 768x432 |
-| `region.stage01` | 地域イラスト：グリーンランド | `public/assets/regions/stage01.webp` | 768x432 |
-| `region.stage02` | 地域イラスト：アクアバレー | `public/assets/regions/stage02.webp` | 768x432 |
-| `region.stage03` | 地域イラスト：ボルトマウンテン | `public/assets/regions/stage03.webp` | 768x432 |
 | `ending.illust` | エンディングの一枚絵（主人公と仲間たち） | `public/assets/ending/ending_main.jpg` | 1920x1080 |
 | `diorama.stage02` | ジオラマ背景：アクアバレー | `public/assets/bg/diorama_stage02.jpg` | 2400x420 |
 | `diorama.stage03` | ジオラマ背景：ボルトマウンテン | `public/assets/bg/diorama_stage03.jpg` | 2400x420 |
-| `work.aqua.stage01` | 仕事シーン：aqua（グリーンランド） | `public/assets/work/aqua_stage01.webp` | 1200x900 |
-| `work.agri.stage01` | 仕事シーン：agri（グリーンランド） | `public/assets/work/agri_stage01.webp` | 1200x900 |
-| `work.seed.stage01` | 仕事シーン：seed（グリーンランド） | `public/assets/work/seed_stage01.webp` | 1200x900 |
-| `work.tech.stage01` | 仕事シーン：tech（グリーンランド） | `public/assets/work/tech_stage01.webp` | 1200x900 |
-| `work.dro.stage01` | 仕事シーン：dro（グリーンランド） | `public/assets/work/dro_stage01.webp` | 1200x900 |
-| `work.friz.stage01` | 仕事シーン：friz（グリーンランド） | `public/assets/work/friz_stage01.webp` | 1200x900 |
-| `work.ener.stage01` | 仕事シーン：ener（グリーンランド） | `public/assets/work/ener_stage01.webp` | 1200x900 |
-| `work.logi.stage01` | 仕事シーン：logi（グリーンランド） | `public/assets/work/logi_stage01.webp` | 1200x900 |
-| `work.link.stage01` | 仕事シーン：link（グリーンランド） | `public/assets/work/link_stage01.webp` | 1200x900 |
+| `work.aqua.stage01` | 仕事シーン：aqua（グリーンランド） | `public/assets/work/aqua_stage01.webp` | 1600x900 |
+| `work.seed.stage01` | 仕事シーン：seed（グリーンランド） | `public/assets/work/seed_stage01.webp` | 1600x900 |
+| `work.tech.stage01` | 仕事シーン：tech（グリーンランド） | `public/assets/work/tech_stage01.webp` | 1600x900 |
+| `work.dro.stage01` | 仕事シーン：dro（グリーンランド） | `public/assets/work/dro_stage01.webp` | 1600x900 |
+| `work.friz.stage01` | 仕事シーン：friz（グリーンランド） | `public/assets/work/friz_stage01.webp` | 1600x900 |
+| `work.ener.stage01` | 仕事シーン：ener（グリーンランド） | `public/assets/work/ener_stage01.webp` | 1600x900 |
+| `work.logi.stage01` | 仕事シーン：logi（グリーンランド） | `public/assets/work/logi_stage01.webp` | 1600x900 |
+| `work.link.stage01` | 仕事シーン：link（グリーンランド） | `public/assets/work/link_stage01.webp` | 1600x900 |
 
 ---
 

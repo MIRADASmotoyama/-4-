@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fac.solar",
+    "name": "太陽光発電",
+    "file": "assets/public/assets/facilities/solar.webp",
+    "target": "public/assets/facilities/solar.webp",
+    "size": "768x768",
+    "status": "candidate"
+  },
+  {
+    "id": "fac.wind",
+    "name": "風力発電",
+    "file": "assets/public/assets/facilities/wind.webp",
+    "target": "public/assets/facilities/wind.webp",
+    "size": "768x768",
+    "status": "candidate"
+  },
+  {
+    "id": "fac.battery",
+    "name": "蓄電施設",
+    "file": "assets/public/assets/facilities/battery.webp",
+    "target": "public/assets/facilities/battery.webp",
+    "size": "768x768",
+    "status": "candidate"
+  },
+  {
+    "id": "proposal.substation",
+    "name": "変電所",
+    "file": "optional/substation.webp",
+    "target": "",
+    "size": "768x768",
+    "status": "optional_unregistered"
+  }
+]

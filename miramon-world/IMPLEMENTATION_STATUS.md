@@ -1,13 +1,29 @@
 # IMPLEMENTATION_STATUS
 
-最終更新: 2026-12-03（このファイルは作業のたびに更新。中断後はここから再開）
+最終更新: 2026-12-04（このファイルは作業のたびに更新。中断後はここから再開）
 
 ## 概要
 - 場所：リポジトリ直下の `miramon-world/`（既存の `index.html`＝別作品には手を触れていない）
 - 技術：Phaser 4.2.1 / React 19.3 / TypeScript 7 / Vite 8.4 / Vitest 5 / Playwright 1.65（ロックファイル `package-lock.json`）
 - 起動：`cd miramon-world && npm install && npm run dev` → http://localhost:5173
 
-## 2026-12-04 開発統合・次期実装指示 — 最新
+## 2026-12-04 ChatGPT 制作素材の受け入れ・品質確認 — 最新
+
+詳細：`design/integration-20261204/ASSET_INTAKE_REPORT_20261204.md`
+
+- 受領：5パック・素材画像126点（`design/incoming/<パック>/` に分けて保管。元の ZIP は git に入れない）
+- 採用：38点（既存ファイルの上書き 0）
+  - 施設 3（fac.solar/wind/battery）
+  - 地域 4（region.prologue〜stage03）
+  - アグリモンの収穫シーン 1（work.agri.stage01）
+  - 新しい枠：役割カード rolecard.* 12、職場の場面 jobscene.* 12、前後比較の図 compare.* 6（どれも縮小表示に限る B 判定）
+- 保留：88点。小サムネ・ボード用アイコン・技術の図解・UI アイコン・地域 B案・変電所。HQ Work 02 ロジモンは正式原画と不一致のため不採用
+- 仕事シーンの枠を整理した：36 → 26（図鑑用の10枠は役割カードで置きかえた）。スロットは合計302
+- 仕事シーンがないときは、役割カード → 今の表示、の順に代わりを出す（`WorkScene` の `role`）
+- 依頼一覧を V4 にした：114件（`node scripts/gen-asset-requests.mjs`）。V3 の124件のうち、充足8・取り下げ10・継続106
+- push・デプロイはしていない。
+
+## 2026-12-04 開発統合・次期実装指示
 
 詳細：`design/integration-20261204/STATUS_20261204.md`
 

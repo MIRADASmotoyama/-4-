@@ -1,0 +1,4 @@
+﻿file,kind,opens,size,alpha,alphaCheck,colors64,grade,slot,slotSize,slotTransparent,slotAlreadyHasArt,nameCollision,note
+candidates/logi_loading.webp,asset,yes,1600x900,no,,4072,B,,,,,no,要確認
+candidates/logi_loading_full.png,asset,yes,1672x941,no,,4062,B,,,,,no,要確認
+references/logi_original.png,reference,yes,596x720,yes,透明 33%・四隅も透明,2519,-,,,,,no,参考のみ（採用対象外）

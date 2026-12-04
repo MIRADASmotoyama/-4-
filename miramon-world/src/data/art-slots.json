@@ -5289,8 +5289,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：水源から水路へ水を送り、畑まで届けている（水しぶき・流れる水路・遠くに畑）",
    "file": "assets/work/aqua_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/aqua.webp（正式原画・上書き禁止）"
    ],
@@ -5312,8 +5312,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：にごった川の水をろ過装置に通し、すんだ水にしている（左は茶色、右は透明）",
    "file": "assets/work/aqua_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/aqua.webp（正式原画・上書き禁止）"
    ],
@@ -5335,8 +5335,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：川の流れで小さな水力発電の水車を回している",
    "file": "assets/work/aqua_stage03.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/aqua.webp（正式原画・上書き禁止）"
    ],
@@ -5358,57 +5358,13 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：畑で作物の世話をして、たくさん収穫している（HQ Work Pack の高品質収穫シーンの採用候補）",
    "file": "assets/work/agri_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/agri.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/agri.webp",
    "prompt": "Work scene for a kids' educational game: Agrimon harvesting plenty of ripe vegetables in a lush field, baskets filling up. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.agri.zukan",
-   "name": "仕事シーン：agri（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：苗を植え、水やりをしている（図鑑の「得意なこと」用）",
-   "file": "assets/work/agri_zukan.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/agri.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/agri.webp",
-   "prompt": "Work scene for a kids' educational game: Agrimon planting seedlings in neat rows and watering them. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.agri.zukan2",
-   "name": "仕事シーン：agri（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：収穫した野菜を箱に詰めて、出荷の準備をしている",
-   "file": "assets/work/agri_zukan2.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/agri.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/agri.webp",
-   "prompt": "Work scene for a kids' educational game: Agrimon packing freshly harvested vegetables into crates for shipping. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -5425,57 +5381,13 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：少ない水でも育つ苗を、畑に植えて育てている",
    "file": "assets/work/seed_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/seed.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/seed.webp",
    "prompt": "Work scene for a kids' educational game: Seedmon planting drought-resistant seedlings in a dry field, the sprouts growing strong. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.seed.zukan",
-   "name": "仕事シーン：seed（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：研究室で2種類の苗を比べ、記録をつけている",
-   "file": "assets/work/seed_zukan.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/seed.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/seed.webp",
-   "prompt": "Work scene for a kids' educational game: Seedmon in a small greenhouse lab comparing two seedlings and writing notes on a clipboard. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.seed.zukan2",
-   "name": "仕事シーン：seed（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：種を仕分けして、袋に分けている",
-   "file": "assets/work/seed_zukan2.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/seed.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/seed.webp",
-   "prompt": "Work scene for a kids' educational game: Seedmon sorting seeds into labeled-free small pouches on a wooden table. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -5492,8 +5404,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：タブレットで畑のデータを見て、自動の農業機械を動かしている",
    "file": "assets/work/tech_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/tech.webp（正式原画・上書き禁止）"
    ],
@@ -5515,8 +5427,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：浄水装置の操作パネルを動かし、水質の数値を記録している",
    "file": "assets/work/tech_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/tech.webp（正式原画・上書き禁止）"
    ],
@@ -5538,8 +5450,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：大型バッテリーに電気をため、電気の流れを画面で調整している",
    "file": "assets/work/tech_stage03.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/tech.webp（正式原画・上書き禁止）"
    ],
@@ -5561,8 +5473,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：空から畑を見回り、水やりが必要な場所を見つけている",
    "file": "assets/work/dro_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/dro.webp（正式原画・上書き禁止）"
    ],
@@ -5584,8 +5496,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：空から水道管を見回り、もれている場所を見つけている",
    "file": "assets/work/dro_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/dro.webp（正式原画・上書き禁止）"
    ],
@@ -5605,8 +5517,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：せまい山道の上を飛んで、小さな箱（くすり）を運んでいる",
    "file": "assets/work/dro_mission.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/dro.webp（正式原画・上書き禁止）"
    ],
@@ -5628,8 +5540,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：倉庫を冷やして、野菜を新鮮なまま守っている（冷気・霜）",
    "file": "assets/work/friz_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/friz.webp（正式原画・上書き禁止）"
    ],
@@ -5649,35 +5561,13 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：保冷ボックスを冷やしたまま、くすりを守っている",
    "file": "assets/work/friz_mission.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/friz.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/friz.webp",
    "prompt": "Work scene for a kids' educational game: Frizmon keeping a medicine cooler box cold with a gentle frosty breath. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.friz.zukan",
-   "name": "仕事シーン：friz（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：冷凍庫の中で、食べ物を凍らせて保存している",
-   "file": "assets/work/friz_zukan.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/friz.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/friz.webp",
-   "prompt": "Work scene for a kids' educational game: Frizmon freezing food packages neatly in a walk-in freezer. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -5694,8 +5584,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：倉庫の冷蔵庫に電気を送っている（サポート役）",
    "file": "assets/work/ener_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/ener.webp（正式原画・上書き禁止）"
    ],
@@ -5717,35 +5607,13 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：太陽光パネルの前で、昼の光を電気に変えている",
    "file": "assets/work/ener_stage03.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/ener.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/ener.webp",
    "prompt": "Work scene for a kids' educational game: Enermon in front of solar panels at noon, sunlight turning into sparks of power. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.ener.zukan",
-   "name": "仕事シーン：ener（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：発電した電気を町の電線へ送り出している",
-   "file": "assets/work/ener_zukan.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/ener.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/ener.webp",
-   "prompt": "Work scene for a kids' educational game: Enermon sending power from a small generator into town power lines. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -5762,8 +5630,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：配送ルートの地図を見ながら、トラックで市場へ野菜を運んでいる",
    "file": "assets/work/logi_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/logi.webp（正式原画・上書き禁止）"
    ],
@@ -5785,8 +5653,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：水を送る道すじ（パイプの経路）を整えて、村までつないでいる",
    "file": "assets/work/logi_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/logi.webp（正式原画・上書き禁止）"
    ],
@@ -5806,8 +5674,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：山の村へ、くすりの箱を運んでいる",
    "file": "assets/work/logi_mission.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/logi.webp（正式原画・上書き禁止）"
    ],
@@ -5829,8 +5697,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：農家・倉庫・市場を通信でつなぎ、情報を共有している（サポート役）",
    "file": "assets/work/link_stage01.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/link.webp（正式原画・上書き禁止）"
    ],
@@ -5852,8 +5720,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：センサーの情報を集め、水道のもれを知らせている",
    "file": "assets/work/link_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/link.webp（正式原画・上書き禁止）"
    ],
@@ -5875,8 +5743,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：町の家々に「昼に使ってね」と知らせ、地域のバッテリーをつないでいる",
    "file": "assets/work/link_stage03.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/link.webp（正式原画・上書き禁止）"
    ],
@@ -5898,8 +5766,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：水を調べて、病気のもとを取りのぞいている（試験管・水質チェック）",
    "file": "assets/work/cure_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/cure.webp（正式原画・上書き禁止）"
    ],
@@ -5919,35 +5787,13 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：村の人の体調を見て、くすりをわたしている",
    "file": "assets/work/cure_mission.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/cure.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/cure.webp",
    "prompt": "Work scene for a kids' educational game: Curemon gently checking a villager's health and handing over medicine. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.cure.zukan",
-   "name": "仕事シーン：cure（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：手洗いや消毒で、衛生を守っている",
-   "file": "assets/work/cure_zukan.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/cure.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/cure.webp",
-   "prompt": "Work scene for a kids' educational game: Curemon teaching handwashing and disinfecting a clinic counter. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -5964,8 +5810,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：こわれた水道管をレンチで直し、もれを止めている",
    "file": "assets/work/gear_stage02.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/gear.webp（正式原画・上書き禁止）"
    ],
@@ -5987,35 +5833,13 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：風車を組み立てて、羽根を取りつけている",
    "file": "assets/work/gear_stage03.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/gear.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/gear.webp",
    "prompt": "Work scene for a kids' educational game: Gearmon assembling a wind turbine and attaching its blades. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
-   "need": "quality"
-  },
-  {
-   "transparent": false,
-   "priority": "C",
-   "status": "missing",
-   "id": "work.gear.zukan",
-   "name": "仕事シーン：gear（図鑑）",
-   "category": "work-scene",
-   "screens": [
-    "図鑑「社会の攻略本」",
-    "現実世界への扉"
-   ],
-   "purpose": "ミラモンが仕事をしている場面：工房で機械を組み立てている",
-   "file": "assets/work/gear_zukan.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
-   "reference": [
-    "public/assets/monsters/gear.webp（正式原画・上書き禁止）"
-   ],
-   "fallback": "img:assets/monsters/gear.webp",
-   "prompt": "Work scene for a kids' educational game: Gearmon building a machine in a workshop full of gears and tools. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -6032,8 +5856,8 @@
    ],
    "purpose": "ミラモンが仕事をしている場面：省エネの計画表を見ながら、電気代と使う量を減らす相談をしている",
    "file": "assets/work/coin_stage03.webp",
-   "size": "1200x900",
-   "aspect": "4:3",
+   "size": "1600x900",
+   "aspect": "16:9",
    "reference": [
     "public/assets/monsters/coin.webp（正式原画・上書き禁止）"
    ],
@@ -6045,44 +5869,672 @@
    "transparent": false,
    "priority": "C",
    "status": "missing",
-   "id": "work.coin.zukan",
-   "name": "仕事シーン：coin（図鑑）",
-   "category": "work-scene",
+   "id": "rolecard.agri",
+   "name": "役割カード：agri（農業・食料生産の現場）",
+   "category": "role-card",
    "screens": [
     "図鑑「社会の攻略本」",
-    "現実世界への扉"
+    "現実世界への扉 p2（仕事シーンがない間）"
    ],
-   "purpose": "ミラモンが仕事をしている場面：予算の計画を立て、コインを用途ごとに分けている",
-   "file": "assets/work/coin_zukan.webp",
-   "size": "1200x900",
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/agri_card.webp",
+   "size": "640x480",
    "aspect": "4:3",
    "reference": [
-    "public/assets/monsters/coin.webp（正式原画・上書き禁止）"
+    "public/assets/monsters/agri.webp（正式原画・上書き禁止）"
    ],
-   "fallback": "img:assets/monsters/coin.webp",
-   "prompt": "Work scene for a kids' educational game: Coinmon sorting coins into labeled-free jars for different uses, planning a budget. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "fallback": "img:assets/monsters/agri.webp",
+   "source": "Work Roles: role_cards/agri_farm.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (農業・食料生産の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
    "transparent": false,
    "priority": "C",
    "status": "missing",
-   "id": "work.coin.zukan2",
-   "name": "仕事シーン：coin（図鑑）",
-   "category": "work-scene",
+   "id": "jobscene.farm",
+   "name": "現実の仕事の場面：農業・食料生産の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/farm.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/farm.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 農業・食料生産の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.logi",
+   "name": "役割カード：logi（物流の現場）",
+   "category": "role-card",
    "screens": [
     "図鑑「社会の攻略本」",
-    "現実世界への扉"
+    "現実世界への扉 p2（仕事シーンがない間）"
    ],
-   "purpose": "ミラモンが仕事をしている場面：2つの案の費用をくらべている（天びん）",
-   "file": "assets/work/coin_zukan2.webp",
-   "size": "1200x900",
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/logi_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/logi.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/logi.webp",
+   "source": "Work Roles: role_cards/logi_logistics.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (物流の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.logistics",
+   "name": "現実の仕事の場面：物流の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/logistics.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/logistics.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 物流の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.friz",
+   "name": "役割カード：friz（冷却・保存の現場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/friz_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/friz.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/friz.webp",
+   "source": "Work Roles: role_cards/friz_cold_storage.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (冷却・保存の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.cold_storage",
+   "name": "現実の仕事の場面：冷却・保存の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/cold_storage.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/cold_storage.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 冷却・保存の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.aqua",
+   "name": "役割カード：aqua（浄水場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/aqua_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/aqua.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/aqua.webp",
+   "source": "Work Roles: role_cards/aqua_water_treatment.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (浄水場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.water_treatment",
+   "name": "現実の仕事の場面：浄水場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/water_treatment.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/water_treatment.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 浄水場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.tech",
+   "name": "役割カード：tech（IT・自動化の現場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/tech_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/tech.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/tech.webp",
+   "source": "Work Roles: role_cards/tech_smart_farm.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (IT・自動化の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.smart_farm",
+   "name": "現実の仕事の場面：IT・自動化の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/smart_farm.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/smart_farm.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: IT・自動化の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.ener",
+   "name": "役割カード：ener（発電・送電の現場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/ener_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/ener.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/ener.webp",
+   "source": "Work Roles: role_cards/ener_power.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (発電・送電の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.power",
+   "name": "現実の仕事の場面：発電・送電の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/power.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/power.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 発電・送電の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.seed",
+   "name": "役割カード：seed（種苗の研究室）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/seed_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/seed.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/seed.webp",
+   "source": "Work Roles: role_cards/seed_seed_lab.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (種苗の研究室). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.seed_lab",
+   "name": "現実の仕事の場面：種苗の研究室",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/seed_lab.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/seed_lab.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 種苗の研究室, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.dro",
+   "name": "役割カード：dro（点検・調査の現場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/dro_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/dro.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/dro.webp",
+   "source": "Work Roles: role_cards/dro_inspection.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (点検・調査の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.inspection",
+   "name": "現実の仕事の場面：点検・調査の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/inspection.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/inspection.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 点検・調査の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.gear",
+   "name": "役割カード：gear（製造・修理の工房）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/gear_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/gear.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/gear.webp",
+   "source": "Work Roles: role_cards/gear_workshop.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (製造・修理の工房). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.workshop",
+   "name": "現実の仕事の場面：製造・修理の工房",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/workshop.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/workshop.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 製造・修理の工房, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.coin",
+   "name": "役割カード：coin（資金計画の机）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/coin_card.webp",
+   "size": "640x480",
    "aspect": "4:3",
    "reference": [
     "public/assets/monsters/coin.webp（正式原画・上書き禁止）"
    ],
    "fallback": "img:assets/monsters/coin.webp",
-   "prompt": "Work scene for a kids' educational game: Coinmon comparing the costs of two plans on a balance scale. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "source": "Work Roles: role_cards/coin_finance.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (資金計画の机). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.finance",
+   "name": "現実の仕事の場面：資金計画の机",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/finance.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/finance.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 資金計画の机, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.cure",
+   "name": "役割カード：cure（医療・健康の現場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/cure_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/cure.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/cure.webp",
+   "source": "Work Roles: role_cards/cure_clinic.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (医療・健康の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.clinic",
+   "name": "現実の仕事の場面：医療・健康の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/clinic.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/clinic.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 医療・健康の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "rolecard.link",
+   "name": "役割カード：link（通信の現場）",
+   "category": "role-card",
+   "screens": [
+    "図鑑「社会の攻略本」",
+    "現実世界への扉 p2（仕事シーンがない間）"
+   ],
+   "purpose": "正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示",
+   "file": "assets/roles/link_card.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "public/assets/monsters/link.webp（正式原画・上書き禁止）"
+   ],
+   "fallback": "img:assets/monsters/link.webp",
+   "source": "Work Roles: role_cards/link_network.webp",
+   "prompt": "(delivered by Work Roles pack) role card: the official monster standing in its workplace (通信の現場). Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "jobscene.network",
+   "name": "現実の仕事の場面：通信の現場",
+   "category": "job-scene",
+   "screens": [
+    "現実世界への扉 p4「現実の仕事」"
+   ],
+   "purpose": "現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示",
+   "file": "assets/jobs/network.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:company",
+   "source": "Work Roles: scenes/network.webp",
+   "prompt": "(delivered by Work Roles pack) workplace background: 通信の現場, no characters, no logos, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "compare.food.before",
+   "name": "完成イメージ（図）：food 改善前",
+   "category": "compare-diagram",
+   "screens": [
+    "課題解決ボード「完成イメージ」（小さい枠）"
+   ],
+   "purpose": "ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.greenland.before（1920x1080）が届いたらそちらを優先",
+   "file": "assets/compare/food_before.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:star",
+   "source": "Expansion: comparison_diagrams/food_before.webp",
+   "prompt": "(delivered by Expansion pack) simple flat diagram: food supply before improvement. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "compare.food.after",
+   "name": "完成イメージ（図）：food 改善後",
+   "category": "compare-diagram",
+   "screens": [
+    "課題解決ボード「完成イメージ」（小さい枠）"
+   ],
+   "purpose": "ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.greenland.after（1920x1080）が届いたらそちらを優先",
+   "file": "assets/compare/food_after.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:star",
+   "source": "Expansion: comparison_diagrams/food_after.webp",
+   "prompt": "(delivered by Expansion pack) simple flat diagram: food supply after improvement. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "compare.water.before",
+   "name": "完成イメージ（図）：water 改善前",
+   "category": "compare-diagram",
+   "screens": [
+    "課題解決ボード「完成イメージ」（小さい枠）"
+   ],
+   "purpose": "ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.aquavalley.before（1920x1080）が届いたらそちらを優先",
+   "file": "assets/compare/water_before.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:star",
+   "source": "Expansion: comparison_diagrams/water_before.webp",
+   "prompt": "(delivered by Expansion pack) simple flat diagram: water supply before improvement. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "compare.water.after",
+   "name": "完成イメージ（図）：water 改善後",
+   "category": "compare-diagram",
+   "screens": [
+    "課題解決ボード「完成イメージ」（小さい枠）"
+   ],
+   "purpose": "ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.aquavalley.after（1920x1080）が届いたらそちらを優先",
+   "file": "assets/compare/water_after.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:star",
+   "source": "Expansion: comparison_diagrams/water_after.webp",
+   "prompt": "(delivered by Expansion pack) simple flat diagram: water supply after improvement. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "compare.power.before",
+   "name": "完成イメージ（図）：power 改善前",
+   "category": "compare-diagram",
+   "screens": [
+    "課題解決ボード「完成イメージ」（小さい枠）"
+   ],
+   "purpose": "ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.voltmountain.before（1920x1080）が届いたらそちらを優先",
+   "file": "assets/compare/power_before.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:star",
+   "source": "Expansion: comparison_diagrams/power_before.webp",
+   "prompt": "(delivered by Expansion pack) simple flat diagram: power supply before improvement. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "compare.power.after",
+   "name": "完成イメージ（図）：power 改善後",
+   "category": "compare-diagram",
+   "screens": [
+    "課題解決ボード「完成イメージ」（小さい枠）"
+   ],
+   "purpose": "ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.voltmountain.after（1920x1080）が届いたらそちらを優先",
+   "file": "assets/compare/power_after.webp",
+   "size": "768x432",
+   "aspect": "16:9",
+   "reference": [
+    "—"
+   ],
+   "fallback": "icon:star",
+   "source": "Expansion: comparison_diagrams/power_after.webp",
+   "prompt": "(delivered by Expansion pack) simple flat diagram: power supply after improvement. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {

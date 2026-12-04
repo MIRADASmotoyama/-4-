@@ -211,12 +211,31 @@ const CTX = { stage01: 'グリーンランド', stage02: 'アクアバレー', s
 const WS = JSON.parse(readFileSync(new URL('../src/data/work-scenes.json', import.meta.url), 'utf8')).scenes;
 for (const w of WS) add({
   id: w.id, name: `仕事シーン：${w.monsterId}（${CTX[w.context] ?? w.context}）`, category: 'work-scene',
-  screens: w.context.startsWith('stage') ? ['結果「ミラモンのはたらき」', '現実世界への扉 p2', '図鑑「社会の攻略本」'] : w.context === 'mission' ? ['応用ミッションの結果'] : ['図鑑「社会の攻略本」', '現実世界への扉'],
-  purpose: `ミラモンが仕事をしている場面：${w.scene}`, file: `assets/work/${w.monsterId}_${w.context}.webp`, size: '1200x900', aspect: '4:3',
+  screens: w.context.startsWith('stage') ? ['結果「ミラモンのはたらき」', '現実世界への扉 p2', '図鑑「社会の攻略本」'] : ['応用ミッションの結果'],
+  purpose: `ミラモンが仕事をしている場面：${w.scene}`, file: `assets/work/${w.monsterId}_${w.context}.webp`, size: '1600x900', aspect: '16:9',
   reference: [`public/assets/monsters/${w.monsterId}.webp（正式原画・上書き禁止）`], priority: w.priority === 'P1' ? 'A' : w.priority === 'P2' ? 'B' : 'C',
   fallback: `img:assets/monsters/${w.monsterId}.webp`,
   prompt: `Work scene for a kids' educational game: ${w.prompt}. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. ${STYLE}`,
 });
+// ---------------------------------------------------------------- Work Roles pack (2026-12-04): role cards + real-job scenes
+// Low source resolution (≈405x301 upscaled to 640x480) → restricted use: show at 320px wide or less.
+const ROLE_SCENE = { agri: ['agri_farm', 'farm', '農業・食料生産の現場'], logi: ['logi_logistics', 'logistics', '物流の現場'], friz: ['friz_cold_storage', 'cold_storage', '冷却・保存の現場'], aqua: ['aqua_water_treatment', 'water_treatment', '浄水場'], tech: ['tech_smart_farm', 'smart_farm', 'IT・自動化の現場'], ener: ['ener_power', 'power', '発電・送電の現場'], seed: ['seed_seed_lab', 'seed_lab', '種苗の研究室'], dro: ['dro_inspection', 'inspection', '点検・調査の現場'], gear: ['gear_workshop', 'workshop', '製造・修理の工房'], coin: ['coin_finance', 'finance', '資金計画の机'], cure: ['cure_clinic', 'clinic', '医療・健康の現場'], link: ['link_network', 'network', '通信の現場'] };
+for (const [id, [card, scene, ja]] of Object.entries(ROLE_SCENE)) {
+  add({ id: `rolecard.${id}`, name: `役割カード：${id}（${ja}）`, category: 'role-card', screens: ['図鑑「社会の攻略本」', '現実世界への扉 p2（仕事シーンがない間）'],
+    purpose: `正式立ち絵＋職場の背景の紹介カード（作業ポーズではない）。320px 以下で表示`, file: `assets/roles/${id}_card.webp`, size: '640x480', aspect: '4:3',
+    reference: [`public/assets/monsters/${id}.webp（正式原画・上書き禁止）`], priority: 'C', fallback: `img:assets/monsters/${id}.webp`, source: `Work Roles: role_cards/${card}.webp`,
+    prompt: `(delivered by Work Roles pack) role card: the official monster standing in its workplace (${ja}). ${STYLE}` });
+  add({ id: `jobscene.${scene}`, name: `現実の仕事の場面：${ja}`, category: 'job-scene', screens: ['現実世界への扉 p4「現実の仕事」'],
+    purpose: '現実の職場の背景（ミラモン・人物なし、実在企業ではない）。320px 以下で表示', file: `assets/jobs/${scene}.webp`, size: '640x480', aspect: '4:3',
+    reference: ['—'], priority: 'C', fallback: 'icon:company', source: `Work Roles: scenes/${scene}.webp`,
+    prompt: `(delivered by Work Roles pack) workplace background: ${ja}, no characters, no logos, no text. ${STYLE}` });
+}
+// ---------------------------------------------------------------- Expansion pack (2026-12-04): before/after diagrams for the board's 完成イメージ
+for (const [topic, st] of [['food', 'greenland'], ['water', 'aquavalley'], ['power', 'voltmountain']]) for (const ba of ['before', 'after']) add({
+  id: `compare.${topic}.${ba}`, name: `完成イメージ（図）：${topic} ${ba === 'before' ? '改善前' : '改善後'}`, category: 'compare-diagram', screens: ['課題解決ボード「完成イメージ」（小さい枠）'],
+  purpose: `ボード下の小さな「完成イメージ」用の簡単な図。正式背景 bg.${st}.${ba}（1920x1080）が届いたらそちらを優先`, file: `assets/compare/${topic}_${ba}.webp`, size: '768x432', aspect: '16:9',
+  reference: ['—'], priority: 'C', fallback: 'icon:star', source: `Expansion: comparison_diagrams/${topic}_${ba}.webp`,
+  prompt: `(delivered by Expansion pack) simple flat diagram: ${topic} supply ${ba} improvement. ${STYLE}` });
 // ---------------------------------------------------------------- monster work poses (transparent sprite, 1 per monster)
 const POSE = { tech: 'typing on a floating holographic tablet', agri: 'holding a hoe and a basket of vegetables', ener: 'raising both paws with crackling electric sparks', logi: 'carrying a stack of delivery boxes', aqua: 'spraying a gentle arc of water', seed: 'holding up a young sprout in a pot', dro: 'hovering and scanning with a light beam', friz: 'blowing a cold frosty breath', gear: 'tightening a bolt with a big wrench', coin: 'holding a budget clipboard and a coin', cure: 'holding a test tube and a first-aid kit', link: 'sending signal waves from its antenna' };
 for (const [id, pose] of Object.entries(POSE)) add({

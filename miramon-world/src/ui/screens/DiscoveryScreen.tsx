@@ -4,7 +4,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Btn, CloseBtn, MonImg, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
-import { Art } from '../components/Art';
+import { Art, hasOfficialArt } from '../components/Art';
+import { jobSceneSlot } from '../../content/workScenes';
 import { WorkScene } from '../components/MonsterWork';
 import { StageJourney } from '../components/StageJourney';
 import { boardFor } from '../../content/boards';
@@ -122,7 +123,7 @@ export function DiscoveryScreen() {
               <div className="dc-grid">
                 {steps.map((x, i) => (
                   <div key={i} className="card dc-mon" data-testid={`disc-mon-${x.monsterId}`}>
-                    <WorkScene monsterId={x.monsterId} context={stage} w={120} h={90}><MonImg id={x.monsterId as MonsterId} style={{ width: 80, height: 80, objectFit: 'contain' }} /></WorkScene>
+                    <WorkScene monsterId={x.monsterId} context={stage} w={160} h={90} role><MonImg id={x.monsterId as MonsterId} style={{ width: 80, height: 80, objectFit: 'contain' }} /></WorkScene>
                     <div><b>{MONSTER_MAP[x.monsterId as MonsterId]?.name}</b>{x.support && <span className="chip">サポート</span>}<div className="chip">{x.role}</div><div style={{ fontWeight: 800 }}>{x.work}</div></div>
                   </div>
                 ))}
@@ -141,6 +142,12 @@ export function DiscoveryScreen() {
             <div className="dc-sec">
               <div className="dc-big">現実にある、にている仕事</div>
               <div className="row" style={{ flexWrap: 'wrap', gap: 8 }} data-testid="disc-jobs">{jobs.map((j) => <span key={j} className="chip" style={{ fontSize: 17 }}>{j}</span>)}</div>
+              <div className="row" style={{ flexWrap: 'wrap', gap: 10, marginTop: 6 }} data-testid="disc-jobscenes">
+                {[...new Set(steps.map((x) => jobSceneSlot(x.monsterId)).filter((x): x is string => !!x && hasOfficialArt(x)))].map((sl) => (
+                  <Art key={sl} slot={sl} fit="cover" style={{ width: 200, height: 150, borderRadius: 12, border: '3px solid #1d2b53' }} />
+                ))}
+              </div>
+              <div className="muted" style={{ fontSize: 13 }}>※イメージのイラストです（実在の会社・場所ではありません）。</div>
               <div className="muted">ミラモンの「能力」は、現実の人たちの「仕事」とつながっているよ。</div>
             </div>
           )}
@@ -224,7 +231,7 @@ export function MissionScreen() {
                 {res.met.map((r) => <li key={r.id} className={r.ok ? 'ok' : 'ng'}>{r.ok ? '◯' : '×'} {r.label}{r.ok ? `（${r.by.map((b) => MONSTER_MAP[b as MonsterId].name).join('・')}）` : `：${r.hint}`}</li>)}
                 {res.bonus.filter((b) => b.ok).map((b) => <li key={b.id} className="ok">＋ {b.label}（{b.by.map((x) => MONSTER_MAP[x as MonsterId].name).join('・')}）</li>)}
               </ul>
-              {res.success && <div className="row" style={{ gap: 6 }}>{team.map((mid) => <WorkScene key={mid} monsterId={mid} context="mission" w={120} h={90}><span /></WorkScene>)}</div>}
+              {res.success && <div className="row" style={{ gap: 6 }}>{team.map((mid) => <WorkScene key={mid} monsterId={mid} context="mission" w={160} h={90}><span /></WorkScene>)}</div>}
               {res.success && <div style={{ fontWeight: 800 }}>{m.learning}</div>}
               <div className="muted" style={{ fontSize: 13 }}>答えは1つではないよ。ほかのチームでも試してみよう。</div>
             </div>

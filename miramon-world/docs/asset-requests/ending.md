@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## A-127　エンディングの一枚絵（主人公と仲間たち）
+## A-120　エンディングの一枚絵（主人公と仲間たち）
 
 - ID：`ending.illust`　優先度：A
 - 使う画面：エンディング（ミラ博士のメッセージ）
@@ -17,7 +17,7 @@
 Heartwarming ending illustration: the protagonist with partner monsters (Techmon, Agrimon, Enermon, Logimon, Aquamon, Frizmon) on a hill at sunset overlooking a revived green town, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-128　冒険修了証の台紙（飾り枠）
+## B-121　冒険修了証の台紙（飾り枠）
 
 - ID：`ending.certificate`　優先度：B
 - 使う画面：エンディング（冒険修了証）

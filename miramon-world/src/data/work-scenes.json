@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "ミラモンの仕事・活躍シーン（12体×3）。stageXX＝ゲームで実際に行う行動（actions.json）、mission＝応用ミッション、zukan＝図鑑・現実世界への扉の代表シーン。正式立ち絵・正式名・配色は変えない。",
+ "note": "ミラモンの仕事・活躍シーン。stageXX＝ゲームで実際に行う行動（actions.json と1対1）、mission＝応用ミッション。図鑑用の代表シーンは Work Roles パックの役割カード（rolecard.<id>）で充足したため、2026-12-04 に依頼を取り下げた。正式立ち絵・正式名・配色は変えない。16:9。",
  "scenes": [
   {
    "id": "work.aqua.stage01",
@@ -48,27 +48,7 @@
    "scene": "畑で作物の世話をして、たくさん収穫している（HQ Work Pack の高品質収穫シーンの採用候補）",
    "prompt": "Agrimon harvesting plenty of ripe vegetables in a lush field, baskets filling up",
    "priority": "P1",
-   "diff": "HQ Work Pack に該当シーンあり（未受領）。受領後に品質確認して採用"
-  },
-  {
-   "id": "work.agri.zukan",
-   "monsterId": "agri",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "苗を植え、水やりをしている（図鑑の「得意なこと」用）",
-   "prompt": "Agrimon planting seedlings in neat rows and watering them",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
-   "id": "work.agri.zukan2",
-   "monsterId": "agri",
-   "context": "zukan2",
-   "actionIds": [],
-   "scene": "収穫した野菜を箱に詰めて、出荷の準備をしている",
-   "prompt": "Agrimon packing freshly harvested vegetables into crates for shipping",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
+   "diff": "HQ Work 01（agri_harvest）を採用（2026-12-04）"
   },
   {
    "id": "work.seed.stage01",
@@ -81,26 +61,6 @@
    "scene": "少ない水でも育つ苗を、畑に植えて育てている",
    "prompt": "Seedmon planting drought-resistant seedlings in a dry field, the sprouts growing strong",
    "priority": "P1",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
-   "id": "work.seed.zukan",
-   "monsterId": "seed",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "研究室で2種類の苗を比べ、記録をつけている",
-   "prompt": "Seedmon in a small greenhouse lab comparing two seedlings and writing notes on a clipboard",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
-   "id": "work.seed.zukan2",
-   "monsterId": "seed",
-   "context": "zukan2",
-   "actionIds": [],
-   "scene": "種を仕分けして、袋に分けている",
-   "prompt": "Seedmon sorting seeds into labeled-free small pouches on a wooden table",
-   "priority": "P3",
    "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
   },
   {
@@ -198,16 +158,6 @@
    "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
   },
   {
-   "id": "work.friz.zukan",
-   "monsterId": "friz",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "冷凍庫の中で、食べ物を凍らせて保存している",
-   "prompt": "Frizmon freezing food packages neatly in a walk-in freezer",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
    "id": "work.ener.stage01",
    "monsterId": "ener",
    "context": "stage01",
@@ -229,16 +179,6 @@
    "scene": "太陽光パネルの前で、昼の光を電気に変えている",
    "prompt": "Enermon in front of solar panels at noon, sunlight turning into sparks of power",
    "priority": "P2",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
-   "id": "work.ener.zukan",
-   "monsterId": "ener",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "発電した電気を町の電線へ送り出している",
-   "prompt": "Enermon sending power from a small generator into town power lines",
-   "priority": "P3",
    "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
   },
   {
@@ -335,16 +275,6 @@
    "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
   },
   {
-   "id": "work.cure.zukan",
-   "monsterId": "cure",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "手洗いや消毒で、衛生を守っている",
-   "prompt": "Curemon teaching handwashing and disinfecting a clinic counter",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
    "id": "work.gear.stage02",
    "monsterId": "gear",
    "context": "stage02",
@@ -369,16 +299,6 @@
    "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
   },
   {
-   "id": "work.gear.zukan",
-   "monsterId": "gear",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "工房で機械を組み立てている",
-   "prompt": "Gearmon building a machine in a workshop full of gears and tools",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
    "id": "work.coin.stage03",
    "monsterId": "coin",
    "context": "stage03",
@@ -388,26 +308,6 @@
    "scene": "省エネの計画表を見ながら、電気代と使う量を減らす相談をしている",
    "prompt": "Coinmon holding a budget plan chart showing reduced power use and cost",
    "priority": "P2",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
-   "id": "work.coin.zukan",
-   "monsterId": "coin",
-   "context": "zukan",
-   "actionIds": [],
-   "scene": "予算の計画を立て、コインを用途ごとに分けている",
-   "prompt": "Coinmon sorting coins into labeled-free jars for different uses, planning a budget",
-   "priority": "P3",
-   "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
-  },
-  {
-   "id": "work.coin.zukan2",
-   "monsterId": "coin",
-   "context": "zukan2",
-   "actionIds": [],
-   "scene": "2つの案の費用をくらべている（天びん）",
-   "prompt": "Coinmon comparing the costs of two plans on a balance scale",
-   "priority": "P3",
    "diff": "今は正式立ち絵（動かない）＋施設絵で代用"
   }
  ]

@@ -6,7 +6,7 @@ import { MONSTER_MAP } from '../../content/monsters';
 import type { MonsterId } from '../../core/types';
 import { Btn, MonImg } from './common';
 import { Art, hasOfficialArt } from './Art';
-import { sceneSlot } from '../../content/workScenes';
+import { roleCardSlot, sceneSlot } from '../../content/workScenes';
 import type { ReactNode } from 'react';
 import { Icon } from './Icon';
 
@@ -22,7 +22,7 @@ export function MonsterWorkPanel({ plan }: { plan: StagePlan }) {
           const showIf = ifNot === r.key;
           return (
             <div key={r.key} className={`mw-row ${showIf ? 'ifnot' : ''}`} data-testid={`work-${r.key}`}>
-              <WorkScene monsterId={r.monsterId} context={plan.stage} w={128} h={96} className={showIf ? 'gone' : ''}>
+              <WorkScene monsterId={r.monsterId} context={plan.stage} w={114} h={64} className={showIf ? 'gone' : ''}>
                 <div className="mw-mon">
                   {r.action && <Art slot={r.action.facilityId} size={54} iconScale={0.5} className="mw-fac" />}
                   {hasOfficialArt(`sprite.work.${r.monsterId}`) ? <Art slot={`sprite.work.${r.monsterId}`} size={72} className={`mw-img ${showIf ? 'gone' : 'working'}`} /> : <MonImg id={r.monsterId as MonsterId} className={`mw-img ${showIf ? 'gone' : 'working'}`} />}
@@ -49,11 +49,14 @@ export function MonsterWorkPanel({ plan }: { plan: StagePlan }) {
   );
 }
 
-/** The monster's work-scene illustration when ChatGPT's image is in place; otherwise the given fallback (current composition). */
-export function WorkScene({ monsterId, context, w, h, className, children }: { monsterId: string; context: string; w: number; h: number; className?: string; children: ReactNode }) {
+/** The monster's work-scene illustration when ChatGPT's image is in place; otherwise (optionally) its role card;
+ *  otherwise the given fallback (current composition). */
+export function WorkScene({ monsterId, context, w, h, className, role = false, children }: { monsterId: string; context: string; w: number; h: number; className?: string; role?: boolean; children: ReactNode }) {
   const slot = sceneSlot(monsterId, context);
-  if (!hasOfficialArt(slot)) return <span className="ws-wrap" data-scene={slot} data-scene-state="fallback">{children}</span>;
-  return <Art slot={slot} fit="cover" className={['ws-art', className].filter(Boolean).join(' ')} style={{ width: w, height: h, borderRadius: 10, border: '2px solid #1d2b53' }} />;
+  const box = { width: w, height: h, borderRadius: 10, border: '2px solid #1d2b53' };
+  if (hasOfficialArt(slot)) return <Art slot={slot} fit="cover" className={['ws-art', className].filter(Boolean).join(' ')} style={box} />;
+  if (role && hasOfficialArt(roleCardSlot(monsterId))) return <span data-scene={slot} data-scene-state="rolecard"><Art slot={roleCardSlot(monsterId)} fit="cover" className={['ws-art', className].filter(Boolean).join(' ')} style={box} /></span>;
+  return <span className="ws-wrap" data-scene={slot} data-scene-state="fallback">{children}</span>;
 }
 
 /** Small button + modal for result panels that have no room (stages 2/3). */

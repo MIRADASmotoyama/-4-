@@ -1,4 +1,4 @@
-# 施設イラスト（配置・実行画面）（不足 6件）
+# 施設イラスト（配置・実行画面）（不足 3件）
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
@@ -17,22 +17,7 @@
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small mountain power plant. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-089　施設：太陽光発電
-
-- ID：`fac.solar`　優先度：A
-- 使う画面：課題解決プロジェクト（配置・実行・結果）
-- 用途：配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）
-- 保存先：`public/assets/facilities/` ファイル名 `solar.webp`
-- 解像度：768x768　縦横比：1:1　透過：必要
-- ポーズ・表情：3/4見下ろし・建物の入口が手前
-- 参考画像：`assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png`
-- 現在の仮表示：既存画像 `assets/cards/sol_solar.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`）
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a field of solar panels on a mountain slope. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-## A-090　施設：水力発電所
+## A-089　施設：水力発電所
 
 - ID：`fac.hydro`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
@@ -47,37 +32,7 @@ Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD bu
 Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small hydro power station beside a waterfall. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## A-091　施設：風力発電
-
-- ID：`fac.wind`　優先度：A
-- 使う画面：課題解決プロジェクト（配置・実行・結果）
-- 用途：配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）
-- 保存先：`public/assets/facilities/` ファイル名 `wind.webp`
-- 解像度：768x768　縦横比：1:1　透過：必要
-- ポーズ・表情：3/4見下ろし・建物の入口が手前
-- 参考画像：`assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png`
-- 現在の仮表示：既存画像 `assets/cards/sol_wind.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`）
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: three wind turbines on a grassy ridge. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-## A-092　施設：蓄電施設
-
-- ID：`fac.battery`　優先度：A
-- 使う画面：課題解決プロジェクト（配置・実行・結果）
-- 用途：配置画面のジオラマに置く施設の絵（ミラモンを配置すると稼働演出）
-- 保存先：`public/assets/facilities/` ファイル名 `battery.webp`
-- 解像度：768x768　縦横比：1:1　透過：必要
-- ポーズ・表情：3/4見下ろし・建物の入口が手前
-- 参考画像：`assets/buildings/*.webp（同じ視点・画風）`、`docs/design/2026-11-30/04_greenland_food_project.png`
-- 現在の仮表示：既存画像 `assets/cards/sol_battery.webp` を代わりに表示（画面例：`artifacts/screenshots/after/13_placement.png`）
-
-```text
-Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a battery storage building with glowing panels. Isolated on transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
-```
-
-## A-093　施設：ボルトマウンテンの町（夜）
+## A-090　施設：ボルトマウンテンの町（夜）
 
 - ID：`fac.town`　優先度：A
 - 使う画面：課題解決プロジェクト（配置・実行・結果）
