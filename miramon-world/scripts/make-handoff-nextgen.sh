@@ -57,6 +57,16 @@ TXT
 
 # ---- Part4: latest screens + UI improvement targets
 cp artifacts/screenshots/nextgen/pc_*.png "$P4/latest_pc/"; cp artifacts/screenshots/nextgen/ipad_*.png "$P4/latest_ipad/"
+# keep Part4 under 30MB: store the screens as 256-color PNGs (same size in pixels, smaller files)
+python3 - "$P4/latest_pc" "$P4/latest_ipad" <<'PY'
+import sys, os
+from PIL import Image
+for d in sys.argv[1:]:
+    for f in os.listdir(d):
+        if f.endswith('.png'):
+            p = os.path.join(d, f); im = Image.open(p).convert('RGB')
+            im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(p, optimize=True)
+PY
 for f in 03_home_interior_letter 59_worldmap 56_shop 34_project_stage1_plan 37_project_stage2_plan 39_project_stage3_plan 13_stage2_aquavalley_explore 14_stage3_voltmountain_explore 43_stage2_aquavalley_after 44_stage3_voltmountain_after; do
   [ -f "artifacts/screenshots/handoff/$f.png" ] && cp "artifacts/screenshots/handoff/$f.png" "$P4/ui_targets/" || true
 done
