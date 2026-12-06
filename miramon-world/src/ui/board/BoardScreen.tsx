@@ -310,7 +310,7 @@ function Board({ def, stage }: { def: BoardDef; stage: string }) {
         <span className="pill"><Icon name={phase === 2 ? 'link' : 'hint'} size={22} />{phase === 2 ? '原因と影響のつながり（因果マップ）' : '解決プラン（解決カード → 原因）'}</span>
         <div className="tools">{tools}</div>
       </div>
-      {phase === 2 && def.difficulty === 'easy' && !wide && <GuidedMap def={def} st={st} clues={clues} onCorrect={onGuided} say={say} />}
+      {phase === 2 && !wide && <GuidedMap key={def.stage} def={def} st={st} clues={clues} onCorrect={onGuided} say={say} />}
       <div className="pb-canvas">
         <FlowCanvas def={def} st={st} mode={mode} clues={clues} statuses={statuses} pending={pending} actions={actions} fitKey={fitKey} />
         {wide && <div className="pb-bubble"><img src="assets/chars/dr_mira.webp" alt="" /><RubyText text={msg.text} /></div>}

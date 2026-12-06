@@ -1,4 +1,4 @@
-// "1問ずつ" strip above the stage 1 cause map (see core/rules/guided.ts).
+// "1問ずつ" strip above the cause map (stages 1-3; folded at first on stage 3) (see core/rules/guided.ts).
 import { useMemo, useState } from 'react';
 import type { BoardDef } from '../../content/boards/types';
 import type { BoardState } from '../../core/rules/board';
@@ -9,7 +9,8 @@ import { sfx } from '../../core/audio';
 export function GuidedMap({ def, st, clues, onCorrect, say }: { def: BoardDef; st: BoardState; clues: string[]; onCorrect: (q: GuidedQuestion) => void; say: (t: string, tone?: 'info' | 'good' | 'warn') => void }) {
   const qs = useMemo(() => guidedQuestions(def), [def]);
   const done = guidedDone(def, st.edges);
-  const [open, setOpen] = useState(true);
+  // stage 3 (free) starts folded: the player thinks first, the questions are there as help
+  const [open, setOpen] = useState(def.difficulty !== 'free');
   const [skipped, setSkipped] = useState<string[]>([]);
   const [wrong, setWrong] = useState<string | null>(null);
   const title = (id: string) => def.cards.find((c) => c.id === id)?.title ?? id;

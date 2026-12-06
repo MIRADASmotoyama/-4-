@@ -79,7 +79,7 @@ export function NotebookScreen() {
   const g = useGame();
   const s = g.save;
   const mapId = s.location.map;
-  const stage = mapId === 'greenland' ? 'stage01' : s.flags['p.cleared'] ? 'stage01' : 'prologue';
+  const stage = mapId === 'aquavalley' ? 'stage02' : mapId === 'voltmountain' ? 'stage03' : mapId === 'greenland' ? 'stage01' : s.flags['p.cleared'] ? 'stage01' : 'prologue';
   const [tab, setTab] = useState<string>(stage);
   const list = CLUES.filter((c) => c.stage === tab);
   const counts = stage01Counts();

@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const BASE = process.env.BASE || 'http://127.0.0.1:4173/';
 const OUT = path.resolve(process.argv[2] || 'artifacts/screenshots/nextgen');
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // e.g. ONLY=stage2 to capture just a group
 fs.mkdirSync(OUT, { recursive: true });
 const mon = (id, form = 1, level = 1) => ({ id, level, exp: 0, form, obtainedAt: 1 });
 const CLUES1 = ['k_water', 'e_water60', 'e_channel', 'k_labor', 'e_farm60', 'k_loss', 'e_retention', 'e_delivery70'];
@@ -22,7 +23,8 @@ function save(over = {}) {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
   const b = await chromium.launch(exe ? { executablePath: exe } : {});
   const errors = [];
-  const run = async (tag, vw, vh, sv, fn) => {
+  const run = async (tag, vw, vh, sv, fn, group = 'base') => {
+    if (ONLY && !ONLY.test(group)) return;
     const p = await b.newPage({ viewport: { width: vw, height: vh } });
     p.on('pageerror', (e) => errors.push(`${tag}: ${e}`));
     await p.goto(BASE);
@@ -66,6 +68,19 @@ function save(over = {}) {
       await p.click('[data-testid=cause-broken]'); await p.waitForTimeout(1200); await shot('16_prologue_approach_cards');
       await p.click('[data-testid=approach-logi]'); await p.waitForTimeout(300); await shot('17_prologue_other_job_explained');
     });
+    // stage 2 / 3 strategy boards (12/06): short parts, budget vs effect, failure story, retry focus, growth
+    const S23 = { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' };
+    const team23 = { logi: mon('logi', 2, 6), aqua: mon('aqua', 1, 5), gear: mon('gear'), cure: mon('cure'), link: mon('link'), dro: mon('dro'), ener: mon('ener', 1, 3), tech: mon('tech'), coin: mon('coin') };
+    await run(tag, vw, vh, save({ location: { map: 'aquavalley', x: 1200, y: 1200 }, monsters: team23, stages: S23, flags: { 'p.letter': true, 'p.starter': true, 'p.bag': true, 'p.cleared': true, 'stage01.cleared': true } }), async (p, shot, open) => {
+      await open('placement', { stage: 'stage02' }); await shot('21_stage2_board_empty');
+      await p.click('[data-testid=s2-purifier-aqua]'); await p.click('[data-testid=btn-run2]'); await p.waitForTimeout(700); await shot('22_stage2_fail_leak');
+      await p.click('[data-testid=btn-retry2]'); await p.waitForTimeout(400); await shot('23_stage2_retry_focus_pipe');
+      await p.click('[data-testid=s2-pipe-logi]'); await p.click('[data-testid=btn-run2]'); await p.waitForTimeout(900); await shot('24_stage2_success');
+      await open('placement', { stage: 'stage03' }); await p.click('[data-testid=s3-gen1-ener]'); await p.click('[data-testid=s3-gen2-gear]'); await p.waitForTimeout(300); await shot('25_stage3_board');
+      await p.click('[data-testid=btn-run3]'); await p.waitForTimeout(700); await shot('26_stage3_fail_store');
+      await p.click('[data-testid=btn-retry3]'); await p.waitForTimeout(400); await shot('27_stage3_retry_focus_storage');
+      await p.click('[data-testid=s3-storage-tech]'); await p.click('[data-testid=btn-run3]'); await p.waitForTimeout(900); await shot('28_stage3_success_lights');
+    }, 'stage23');
     // biomes
     await run(tag, vw, vh, save({ stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' } }), async (p, shot, open, go) => {
       await go('aquavalley', 1200, 1200); await shot('18_aquavalley_desert');
@@ -76,6 +91,6 @@ function save(over = {}) {
     });
   }
   await b.close();
-  fs.writeFileSync(path.join(OUT, 'errors.txt'), errors.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, ONLY ? 'errors_partial.txt' : 'errors.txt'), errors.join('\n') + '\n');
   console.log('shots in', OUT, 'errors', errors.length);
 })();

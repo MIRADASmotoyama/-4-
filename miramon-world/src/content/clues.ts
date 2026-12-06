@@ -16,7 +16,7 @@ export interface ClueDef {
 
 export const KIND_LABEL: Record<ClueKind, string> = { fact: '事実', data: 'データ', guess: '予想', constraint: '条件' };
 /** Which part of the problem a clue is about (used to auto-sort the adventure note). */
-export const NODE_LABEL: Record<string, string> = { water: '水', labor: '畑・人手', loss: '保管・配送', price: 'お店・ねだん', household: 'くらし', env: '自然', shortage: '食料不足' };
+export const NODE_LABEL: Record<string, string> = { water: '水', labor: '畑・人手', loss: '保管・配送', price: 'お店・ねだん', household: 'くらし', env: '自然', shortage: '食料不足', safe: '安全な水', health: '健康', dirty: '川・水道管', spring: 'わき水', make: 'つくる（発電）', use: '使い方', peak: '時間帯' };
 /** Short toast shown when a clue is found: what it is and where the note filed it. */
 export function clueToast(c: ClueDef | undefined, id: string): string {
   if (!c) return `ノートに記録した！（${id}）`;
@@ -45,15 +45,15 @@ export const CLUES: ClueDef[] = [
   { id: 'e_shelf', stage: 'stage01', title: '市場の空の棚', text: '100人が暮らす地域なのに、48人分しか届いていない。', kind: 'fact', source: '市場の調査', node: 'shortage', icon: 'shelf' },
   { id: 'e_pricelog', stage: 'stage01', title: '仕入れ値の記録', text: 'この1か月で仕入れ値が少しずつ上がっている。', kind: 'data', source: '値札の記録', node: 'price', icon: 'chart' },
   // stage 02
-  { id: 'w_village', stage: 'stage02', title: '安全な水が足りない', text: '村の井戸がかれて、川の水はにごって飲めない。', kind: 'fact', source: '村長のミナさん', icon: 'drop' },
-  { id: 'w_health', stage: 'stage02', title: 'おなかをこわす人', text: 'にごった水を飲んで体調をくずす人がいる。', kind: 'fact', source: '浄水研究所のカイ', icon: 'heart' },
-  { id: 'w_river', stage: 'stage02', title: '川の水は多いけど…', text: '川の水は 120 あるが、そのままでは使えない。水道管からのもれも多い。', kind: 'data', source: '漁師のゲンさん', icon: 'drop' },
-  { id: 'w_spring', stage: 'stage02', title: 'わき水は少しだけ', text: 'わき水はきれいだが 40 しかない。', kind: 'data', source: 'わき水の調査', icon: 'drop' },
-  { id: 'w_forest', stage: 'stage02', title: '森の近道', text: '森をぬける水道は安いが、木を切ることになる。', kind: 'constraint', source: '川の調査', icon: 'tree' },
+  { id: 'w_village', stage: 'stage02', title: '安全な水が足りない', text: '村の井戸がかれて、川の水はにごって飲めない。', kind: 'fact', source: '村長のミナさん', node: 'safe', icon: 'drop' },
+  { id: 'w_health', stage: 'stage02', title: 'おなかをこわす人', text: 'にごった水を飲んで体調をくずす人がいる。', kind: 'fact', source: '浄水研究所のカイ', node: 'health', icon: 'heart' },
+  { id: 'w_river', stage: 'stage02', title: '川の水は多いけど…', text: '川の水は 120 あるが、にごっていてそのままでは使えない。古い水道管から 半分 もれている。', kind: 'data', source: '漁師のゲンさん', node: 'dirty', icon: 'drop' },
+  { id: 'w_spring', stage: 'stage02', title: 'わき水は少しだけ', text: 'わき水はきれいだが 40 しかない。', kind: 'data', source: 'わき水の調査', node: 'spring', icon: 'drop' },
+  { id: 'w_forest', stage: 'stage02', title: '森の近道', text: '森をぬける水道は安いが、木を切ることになる。', kind: 'constraint', source: '川の調査', node: 'env', icon: 'tree' },
   // stage 03
-  { id: 'v_night', stage: 'stage03', title: '夕方・夜に停電', text: '夕方に電気を使う人が多く、夜は明かりがつかない。', kind: 'fact', source: '町長のハナさん', icon: 'bolt' },
-  { id: 'v_plant', stage: 'stage03', title: '古い発電所', text: '古い発電所は 40 しか発電できない。昼は電気があまる日もある。', kind: 'data', source: '発電所のタケダさん', icon: 'gear' },
-  { id: 'v_waste', stage: 'stage03', title: 'つけっぱなし', text: 'だれもいない部屋の電気がつけっぱなし。', kind: 'fact', source: '町の子アカネ', icon: 'home' },
+  { id: 'v_night', stage: 'stage03', title: '夕方・夜に停電', text: '夕方に電気を使う人が多く、夜は明かりがつかない。', kind: 'fact', source: '町長のハナさん', node: 'peak', icon: 'bolt' },
+  { id: 'v_plant', stage: 'stage03', title: '古い発電所', text: '古い発電所は 40 しか発電できない。昼は電気があまる日もある。', kind: 'data', source: '発電所のタケダさん', node: 'make', icon: 'gear' },
+  { id: 'v_waste', stage: 'stage03', title: 'つけっぱなし', text: 'だれもいない部屋の電気がつけっぱなし。', kind: 'fact', source: '町の子アカネ', node: 'use', icon: 'home' },
 ];
 
 export const CLUE_MAP: Record<string, ClueDef> = Object.fromEntries(CLUES.map((c) => [c.id, c]));

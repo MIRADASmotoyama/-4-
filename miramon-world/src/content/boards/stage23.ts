@@ -10,7 +10,7 @@ export const BOARD_STAGE02: BoardDef = {
   infos: [
     { id: 'i_village', clue: 'w_village', title: '井戸がかれた・川はにごっている', text: '安全な水が足りない。', tag: 'testimony', source: '村長のミナさん', bin: 'sure', art: 'card.ev.village' },
     { id: 'i_health', clue: 'w_health', title: 'おなかをこわす人がいる', text: 'にごった水を飲んで体調をくずす人がいる。', tag: 'testimony', source: '浄水研究所のカイ', bin: 'sure', art: 'card.ev.health' },
-    { id: 'i_river', clue: 'w_river', title: '川の水は120・もれ4分の1', text: '量はあるが、そのままでは使えない。水道管からもれる。', tag: 'data', source: '漁師のゲンさん', bin: 'sure', art: 'card.ev.river' },
+    { id: 'i_river', clue: 'w_river', title: '川の水は120・管から半分もれる', text: '量はあるが、そのままでは使えない。水道管からもれる。', tag: 'data', source: '漁師のゲンさん', bin: 'sure', art: 'card.ev.river' },
     { id: 'i_spring', clue: 'w_spring', title: 'わき水は40だけ', text: 'きれいだが量が少ない。', tag: 'data', source: 'わき水の調査', bin: 'sure', art: 'card.ev.spring' },
     { id: 'i_forest', clue: 'w_forest', title: '森をぬける近道は木を切る', text: '安いが自然への負担が大きい。', tag: 'condition', source: '川の調査', bin: 'condition', art: 'card.ev.forestroute' },
   ],

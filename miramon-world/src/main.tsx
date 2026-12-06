@@ -5,6 +5,7 @@ import '@fontsource/m-plus-rounded-1c/800.css';
 import '@fontsource/m-plus-rounded-1c/900.css';
 import './styles/app.css';
 import './styles/screens.css';
+import './styles/plan23.css';
 import { App } from './App';
 
 async function boot() {
