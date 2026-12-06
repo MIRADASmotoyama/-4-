@@ -4,6 +4,7 @@ const MISSION_OF: Record<string, string> = { mission: 'm_medicine_village' };
 import { WorkScene } from '../components/MonsterWork';
 import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
+import { AbilityProfile } from '../components/AbilityProfile';
 import { Icon } from '../components/Icon';
 import { ATTR_STYLE, MONSTERS, MONSTER_MAP, hasFormArt } from '../../content/monsters';
 import { TECHS, ISSUES, GAME_COMPANIES } from '../../content/techs';
@@ -236,9 +237,8 @@ function MonsterDetail({ id }: { id: MonsterId }) {
         <div style={{ fontSize: 17, fontWeight: 700 }}>{m.design}。せいかくは「{m.personality}」。</div>
         <div className="row"><span className="chip" style={{ background: '#e9f6ff', fontSize: 15 }} data-testid="zrole"><b>専門の役割：</b>{roleOf(id)?.role}</span><Btn size="small" icon="book" variant={guide ? 'gold' : undefined} onClick={() => setGuide((v) => !v)} testId="btn-guide">{guide ? 'プロフィール' : '社会の攻略本'}</Btn></div>
         {guide ? <SocietyGuide id={id} /> : <>
-        <div className="card"><b>冒険スキル：</b>{m.fieldSkill}<br /><b>プロジェクトスキル：</b>{own ? m.evolutions[own.form - 1].skill : m.projectSkill}</div>
-        <div className="card"><b>すんでいる所：</b>{m.location}　<b>仲間にする方法：</b>{m.recruitment}</div>
-        <div className="card"><b>この子が関わる技術：</b>{techs.map((t) => (s.techs.includes(t.id) ? t.name : '？？？')).join('・')}</div>
+        <div className="card" style={{ padding: '6px 10px' }}><b>冒険スキル：</b>{m.fieldSkill}　<b>すんでいる所：</b>{m.location}<span style={{ display: 'none' }}>{techs.length}</span></div>
+        <AbilityProfile id={id} save={s} />
         </>}
         {!own && <div className="muted">まだ仲間ではない。{m.location}で会えるかも。</div>}
         <div className="spacer" />

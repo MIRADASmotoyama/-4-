@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
-import { STAGE03, BLOCKS, BLOCK_LABEL, simulate03, growth03, blockChecks, weakPart03, failStory03, breakdown03, type S3Plan, type S3Key } from '../../core/rules/stage03';
+import { STAGE03, storageOptions, savingOptions, BLOCKS, BLOCK_LABEL, simulate03, growth03, blockChecks, weakPart03, failStory03, breakdown03, type S3Plan, type S3Key } from '../../core/rules/stage03';
 import { MONSTER_MAP } from '../../content/monsters';
 import { usedActionIds } from '../../content/actions';
 import { MonsterWorkButton } from '../components/MonsterWork';
 import { RECRUIT_MAP, METHOD_LABEL } from '../../core/rules/recruit';
+import { evoJobFor, evoUnlocked } from '../../core/rules/evojobs';
 import { closeOverlay, runActions, startDialogue } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
@@ -41,8 +42,8 @@ export function Stage3() {
   const checks = blockChecks(shown);
   const rows = breakdown03(plan, r, growth);
   const change = (fn: (p: S3Plan) => S3Plan) => { setPlan(fn); setResult(null); setFocus(null); };
-  const groups: [S3Key, string, { id: string; label: string; cost: number }[]][] = [
-    ['gen1', '発電所①', STAGE03.gen], ['gen2', '発電所②', STAGE03.gen], ['storage', '蓄電', STAGE03.storage], ['saving', '省エネ・配分', STAGE03.saving],
+  const groups: [S3Key, string, { id: string; label: string; cost: number; evo?: boolean }[]][] = [
+    ['gen1', '発電所①', STAGE03.gen], ['gen2', '発電所②', STAGE03.gen], ['storage', '蓄電', storageOptions()], ['saving', '省エネ・配分', savingOptions()],
   ];
   const finished = useRef(false);
   const finish = () => {
@@ -57,8 +58,8 @@ export function Stage3() {
   };
   const effOf = (k: S3Key, id: string) => {
     if (k === 'gen1' || k === 'gen2') { const o = STAGE03.gen.find((x) => x.id === id)!; const b = growth03('gen', id, growth); return BLOCKS.map((bl) => `${BLOCK_LABEL[bl]}${o.out[bl] ? o.out[bl] + b : 0}`).join('・'); }
-    if (k === 'storage') { const o = STAGE03.storage.find((x) => x.id === id)!; return `ためる最大 ${o.cap + growth03('storage', id, growth)}`; }
-    const o = STAGE03.saving.find((x) => x.id === id)!; return o.label.replace(/^.*（|）$/g, '');
+    if (k === 'storage') { const o = storageOptions().find((x) => x.id === id)!; return `ためる最大 ${o.cap + growth03('storage', id, growth)}`; }
+    const o = savingOptions().find((x) => x.id === id)!; return o.label.replace(/^.*（|）$/g, '');
   };
   return (
     <div className="screen" style={{ background: 'linear-gradient(180deg,#2a3f8f,#9fb7e8)' }} data-testid="placement3">
@@ -96,19 +97,22 @@ export function Stage3() {
                 <div key={k} className={`card plan-card ${focus === k ? 'focus' : ''}`} data-testid={`s3card-${k}`}>
                   <div className="row" style={{ gap: 6 }}><b style={{ fontSize: 17 }}>{label}</b><span className="chip mini">{GROUP_WHAT[k]}</span></div>
                   <div className="opt-list">
-                    {opts.map((o) => {
-                      const have = owned.includes(o.id as MonsterId);
+                    {opts.filter((o) => !o.evo || owned.includes(o.id as MonsterId)).map((o) => {
+                      const job = o.evo ? evoJobFor('stage03', k, o.id) : undefined;
+                      const locked = !!job && !evoUnlocked(job, growth);
+                      const have = owned.includes(o.id as MonsterId) && !locked;
                       const usedElsewhere = (Object.entries(plan) as [S3Key, string | undefined][]).some(([kk, v]) => kk !== k && v === o.id);
                       const kind = k === 'storage' ? 'storage' : k === 'saving' ? 'saving' : 'gen';
                       const bonus = growth03(kind, o.id, growth);
                       const rec = RECRUIT_MAP[o.id as MonsterId];
                       return (
-                        <div key={o.id + k} className={`opt ${plan[k] === o.id ? 'sel' : ''} ${have ? '' : 'off'} ${usedElsewhere ? 'dim' : ''}`} data-testid={`s3-${k}-${o.id}`}
+                        <div key={o.id + k} className={`opt ${plan[k] === o.id ? 'sel' : ''} ${have ? '' : 'off'} ${usedElsewhere ? 'dim' : ''} ${job ? 'evo-opt' : ''}`} data-testid={`s3-${k}-${o.id}`}
                           onClick={() => have && change((p) => ({ ...p, [k]: p[k] === o.id ? undefined : o.id }))}>
                           <MonImg id={o.id as MonsterId} form={s.monsters[o.id as MonsterId]?.form} silhouette={!have} />
                           <div className="opt-txt">
-                            <b>{o.label.replace(/（.*）/, '')}{have ? `・${MONSTER_MAP[o.id as MonsterId].name}` : ''}</b>
-                            {have ? <span>{effOf(k, o.id)}・{o.cost}ミラ</span> : <span className="muted">{rec ? `${rec.place}（${METHOD_LABEL[rec.method]}）` : 'まだ仲間じゃない'}</span>}
+                            <b>{o.label.replace(/（.*）/, '')}{have || locked ? `・${MONSTER_MAP[o.id as MonsterId].name}` : ''}</b>
+                            {have && job && <span className="evo-job">進化で覚えた仕事</span>}
+                            {have ? <span>{effOf(k, o.id)}・{o.cost}ミラ</span> : locked ? <span className="evo-job" data-testid={`evojob3-${o.id}`}>進化すると覚える仕事（第{job!.form}形態）</span> : <span className="muted">{rec ? `${rec.place}（${METHOD_LABEL[rec.method]}）` : 'まだ仲間じゃない'}</span>}
                             {have && bonus > 0 && <span className="lv-bonus" data-testid={`bonus3-${o.id}`}>Lv・進化で強化</span>}
                             {usedElsewhere && <span className="muted">ほかで働いている</span>}
                           </div>

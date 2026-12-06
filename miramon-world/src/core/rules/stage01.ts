@@ -1,6 +1,7 @@
 // Stage 01 (Greenland) food-supply simulation. Pure functions, no UI.
 // Numbers come from data/stage01.json (fictional educational model).
 import stage01 from '../../data/stage01.json';
+import { evoOptions } from './evojobs';
 
 export type Slot = 'water' | 'farm' | 'storage' | 'delivery';
 export const SLOTS: Slot[] = ['water', 'farm', 'storage', 'delivery'];
@@ -12,6 +13,7 @@ export interface SlotOption {
   capacity?: number;
   boost?: number;
   retention?: number;
+  evo?: boolean;
 }
 
 export interface TechCard {
@@ -61,13 +63,15 @@ export interface Hint {
 
 export const STAGE01 = stage01;
 
-export function optionsFor(slot: Slot): SlotOption[] {
-  return (stage01.slots as Record<Slot, SlotOption[]>)[slot];
+/** Options for a slot. withEvo adds the jobs that evolution unlocks (evolution-jobs.json; the UI locks them until the monster evolves). */
+export function optionsFor(slot: Slot, withEvo = false): SlotOption[] {
+  const base = (stage01.slots as Record<Slot, SlotOption[]>)[slot];
+  return withEvo ? [...base, ...evoOptions<SlotOption>('stage01', slot)] : base;
 }
 
 export function findOption(slot: Slot, id: string | undefined): SlotOption | undefined {
   if (!id) return undefined;
-  return optionsFor(slot).find((o) => o.id === id);
+  return optionsFor(slot, true).find((o) => o.id === id);
 }
 
 /** Residents' help / existing equipment (no Miramon needed). Weaker or more expensive than a Miramon. */

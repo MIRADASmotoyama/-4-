@@ -1,6 +1,7 @@
 // Stage 02 (Aqua Valley) — safe water supply model. Fictional educational model.
 // Thinking step up from stage 1: water has a QUALITY problem (muddy river) and an AMOUNT problem (old leaking pipes).
 import type { Growth } from './stage01';
+import { evoOptions } from './evojobs';
 
 export const STAGE02 = {
   population: 100,
@@ -49,10 +50,16 @@ export function growth02(slot: S2Slot, id: string | undefined, g?: Growth): numb
   return slot === 'purifier' ? v : Math.round(v * 1000) / 1000;
 }
 
+type Opt02 = { purifier: (typeof STAGE02.slots.purifier)[number]; pipe: (typeof STAGE02.slots.pipe)[number]; monitor: (typeof STAGE02.slots.monitor)[number] };
+/** Base options + the jobs evolution unlocks (marked evo: true). */
+export function options02<K extends S2Slot>(slot: K): (Opt02[K] & { evo?: boolean })[] {
+  return [...(STAGE02.slots[slot] as Opt02[K][]), ...evoOptions<Opt02[K] & { evo: boolean }>('stage02', slot)];
+}
+
 export function simulate02(plan: S2Plan, growth?: Growth) {
-  const p = STAGE02.slots.purifier.find((x) => x.id === plan.purifier);
-  const pi = STAGE02.slots.pipe.find((x) => x.id === plan.pipe);
-  const mo = STAGE02.slots.monitor.find((x) => x.id === plan.monitor);
+  const p = options02('purifier').find((x) => x.id === plan.purifier);
+  const pi = options02('pipe').find((x) => x.id === plan.pipe);
+  const mo = options02('monitor').find((x) => x.id === plan.monitor);
   const route = STAGE02.routes[plan.route];
   const cost = route.cost + (p?.cost ?? 0) + (pi?.cost ?? 0) + (mo?.cost ?? 0);
   const environment = Math.max(0, Math.min(100, 90 + route.ecoDelta + (p?.ecoDelta ?? 0) + (pi?.ecoDelta ?? 0) + (mo?.ecoDelta ?? 0)));
@@ -102,9 +109,9 @@ export function failStory02(plan: S2Plan, r: Result02): string {
 /** Cost and effect of each chosen part (budget vs effect comparison). */
 export function breakdown02(plan: S2Plan, r: Result02, growth?: Growth): { key: string; label: string; who?: string; cost: number; effect: string }[] {
   const rows: { key: string; label: string; who?: string; cost: number; effect: string }[] = [];
-  const p = STAGE02.slots.purifier.find((x) => x.id === plan.purifier);
-  const pi = STAGE02.slots.pipe.find((x) => x.id === plan.pipe);
-  const mo = STAGE02.slots.monitor.find((x) => x.id === plan.monitor);
+  const p = options02('purifier').find((x) => x.id === plan.purifier);
+  const pi = options02('pipe').find((x) => x.id === plan.pipe);
+  const mo = options02('monitor').find((x) => x.id === plan.monitor);
   if (p) rows.push({ key: 'purifier', label: '浄水場', who: p.id, cost: p.cost, effect: `川の水を ${r.purified} きれいに` });
   if (pi) rows.push({ key: 'pipe', label: '水道管', who: pi.id, cost: pi.cost, effect: `もれ ${Math.round(STAGE02.baseLeak * 100)}% → ${Math.round(Math.max(0.01, pi.leak - growth02('pipe', pi.id, growth)) * 100)}%` });
   if (mo) rows.push({ key: 'monitor', label: '見回り', who: mo.id, cost: mo.cost, effect: `もれを さらに −${Math.round((mo.leakCut + growth02('monitor', mo.id, growth)) * 100)}%` });

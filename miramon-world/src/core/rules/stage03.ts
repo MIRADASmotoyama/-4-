@@ -1,6 +1,7 @@
 // Stage 03 (Volt Mountain) — energy by time of day: generation, storage, saving. Fictional model.
 // Thinking step up from stage 2: the same amount is not enough — WHEN electricity is made and used matters.
 import type { Growth } from './stage01';
+import { evoOptions } from './evojobs';
 
 export type Block = 'day' | 'evening' | 'night';
 export const BLOCKS: Block[] = ['day', 'evening', 'night'];
@@ -46,13 +47,18 @@ export function growth03(kind: 'gen' | 'storage' | 'saving', id: string | undefi
 }
 const genOut = (g: (typeof STAGE03.gen)[number] | undefined, b: Block, growth?: Growth) => (g && g.out[b] > 0 ? g.out[b] + growth03('gen', g.id, growth) : 0);
 
+type St = (typeof STAGE03.storage)[number]; type Sv = (typeof STAGE03.saving)[number];
+/** Base options + the jobs evolution unlocks (marked evo: true). */
+export const storageOptions = (): (St & { evo?: boolean })[] => [...STAGE03.storage, ...evoOptions<St & { evo: boolean }>('stage03', 'storage')];
+export const savingOptions = (): (Sv & { evo?: boolean })[] => [...STAGE03.saving, ...evoOptions<Sv & { evo: boolean }>('stage03', 'saving')];
+
 export function simulate03(plan: S3Plan, growth?: Growth) {
   const used = [plan.gen1, plan.gen2, plan.storage, plan.saving].filter(Boolean) as string[];
   const duplicate = new Set(used).size !== used.length;
   const g1 = STAGE03.gen.find((x) => x.id === plan.gen1);
   const g2 = plan.gen2 !== plan.gen1 ? STAGE03.gen.find((x) => x.id === plan.gen2) : undefined;
-  const st = STAGE03.storage.find((x) => x.id === plan.storage);
-  const sv = STAGE03.saving.find((x) => x.id === plan.saving);
+  const st = storageOptions().find((x) => x.id === plan.storage);
+  const sv = savingOptions().find((x) => x.id === plan.saving);
   const parts = [g1, g2, st, sv].filter(Boolean) as { cost: number; ecoDelta: number }[];
   const cost = parts.reduce((a, p) => a + p.cost, 0);
   const environment = Math.max(0, Math.min(100, 90 + parts.reduce((a, p) => a + p.ecoDelta, 0)));
@@ -125,9 +131,9 @@ export function breakdown03(plan: S3Plan, r: Result03, growth?: Growth): { key: 
     const g = STAGE03.gen.find((x) => x.id === plan[k]);
     if (g && !(k === 'gen2' && plan.gen2 === plan.gen1)) rows.push({ key: k, label: g.label, who: g.id, cost: g.cost, effect: BLOCKS.map((b) => `${BLOCK_LABEL[b]}+${genOut(g, b, growth)}`).join(' ') });
   }
-  const st = STAGE03.storage.find((x) => x.id === plan.storage);
+  const st = storageOptions().find((x) => x.id === plan.storage);
   if (st) rows.push({ key: 'storage', label: st.label, who: st.id, cost: st.cost, effect: `昼のあまりを ${r.charge} ためた（最大 ${r.cap}）` });
-  const sv = STAGE03.saving.find((x) => x.id === plan.saving);
+  const sv = savingOptions().find((x) => x.id === plan.saving);
   if (sv) rows.push({ key: 'saving', label: sv.label.replace(/（.*）/, ''), who: sv.id, cost: sv.cost, effect: sv.shift ? `夕方の使用 −${STAGE03.demand.evening - r.demand.evening}` : `使う量 合計 −${BLOCKS.reduce((a, b) => a + STAGE03.demand[b] - r.demand[b], 0)}` });
   return rows;
 }

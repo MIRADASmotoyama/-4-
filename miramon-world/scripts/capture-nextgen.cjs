@@ -81,6 +81,13 @@ function save(over = {}) {
       await p.click('[data-testid=btn-retry3]'); await p.waitForTimeout(400); await shot('27_stage3_retry_focus_storage');
       await p.click('[data-testid=s3-storage-tech]'); await p.click('[data-testid=btn-run3]'); await p.waitForTimeout(900); await shot('28_stage3_success_lights');
     }, 'stage23');
+    // what each monster can do (12/06): zukan ability card, lab "new job after evolution"
+    await run(tag, vw, vh, save({ monsters: { logi: mon('logi', 2, 6), aqua: mon('aqua', 1, 5) }, seen: ['logi', 'aqua', 'friz', 'agri'], techs: ['friz-logi'], stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' } }), async (p, shot, open) => {
+      await open('zukan'); await p.click('[data-testid=zmon-aqua]'); await p.waitForTimeout(300); await shot('29_zukan_ability_aqua');
+      await p.click('[data-testid=zmon-logi]'); await p.waitForTimeout(300); await shot('30_zukan_ability_logi_evolved');
+      await open('lab', { tab: 'evo', mon: 'aqua' }); await shot('31_lab_new_job_preview');
+      await open('placement', { stage: 'stage01' }); await p.click('[data-testid=slot-storage]'); await p.waitForTimeout(400); await shot('32_picker_evolution_job');
+    }, 'ability');
     // biomes
     await run(tag, vw, vh, save({ stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' } }), async (p, shot, open, go) => {
       await go('aquavalley', 1200, 1200); await shot('18_aquavalley_desert');

@@ -3,11 +3,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { Art } from '../components/Art';
-import { STAGE02, S2_SLOTS, simulate02, growth02, partChecks02, weakPart02, failStory02, breakdown02, type S2Plan, type S2Slot, type S2Part } from '../../core/rules/stage02';
+import { STAGE02, S2_SLOTS, options02, simulate02, growth02, partChecks02, weakPart02, failStory02, breakdown02, type S2Plan, type S2Slot, type S2Part } from '../../core/rules/stage02';
 import { MONSTER_MAP } from '../../content/monsters';
 import { usedActionIds } from '../../content/actions';
 import { MonsterWorkButton } from '../components/MonsterWork';
 import { RECRUIT_MAP, METHOD_LABEL } from '../../core/rules/recruit';
+import { evoJobFor, evoUnlocked } from '../../core/rules/evojobs';
 import { closeOverlay, runActions, startDialogue } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
@@ -116,19 +117,22 @@ export function Stage2() {
                     <div className="badge-row">{sl !== 'monitor' ? badge(info.part) : <span className="need-badge inline optional">なくてもOK</span>}</div>
                     <div className="muted" style={{ fontSize: 13, fontWeight: 800 }}>{info.what}</div>
                     <div className="opt-list">
-                      {STAGE02.slots[sl].map((o) => {
-                        const have = owned.includes(o.id as MonsterId);
+                      {(options02(sl) as { id: string; cost: number; evo?: boolean; capacity?: number; leak?: number; leakCut?: number }[]).filter((o) => !o.evo || owned.includes(o.id as MonsterId)).map((o) => {
+                        const job = o.evo ? evoJobFor('stage02', sl, o.id) : undefined;
+                        const locked = !!job && !evoUnlocked(job, growth);
+                        const have = owned.includes(o.id as MonsterId) && !locked;
                         const used = Object.entries(plan).some(([k, v]) => k !== sl && v === o.id);
                         const bonus = growth02(sl, o.id, growth);
-                        const eff = sl === 'purifier' ? `きれいに ${Math.min(STAGE02.riverDirty, (o as { capacity: number }).capacity + bonus)}` : sl === 'pipe' ? `もれ ${Math.round(Math.max(0.01, (o as { leak: number }).leak - bonus) * 100)}%` : `もれ −${Math.round(((o as { leakCut: number }).leakCut + bonus) * 100)}%`;
+                        const eff = sl === 'purifier' ? `きれいに ${Math.min(STAGE02.riverDirty, o.capacity! + bonus)}` : sl === 'pipe' ? `もれ ${Math.round(Math.max(0.01, o.leak! - bonus) * 100)}%` : `もれ −${Math.round((o.leakCut! + bonus) * 100)}%`;
                         const rec = RECRUIT_MAP[o.id as MonsterId];
                         return (
-                          <div key={o.id} className={`opt ${plan[sl] === o.id ? 'sel' : ''} ${have && !used ? '' : 'off'}`} data-testid={`s2-${sl}-${o.id}`}
+                          <div key={o.id} className={`opt ${plan[sl] === o.id ? 'sel' : ''} ${have && !used ? '' : 'off'} ${job ? 'evo-opt' : ''}`} data-testid={`s2-${sl}-${o.id}`}
                             onClick={() => have && !used && change((p) => ({ ...p, [sl]: p[sl] === o.id ? undefined : o.id }))}>
                             <MonImg id={o.id as MonsterId} form={s.monsters[o.id as MonsterId]?.form} silhouette={!have} />
                             <div className="opt-txt">
-                              <b>{have ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}</b>
-                              {have ? <span>{eff}・{o.cost}ミラ</span> : <span className="muted">{rec ? `${rec.place}（${METHOD_LABEL[rec.method]}）` : 'まだ仲間じゃない'}</span>}
+                              <b>{have || locked ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}{job ? `：${job.name}` : ''}</b>
+                              {have ? <span>{eff}・{o.cost}ミラ</span> : locked ? <span className="evo-job" data-testid={`evojob2-${o.id}`}>進化すると覚える仕事（第{job!.form}形態）</span> : <span className="muted">{rec ? `${rec.place}（${METHOD_LABEL[rec.method]}）` : 'まだ仲間じゃない'}</span>}
+                              {have && job && <span className="evo-job">進化で覚えた仕事</span>}
                               {have && bonus > 0 && <span className="lv-bonus" data-testid={`bonus2-${o.id}`}>Lv・進化で強化</span>}
                               {used && <span className="muted">ほかで働いている</span>}
                             </div>

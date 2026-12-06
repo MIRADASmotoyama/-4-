@@ -45,3 +45,17 @@
 }
 .badge-row { margin: 2px 0; }
 .badge-row .need-badge.inline { margin: 0; }
+.evo-job { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 900; color: #6a3fb5; }
+.evo-opt { border-style: dashed; }
+.evo-opt:not(.off) { background: #f3ecff; }
+.evo-opt.sel { background: #fff1a8; }
+.evo-card { border-style: dashed; }
+/* zukan "できること" + lab new job */
+.ability { padding: 8px 12px; font-size: 14px; font-weight: 700; overflow-y: auto; max-height: 300px; }
+.ability .ab-sec { margin-bottom: 6px; }
+.ability .ab-sec > b { display: flex; align-items: center; gap: 4px; font-size: 15px; color: #1d4fa8; }
+.ability ul { margin: 2px 0; padding-left: 18px; }
+.ability .ab-st { display: inline-block; font-weight: 900; margin-right: 4px; padding: 0 6px; border-radius: 8px; background: #e9f6ff; }
+.chip.mini.ok { background: #c8f0b8; }
+.evo-newjob { display: block; margin-top: 8px; padding: 6px 10px; border: 2px dashed #6a3fb5; border-radius: 12px; background: #f3ecff; font-weight: 800; font-size: 15px; }
+.evo-newjob svg, .evo-newjob img { vertical-align: middle; margin-right: 4px; }

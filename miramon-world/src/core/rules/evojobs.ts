@@ -3,7 +3,7 @@ import data from '../../data/evolution-jobs.json';
 import type { Growth } from './stage01';
 
 export interface EvoJob { monster: string; form: number; stage: string; slot: string; name: string; work: string; knowledge: string; option: Record<string, number | string> & { id: string; cost: number; ecoDelta: number } }
-export const EVO_JOBS = data.jobs as EvoJob[];
+export const EVO_JOBS = data.jobs as unknown as EvoJob[];
 
 /** Options that evolution adds to a slot (all of them; the UI locks the ones not yet unlocked). */
 export function evoOptions<T>(stage: string, slot: string): T[] {

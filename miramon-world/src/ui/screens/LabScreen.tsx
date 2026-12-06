@@ -1,6 +1,8 @@
 import { FIELD_MAP, LEVEL_NAME, evolutionQuiz } from '../../core/rules/knowledge';
 import { useState } from 'react';
 import { Btn, CloseBtn, HeroImg, MonImg, Panel, useGame } from '../components/common';
+import { evoJobsOf } from '../../core/rules/evojobs';
+import { STAGE_SHORT } from '../../core/rules/profile';
 import { Icon } from '../components/Icon';
 import { ATTR_STYLE, EXP_TABLE, MONSTER_MAP, hasFormArt } from '../../content/monsters';
 import { TECH_MAP } from '../../content/techs';
@@ -113,7 +115,8 @@ function EvoTab() {
       setTimeout(() => setFlash(false), 1800);
       const f = store.get().save.monsters[sel]!.form;
       toast(`${def.name}は ${def.evolutions[f - 1].name} に進化した！ 新しい仕事「${def.evolutions[f - 1].skill}」ができるようになった`);
-      if (field) setLearned(field.levels[f]);
+      const job = evoJobsOf(sel).find((j) => j.form === f);
+      if (field) setLearned(field.levels[f] + (job ? `　→ この知識で新しい仕事「${job.name}」（${STAGE_SHORT[job.stage]}）が作戦ボードで使えるようになった！` : ''));
     }
   };
   const train = () => {
@@ -167,6 +170,7 @@ function EvoTab() {
             <Btn icon="cookie" onClick={train} testId="btn-feed">おやつをあげる</Btn>
           </div>
         </div>
+        {c.next && (() => { const job = evoJobsOf(sel).find((j) => j.form === c.next); return job ? <div className="evo-newjob" data-testid="evo-newjob"><Icon name="spark" size={20} />進化すると新しい仕事「<b>{job.name}</b>」：{job.work}（{STAGE_SHORT[job.stage]}の作戦ボードで使える）</div> : null; })()}
         {field && c.next && <div className="muted" style={{ fontSize: 14, marginTop: 6 }} data-testid="evo-know-next">進化すると「{field.field}」の知識「{LEVEL_NAME[c.next]}」が図鑑に増えるよ。進化はしなくてもステージはクリアできます。</div>}
       </Panel>
       {quiz && (() => { const qz = evolutionQuiz(sel, quiz.form)!; return (

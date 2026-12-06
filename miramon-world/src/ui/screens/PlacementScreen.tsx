@@ -5,6 +5,7 @@ import { SLOTS, STAGE01, STAGE01_TECH, compareStage01, optionsFor, simulate, isL
 import { RECRUIT_MAP, METHOD_LABEL } from '../../core/rules/recruit';
 import { Art, hasOfficialArt } from '../components/Art';
 import { Stage2 } from './Stage2Plan';
+import { evoJobFor, evoUnlocked } from '../../core/rules/evojobs';
 import { Stage3 } from './Stage3Plan';
 import { BackToBoard, Meter, boardTeam, ownedNonBorrowed } from './placementParts';
 import { MONSTER_MAP, levelForExp } from '../../content/monsters';
@@ -227,23 +228,26 @@ function Stage1() {
           <Panel className="pop" style={{ width: 760 }}>
             <div style={{ fontSize: 24, fontWeight: 900, marginBottom: 10 }} onClick={(e) => e.stopPropagation()}>{SLOT_INFO[picking].label}に置くミラモン</div>
             <div className="grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }} onClick={(e) => e.stopPropagation()}>
-              {optionsFor(picking).map((o) => {
+              {optionsFor(picking, true).filter((o) => !o.evo || owned.includes(o.id as MonsterId)).map((o) => {
                 const local = isLocal(o.id);
-                const have = local || owned.includes(o.id as MonsterId);
+                const job = o.evo ? evoJobFor('stage01', picking, o.id) : undefined;
+                const locked = !!job && !evoUnlocked(job, growth);
+                const have = (local || owned.includes(o.id as MonsterId)) && !locked;
                 const usedElsewhere = usedIds.includes(o.id) && team[picking] !== o.id;
                 const kind = o.capacity !== undefined ? 'capacity' : o.boost !== undefined ? 'boost' : 'retention';
                 const bonus = growthBonus(kind, o.id, growth);
                 const eff = o.capacity !== undefined ? (picking === 'water' ? `水 ${o.capacity + bonus}` : `配送 ${o.capacity + bonus}`) : o.boost !== undefined ? `生産 +${o.boost + bonus}` : o.retention !== undefined ? `保存率 ${Math.round(Math.min(1, o.retention + bonus) * 100)}%` : '';
                 const rec = RECRUIT_MAP[o.id as MonsterId];
                 return (
-                  <div key={o.id} className={`card ${have && !usedElsewhere ? 'click' : ''} ${team[picking] === o.id ? 'sel' : ''} ${local ? 'local-card' : ''}`} style={{ opacity: have ? 1 : 0.55 }} data-testid={`pick-${o.id}`}
+                  <div key={o.id + (o.evo ? '-evo' : '')} className={`card ${have && !usedElsewhere ? 'click' : ''} ${team[picking] === o.id ? 'sel' : ''} ${local ? 'local-card' : ''} ${job ? 'evo-card' : ''}`} style={{ opacity: have ? 1 : 0.55 }} data-testid={`pick-${o.id}`}
                     onClick={() => { if (!have || usedElsewhere) return; setTeam((t) => ({ ...t, [picking]: o.id })); setPicking(null); setFocus(null); sfx('ok'); }}>
                     {local ? <div className="local-help big"><Art slot={`icon.local.${picking}`} size={90} iconScale={0.8} /></div> : <MonImg id={o.id as MonsterId} silhouette={!have} className="mon" style={{ height: 110 }} />}
-                    <div style={{ fontWeight: 900 }}>{local ? localLabel(o.id) : have ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}</div>
-                    <div style={{ fontSize: 14, fontWeight: 800 }}>{have ? `${eff}・${o.cost}ミラ・環境${o.ecoDelta >= 0 ? '+' : ''}${o.ecoDelta}` : `まだ仲間じゃない`}</div>
+                    <div style={{ fontWeight: 900 }}>{local ? localLabel(o.id) : have || locked ? MONSTER_MAP[o.id as MonsterId].name : '？？？'}</div>
+                    <div style={{ fontSize: 14, fontWeight: 800 }}>{have ? `${eff}・${o.cost}ミラ・環境${o.ecoDelta >= 0 ? '+' : ''}${o.ecoDelta}` : locked ? `${eff}（第${job!.form}形態から）` : `まだ仲間じゃない`}</div>
                     {have && !local && bonus > 0 && <div className="lv-bonus" data-testid={`bonus-${o.id}`}>Lv・進化のボーナス込み</div>}
                     {local && <div className="muted" style={{ fontSize: 13 }}>ミラモンなしで住民が協力（効果は小さめ）</div>}
-                    {!have && rec && <div className="muted" style={{ fontSize: 13 }} data-testid={`howto-${o.id}`}>出会える場所：{rec.place}（{METHOD_LABEL[rec.method]}）</div>}
+                    {job && <div className="evo-job" data-testid={`evojob-${o.id}`}><Icon name="up" size={16} />{locked ? `進化すると覚える仕事：${job.name}` : `進化で覚えた仕事：${job.name}`}</div>}
+                    {!have && !locked && rec && <div className="muted" style={{ fontSize: 13 }} data-testid={`howto-${o.id}`}>出会える場所：{rec.place}（{METHOD_LABEL[rec.method]}）</div>}
                     {usedElsewhere && <div className="muted" style={{ fontSize: 13 }}>ほかの場所に配置中</div>}
                   </div>
                 );
