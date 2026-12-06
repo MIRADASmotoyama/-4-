@@ -39,13 +39,13 @@ export function ZukanScreen() {
               <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)} data-testid={`ztab-${k}`}><Icon name={ic} size={24} />{l}</button>
             ))}
           </div>
-          <div className="chip z-count" style={{ fontSize: 15 }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
         </div>
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           {tab === 'mon' && (
             <>
               <div className="z-filter" data-testid="z-filter">
+                <div className="chip z-count" style={{ fontSize: 13, justifyContent: 'center' }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
                 <button type="button" className={`zf ${filter === 'all' ? 'on' : ''}`} onClick={() => setFilter('all')} data-testid="zf-all"><Icon name="book" size={22} />すべて</button>
                 {ATTRS.map((a) => (
                   <button type="button" key={a} className={`zf ${filter === a ? 'on' : ''}`} onClick={() => setFilter(a)} data-testid={`zf-${a}`}>
