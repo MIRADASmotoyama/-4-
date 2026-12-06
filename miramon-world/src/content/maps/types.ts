@@ -4,7 +4,8 @@ export type PropKey =
   | 'tree' | 'pine' | 'fruitTree' | 'blossom' | 'bush' | 'flowers' | 'rock' | 'bigRock' | 'fence' | 'lamp'
   | 'sign' | 'crate' | 'vegTomato' | 'vegCabbage' | 'vegCarrot' | 'vegEmpty' | 'chest' | 'chestOpen'
   | 'fountain' | 'tent' | 'truck' | 'hut' | 'construction' | 'bench' | 'windmill' | 'solar'
-  | 'crystal' | 'iceCrystal' | 'caveCrystal' | 'caveIce' | 'gather';
+  | 'crystal' | 'iceCrystal' | 'caveCrystal' | 'caveIce' | 'gather'
+  | 'lampOff' | 'lampOn' | 'well' | 'wellFull' | 'batteryHouse' | 'plantStopped' | 'windmillStopped';
 
 export type ImageKey = 'bld_lab' | 'bld_shop' | 'bld_house' | 'bld_delivery' | 'bld_farm' | 'bld_gate';
 
@@ -68,6 +69,8 @@ export interface MapDef {
   height: number;
   seed: number;
   grass?: string;
+  /** soft color over the whole map (e.g. night during a power shortage); drawn under labels */
+  tint?: { color: number; alpha: number; when?: Condition };
   ground: GroundOp[];
   objects: MapObject[];
   interact: Interactable[];

@@ -5,6 +5,7 @@ import { bus } from '../core/bus';
 import { getMap } from '../content/maps';
 import type { Interactable, MapDef, MapObject } from '../content/maps/types';
 import * as P from './paint';
+import * as P2 from './paint2';
 import { recolorCanvas } from './recolor';
 import { CHARACTERS } from '../content/npcs';
 import type { MonsterId } from '../core/types';
@@ -29,6 +30,13 @@ export const PROP_PAINTERS: Record<string, () => HTMLCanvasElement> = {
   bigRock: () => P.paintRock(10, true),
   fence: () => P.paintFence(160),
   lamp: () => P.paintLamp(),
+  lampOff: () => P2.paintStreetLamp(false),
+  lampOn: () => P2.paintStreetLamp(true),
+  well: () => P2.paintWell(false),
+  wellFull: () => P2.paintWell(true),
+  batteryHouse: () => P2.paintBatteryHouse(),
+  plantStopped: () => P2.paintPlantStopped(),
+  windmillStopped: () => P.paintWindmill(),
   sign: () => P.paintSign(),
   crate: () => P.paintCrate(),
   vegTomato: () => P.paintVegCrate('tomato'),
@@ -230,6 +238,11 @@ export class WorldScene extends Phaser.Scene {
     this.textures.addCanvas(key, c);
     const img = this.add.image(0, 0, key).setOrigin(0, 0).setDepth(-100);
     this.worldObjects.push(img);
+    // before/after mood (e.g. Volt Mountain at night during a power shortage): a soft tint over the world, under labels
+    if (m.tint && (!m.tint.when || check(m.tint.when))) {
+      const t = this.add.rectangle(0, 0, m.width, m.height, m.tint.color, m.tint.alpha).setOrigin(0, 0).setDepth(3000);
+      this.worldObjects.push(t);
+    }
   }
 
   addObject(o: MapObject) {
@@ -250,9 +263,10 @@ export class WorldScene extends Phaser.Scene {
       img.setOrigin(0.5, 1);
       this.tweens.add({ targets: img, angle: { from: -1.2, to: 1.2 }, duration: 1800 + (o.x % 700), yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: o.y % 900 });
     }
-    if (o.prop === 'windmill') {
+    if (o.prop === 'windmill' || o.prop === 'windmillStopped') {
       const blades = this.add.image(o.x + 3, o.y - 150 * (o.scale ?? 1), 'p_windBlades').setDepth(o.y + 1).setScale(o.scale ?? 1);
-      this.tweens.add({ targets: blades, angle: 360, duration: 4200, repeat: -1 });
+      if (o.prop === 'windmill') this.tweens.add({ targets: blades, angle: 360, duration: 4200, repeat: -1 });
+      else blades.setAngle(17).setTint(0xb8bfd1); // stopped: no power
       this.worldObjects.push(blades);
     }
     if (o.anim === 'drive') {

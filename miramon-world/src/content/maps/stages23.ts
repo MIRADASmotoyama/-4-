@@ -18,9 +18,9 @@ export const AQUAVALLEY: MapDef = {
   grass: '#e8cf8e',
   bgm: 'field',
   ground: [
-    // desert valley: dry and cracked until safe water returns (stage 2 clear), then green again
-    { type: 'grass', color: '#e8cf8e', biome: 'desert', when: N2 },
-    { type: 'grass', color: '#a9d67a', when: C2 },
+    // desert valley: it STAYS a desert after the fix (12/06). What changes is the water system and village life:
+    // the river runs clear, channels flow, the reservoir fills, small plots along the channel turn green, the well has water.
+    { type: 'grass', color: '#e8cf8e', biome: 'desert' },
     { type: 'rect', kind: 'drywater', x: 180, y: 260, w: 2040, h: 150, when: N2 },
     { type: 'rect', kind: 'water', x: 180, y: 260, w: 2040, h: 150, when: C2 },
     { type: 'rect', kind: 'water', x: 1900, y: 520, w: 260, h: 160 },
@@ -31,8 +31,15 @@ export const AQUAVALLEY: MapDef = {
     { type: 'path', pts: [[1200, 1250], [1200, 560]], w: 70, kind: 'dirt' },
     { type: 'plaza', x: 1200, y: 1260, r: 190 },
     { type: 'plaza', x: 1200, y: 1600, r: 100 },
-    { type: 'rect', kind: 'dryfield', x: 300, y: 1260, w: 360, h: 200, when: N2 },
-    { type: 'rect', kind: 'field', x: 300, y: 1260, w: 360, h: 200, when: C2 },
+    { type: 'rect', kind: 'dryfield', x: 300, y: 1260, w: 360, h: 200 },
+    // after: only the part of the field the channel reaches turns green (not the whole valley)
+    { type: 'rect', kind: 'field', x: 480, y: 1260, w: 180, h: 200, when: C2 },
+    { type: 'rect', kind: 'field', x: 1250, y: 986, w: 160, h: 50, when: C2 },
+    { type: 'rect', kind: 'field', x: 860, y: 1120, w: 130, h: 40, when: C2 },
+    // reservoir on the channel: dry pit before, full after
+    { type: 'rect', kind: 'stone', x: 930, y: 990, w: 200, h: 84 },
+    { type: 'rect', kind: 'drywater', x: 942, y: 1000, w: 176, h: 64, when: N2 },
+    { type: 'rect', kind: 'water', x: 942, y: 1000, w: 176, h: 64, when: C2 },
     { type: 'rect', kind: 'sand', x: 1000, y: 470, w: 400, h: 110 },
   ],
   objects: [
@@ -42,6 +49,12 @@ export const AQUAVALLEY: MapDef = {
     { img: 'bld_lab', x: 1560, y: 1080, scale: 0.4, collider: { w: 220, h: 90, oy: -35 }, label: '浄水研究所' },
     { prop: 'tent', x: 1400, y: 1210, collider: { w: 170, h: 50, oy: -20 }, label: 'プロジェクト本部' },
     { prop: 'hut', x: 2030, y: 520, scale: 0.7, collider: { w: 100, h: 40, oy: -16 }, label: 'わき水' },
+    { prop: 'well', x: 760, y: 1140, scale: 0.8, collider: { w: 80, h: 24, oy: -6 }, label: '村の井戸（からっぽ）', when: N2 },
+    { prop: 'wellFull', x: 760, y: 1140, scale: 0.8, collider: { w: 80, h: 24, oy: -6 }, label: '村の井戸（きれいな水）', when: C2 },
+    { prop: 'sign', x: 1150, y: 990, collider: { w: 30, h: 14 }, label: '貯水池', when: C2 },
+    { prop: 'vegCabbage', x: 1440, y: 1040, collider: { w: 40, h: 16 }, when: C2 },
+    { prop: 'vegCarrot', x: 560, y: 1480, collider: { w: 40, h: 16 }, when: C2 },
+    { prop: 'vegEmpty', x: 400, y: 1480, collider: { w: 40, h: 16 } },
     ...row('rock', 220, 430, 2160, 430, 9, { w: 50, h: 18 }),
     ...scatter(31, 'flowers', 260, 1500, 500, 120, 9),
     { prop: 'blossom', x: 380, y: 1560, collider: { w: 40, h: 20 } },
@@ -81,6 +94,8 @@ export const VOLTMOUNTAIN: MapDef = {
   seed: 303,
   grass: '#eef5fd',
   bgm: 'field',
+  // power shortage: the town looks like a dark evening until stage 3 is cleared
+  tint: { color: 0x1d2b53, alpha: 0.3, when: N3 },
   ground: [
     // snowy mountain town
     { type: 'grass', color: '#eef5fd', biome: 'snow' },
@@ -97,14 +112,22 @@ export const VOLTMOUNTAIN: MapDef = {
     { img: 'bld_house', x: 1000, y: 1180, scale: 0.32, collider: { w: 210, h: 80, oy: -30 }, label: 'ふもとの町' },
     { img: 'bld_shop', x: 1420, y: 1200, scale: 0.34, collider: { w: 250, h: 90, oy: -35 } },
     { img: 'bld_delivery', x: 1950, y: 560, scale: 0.42, collider: { w: 340, h: 120, oy: -50 }, label: '廃工場' },
-    { prop: 'hut', x: 1200, y: 520, collider: { w: 150, h: 60, oy: -20 }, label: '発電所' },
+    { prop: 'plantStopped', x: 1200, y: 520, collider: { w: 150, h: 60, oy: -20 }, label: '発電所（止まっている）', when: N3 },
+    { prop: 'hut', x: 1200, y: 520, collider: { w: 150, h: 60, oy: -20 }, label: '発電所（動いている）', when: C3 },
+    { prop: 'batteryHouse', x: 1060, y: 760, scale: 0.8, collider: { w: 110, h: 30, oy: -10 }, label: '蓄電小屋', when: C3 },
     { prop: 'tent', x: 1560, y: 1420, collider: { w: 170, h: 50, oy: -20 }, label: 'プロジェクト本部' },
     { prop: 'construction', x: 620, y: 700, scale: 0.6, collider: { w: 170, h: 40, oy: -10 }, label: '通信塔（調整中）', when: { has: 'link', not: true } },
-    { prop: 'windmill', x: 1500, y: 700, collider: { w: 30, h: 16 } },
-    { prop: 'windmill', x: 1650, y: 760, collider: { w: 30, h: 16 } },
-    { prop: 'solar', x: 900, y: 760, collider: { w: 90, h: 20 } },
-    { prop: 'solar', x: 800, y: 820, collider: { w: 90, h: 20 } },
-    ...row('lamp', 940, 1320, 1460, 1320, 4, { w: 16, h: 12 }),
+    // before: windmills stopped, no solar, street lamps dark / after: turning, solar panels, lamps lit
+    { prop: 'windmillStopped', x: 1500, y: 700, collider: { w: 30, h: 16 }, when: N3 },
+    { prop: 'windmillStopped', x: 1650, y: 760, collider: { w: 30, h: 16 }, when: N3 },
+    { prop: 'windmill', x: 1500, y: 700, collider: { w: 30, h: 16 }, when: C3 },
+    { prop: 'windmill', x: 1650, y: 760, collider: { w: 30, h: 16 }, when: C3 },
+    { prop: 'solar', x: 900, y: 760, collider: { w: 90, h: 20 }, when: C3 },
+    { prop: 'solar', x: 800, y: 820, collider: { w: 90, h: 20 }, when: C3 },
+    ...row('lampOff', 940, 1320, 1460, 1320, 4, { w: 16, h: 12 }).map((o) => ({ ...o, when: N3 })),
+    ...row('lampOn', 940, 1320, 1460, 1320, 4, { w: 16, h: 12 }).map((o) => ({ ...o, when: C3 })),
+    { prop: 'lampOff', x: 1200, y: 1080, collider: { w: 16, h: 12 }, when: N3 },
+    { prop: 'lampOn', x: 1200, y: 1080, collider: { w: 16, h: 12 }, when: C3 },
     ...forest(301, 0, 0, 2400, 260, 1.2, [], ['pine', 'pine', 'tree']),
     ...forest(302, 0, 1620, 1050, 100, 1, [], ['pine', 'tree']),
     ...forest(303, 1350, 1620, 1050, 100, 1, [], ['pine', 'tree']),

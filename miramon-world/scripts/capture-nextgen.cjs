@@ -101,11 +101,13 @@ function save(over = {}) {
     // biomes
     await run(tag, vw, vh, save({ stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' } }), async (p, shot, open, go) => {
       await go('aquavalley', 1200, 1200); await shot('18_aquavalley_desert');
-      await go('voltmountain', 1200, 1250); await shot('19_voltmountain_snow');
-    });
-    await run(tag, vw, vh, save({ flags: { 'p.letter': true, 'p.starter': true, 'p.bag': true, 'p.cleared': true, 'stage02.cleared': true }, stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'cleared', stage03: 'open' } }), async (p, shot, open, go) => {
-      await go('aquavalley', 1200, 1200); await shot('20_aquavalley_after_green');
-    });
+      await go('voltmountain', 1200, 1150); await shot('19_voltmountain_before_dark');
+      await go('aquavalley', 1200, 1100); await shot('38_aquavalley_before_dry');
+    }, 'biome');
+    await run(tag, vw, vh, save({ flags: { 'p.letter': true, 'p.starter': true, 'p.bag': true, 'p.cleared': true, 'stage01.cleared': true, 'stage02.cleared': true, 'stage03.cleared': true }, stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'cleared', stage03: 'cleared' } }), async (p, shot, open, go) => {
+      await go('aquavalley', 1200, 1100); await shot('20_aquavalley_after_desert_kept');
+      await go('voltmountain', 1200, 1150); await shot('39_voltmountain_after_lights');
+    }, 'biome');
   }
   await b.close();
   fs.writeFileSync(path.join(OUT, ONLY ? 'errors_partial.txt' : 'errors.txt'), errors.join('\n') + '\n');
