@@ -36,7 +36,7 @@ export function Frame({ title, help, theme = 'lab', helper, hint, onExit, childr
   useEffect(() => {
     if (done) {
       sfx('fanfare');
-      const t = window.setTimeout(() => doneRef.current?.(), note ? 2400 : 1700);
+      const t = window.setTimeout(() => doneRef.current?.(), note ? 2200 : 1700);
       return () => window.clearTimeout(t);
     }
   }, [done, note]);

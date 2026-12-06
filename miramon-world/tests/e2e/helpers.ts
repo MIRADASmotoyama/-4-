@@ -71,6 +71,8 @@ export async function solveAbility(page: Page, starter: string) {
     }
   }
   await page.waitForTimeout(2300);
+  // the clear banner (with its one-line note) closes by itself; wait until the next screen is up
+  await page.locator('.result-banner').first().waitFor({ state: 'detached', timeout: 6000 }).catch(() => {});
 }
 
 export async function newGameToTown(page: Page, name = 'テスト', starter = 'ener') {
