@@ -42,6 +42,12 @@ describe('resident requests (side quests)', () => {
     expect(TOTAL_REQUEST_MIRA).toBeLessThanOrEqual(400);
     expect(new Set(REQUESTS.map((r) => r.id)).size).toBe(REQUESTS.length);
   });
+  it('gaining EXP never lowers a level (old saves may hold a level above their EXP)', () => {
+    const s = saveWith(['logi']);
+    s.monsters.logi!.level = 3;
+    completeRequest(s, 'r_town_shelf', 'logi', gainExp);
+    expect(s.monsters.logi!.level).toBe(3);
+  });
   it('done flags survive save sanitize', () => {
     const s = saveWith(['logi']);
     completeRequest(s, 'r_town_shelf', 'logi', gainExp);

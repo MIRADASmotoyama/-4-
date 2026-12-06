@@ -51,7 +51,7 @@ export function gainExp(save: SaveData, amount: number, target: 'party' | Monste
     if (!m || m.borrowed) continue;
     const before = m.level;
     m.exp += amount;
-    m.level = levelForExp(m.exp);
+    m.level = Math.max(m.level, levelForExp(m.exp)); // never go down (older saves may hold a level above their EXP)
     if (m.level > before) ups.push(`${MONSTER_MAP[id].evolutions[m.form - 1].name} が Lv.${m.level} になった！`);
   }
   return ups;
