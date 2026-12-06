@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Btn, HeroImg, Panel, useGame } from '../components/common';
 import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
+import { openRequestCount } from '../../core/rules/requests';
 import { loadSave, deleteSave, newSave } from '../../core/save';
 import { store } from '../../core/store';
 import { SettingsPanel } from './SettingsScreen';
@@ -26,6 +27,7 @@ export function MenuScreen() {
             <Btn icon="book" onClick={() => openScreen('zukan')}>ずかん</Btn>
             <Btn icon="quest" onClick={() => openScreen('notebook')}>冒険ノート</Btn>
             <Btn icon="bag" onClick={() => openScreen('bag')}>もちもの</Btn>
+            {s.flags['p.cleared'] && <Btn icon="quest" onClick={() => openScreen('requests')} testId="btn-requests">住民の依頼{openRequestCount(s) ? `（${openRequestCount(s)}）` : ''}</Btn>}
             <Btn icon="map" onClick={() => { if (s.flags['p.cleared']) openScreen('worldmap'); else toast('ワールドゲートはまだ開いていないよ'); }}>ワールドマップ</Btn>
             <Btn icon="save" variant="blue" onClick={() => saveNow(false)} testId="btn-save">セーブする</Btn>
             <Btn icon="book" onClick={() => {

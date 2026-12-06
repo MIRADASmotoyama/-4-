@@ -45,6 +45,8 @@ export interface OwnedMonster {
   obtainedAt: number;
   /** true when the monster is only borrowed from an NPC (temporary help) */
   borrowed?: boolean;
+  /** equipment bought in the shop (e.g. work_gloves: works like +2 levels on the project boards) */
+  gear?: string;
 }
 
 export type StageStatus = 'locked' | 'open' | 'cleared';
@@ -183,7 +185,7 @@ export type Action =
 export type ScreenId =
   | 'title' | 'avatar' | 'story' | 'explore' | 'starter' | 'minigame'
   | 'encounter' | 'board' | 'placement' | 'worldmap' | 'lab' | 'zukan'
-  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending' | 'discovery' | 'mission' | 'inquiry';
+  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending' | 'discovery' | 'mission' | 'inquiry' | 'requests';
 
 export interface DialogueLine {
   /** speaker id (npc id, 'player', 'partner', monster id) or null for narration */

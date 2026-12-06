@@ -29,6 +29,7 @@ import { RewardScreen } from './ui/screens/RewardScreen';
 import { EndingScreen } from './ui/screens/EndingScreen';
 import { DiscoveryScreen, MissionScreen } from './ui/screens/DiscoveryScreen';
 import { InquiryScreen } from './ui/screens/InquiryScreen';
+import { RequestsScreen } from './ui/screens/RequestsScreen';
 import { boardFor } from './content/boards';
 import { solvedBoard } from './core/rules/board';
 
@@ -104,6 +105,7 @@ function Overlay() {
     case 'discovery': return <DiscoveryScreen />;
     case 'mission': return <MissionScreen />;
     case 'inquiry': return <InquiryScreen />;
+    case 'requests': return <RequestsScreen />;
     default: return null;
   }
 }

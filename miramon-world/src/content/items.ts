@@ -1,5 +1,5 @@
 // Items, shop catalogue and lab decorations. Prices are in ミラ (in-game only, never real money).
-export type ItemCategory = 'tool' | 'material' | 'decor' | 'key' | 'food';
+export type ItemCategory = 'tool' | 'material' | 'decor' | 'key' | 'food' | 'equip';
 
 export interface ItemDef {
   id: string;
@@ -24,6 +24,7 @@ export const ITEMS: ItemDef[] = [
   { id: 'mira_crystal', name: 'ミラクリスタル', category: 'material', desc: '第3形態への進化に必要なふしぎな結晶。冒険で手に入る。', icon: 'crystal', color: '#7fe3ff' },
   { id: 'scope', name: 'ミラスコープ', category: 'tool', desc: 'まだ見つけていない手がかりの、調べる場所を教えてくれる道具。', price: 80, effect: '冒険ノートの「まだ見つけていない手がかり」に、どこを調べればよいかのヒントが出る。', icon: 'scope', color: '#2f7fe0' },
   { id: 'map_pin', name: 'ナビピン', category: 'tool', desc: 'クエストの「次にやること」を目立たせてくれるピン。', price: 50, effect: '画面右上のクエストで、次にやることが「次はここ！」と目立つ。', icon: 'pin', color: '#e94b3c' },
+  { id: 'work_gloves', name: '作業グローブ', category: 'equip', desc: 'ミラモン1体に装備する、仕事用のグローブ。', price: 120, effect: '装備したミラモンは、作戦ボードでの力が Lv+2 ぶん上がる（Lv10まで）。1体に1つ。', icon: 'wrench', color: '#e0733a' },
   { id: 'decor_plant', name: '観葉植物', category: 'decor', desc: '研究所に置くと緑いっぱい。', price: 60, effect: '研究所に飾れる（見た目だけ。冒険の有利・不利はない）。', icon: 'plant', color: '#3fa34d' },
   { id: 'decor_poster', name: '世界地図ポスター', category: 'decor', desc: '研究所のかべに飾れる大きな地図。', price: 80, effect: '研究所に飾れる（見た目だけ）。', icon: 'poster', color: '#2f7fe0' },
   { id: 'decor_rug', name: 'ミラリンクじゅうたん', category: 'decor', desc: '研究所の床をおしゃれに。', price: 100, effect: '研究所に飾れる（見た目だけ）。', icon: 'rug', color: '#8a6fc9' },
@@ -31,6 +32,9 @@ export const ITEMS: ItemDef[] = [
 ];
 
 export const ITEM_MAP: Record<string, ItemDef> = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
+
+/** Equipment: extra levels on the project boards (capped by each rule's max level). */
+export const GEAR_LEVELS: Record<string, number> = { work_gloves: 2 };
 
 export const FOOD_EXP: Record<string, number> = { ration: 15, snack: 30, berry: 10 };
 

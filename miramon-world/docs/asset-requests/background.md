@@ -111,7 +111,7 @@ Background illustration, no characters, no text: a dry DESERT river valley: sand
 - 現在の仮表示：既存画像 `assets/bg/title.jpg` を代わりに表示（画面例：`artifacts/screenshots/after/21_stage2_plan.png`）
 
 ```text
-Background illustration, no characters, no text: the same valley turned green again: clear river, purification plant, green fields along the water, happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+Background illustration, no characters, no text: the SAME DESERT valley after the fix (still sandy desert, NOT turned green): a working purification plant, clean water running in stone channels, a filled reservoir, small irrigated field plots along the channel only, a village well with villagers filling clear water. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
 ## A-086　ボルトマウンテン（解決前）
@@ -125,7 +125,7 @@ Background illustration, no characters, no text: the same valley turned green ag
 - 現在の仮表示：既存画像 `assets/bg/title.jpg` を代わりに表示（画面例：`artifacts/screenshots/after/22_stage3_plan.png`）
 
 ```text
-Background illustration, no characters, no text: a SNOWY mountain town at dusk: snow on roofs and pine trees, dark windows, an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+Background illustration, no characters, no text: a SNOWY mountain town at night during a power shortage: snow on roofs and pine trees, dark windows, unlit street lamps, a stopped old power plant and idle equipment. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
 ## A-087　ボルトマウンテン（解決後）
@@ -139,7 +139,7 @@ Background illustration, no characters, no text: a SNOWY mountain town at dusk: 
 - 現在の仮表示：既存画像 `assets/bg/title.jpg` を代わりに表示（画面例：`artifacts/screenshots/after/22_stage3_plan.png`）
 
 ```text
-Background illustration, no characters, no text: the same snowy town lit at night, solar panels and wind turbines on the snowy slope. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
+Background illustration, no characters, no text: the SAME snowy town at night after the fix: warm lit windows and street lamps, a running power station, turning wind turbines, solar panels and a battery house on the snowy slope. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
 ## A-088　配送センター内部（故障中）

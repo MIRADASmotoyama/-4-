@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-06（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（158件）を参照。
+> 最終更新：2026-12-06（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（160件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -28,8 +28,8 @@
 | 現実世界への扉 p2 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
 | 図鑑「社会の攻略本」 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
 | ミラリンク | `bg.miralink` `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` ほか | 15 |
+| 図鑑 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
 | 育成・進化 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
-| 図鑑 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 結果「ミラモンのはたらき」（施設の上に重ねる） | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
 | 計画画面のジオラマ | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
@@ -44,10 +44,10 @@
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
 | 配送センターの解決（相棒ごとの解き方カード） | `scene.prologue.tech` `scene.prologue.ener` `scene.prologue.logi` `scene.prologue.agri` | 4 |
 | 作戦ボード（第1ステージ） | `icon.local.water` `icon.local.farm` `icon.local.storage` `icon.local.delivery` | 4 |
+| ミラマート | `bg.shop` `item.berry` `item.pebble` `item.work_gloves` | 4 |
 | 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
 | 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
 | 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.hydro` `fac.town` | 3 |
-| ミラリンク発見演出 | `tech.cure-link` `tech.cure-logi` `fx.discovery` | 3 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 

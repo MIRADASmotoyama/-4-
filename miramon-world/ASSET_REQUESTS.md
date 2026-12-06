@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-06　／　登録スロット **314件**：取得済み **156件**・未作成 **158件**（優先度A 41・B 70・C 47）
+> 最終更新：2026-12-06　／　登録スロット **316件**：取得済み **156件**・未作成 **160件**（優先度A 41・B 72・C 47）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -40,7 +40,7 @@
 
 ---
 
-## 2. 不足している素材（158件：必須 50・追加 108）
+## 2. 不足している素材（160件：必須 50・追加 110）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -59,7 +59,7 @@
 | 施設イラスト（配置・実行画面） | 3（3/0/0） | `docs/asset-requests/facility.md` |
 | アイテム・商品 | 2（0/2/0） | `docs/asset-requests/item.md` |
 | 技術図鑑・ミラリンク発見 | 2（2/0/0） | `docs/asset-requests/tech.md` |
-| 報酬演出 | 3（0/3/0） | `docs/asset-requests/ui.md` |
+| 報酬演出 | 5（0/5/0） | `docs/asset-requests/ui.md` |
 | ミニゲーム素材 | 10（1/9/0） | `docs/asset-requests/minigame.md` |
 | 地域イラスト（ワールドマップ） | 6（0/0/6） | `docs/asset-requests/region.md` |
 | 企業図鑑 | 5（0/5/0） | `docs/asset-requests/company.md` |

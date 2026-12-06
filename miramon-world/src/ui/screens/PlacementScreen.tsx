@@ -7,7 +7,7 @@ import { Art, hasOfficialArt } from '../components/Art';
 import { Stage2 } from './Stage2Plan';
 import { evoJobFor, evoUnlocked } from '../../core/rules/evojobs';
 import { Stage3 } from './Stage3Plan';
-import { BackToBoard, Meter, boardTeam, ownedNonBorrowed } from './placementParts';
+import { BackToBoard, Meter, boardTeam, growthOf, ownedNonBorrowed } from './placementParts';
 import { MONSTER_MAP, levelForExp } from '../../content/monsters';
 import { usedActionIds } from '../../content/actions';
 import { MonsterWorkButton, MonsterWorkPanel } from '../components/MonsterWork';
@@ -53,7 +53,7 @@ function Stage1() {
   const [phase, setPhase] = useState<'plan' | 'run' | 'result'>('plan');
   const [step, setStep] = useState(0);
   const [tries, setTries] = useState(0);
-  const growth: Growth = useMemo(() => Object.fromEntries(owned.map((id) => [id, { level: s.monsters[id]?.level ?? 1, form: s.monsters[id]?.form ?? 1 }])), [s.monsters]); // eslint-disable-line react-hooks/exhaustive-deps
+  const growth: Growth = useMemo(() => growthOf(), [s.monsters]); // eslint-disable-line react-hooks/exhaustive-deps
   const res = useMemo(() => simulate(team, techs, growth), [team, techs, growth]);
   const strategy = strategyOf(team, techs, res);
   const cmp = useMemo(() => compareStage01(res), [res]);

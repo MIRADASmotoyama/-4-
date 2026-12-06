@@ -88,6 +88,16 @@ function save(over = {}) {
       await open('lab', { tab: 'evo', mon: 'aqua' }); await shot('31_lab_new_job_preview');
       await open('placement', { stage: 'stage01' }); await p.click('[data-testid=slot-storage]'); await p.waitForTimeout(400); await shot('32_picker_evolution_job');
     }, 'ability');
+    // resident requests + equipment (12/06): money and EXP from using a monster's ability; shop before/after
+    await run(tag, vw, vh, save({ mira: 140, monsters: { logi: mon('logi', 1, 4), ener: mon('ener', 1, 2) }, flags: { 'p.letter': true, 'p.starter': true, 'p.bag': true, 'p.cleared': true }, stages: { prologue: 'cleared', stage01: 'open', stage02: 'locked', stage03: 'locked' } }), async (p, shot, open) => {
+      await open('requests'); await shot('33_requests_board');
+      await p.click('[data-testid=req-r_town_shelf]'); await p.waitForTimeout(300);
+      await p.click('[data-testid=req-mon-ener]'); await p.waitForTimeout(300); await shot('34_request_wrong_monster');
+      await p.click('[data-testid=req-mon-logi]'); await p.waitForTimeout(300); await shot('35_request_work');
+      for (let i = 0; i < 3; i++) { await p.click('[data-testid=req-tap]'); await p.waitForTimeout(250); }
+      await p.waitForTimeout(500); await shot('36_request_reward');
+      await open('shop'); await p.click('[data-testid=shop-work_gloves]'); await p.waitForTimeout(400); await shot('37_shop_equip_before_after');
+    }, 'requests');
     // biomes
     await run(tag, vw, vh, save({ stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' } }), async (p, shot, open, go) => {
       await go('aquavalley', 1200, 1200); await shot('18_aquavalley_desert');

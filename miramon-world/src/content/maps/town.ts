@@ -38,6 +38,7 @@ export const TOWN: MapDef = {
     { img: 'bld_farm', x: 560, y: 1390, scale: 0.5, collider: { w: 380, h: 140, oy: -55 }, label: 'ミラファーム' },
     { img: 'bld_gate', x: 1200, y: 1660, scale: 0.46, collider: { w: 300, h: 90, oy: -30 }, label: 'ワールドゲート' },
     { prop: 'construction', x: 1900, y: 400, collider: { w: 280, h: 70, oy: -20 }, label: 'トレーニングセンター（準備中）' },
+    { prop: 'sign', x: 1985, y: 500, label: '住民の依頼' },
     { prop: 'fountain', x: P.x, y: P.y + 70, collider: { w: 220, h: 70, oy: -30 } },
     // plaza dressing
     ...row('lamp', 980, 760, 980, 1090, 2, { w: 16, h: 12 }),
@@ -106,7 +107,7 @@ export const TOWN: MapDef = {
       { when: { flag: 'p.cleared' }, actions: [{ type: 'open', screen: 'worldmap' }] },
       { dialogue: 'gate_locked' },
     ] },
-    { id: 'sign_training', kind: 'spot', x: 1900, y: 440, r: 90, label: '看板を読む', talk: [{ dialogue: 'training_wip' }] },
+    { id: 'sign_training', kind: 'spot', x: 1900, y: 440, r: 90, label: '依頼の掲示板を見る', talk: [{ when: { flag: 'p.cleared' }, actions: [{ type: 'open', screen: 'requests' }] }, { dialogue: 'requests_wip' }] },
     { id: 'sign_town', kind: 'spot', x: 1060, y: 770, r: 50, label: '案内板を読む', talk: [{ dialogue: 'town_sign' }] },
     { id: 'exit_forest', kind: 'exit', x: 60, y: 590, r: 70, label: 'ミラの森へ', talk: [
       { when: { flag: 'p.starter', not: true }, dialogue: 'forest_need_partner' },

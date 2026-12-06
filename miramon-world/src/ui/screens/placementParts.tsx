@@ -6,6 +6,7 @@ import { boardFor } from '../../content/boards';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
 import { levelForExp } from '../../content/monsters';
+import { GEAR_LEVELS } from '../../content/items';
 import type { Growth } from '../../core/rules/stage01';
 
 /** Team handed over from the problem-solving board (slot → monster id), if any. */
@@ -64,7 +65,7 @@ export function Meter({ label, value, max, goal, color, suffix = '' }: { label: 
 /** Level / form of every owned monster (used by the stage rules for level and evolution effects). */
 export function growthOf(): Growth {
   const s = store.get().save;
-  return Object.fromEntries(ownedNonBorrowed().map((id) => [id, { level: s.monsters[id]?.level ?? 1, form: s.monsters[id]?.form ?? 1 }]));
+  return Object.fromEntries(ownedNonBorrowed().map((id) => { const m = s.monsters[id]; return [id, { level: (m?.level ?? 1) + (GEAR_LEVELS[m?.gear ?? ''] ?? 0), form: m?.form ?? 1 }]; }));
 }
 /** EXP for the monsters that worked on a cleared project (same as stage 1). */
 export function giveWorkExp(ids: string[], amount = 40) {

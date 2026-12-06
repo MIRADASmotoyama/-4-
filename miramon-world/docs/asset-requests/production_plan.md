@@ -15,7 +15,7 @@
 | 主人公・NPC・ミラモンの歩行スプライト | 26（0/26） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 512x512 | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
 | ミニゲーム素材 | 10（0/10） | public/assets/minigame/ | 512x512 | 部品単体・透過 | part3 の 02_delivery_steps・07_repair |
-| アイテム・報酬 | 5（2/3） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 / 1600x1000 | 256px アイコン・透過 | part2b の items |
+| アイテム・報酬 | 7（2/5） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 / 1600x1000 | 256px アイコン・透過 | part2b の items |
 | 技術・企業 | 7（2/5） | public/assets/techs/ public/assets/companies/ | 512x384 / 768x432 | 技術の様子が分かる一枚絵（実在企業はロゴ・人物・商品なし） | part3 の zukan 技術・企業タブ |
 | 技術発見・進化・クリアの演出 | 3（0/3） | public/assets/fx/ | 1024x1024 / 1920x1080 | 透過オーバーレイ | part3 の 17_miralink・18_evolution・03_reward |
 | エンディング画像 | 2（2/0） | public/assets/ending/ | 1920x1080 / 1600x1000 | 一枚絵・修了証の台紙 | part3 の 40_ending_1〜5 |
@@ -182,7 +182,7 @@
 | 追加 | B | `mg.ice` | ミニゲーム素材：氷の結晶 | `public/assets/minigame/ice.webp` | 512x512・透過 |
 | 追加 | B | `mg.drone_parts` | ミニゲーム素材：ドローン部品 | `public/assets/minigame/drone_parts.webp` | 512x512・透過 |
 
-### アイテム・報酬（5）
+### アイテム・報酬（7）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
@@ -190,6 +190,8 @@
 | 必須 | B | `item.pebble` | アイテム：きらきら小石 | `public/assets/items/pebble.webp` | 256x256・透過 |
 | 追加 | B | `reward.badge` | クエストクリア報酬（リボン・メダル・宝箱） | `public/assets/ui/reward_set.webp` | 1024x512・透過 |
 | 追加 | B | `ui.knowledge.book` | 図鑑「社会の攻略本」の本の枠 | `public/assets/ui/knowledge_book.webp` | 1600x1000 |
+| 追加 | B | `ui.request.board` | 住民の依頼の掲示板（木の板・空白の紙） | `public/assets/ui/request_board.webp` | 1600x1000 |
+| 追加 | B | `item.work_gloves` | 作業グローブ（装備アイテム） | `public/assets/items/work_gloves.webp` | 512x512・透過 |
 | 追加 | B | `ui.evo.challenge` | 進化チャレンジの枠（光る問題パネル） | `public/assets/ui/evo_challenge.webp` | 1200x800 |
 
 ### 技術・企業（7）

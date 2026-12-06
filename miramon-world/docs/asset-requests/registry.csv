@@ -312,4 +312,6 @@
 "bg.recruit.ice_storage","missing","必須（本編の画面）","A","背景（室内・地域・ビフォーアフター）","課題解決バトル：氷の洞窟の食料庫","recruit_ice_storage.jpg","public/assets/bg/recruit_ice_storage.jpg","1920x1080","16:9","no",""
 "bg.recruit.seed_quiz","missing","必須（本編の画面）","B","背景（室内・地域・ビフォーアフター）","クイズ：秘密の森の苗畑","recruit_seed_quiz.jpg","public/assets/bg/recruit_seed_quiz.jpg","1920x1080","16:9","no",""
 "ui.knowledge.book","missing","追加（完成度向上）","B","報酬演出","図鑑「社会の攻略本」の本の枠","knowledge_book.webp","public/assets/ui/knowledge_book.webp","1600x1000","16:10","no",""
+"ui.request.board","missing","追加（完成度向上）","B","報酬演出","住民の依頼の掲示板（木の板・空白の紙）","request_board.webp","public/assets/ui/request_board.webp","1600x1000","16:10","no",""
+"item.work_gloves","missing","追加（完成度向上）","B","報酬演出","作業グローブ（装備アイテム）","work_gloves.webp","public/assets/items/work_gloves.webp","512x512","1:1","yes",""
 "ui.evo.challenge","missing","追加（完成度向上）","B","報酬演出","進化チャレンジの枠（光る問題パネル）","evo_challenge.webp","public/assets/ui/evo_challenge.webp","1200x800","3:2","no",""

@@ -3563,7 +3563,7 @@
     "assets/bg/title.jpg（色調）"
    ],
    "fallback": "img:assets/bg/title.jpg",
-   "prompt": "Background illustration, no characters, no text: the same valley turned green again: clear river, purification plant, green fields along the water, happy villagers. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Background illustration, no characters, no text: the SAME DESERT valley after the fix (still sandy desert, NOT turned green): a working purification plant, clean water running in stone channels, a filled reservoir, small irrigated field plots along the channel only, a village well with villagers filling clear water. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "required"
   },
   {
@@ -3585,7 +3585,7 @@
     "assets/bg/title.jpg（色調）"
    ],
    "fallback": "img:assets/bg/title.jpg",
-   "prompt": "Background illustration, no characters, no text: a SNOWY mountain town at dusk: snow on roofs and pine trees, dark windows, an old power plant. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Background illustration, no characters, no text: a SNOWY mountain town at night during a power shortage: snow on roofs and pine trees, dark windows, unlit street lamps, a stopped old power plant and idle equipment. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "required"
   },
   {
@@ -3607,7 +3607,7 @@
     "assets/bg/title.jpg（色調）"
    ],
    "fallback": "img:assets/bg/title.jpg",
-   "prompt": "Background illustration, no characters, no text: the same snowy town lit at night, solar panels and wind turbines on the snowy slope. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Background illustration, no characters, no text: the SAME snowy town at night after the fix: warm lit windows and street lamps, a running power station, turning wind turbines, solar panels and a battery house on the snowy slope. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "required"
   },
   {
@@ -7030,6 +7030,49 @@
    ],
    "fallback": "icon:book",
    "prompt": "an open illustrated guidebook frame with two blank cream pages and colorful tabs on the edge, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "ui.request.board",
+   "name": "住民の依頼の掲示板（木の板・空白の紙）",
+   "category": "ui",
+   "screens": [
+    "住民の依頼"
+   ],
+   "purpose": "12/06追加。依頼一覧の背景。今は色面のみ",
+   "file": "assets/ui/request_board.webp",
+   "size": "1600x1000",
+   "aspect": "16:10",
+   "reference": [
+    "assets/maps/town.webp"
+   ],
+   "fallback": "icon:quest",
+   "prompt": "a wooden town notice board with several blank paper notes pinned on it, small roof on top, flowers at the foot, no text on the papers. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "item.work_gloves",
+   "name": "作業グローブ（装備アイテム）",
+   "category": "ui",
+   "screens": [
+    "ミラマート",
+    "図鑑"
+   ],
+   "purpose": "12/06追加。装備アイテムのアイコン（今は星アイコン）",
+   "file": "assets/items/work_gloves.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "assets/items/"
+   ],
+   "fallback": "icon:star",
+   "prompt": "a pair of sturdy yellow-and-blue work gloves sized for a small monster, game item icon, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {

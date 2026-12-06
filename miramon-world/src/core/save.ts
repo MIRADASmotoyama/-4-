@@ -108,6 +108,7 @@ export function sanitize(raw: unknown): SaveData | null {
         form,
         obtainedAt: Number(v.obtainedAt) || Date.now(),
         borrowed: v.borrowed === true ? true : undefined,
+        gear: v.gear === 'work_gloves' ? 'work_gloves' : undefined,
       };
     }
   }

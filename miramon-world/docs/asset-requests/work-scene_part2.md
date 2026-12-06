@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## B-152　仕事シーン：gear（アクアバレー）
+## B-154　仕事シーン：gear（アクアバレー）
 
 - ID：`work.gear.stage02`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」、現実世界への扉 p2、図鑑「社会の攻略本」
@@ -16,7 +16,7 @@
 Work scene for a kids' educational game: Gearmon repairing a broken water pipe with a wrench, the leak stopping. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-153　仕事シーン：gear（ボルトマウンテン）
+## B-155　仕事シーン：gear（ボルトマウンテン）
 
 - ID：`work.gear.stage03`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」、現実世界への扉 p2、図鑑「社会の攻略本」
@@ -30,7 +30,7 @@ Work scene for a kids' educational game: Gearmon repairing a broken water pipe w
 Work scene for a kids' educational game: Gearmon assembling a wind turbine and attaching its blades. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-154　仕事シーン：coin（ボルトマウンテン）
+## B-156　仕事シーン：coin（ボルトマウンテン）
 
 - ID：`work.coin.stage03`　優先度：B
 - 使う画面：結果「ミラモンのはたらき」、現実世界への扉 p2、図鑑「社会の攻略本」
@@ -44,7 +44,7 @@ Work scene for a kids' educational game: Gearmon assembling a wind turbine and a
 Work scene for a kids' educational game: Coinmon holding a budget plan chart showing reduced power use and cost. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-155　仕事シーン：dro（応用ミッション）
+## C-157　仕事シーン：dro（応用ミッション）
 
 - ID：`work.dro.mission`　優先度：C
 - 使う画面：応用ミッションの結果
@@ -58,7 +58,7 @@ Work scene for a kids' educational game: Coinmon holding a budget plan chart sho
 Work scene for a kids' educational game: Dromon carrying a small cooled medicine box over a narrow mountain path. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-156　仕事シーン：friz（応用ミッション）
+## C-158　仕事シーン：friz（応用ミッション）
 
 - ID：`work.friz.mission`　優先度：C
 - 使う画面：応用ミッションの結果
@@ -72,7 +72,7 @@ Work scene for a kids' educational game: Dromon carrying a small cooled medicine
 Work scene for a kids' educational game: Frizmon keeping a medicine cooler box cold with a gentle frosty breath. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-157　仕事シーン：logi（応用ミッション）
+## C-159　仕事シーン：logi（応用ミッション）
 
 - ID：`work.logi.mission`　優先度：C
 - 使う画面：応用ミッションの結果
@@ -86,7 +86,7 @@ Work scene for a kids' educational game: Frizmon keeping a medicine cooler box c
 Work scene for a kids' educational game: Logimon carrying a medicine box along a winding mountain road to a village. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## C-158　仕事シーン：cure（応用ミッション）
+## C-160　仕事シーン：cure（応用ミッション）
 
 - ID：`work.cure.mission`　優先度：C
 - 使う画面：応用ミッションの結果
