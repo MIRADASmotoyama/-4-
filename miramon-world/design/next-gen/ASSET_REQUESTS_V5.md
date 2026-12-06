@@ -34,9 +34,9 @@
 | work.ener.stage01 | P1 | P1 | 改修でエネモンの第1ステージの仕事を「電動ポンプで水をくみ上げる」に変更。場面を差しかえて依頼（冷蔵の補助ではなく、ポンプ） |
 | work.logi.stage01 | P1 | P1 | 物流重視の作戦で表示。旧HQ Work 02 は正式原画との不一致のため引き続き保留（作り直しを依頼） |
 | bg.aquavalley.before | P2 | P1 | 改修でアクアバレーを「砂漠の谷」に変更（地図の地面は実装済み）。背景も砂漠で依頼 |
-| bg.aquavalley.after | P2 | P1 | 解決後は緑の谷にもどる（地図は実装済み） |
+| bg.aquavalley.after | P2 | P1 | 【12/06変更】解決後も砂漠のまま。水路・貯水池・水路ぞいの小さな畑・村の井戸が整う（地域全体を緑にしない） |
 | bg.voltmountain.before | P2 | P1 | 改修でボルトマウンテンを「雪山」に変更（地図の地面は実装済み） |
-| bg.voltmountain.after | P2 | P1 | 雪山の町に明かりがつく |
+| bg.voltmountain.after | P2 | P1 | 【12/06変更】電力不足（暗い窓・消えた街灯・止まった設備）→ 復旧（明かり・稼働する発電設備）で表す |
 
 ## P1（先に必要）
 | 素材ID | 保存先 | 解像度 | 透過 | 場面 |
@@ -56,9 +56,9 @@
 | bg.greenland.before | public/assets/bg/greenland_before.jpg | 1920x1080 | no | 画面背景（UIはこの上に重ねる） |
 | bg.greenland.after | public/assets/bg/greenland_after.jpg | 1920x1080 | no | 画面背景（UIはこの上に重ねる） |
 | bg.aquavalley.before | public/assets/bg/aquavalley_before.jpg | 1920x1080 | no | 砂漠の谷：砂色の地面・ひび割れ・細くにごった川・もれる水道管・水がめを持つ村人 |
-| bg.aquavalley.after | public/assets/bg/aquavalley_after.jpg | 1920x1080 | no | 同じ谷が緑にもどった：すんだ川・浄水場・川ぞいの畑・よろこぶ村人 |
-| bg.voltmountain.before | public/assets/bg/voltmountain_before.jpg | 1920x1080 | no | 雪山の町の夕方：屋根と針葉樹に雪・暗い窓・古い発電所 |
-| bg.voltmountain.after | public/assets/bg/voltmountain_after.jpg | 1920x1080 | no | 同じ雪山の町の夜：明かり・雪の斜面の太陽光パネルと風車 |
+| bg.aquavalley.after | public/assets/bg/aquavalley_after.jpg | 1920x1080 | no | 同じ砂漠の谷（緑にしない）：動いている浄水場・石の水路を流れるすんだ水・満水の貯水池・水路ぞいだけの小さな畑・井戸で水をくむ村人 |
+| bg.voltmountain.before | public/assets/bg/voltmountain_before.jpg | 1920x1080 | no | 雪山の町の夜・電力不足：屋根と針葉樹に雪・暗い窓・消えた街灯・止まった古い発電所 |
+| bg.voltmountain.after | public/assets/bg/voltmountain_after.jpg | 1920x1080 | no | 同じ雪山の町の夜・復旧後：窓と街灯に明かり・動く発電所・回る風車・雪の斜面の太陽光パネルと蓄電小屋 |
 | bg.miralink | public/assets/bg/miralink.jpg | 1920x1080 | no | 画面背景（UIはこの上に重ねる） |
 | tech.cure-link | public/assets/techs/cure-link.webp | 512x384 | no | 技術カードと発見演出の絵 |
 | tech.cure-logi | public/assets/techs/cure-logi.webp | 512x384 | no | 技術カードと発見演出の絵 |

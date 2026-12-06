@@ -8,3 +8,6 @@ dist-teacher/
 
 # ChatGPT handoff ZIPs (extracted copies are kept under design/incoming/<pack>/)
 design/incoming/_original_zips/**/*.zip
+
+# next-gen hand-off ZIPs are delivered directly (not committed); rebuild with scripts/make-handoff-nextgen.sh
+artifacts/release/nextgen-2026120[5-9]/
