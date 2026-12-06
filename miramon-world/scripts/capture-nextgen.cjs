@@ -98,6 +98,13 @@ function save(over = {}) {
       await p.waitForTimeout(500); await shot('36_request_reward');
       await open('shop'); await p.click('[data-testid=shop-work_gloves]'); await p.waitForTimeout(400); await shot('37_shop_equip_before_after');
     }, 'requests');
+    // minigames (12/06): carry game asks "which first?" (perishable first) and the clear banner shows what the ability did
+    await run(tag, vw, vh, save({ partner: 'logi', companion: 'logi', monsters: { logi: mon('logi') }, flags: { 'p.letter': true, 'p.starter': true }, stages: { prologue: 'open', stage01: 'locked', stage02: 'locked', stage03: 'locked' } }), async (p, shot, open) => {
+      await open('minigame', { game: 'ability' }, 900);
+      await p.click('[data-testid=parcel-book]'); await p.click('[data-testid=place-school]'); await p.waitForTimeout(300); await shot('40_carry_which_first');
+      for (const [a, b] of [['veg', 'shop'], ['book', 'school'], ['tool', 'lab']]) { await p.click(`[data-testid=parcel-${a}]`); await p.click(`[data-testid=place-${b}]`); }
+      await p.waitForTimeout(700); await shot('41_minigame_clear_note');
+    }, 'minigame');
     // biomes
     await run(tag, vw, vh, save({ stages: { prologue: 'cleared', stage01: 'cleared', stage02: 'open', stage03: 'open' } }), async (p, shot, open, go) => {
       await go('aquavalley', 1200, 1200); await shot('18_aquavalley_desert');

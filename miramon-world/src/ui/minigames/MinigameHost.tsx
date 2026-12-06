@@ -4,6 +4,7 @@ import { RotateGridGame } from './RotateGrid';
 import { SeedGame, PartsGame, IceGame, HerbGame, GearGame, AntennaGame, BudgetGame } from './RecruitGames';
 import { DeliveryFix } from './DeliveryFix';
 import { QuizRecruit, AbilityBattle } from './RecruitEvents';
+import { MiniNote } from './Frame';
 import { closeOverlay, openScreen, runActions, startDialogue, toast, addMonster, gainExp } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
@@ -14,7 +15,26 @@ export type GameId = 'repair' | 'grow' | 'circuit' | 'carry' | 'pipes' | 'seeds'
 
 export const ABILITY_GAME: Record<string, GameId> = { tech: 'repair', agri: 'grow', ener: 'circuit', logi: 'carry' };
 
+/** One line per game, shown when it is cleared: what the monster's ability did and what it means (12/06). */
+export const GAME_NOTES: Partial<Record<GameId, string>> = {
+  repair: 'こわれた所を見つけて直すと、止まっていた機械がまた動き出す。',
+  grow: '水・光・温度のバランスがそろうと、作物はよく育つ。',
+  circuit: '電気は、切れ目なくつながった道（回路）だけを流れる。',
+  pipes: '管がすき間なくつながると、水はもれずに遠くまで届く。',
+  carry: '傷みやすい物から先に運ぶと、食べ物のむだが減る。',
+  seeds: '種によって、育つのに合う場所（日なた・日かげ・水べ）がちがう。',
+  parts: '部品を設計図どおりに組むと、ドローンは空から畑を見回れる。',
+  ice: '冷やしたまま運ぶと、食べ物は長持ちする（コールドチェーン）。',
+  herbs: '形とにおい、2つの特ちょうで見分けると まちがえにくい。',
+  gears: '大きさの合う歯車をかみ合わせると、力が次へ伝わる。',
+  antenna: '向きと周波数が合うと、電波は遠くまでよく届く。',
+  budget: '必要な働きを先に決めると、予算の中でそろえやすい。',
+};
+
 export function renderGame(game: GameId, helper: MonsterId | null, onSuccess: () => void, onExit: () => void) {
+  return <MiniNote.Provider value={GAME_NOTES[game]}>{renderInner(game, helper, onSuccess, onExit)}</MiniNote.Provider>;
+}
+function renderInner(game: GameId, helper: MonsterId | null, onSuccess: () => void, onExit: () => void) {
   const p = { onSuccess, onExit, helper };
   switch (game) {
     case 'repair': return <RepairGame {...p} />;

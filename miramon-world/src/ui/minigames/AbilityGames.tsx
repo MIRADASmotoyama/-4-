@@ -181,7 +181,7 @@ export function GrowGame({ onSuccess, onExit, helper }: MiniProps) {
 
 // ---------------------------------------------------------------- CARRY
 const PARCELS = [
-  { id: 'veg', label: '野菜', icon: 'leaf', to: 'shop', hint: 'お店で売る' },
+  { id: 'veg', label: '野菜', icon: 'leaf', to: 'shop', hint: 'お店で売る・傷みやすい', urgent: true },
   { id: 'book', label: '本', icon: 'book', to: 'school', hint: '学校で使う' },
   { id: 'tool', label: '工具', icon: 'wrench', to: 'lab', hint: '研究所で使う' },
 ];
@@ -196,14 +196,23 @@ export function CarryGame({ onSuccess, onExit, helper }: MiniProps) {
   const [done, setDone] = useState<string[]>([]);
   const [msg, setMsg] = useState('荷物をタップして持ち、届け先をタップしよう。');
   const [shake, setShake] = useState<string | null>(null);
+  const [fly, setFly] = useState<string | null>(null);
+  const urgentLeft = PARCELS.find((x) => 'urgent' in x && x.urgent && !done.includes(x.id));
   const deliver = (place: string) => {
     if (!held) { setMsg('先に荷物を1つ選んでね。'); return; }
     const p = PARCELS.find((x) => x.id === held)!;
+    if (urgentLeft && urgentLeft.id !== p.id) {
+      // thinking step: which parcel first? perishable food goes first (no penalty, just the reason)
+      sfx('ng'); setShake(place); setTimeout(() => setShake(null), 400);
+      setMsg(`ちょっと待って！ ${urgentLeft.label}は傷みやすいから、先に運ぼう。`);
+      return;
+    }
     if (p.to === place) {
       sfx('get');
+      setFly(place); setTimeout(() => setFly(null), 600);
       setDone((d) => [...d, p.id]);
       setHeld(null);
-      setMsg(`${p.label}を届けた！`);
+      setMsg(`${p.label}を届けた！${'urgent' in p && p.urgent ? ' 傷む前に間に合ったね。' : ''}`);
     } else {
       sfx('ng');
       setShake(place);
@@ -212,7 +221,7 @@ export function CarryGame({ onSuccess, onExit, helper }: MiniProps) {
     }
   };
   return (
-    <Frame title="荷物を届けよう" help="ミラモンの「運ぶ力」で、荷物を正しい場所へ！" theme="town" helper={helper} hint="荷物に書いてある「何に使うか」から、届け先を考えよう。" onExit={onExit} done={done.length === 3} doneText="ぜんぶ届けた！" onDone={onSuccess} testId="mg-carry">
+    <Frame title="荷物を届けよう" help="ミラモンの「運ぶ力」で、荷物を正しい場所へ！ どれから運ぶ？" theme="town" helper={helper} hint="傷みやすい物から先に。届け先は「何に使うか」から考えよう。" onExit={onExit} done={done.length === 3} doneText="ぜんぶ届けた！" onDone={onSuccess} testId="mg-carry">
       <div className="col" style={{ alignItems: 'center', gap: 28 }}>
         <div className="row" style={{ gap: 24 }}>
           {PARCELS.map((p) => (
@@ -222,6 +231,7 @@ export function CarryGame({ onSuccess, onExit, helper }: MiniProps) {
               <div style={{ position: 'absolute', top: 50, left: '50%', transform: 'translateX(-50%)' }}><Icon name={p.icon} size={38} /></div>
               <div style={{ fontWeight: 900, fontSize: 22 }}>{p.label}</div>
               <div className="chip">{p.hint}</div>
+              {'urgent' in p && p.urgent && !done.includes(p.id) && <div className="chip" style={{ background: '#ffb3a8', marginTop: 4 }} data-testid="parcel-urgent">いそぎ</div>}
             </div>
           ))}
         </div>
@@ -230,6 +240,7 @@ export function CarryGame({ onSuccess, onExit, helper }: MiniProps) {
           {PLACES.map((pl) => (
             <div key={pl.id} data-testid={`place-${pl.id}`} onClick={() => deliver(pl.id)} className="card click" style={{ width: 230, textAlign: 'center', background: pl.color, animation: shake === pl.id ? 'shake 0.35s' : 'none' }}>
               <Icon name={pl.icon} size={80} />
+              {fly === pl.id && <div className="carry-drop" aria-hidden><Icon name="box" size={44} /></div>}
               <div style={{ fontWeight: 900, fontSize: 21 }}>{pl.label}</div>
               <div style={{ fontSize: 15, fontWeight: 800 }}>届いた：{PARCELS.filter((p) => p.to === pl.id && done.includes(p.id)).length}/1</div>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Btn, MonImg } from '../components/common';
 import { Icon } from '../components/Icon';
 import type { MonsterId } from '../../core/types';
@@ -22,20 +22,24 @@ const THEMES: Record<string, string> = {
   meadow: 'radial-gradient(circle at 50% 30%, #fff6fb, #ffd6e8 40%, #9be06a 70%)',
 };
 
+/** One line shown on the clear banner: what the monster's ability did / what it means (set per game by the host). */
+export const MiniNote = createContext<string | undefined>(undefined);
+
 export function Frame({ title, help, theme = 'lab', helper, hint, onExit, children, done, doneText = 'クリア！', onDone, testId }: {
   title: string; help: string; theme?: keyof typeof THEMES; helper?: MonsterId | null; hint?: string;
   onExit: () => void; children: ReactNode; done?: boolean; doneText?: string; onDone?: () => void; testId?: string;
 }) {
   const [showHint, setShowHint] = useState(false);
+  const note = useContext(MiniNote);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
   useEffect(() => {
     if (done) {
       sfx('fanfare');
-      const t = window.setTimeout(() => doneRef.current?.(), 1700);
+      const t = window.setTimeout(() => doneRef.current?.(), note ? 2400 : 1700);
       return () => window.clearTimeout(t);
     }
-  }, [done]);
+  }, [done, note]);
   return (
     <div className="mg" style={{ background: THEMES[theme] }} data-testid={testId ?? 'minigame'}>
       <div className="mg-head">
@@ -54,7 +58,12 @@ export function Frame({ title, help, theme = 'lab', helper, hint, onExit, childr
       )}
       {done && (
         <div className="overlay-dim" style={{ background: 'rgba(255,255,255,0.25)' }}>
-          <div className="result-banner"><span className="ribbon">{doneText}</span></div>
+          <div className="mg-burst" aria-hidden>{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ ['--a' as string]: `${i * 36}deg` }} />)}</div>
+          <div className="result-banner col" style={{ alignItems: 'center', gap: 10 }}>
+            <span className="ribbon">{doneText}</span>
+            {helper && <MonImg id={helper} className="mg-cheer" style={{ height: 120 }} />}
+            {note && <div className="mg-note pop" data-testid="mg-note"><Icon name="book" size={22} />{note}</div>}
+          </div>
         </div>
       )}
     </div>
