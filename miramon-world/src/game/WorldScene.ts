@@ -85,6 +85,7 @@ export class WorldScene extends Phaser.Scene {
   pathId: string | null = null;
   /** 行き先ナビ stuck detection: best distance to the current waypoint and time without progress */
   pathBest = Infinity; pathStuck = 0; pathReplans = 0;
+  targetRef: unknown = null; targetBest = Infinity; targetStuck = 0;
   facing: 'front' | 'back' | 'side' = 'front';
   flipX = false;
   walkT = 0;
@@ -429,7 +430,17 @@ export class WorldScene extends Phaser.Scene {
           const id = this.target.interactId;
           this.target = null;
           if (id) this.interactWith(id);
-        } else { vx = dx / dist; vy = dy / dist; }
+        } else {
+          vx = dx / dist; vy = dy / dist;
+          // straight walk (tap / no route found): stop when it makes no progress for 1.2 s instead of sliding along a wall forever
+          if (this.targetRef !== this.target) { this.targetRef = this.target; this.targetBest = Infinity; this.targetStuck = 0; }
+          if (dist < this.targetBest - 1) { this.targetBest = dist; this.targetStuck = 0; } else this.targetStuck += dt;
+          if (this.targetStuck > 1.2) {
+            const nav = !!this.target.interactId;
+            this.target = null; vx = 0; vy = 0; store.setUi({ navWalking: false });
+            if (nav) toast('うまく進めなかった。少し動いてから、もう一度「行き先」をえらんでね');
+          }
+        }
       }
       if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.ENTER) || Phaser.Input.Keyboard.JustDown(k.Z) || Phaser.Input.Keyboard.JustDown(k.E)) this.tryInteract();
     } else {
@@ -443,8 +454,10 @@ export class WorldScene extends Phaser.Scene {
       const sp = PLAYER_SPEED * dt;
       const nx = this.player.x + vx * sp, ny = this.player.y + vy * sp;
       let moved = false;
-      if (!this.collides(nx, this.player.y)) { this.player.x = nx; moved = true; }
-      if (!this.collides(this.player.x, ny)) { this.player.y = ny; moved = true; }
+      // already overlapping something (an old save position, a spawn next to a new object): let the hero walk out
+      const inside = this.collides(this.player.x, this.player.y);
+      if (inside || !this.collides(nx, this.player.y)) { this.player.x = nx; moved = true; }
+      if (inside || !this.collides(this.player.x, ny)) { this.player.y = ny; moved = true; }
       if (!moved) { this.blockedTime += dt; if (this.blockedTime > 0.35) this.target = null; } else this.blockedTime = 0;
       if (Math.abs(vx) > Math.abs(vy) * 1.1) { this.facing = 'side'; this.flipX = vx < 0; }
       else this.facing = vy < 0 ? 'back' : 'front';
@@ -495,8 +508,9 @@ export class WorldScene extends Phaser.Scene {
     const d = it.def;
     const G = 20, W = Math.ceil(this.map.width / G), H = Math.ceil(this.map.height / G);
     // clearance: 6px on the first plan, less on later replans (a narrow gap is still found if it is the only way)
-    const pad = this.pathReplans < 3 ? 6 : this.pathReplans < 6 ? 3 : 0;
-    const free = new Map<number, boolean>();
+    // (a target close to water or a wall may have no cell with clearance: then plan again with no clearance)
+    let pad = this.pathReplans < 3 ? 6 : this.pathReplans < 6 ? 3 : 0;
+    let free = new Map<number, boolean>();
     const ok = (cx: number, cy: number) => {
       if (cx < 0 || cy < 0 || cx >= W || cy >= H) return false;
       const k = cy * W + cx;
@@ -510,7 +524,9 @@ export class WorldScene extends Phaser.Scene {
       for (let oy = -2; oy <= 2; oy++) for (let ox = -2; ox <= 2; ox++) if (ok(sx + ox, sy + oy)) { const dd = Math.hypot((sx + ox) * G + G / 2 - this.player.x, (sy + oy) * G + G / 2 - this.player.y); if (dd < bd) { bd = dd; best = [sx + ox, sy + oy]; } }
       if (best) [sx, sy] = best;
     }
-    const reach = Math.max(40, Math.min(90, (d.r ?? 70)));
+    // goal circle around the place; after two stuck replans it widens by 40 px (a place by the water may only be
+    // reachable through a narrow gap: stand a little further away in the open instead)
+    let reach = Math.max(40, Math.min(90, (d.r ?? 70))) + (this.pathReplans >= 2 ? 40 : 0);
     const isGoal = (cx: number, cy: number) => Math.hypot(cx * G + G / 2 - d.x, cy * G + G / 2 - d.y) < reach;
     // A* (8 directions, no corner cutting)
     const h = (cx: number, cy: number) => Math.hypot(cx * G - d.x, cy * G - d.y) / G;
@@ -518,10 +534,14 @@ export class WorldScene extends Phaser.Scene {
     const open: [number, number][] = [];
     const push = (e: [number, number]) => { open.push(e); let i = open.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (open[p][1] <= open[i][1]) break; [open[p], open[i]] = [open[i], open[p]]; i = p; } };
     const pop = () => { const top = open[0]; const last = open.pop()!; if (open.length) { open[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < open.length && open[l][1] < open[m][1]) m = l; if (r < open.length && open[r][1] < open[m][1]) m = r; if (m === i) break; [open[m], open[i]] = [open[i], open[m]]; i = m; } } return top; };
+    let gs = new Map<number, number>(), from = new Map<number, number>();
+    let end = -1;
+    for (;;) {
+    open.length = 0;
     push([sy * W + sx, h(sx, sy)]);
-    const gs = new Map<number, number>([[sy * W + sx, 0]]);
-    const from = new Map<number, number>();
-    let end = -1, guard = 0;
+    gs = new Map<number, number>([[sy * W + sx, 0]]);
+    from = new Map<number, number>();
+    let guard = 0;
     while (open.length && guard++ < 60000) {
       const [k] = pop();
       const cx = k % W, cy = (k - cx) / W;
@@ -532,6 +552,11 @@ export class WorldScene extends Phaser.Scene {
         const nk = ny * W + nx, ng = gs.get(k)! + (ox && oy ? 1.414 : 1);
         if (ng < (gs.get(nk) ?? Infinity)) { gs.set(nk, ng); from.set(nk, k); push([nk, ng + h(nx, ny)]); }
       }
+    }
+    if (end >= 0) break;
+    if (pad > 0) { pad = 0; free = new Map<number, boolean>(); continue; } // no path with clearance → the same search with none
+    if (reach < 130) { reach += 40; continue; } // still none → a wider goal circle
+    break;
     }
     if (end < 0) { this.target = { x: d.x, y: d.y + 30, interactId: d.id }; return; } // fall back to the straight walk
     const pts: { x: number; y: number }[] = [];

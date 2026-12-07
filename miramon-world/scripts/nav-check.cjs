@@ -19,27 +19,37 @@ const save = {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
   const b = await chromium.launch(exe ? { executablePath: exe } : {});
   const page = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
-  await page.goto(URL);
-  await page.evaluate((s) => { localStorage.clear(); localStorage.setItem('miramon-world/save/v1', JSON.stringify(s)); }, save);
-  await page.reload();
-  await page.click('[data-testid=btn-continue]');
-  await page.waitForFunction(() => window.__MW && window.__MW.scene && window.__MW.scene.player);
+  // (re)load the save on MAP. Arriving at a door changes the map, and arriving at a person opens a talk, so the
+  // state is reset whenever a walk left the map or the game is still busy — the next walk then starts clean.
+  const load = async () => {
+    await page.goto(URL);
+    await page.evaluate((s) => { localStorage.clear(); localStorage.setItem('miramon-world/save/v1', JSON.stringify(s)); }, save);
+    await page.reload();
+    await page.click('[data-testid=btn-continue]');
+    await page.waitForFunction((m) => window.__MW && window.__MW.scene && window.__MW.scene.player && window.__MW.scene.map.id === m, MAP);
+  };
+  let reloads = 0;
+  await load();
   const info = await page.evaluate(() => {
     const s = window.__MW.scene;
     return { w: s.map.width, h: s.map.height, targets: s.interactables.map((i) => ({ id: i.def.id, x: i.def.x, y: i.def.y })) };
   });
-  const targets = TARGET === 'all' ? info.targets : info.targets.filter((t) => t.id === TARGET);
+  const targets = TARGET === 'all' ? info.targets : info.targets.filter((t) => TARGET.split(',').includes(t.id));
   const fails = [];
   let tries = 0;
   for (const t of targets) {
     for (let y = STEP / 2; y < info.h; y += STEP) for (let x = STEP / 2; x < info.w; x += STEP) {
+      const clean = await page.evaluate((m) => { const w = window.__MW; return !!(w.scene && w.scene.player && w.scene.map.id === m && !w.store.get().ui.busy); }, MAP).catch(() => false);
+      if (!clean) { reloads++; await load(); }
       const free = await page.evaluate(([x, y]) => !window.__MW.scene.collides(x, y), [x, y]);
       if (!free) continue;
       tries++;
       const r = await page.evaluate(async ([x, y, id]) => {
         const s = window.__MW.scene;
-        window.__MW.closeOverlay?.();
-        s.stopPath?.(); s.target = null;
+        const calm = () => { window.__MW.closeOverlay?.(); window.__MW.store.setUi({ dialogue: null, dialogueQueue: [], busy: false }); };
+        s.stopPath?.(); s.target = null; calm();
+        await new Promise((f) => setTimeout(f, 300)); // a talk started by the previous arrival opens a moment later
+        s.stopPath?.(); s.target = null; calm();
         s.teleport(x, y);
         await new Promise((f) => setTimeout(f, 50));
         s.navTo(id);
@@ -49,7 +59,7 @@ const save = {
           await new Promise((f) => setTimeout(f, 200));
           const d = Math.hypot(s.player.x - def.x, s.player.y - def.y);
           if (d < (def.r ?? 70) + 30) return { ok: true, ms: Math.round(performance.now() - t0) };
-          if (!s.path && !s.target) return { ok: false, why: 'stopped', at: [Math.round(s.player.x), Math.round(s.player.y)], d: Math.round(d) };
+          if (!s.path && !s.target) { const u = window.__MW.store.get().ui; return { ok: false, why: 'stopped', at: [Math.round(s.player.x), Math.round(s.player.y)], d: Math.round(d), busy: u.busy, overlay: u.overlay, map: s.map.id }; }
         }
         return { ok: false, why: 'timeout', at: [Math.round(s.player.x), Math.round(s.player.y)] };
       }, [x, y, t.id]);
@@ -57,7 +67,7 @@ const save = {
       await page.evaluate(() => { window.__MW.closeOverlay?.(); window.__MW.store.setUi?.({ busy: false }); });
     }
   }
-  const res = { map: MAP, target: TARGET, step: STEP, tries, fails: fails.length, sample: fails.slice(0, 30) };
+  const res = { map: MAP, target: TARGET, step: STEP, tries, fails: fails.length, reloads, sample: fails.slice(0, 30) };
   if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(res, null, 1));
   console.log(JSON.stringify(res, null, 1));
   await b.close();
