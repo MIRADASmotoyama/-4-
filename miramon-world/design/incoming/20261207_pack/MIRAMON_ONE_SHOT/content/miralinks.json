@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "agri-aqua",
+    "monsters": [
+      "agri",
+      "aqua"
+    ],
+    "technology": "灌漑",
+    "explanation": "水路やポンプで必要な場所へ水を届ける。",
+    "tradeoff": "水源の量と設備の維持が必要。",
+    "stage": "stage01",
+    "boardStages": [
+      "stage01",
+      "stage02"
+    ],
+    "boardEffect": "stage01: 水+20（費用10、既存値）／stage02: 乾季の貯水+10（案）",
+    "battleMove": "アクアグロウ",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 36
+      },
+      {
+        "type": "shieldAll",
+        "amount": 10
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "agri-aqua.discovery",
+      "prompt": "灌漑はどんな仕組み？",
+      "options": [
+        "水路やポンプで必要な場所へ水を届ける。",
+        "水を使わずに野菜を育てる",
+        "水を全て一か所に集める"
+      ],
+      "answerIndex": 0,
+      "answer": "水路やポンプで必要な場所へ水を届ける。",
+      "feedback": "水路やポンプで必要な場所へ水を届ける。 水源の量と設備の維持が必要。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/agri-aqua.webp",
+      "cutin": "assets/final/miralink/cutin/agri-aqua.webp",
+      "effect": "assets/final/miralink/fx/agri-aqua.webp",
+      "card": "assets/final/miralink/card/agri-aqua.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/agri-aqua.webp",
+    "effectLayers": [
+      "assets/additions/effects/water.png",
+      "assets/additions/effects/vine.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "agri",
+        "aqua"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/agri-aqua.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "agri",
+      "aqua"
+    ],
+    "legacyDescription": "水を農地へ供給する",
+    "boardRules": [
+      {
+        "stage": "stage01",
+        "metric": "waterSupply",
+        "op": "add",
+        "value": 20,
+        "cost": 10,
+        "status": "legacy"
+      },
+      {
+        "stage": "stage02",
+        "metric": "drySeasonStorage",
+        "op": "add",
+        "value": 10,
+        "cost": 10,
+        "status": "proposed"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "agri-tech",
+    "monsters": [
+      "agri",
+      "tech"
+    ],
+    "technology": "スマート農業",
+    "explanation": "センサーや農業機械で作物の状態を調べ、農作業を助ける。",
+    "tradeoff": "設備費やデータを扱う人が必要。",
+    "stage": "stage01",
+    "boardStages": [
+      "stage01"
+    ],
+    "boardEffect": "stage01: 生産+10、環境+2、費用10（既存）",
+    "battleMove": "リーフシステム",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 42
+      },
+      {
+        "type": "interrupt",
+        "amount": 1
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "agri-tech.discovery",
+      "prompt": "スマート農業はどんな仕組み？",
+      "options": [
+        "勘だけで作物の状態を決める",
+        "センサーや農業機械で作物の状態を調べ、農作業を助ける。",
+        "作物を冷やして運ぶ"
+      ],
+      "answerIndex": 1,
+      "answer": "センサーや農業機械で作物の状態を調べ、農作業を助ける。",
+      "feedback": "センサーや農業機械で作物の状態を調べ、農作業を助ける。 設備費やデータを扱う人が必要。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/agri-tech.webp",
+      "cutin": "assets/final/miralink/cutin/agri-tech.webp",
+      "effect": "assets/final/miralink/fx/agri-tech.webp",
+      "card": "assets/final/miralink/card/agri-tech.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/agri-tech.webp",
+    "effectLayers": [
+      "assets/additions/effects/vine.png",
+      "assets/additions/effects/barrier_break.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "agri",
+        "tech"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/agri-tech.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "agri",
+      "tech"
+    ],
+    "legacyDescription": "データ・自動化を活用する",
+    "boardRules": [
+      {
+        "stage": "stage01",
+        "metric": "production",
+        "op": "add",
+        "value": 10,
+        "cost": 10,
+        "status": "legacy",
+        "extra": {
+          "environment": 2
+        }
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "aqua-ener",
+    "monsters": [
+      "aqua",
+      "ener"
+    ],
+    "technology": "水力発電",
+    "explanation": "水の流れで水車を回し、発電機で電気をつくる。",
+    "tradeoff": "水量や立地に左右される。",
+    "stage": "stage03",
+    "boardStages": [
+      "stage03"
+    ],
+    "boardEffect": "stage03: 水力の発電+10（各時間帯、案）",
+    "battleMove": "ハイドロボルト",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 70
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "aqua-ener.discovery",
+      "prompt": "水力発電はどんな仕組み？",
+      "options": [
+        "電気を使わず水を冷やす",
+        "水をろ過するだけで発電する",
+        "水の流れで水車を回し、発電機で電気をつくる。"
+      ],
+      "answerIndex": 2,
+      "answer": "水の流れで水車を回し、発電機で電気をつくる。",
+      "feedback": "水の流れで水車を回し、発電機で電気をつくる。 水量や立地に左右される。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/aqua-ener.webp",
+      "cutin": "assets/final/miralink/cutin/aqua-ener.webp",
+      "effect": "assets/final/miralink/fx/aqua-ener.webp",
+      "card": "assets/final/miralink/card/aqua-ener.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/aqua-ener.webp",
+    "effectLayers": [
+      "assets/additions/effects/water.png",
+      "assets/additions/effects/lightning.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "aqua",
+        "ener"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/aqua-ener.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "aqua",
+      "ener"
+    ],
+    "legacyDescription": "水の流れから電気を得る",
+    "boardRules": [
+      {
+        "stage": "stage03",
+        "metric": "hydroGenerationByPeriod",
+        "op": "addEach",
+        "value": 10,
+        "cost": 10,
+        "status": "proposed",
+        "requires": "hydroSelected"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "ener-tech",
+    "monsters": [
+      "ener",
+      "tech"
+    ],
+    "technology": "スマートグリッド",
+    "explanation": "発電量と使用量の情報を集め、電力を効率よく配る。",
+    "tradeoff": "発電量そのものが増える仕組みではない。",
+    "stage": "stage03",
+    "boardStages": [
+      "stage03"
+    ],
+    "boardEffect": "stage03: 需要を各時間帯10%削減（案・丸めは既存仕様に統一）",
+    "battleMove": "グリッドパルス",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 25
+      },
+      {
+        "type": "shieldAll",
+        "amount": 18
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "ener-tech.discovery",
+      "prompt": "スマートグリッドはどんな仕組み？",
+      "options": [
+        "発電量と使用量の情報を集め、電力を効率よく配る。",
+        "電気を全て昼に使い切る",
+        "発電量を調べずに電気を配る"
+      ],
+      "answerIndex": 0,
+      "answer": "発電量と使用量の情報を集め、電力を効率よく配る。",
+      "feedback": "発電量と使用量の情報を集め、電力を効率よく配る。 発電量そのものが増える仕組みではない。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/ener-tech.webp",
+      "cutin": "assets/final/miralink/cutin/ener-tech.webp",
+      "effect": "assets/final/miralink/fx/ener-tech.webp",
+      "card": "assets/final/miralink/card/ener-tech.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/ener-tech.webp",
+    "effectLayers": [
+      "assets/additions/effects/lightning.png",
+      "assets/additions/effects/shield.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "ener",
+        "tech"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/ener-tech.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "tech",
+      "ener"
+    ],
+    "legacyDescription": "電力需要と供給をデータで管理する",
+    "boardRules": [
+      {
+        "stage": "stage03",
+        "metric": "demandByPeriod",
+        "op": "multiplyEach",
+        "value": 0.9,
+        "cost": 10,
+        "status": "proposed"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "ener-friz",
+    "monsters": [
+      "ener",
+      "friz"
+    ],
+    "technology": "冷蔵・冷凍設備",
+    "explanation": "電気を使って必要な温度を保ち、食品を保存する。",
+    "tradeoff": "電気代と温度管理が必要。",
+    "stage": "stage01",
+    "boardStages": [
+      "stage01"
+    ],
+    "boardEffect": "stage01: 保存率95%以上、費用15（既存）。フリズ配置を前提に調整案",
+    "battleMove": "フロストチャージ",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 48
+      },
+      {
+        "type": "interrupt",
+        "amount": 1
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "ener-friz.discovery",
+      "prompt": "冷蔵・冷凍設備はどんな仕組み？",
+      "options": [
+        "食品を温め続ける",
+        "電気を使って必要な温度を保ち、食品を保存する。",
+        "温度を測らずに保存する"
+      ],
+      "answerIndex": 1,
+      "answer": "電気を使って必要な温度を保ち、食品を保存する。",
+      "feedback": "電気を使って必要な温度を保ち、食品を保存する。 電気代と温度管理が必要。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/ener-friz.webp",
+      "cutin": "assets/final/miralink/cutin/ener-friz.webp",
+      "effect": "assets/final/miralink/fx/ener-friz.webp",
+      "card": "assets/final/miralink/card/ener-friz.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/ener-friz.webp",
+    "effectLayers": [
+      "assets/additions/effects/lightning.png",
+      "assets/additions/effects/ice.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "ener",
+        "friz"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/ener-friz.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "ener",
+      "friz"
+    ],
+    "legacyDescription": "電力で食品などを冷やす",
+    "boardRules": [
+      {
+        "stage": "stage01",
+        "metric": "retention",
+        "op": "max",
+        "value": 0.95,
+        "cost": 15,
+        "status": "legacy",
+        "requires": "frizInStorage",
+        "note": "新仕様では専門役割を食わない条件を追加する案"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "friz-logi",
+    "monsters": [
+      "friz",
+      "logi"
+    ],
+    "technology": "コールドチェーン",
+    "explanation": "保管から輸送まで適切な温度を保ち、品質を守る。",
+    "tradeoff": "冷蔵設備と運ぶ仕組みの両方が必要。",
+    "stage": "stage01",
+    "boardStages": [
+      "stage01"
+    ],
+    "boardEffect": "stage01: 保存率+0.10、配送+10、費用10（既存、保存率上限1）",
+    "battleMove": "フロストキャリー",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 35
+      },
+      {
+        "type": "interrupt",
+        "amount": 1
+      },
+      {
+        "type": "healAll",
+        "amount": 8
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "friz-logi.discovery",
+      "prompt": "コールドチェーンはどんな仕組み？",
+      "options": [
+        "運ぶ間は温度を管理しない",
+        "倉庫だけ冷やせばどんな食品も安全",
+        "保管から輸送まで適切な温度を保ち、品質を守る。"
+      ],
+      "answerIndex": 2,
+      "answer": "保管から輸送まで適切な温度を保ち、品質を守る。",
+      "feedback": "保管から輸送まで適切な温度を保ち、品質を守る。 冷蔵設備と運ぶ仕組みの両方が必要。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/friz-logi.webp",
+      "cutin": "assets/final/miralink/cutin/friz-logi.webp",
+      "effect": "assets/final/miralink/fx/friz-logi.webp",
+      "card": "assets/final/miralink/card/friz-logi.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/friz-logi.webp",
+    "effectLayers": [
+      "assets/additions/effects/ice.png",
+      "assets/additions/effects/slash.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "friz",
+        "logi"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/friz-logi.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "logi",
+      "friz"
+    ],
+    "legacyDescription": "適切な温度で保管・輸送する",
+    "boardRules": [
+      {
+        "stage": "stage01",
+        "metric": "retention",
+        "op": "addCapped",
+        "value": 0.1,
+        "cap": 1,
+        "cost": 10,
+        "status": "legacy",
+        "extra": {
+          "delivery": 10
+        },
+        "requires": "frizOrLogiAssigned"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "cure-link",
+    "monsters": [
+      "cure",
+      "link"
+    ],
+    "technology": "遠隔医療",
+    "explanation": "通信を利用して離れた場所の医療相談や診療を支える。",
+    "tradeoff": "通信環境や対面診療が必要な場合もある。",
+    "stage": "future",
+    "boardStages": [],
+    "boardEffect": "将来の医療ステージ。今回のボードでは加点なし。",
+    "battleMove": "ヒールネット",
+    "battleEffects": [
+      {
+        "type": "healAll",
+        "amount": 38
+      },
+      {
+        "type": "shieldAll",
+        "amount": 8
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "cure-link.discovery",
+      "prompt": "遠隔医療はどんな仕組み？",
+      "options": [
+        "通信を利用して離れた場所の医療相談や診療を支える。",
+        "通信だけで必ず全ての病気を治す",
+        "医療物資を運ぶだけの仕組み"
+      ],
+      "answerIndex": 0,
+      "answer": "通信を利用して離れた場所の医療相談や診療を支える。",
+      "feedback": "通信を利用して離れた場所の医療相談や診療を支える。 通信環境や対面診療が必要な場合もある。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/cure-link.webp",
+      "cutin": "assets/final/miralink/cutin/cure-link.webp",
+      "effect": "assets/final/miralink/fx/cure-link.webp",
+      "card": "assets/final/miralink/card/cure-link.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/cure-link.webp",
+    "effectLayers": [
+      "assets/additions/effects/heal.png",
+      "assets/additions/effects/miralink.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "cure",
+        "link"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/cure-link.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "cure",
+      "link"
+    ],
+    "legacyDescription": "離れた地域の診療を通信で支援する",
+    "boardRules": [],
+    "boardAvailabilityNotice": "将来の地域向け。今回のボード加点なし。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "cure-logi",
+    "monsters": [
+      "cure",
+      "logi"
+    ],
+    "technology": "医療物資輸送",
+    "explanation": "医療に必要な物資を適切な場所へ届ける。",
+    "tradeoff": "物資によって温度・時間・取り扱いの条件がある。",
+    "stage": "future",
+    "boardStages": [],
+    "boardEffect": "将来の医療ステージ。今回のボードでは加点なし。",
+    "battleMove": "メディカルキャリー",
+    "battleEffects": [
+      {
+        "type": "healAll",
+        "amount": 30
+      },
+      {
+        "type": "damage",
+        "amount": 20
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "cure-logi.discovery",
+      "prompt": "医療物資輸送はどんな仕組み？",
+      "options": [
+        "通信で診察だけを行う",
+        "医療に必要な物資を適切な場所へ届ける。",
+        "物資の条件を無視して運ぶ"
+      ],
+      "answerIndex": 1,
+      "answer": "医療に必要な物資を適切な場所へ届ける。",
+      "feedback": "医療に必要な物資を適切な場所へ届ける。 物資によって温度・時間・取り扱いの条件がある。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/cure-logi.webp",
+      "cutin": "assets/final/miralink/cutin/cure-logi.webp",
+      "effect": "assets/final/miralink/fx/cure-logi.webp",
+      "card": "assets/final/miralink/card/cure-logi.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/cure-logi.webp",
+    "effectLayers": [
+      "assets/additions/effects/heal.png",
+      "assets/additions/effects/slash.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "cure",
+        "logi"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/cure-logi.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "logi",
+      "cure"
+    ],
+    "legacyDescription": "必要な医療物資を届ける",
+    "boardRules": [],
+    "boardAvailabilityNotice": "将来の地域向け。今回のボード加点なし。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "link-tech",
+    "monsters": [
+      "link",
+      "tech"
+    ],
+    "technology": "IoTネットワーク",
+    "explanation": "センサーの情報を通信で集め、離れた設備の状態を確認する。",
+    "tradeoff": "センサーだけでは壊れた管は直らない。",
+    "stage": "stage02",
+    "boardStages": [
+      "stage02"
+    ],
+    "boardEffect": "stage02: 漏水率−0.04（点検後の修理担当がいる場合のみ、案）",
+    "battleMove": "ネットスキャン",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 28
+      },
+      {
+        "type": "interrupt",
+        "amount": 1
+      },
+      {
+        "type": "shieldAll",
+        "amount": 10
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "link-tech.discovery",
+      "prompt": "IoTネットワークはどんな仕組み？",
+      "options": [
+        "壊れた管を情報だけで直す",
+        "設備の情報を集めない",
+        "センサーの情報を通信で集め、離れた設備の状態を確認する。"
+      ],
+      "answerIndex": 2,
+      "answer": "センサーの情報を通信で集め、離れた設備の状態を確認する。",
+      "feedback": "センサーの情報を通信で集め、離れた設備の状態を確認する。 センサーだけでは壊れた管は直らない。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/link-tech.webp",
+      "cutin": "assets/final/miralink/cutin/link-tech.webp",
+      "effect": "assets/final/miralink/fx/link-tech.webp",
+      "card": "assets/final/miralink/card/link-tech.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/link-tech.webp",
+    "effectLayers": [
+      "assets/additions/effects/miralink.png",
+      "assets/additions/effects/barrier_break.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "link",
+        "tech"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/link-tech.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "tech",
+      "link"
+    ],
+    "legacyDescription": "機器を通信でつなぐ",
+    "boardRules": [
+      {
+        "stage": "stage02",
+        "metric": "leakRate",
+        "op": "subtractClamped",
+        "value": 0.04,
+        "min": 0,
+        "cost": 10,
+        "status": "proposed",
+        "requires": "pipeRepairAssigned",
+        "exclusiveGroup": "leakMonitoring"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "gear-tech",
+    "monsters": [
+      "gear",
+      "tech"
+    ],
+    "technology": "工場の自動化",
+    "explanation": "機械や制御装置で繰り返す作業を助ける。",
+    "tradeoff": "保守・安全管理・人の判断が必要。",
+    "stage": "future",
+    "boardStages": [],
+    "boardEffect": "将来の人手不足ステージ。今回のボードでは加点なし。",
+    "battleMove": "ギアラッシュ",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 60
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "gear-tech.discovery",
+      "prompt": "工場の自動化はどんな仕組み？",
+      "options": [
+        "機械や制御装置で繰り返す作業を助ける。",
+        "機械の保守をしない",
+        "人の手だけで繰り返し作業をする"
+      ],
+      "answerIndex": 0,
+      "answer": "機械や制御装置で繰り返す作業を助ける。",
+      "feedback": "機械や制御装置で繰り返す作業を助ける。 保守・安全管理・人の判断が必要。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/gear-tech.webp",
+      "cutin": "assets/final/miralink/cutin/gear-tech.webp",
+      "effect": "assets/final/miralink/fx/gear-tech.webp",
+      "card": "assets/final/miralink/card/gear-tech.webp"
+    },
+    "legacy": true,
+    "originalTechIcon": "assets/final/miralink/tech/gear-tech.webp",
+    "effectLayers": [
+      "assets/additions/effects/slash.png",
+      "assets/additions/effects/barrier_break.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "gear",
+        "tech"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/gear-tech.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "legacyOrder": [
+      "tech",
+      "gear"
+    ],
+    "legacyDescription": "機械と制御技術で作業を効率化する",
+    "boardRules": [],
+    "boardAvailabilityNotice": "将来の地域向け。今回のボード加点なし。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "agri-seed",
+    "monsters": [
+      "agri",
+      "seed"
+    ],
+    "technology": "品種改良を活かした農業",
+    "explanation": "土地や気候に合う作物の品種を選んで育てる。",
+    "tradeoff": "品種によって必要な水や育て方が違う。",
+    "stage": "stage01",
+    "boardStages": [
+      "stage01"
+    ],
+    "boardEffect": "stage01: 必要水量−10%（案、節水品種と同時使用不可）",
+    "battleMove": "グロウブレイク",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 45
+      },
+      {
+        "type": "healAll",
+        "amount": 12
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "agri-seed.discovery",
+      "prompt": "品種改良を活かした農業はどんな仕組み？",
+      "options": [
+        "どんな品種も同じ環境で育つ",
+        "土地や気候に合う作物の品種を選んで育てる。",
+        "作物の条件を調べずに種を選ぶ"
+      ],
+      "answerIndex": 1,
+      "answer": "土地や気候に合う作物の品種を選んで育てる。",
+      "feedback": "土地や気候に合う作物の品種を選んで育てる。 品種によって必要な水や育て方が違う。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/agri-seed.webp",
+      "cutin": "assets/final/miralink/cutin/agri-seed.webp",
+      "effect": "assets/final/miralink/fx/agri-seed.webp",
+      "card": "assets/final/miralink/card/agri-seed.webp"
+    },
+    "legacy": false,
+    "originalTechIcon": "assets/final/legacy/cards/sol_breed.webp",
+    "effectLayers": [
+      "assets/additions/effects/vine.png",
+      "assets/additions/effects/heal.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "agri",
+        "seed"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/agri-seed.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "boardRules": [
+      {
+        "stage": "stage01",
+        "metric": "waterRequirement",
+        "op": "multiply",
+        "value": 0.9,
+        "cost": 10,
+        "status": "proposed",
+        "requires": "agriOrSeedAssigned",
+        "exclusiveGroup": "waterSavingVariety"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "dro-gear",
+    "monsters": [
+      "dro",
+      "gear"
+    ],
+    "technology": "設備点検",
+    "explanation": "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。",
+    "tradeoff": "点検だけでは修理できない。",
+    "stage": "stage02",
+    "boardStages": [
+      "stage02"
+    ],
+    "boardEffect": "stage02: 漏水率−0.03（修理担当あり、IoTと重複不可、案）",
+    "battleMove": "スキャンブレイク",
+    "battleEffects": [
+      {
+        "type": "damage",
+        "amount": 45
+      },
+      {
+        "type": "interrupt",
+        "amount": 1
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "dro-gear.discovery",
+      "prompt": "設備点検はどんな仕組み？",
+      "options": [
+        "写真を撮れば自動で全て直る",
+        "異常があっても調べない",
+        "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。"
+      ],
+      "answerIndex": 2,
+      "answer": "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。",
+      "feedback": "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。 点検だけでは修理できない。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/dro-gear.webp",
+      "cutin": "assets/final/miralink/cutin/dro-gear.webp",
+      "effect": "assets/final/miralink/fx/dro-gear.webp",
+      "card": "assets/final/miralink/card/dro-gear.webp"
+    },
+    "legacy": false,
+    "originalTechIcon": "assets/final/legacy/cards/sol_monitor.webp",
+    "effectLayers": [
+      "assets/additions/effects/barrier_break.png",
+      "assets/additions/effects/slash.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "dro",
+        "gear"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/dro-gear.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "boardRules": [
+      {
+        "stage": "stage02",
+        "metric": "leakRate",
+        "op": "subtractClamped",
+        "value": 0.03,
+        "min": 0,
+        "cost": 10,
+        "status": "proposed",
+        "requires": "pipeRepairAssigned",
+        "exclusiveGroup": "leakMonitoring"
+      }
+    ],
+    "boardAvailabilityNotice": "適用条件と実際の計算が一致するときのみ有効。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  },
+  {
+    "id": "coin-tech",
+    "monsters": [
+      "coin",
+      "tech"
+    ],
+    "technology": "フィンテック",
+    "explanation": "情報技術でお金の管理や決済などのサービスを便利にする。",
+    "tradeoff": "情報の安全と利用者の理解が必要。",
+    "stage": "future",
+    "boardStages": [],
+    "boardEffect": "将来の金融ステージ。現段階では図鑑とバトルのみ。",
+    "battleMove": "コインシステム",
+    "battleEffects": [
+      {
+        "type": "shieldAll",
+        "amount": 20
+      },
+      {
+        "type": "healAll",
+        "amount": 15
+      }
+    ],
+    "unlock": "両方加入＋技術確認クイズ。進化不要。企業公開は地域クリア後。",
+    "quiz": {
+      "id": "coin-tech.discovery",
+      "prompt": "フィンテックはどんな仕組み？",
+      "options": [
+        "情報技術でお金の管理や決済などのサービスを便利にする。",
+        "お金を必ず増やす技術",
+        "パスワードを誰とでも共有する"
+      ],
+      "answerIndex": 0,
+      "answer": "情報技術でお金の管理や決済などのサービスを便利にする。",
+      "feedback": "情報技術でお金の管理や決済などのサービスを便利にする。 情報の安全と利用者の理解が必要。"
+    },
+    "assets": {
+      "technology": "assets/final/miralink/tech_scene/coin-tech.webp",
+      "cutin": "assets/final/miralink/cutin/coin-tech.webp",
+      "effect": "assets/final/miralink/fx/coin-tech.webp",
+      "card": "assets/final/miralink/card/coin-tech.webp"
+    },
+    "legacy": false,
+    "originalTechIcon": "assets/final/miralink/tech/coin-tech.webp",
+    "effectLayers": [
+      "assets/additions/effects/shield.png",
+      "assets/additions/effects/heal.png"
+    ],
+    "cutinDynamic": {
+      "mode": "official_current_form_layers",
+      "pair": [
+        "coin",
+        "tech"
+      ],
+      "baseFallback": "assets/final/miralink/cutin/coin-tech.webp",
+      "noFusion": true,
+      "renderCurrentForm": true
+    },
+    "boardRules": [],
+    "boardAvailabilityNotice": "将来の地域向け。今回のボード加点なし。",
+    "battleStatus": "暫定値、実装テスト要",
+    "battleTarget": "active_party_and_boss",
+    "boardStatus": "既存値を優先、提案値はシミュレータ接続と全ルート再計算後採用"
+  }
+]

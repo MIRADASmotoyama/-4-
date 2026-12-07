@@ -1,0 +1,793 @@
+{
+ "schemaVersion": 1,
+ "note": "つなぐルール（データ駆動）。ボードの解決策に出るミラモン候補・実行画面の働き・現実世界の事例選びはすべてここから決まる。背景・原因・影響カードには結びつけない。 facilityId は既存のアートスロットID（施設画像）。",
+ "actions": [
+  {
+   "actionId": "a_01_water_aqua",
+   "stageId": "stage01",
+   "solutionId": "sol_water",
+   "monsterId": "aqua",
+   "capabilityId": "water_supply",
+   "facilityId": "fac.water",
+   "roleType": "direct",
+   "slot": "water",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "agri-aqua"
+   ],
+   "unlockStage": "stage01",
+   "cost": 25,
+   "effect": {
+    "waterCapacity": 110
+   },
+   "requiredResources": [
+    "工事費"
+   ],
+   "tradeoffs": "工事に時間と費用がかかる",
+   "work": "水源から水路へ水を送り、畑まで届ける",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_pump_ener",
+   "stageId": "stage01",
+   "solutionId": "sol_water",
+   "monsterId": "ener",
+   "capabilityId": "power_generation",
+   "facilityId": "fac.water",
+   "roleType": "direct",
+   "slot": "water",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 25,
+   "effect": {
+    "waterCapacity": 100
+   },
+   "requiredResources": [
+    "電気"
+   ],
+   "tradeoffs": "ポンプを動かす電気が必要",
+   "work": "電動ポンプに電気を送り、井戸から畑へ水をくみ上げる",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_grow_agri",
+   "stageId": "stage01",
+   "solutionId": "sol_grow",
+   "monsterId": "agri",
+   "capabilityId": "crop_growing",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": "farm",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 25,
+   "effect": {
+    "boost": 40,
+    "ecoDelta": -3
+   },
+   "requiredResources": [
+    "水",
+    "畑"
+   ],
+   "tradeoffs": "畑を広げると自然への負担が少し増える",
+   "work": "作物の世話をして、収穫を増やす",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_grow_seed",
+   "stageId": "stage01",
+   "solutionId": "sol_grow",
+   "monsterId": "seed",
+   "capabilityId": "breeding_research",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": "farm",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 30,
+   "effect": {
+    "boost": 40,
+    "ecoDelta": 5
+   },
+   "requiredResources": [
+    "研究費"
+   ],
+   "tradeoffs": "新しい品種ができるまで時間がかかる",
+   "work": "少ない水でも育つ品種で、収穫を増やす",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_auto_tech",
+   "stageId": "stage01",
+   "solutionId": "sol_auto",
+   "monsterId": "tech",
+   "capabilityId": "automation",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": "farm",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "agri-tech"
+   ],
+   "unlockStage": "stage01",
+   "cost": 35,
+   "effect": {
+    "boost": 50,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "機械代",
+    "電気"
+   ],
+   "tradeoffs": "機械の費用と、使い方を覚える時間が必要",
+   "work": "農作業を自動化して、少ない人手でも間に合わせる",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_auto_dro",
+   "stageId": "stage01",
+   "solutionId": "sol_auto",
+   "monsterId": "dro",
+   "capabilityId": "precision_work",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": "farm",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 30,
+   "effect": {
+    "boost": 45,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "機械代"
+   ],
+   "tradeoffs": "雨や風の強い日は飛べないことがある",
+   "work": "空から畑を調べ、水やりや見回りを手伝う",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_breed_seed",
+   "stageId": "stage01",
+   "solutionId": "sol_breed",
+   "monsterId": "seed",
+   "capabilityId": "breeding_research",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": "farm",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 30,
+   "effect": {
+    "boost": 40,
+    "ecoDelta": 5
+   },
+   "requiredResources": [
+    "研究費"
+   ],
+   "tradeoffs": "新しい品種ができるまで時間がかかる",
+   "work": "育てやすい品種を研究して、畑で育てる",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_cold_friz",
+   "stageId": "stage01",
+   "solutionId": "sol_cold",
+   "monsterId": "friz",
+   "capabilityId": "cooling_storage",
+   "facilityId": "fac.storage",
+   "roleType": "direct",
+   "slot": "storage",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "ener-friz"
+   ],
+   "unlockStage": "stage01",
+   "cost": 25,
+   "effect": {
+    "retention": 1.0,
+    "ecoDelta": -2
+   },
+   "requiredResources": [
+    "電気"
+   ],
+   "tradeoffs": "電気を使うので、電気代と環境への負担がある",
+   "work": "倉庫を冷やして、野菜が傷まないように守る",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_cold_ener",
+   "stageId": "stage01",
+   "solutionId": "sol_cold",
+   "monsterId": "ener",
+   "capabilityId": "power_generation",
+   "facilityId": "fac.storage",
+   "roleType": "support",
+   "slot": null,
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "ener-friz"
+   ],
+   "unlockStage": "stage01",
+   "cost": null,
+   "effect": {},
+   "requiredResources": [
+    "発電設備"
+   ],
+   "tradeoffs": "発電の方法によっては環境への負担がある",
+   "work": "冷蔵庫を動かす電気を送る（サポート）",
+   "simulated": false,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_logi_logi",
+   "stageId": "stage01",
+   "solutionId": "sol_logi",
+   "monsterId": "logi",
+   "capabilityId": "transport",
+   "facilityId": "fac.delivery",
+   "roleType": "direct",
+   "slot": "delivery",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "friz-logi"
+   ],
+   "unlockStage": "stage01",
+   "cost": 20,
+   "effect": {
+    "capacity": 110,
+    "ecoDelta": -2
+   },
+   "requiredResources": [
+    "トラック",
+    "運転する人"
+   ],
+   "tradeoffs": "トラックを動かす燃料が必要",
+   "work": "配送ルートを工夫して、市場まで運ぶ",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_data_tech",
+   "stageId": "stage01",
+   "solutionId": "sol_data",
+   "monsterId": "tech",
+   "capabilityId": "data_analysis",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": "farm",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": 35,
+   "effect": {
+    "boost": 50,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "データ",
+    "電気"
+   ],
+   "tradeoffs": "データを集めるしくみづくりが必要",
+   "work": "データで収穫の時期や必要な量を予測する",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_data_link",
+   "stageId": "stage01",
+   "solutionId": "sol_data",
+   "monsterId": "link",
+   "capabilityId": "info_sharing",
+   "facilityId": "fac.farm",
+   "roleType": "support",
+   "slot": null,
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": null,
+   "effect": {},
+   "requiredResources": [
+    "通信"
+   ],
+   "tradeoffs": "みんなが情報を入力しないと役に立たない",
+   "work": "農家・倉庫・市場で情報を共有する（サポート）",
+   "simulated": false,
+   "trap": false
+  },
+  {
+   "actionId": "a_01_trap-forest_agri",
+   "stageId": "stage01",
+   "solutionId": "trap_forest",
+   "monsterId": "agri",
+   "capabilityId": "crop_growing",
+   "facilityId": "fac.farm",
+   "roleType": "direct",
+   "slot": null,
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": null,
+   "effect": {},
+   "requiredResources": [],
+   "tradeoffs": "生き物のすみかがなくなる",
+   "work": "森を切って畑にする（気になる案）",
+   "simulated": false,
+   "trap": true
+  },
+  {
+   "actionId": "a_01_trap-price_coin",
+   "stageId": "stage01",
+   "solutionId": "trap_price",
+   "monsterId": "coin",
+   "capabilityId": "budget_planning",
+   "facilityId": "fac.market",
+   "roleType": "direct",
+   "slot": null,
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage01",
+   "cost": null,
+   "effect": {},
+   "requiredResources": [],
+   "tradeoffs": "足りない原因はそのまま",
+   "work": "値段を上げて買う量を減らす（気になる案）",
+   "simulated": false,
+   "trap": true
+  },
+  {
+   "actionId": "a_02_purify_aqua",
+   "stageId": "stage02",
+   "solutionId": "sol_purify",
+   "monsterId": "aqua",
+   "capabilityId": "water_purification",
+   "facilityId": "fac.purifier",
+   "roleType": "direct",
+   "slot": "purifier",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 25,
+   "effect": {
+    "capacity": 100,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "浄水場",
+    "電気"
+   ],
+   "tradeoffs": "浄水場の工事と管理が必要",
+   "work": "川のにごった水をろ過して、飲める水にする",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_purify_tech",
+   "stageId": "stage02",
+   "solutionId": "sol_purify",
+   "monsterId": "tech",
+   "capabilityId": "automation",
+   "facilityId": "fac.purifier",
+   "roleType": "direct",
+   "slot": "purifier",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 30,
+   "effect": {
+    "capacity": 80,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "機械",
+    "電気"
+   ],
+   "tradeoffs": "機械代が高め",
+   "work": "浄水の機械を自動で動かし、水質を記録する",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_purify_cure",
+   "stageId": "stage02",
+   "solutionId": "sol_purify",
+   "monsterId": "cure",
+   "capabilityId": "hygiene_check",
+   "facilityId": "fac.purifier",
+   "roleType": "direct",
+   "slot": "purifier",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 20,
+   "effect": {
+    "capacity": 60,
+    "ecoDelta": 2
+   },
+   "requiredResources": [
+    "検査の道具"
+   ],
+   "tradeoffs": "たくさんの水を一度にはきれいにできない",
+   "work": "水の安全を調べ、病気のもとを取りのぞく",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_pipe_gear",
+   "stageId": "stage02",
+   "solutionId": "sol_pipe",
+   "monsterId": "gear",
+   "capabilityId": "machine_repair",
+   "facilityId": "fac.pipe",
+   "roleType": "direct",
+   "slot": "pipe",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 25,
+   "effect": {
+    "leak": 0.05,
+    "ecoDelta": -2
+   },
+   "requiredResources": [
+    "部品",
+    "工事"
+   ],
+   "tradeoffs": "工事で道を掘る必要がある",
+   "work": "こわれた水道管を直して、もれを止める",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_pipe_logi",
+   "stageId": "stage02",
+   "solutionId": "sol_pipe",
+   "monsterId": "logi",
+   "capabilityId": "pipe_laying",
+   "facilityId": "fac.pipe",
+   "roleType": "direct",
+   "slot": "pipe",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 20,
+   "effect": {
+    "leak": 0.1,
+    "ecoDelta": -1
+   },
+   "requiredResources": [
+    "工事"
+   ],
+   "tradeoffs": "古い管は残るので、少しもれる",
+   "work": "水を送る道すじを整え、むだなく村へ届ける",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_monitor_link",
+   "stageId": "stage02",
+   "solutionId": "sol_monitor",
+   "monsterId": "link",
+   "capabilityId": "communication",
+   "facilityId": "fac.pipe",
+   "roleType": "direct",
+   "slot": "monitor",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 20,
+   "effect": {
+    "leakCut": 0.05,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "センサー",
+    "通信"
+   ],
+   "tradeoffs": "センサーの点検が必要",
+   "work": "センサーの情報を集めて、もれや汚れをすぐ知らせる",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_monitor_dro",
+   "stageId": "stage02",
+   "solutionId": "sol_monitor",
+   "monsterId": "dro",
+   "capabilityId": "survey_inspection",
+   "facilityId": "fac.pipe",
+   "roleType": "direct",
+   "slot": "monitor",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": 20,
+   "effect": {
+    "leakCut": 0.04,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "見回りの時間"
+   ],
+   "tradeoffs": "天気が悪いと見回れない",
+   "work": "空から水道管を見回り、もれている所を見つける",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_02_trap-bottle_coin",
+   "stageId": "stage02",
+   "solutionId": "trap_bottle",
+   "monsterId": "coin",
+   "capabilityId": "budget_planning",
+   "facilityId": "fac.village",
+   "roleType": "direct",
+   "slot": null,
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage02",
+   "cost": null,
+   "effect": {},
+   "requiredResources": [],
+   "tradeoffs": "お金がずっとかかり、原因はそのまま",
+   "work": "毎日ペットボトルの水を買う（気になる案）",
+   "simulated": false,
+   "trap": true
+  },
+  {
+   "actionId": "a_03_solar_ener",
+   "stageId": "stage03",
+   "solutionId": "sol_solar",
+   "monsterId": "ener",
+   "capabilityId": "power_generation",
+   "facilityId": "fac.solar",
+   "roleType": "direct",
+   "slot": "gen",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": 25,
+   "effect": {
+    "out": {
+     "day": 90,
+     "evening": 20,
+     "night": 0
+    },
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "パネル",
+    "広い場所"
+   ],
+   "tradeoffs": "夜は発電できない",
+   "work": "太陽の光で昼にたくさん電気をつくる",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_wind_gear",
+   "stageId": "stage03",
+   "solutionId": "sol_wind",
+   "monsterId": "gear",
+   "capabilityId": "facility_build",
+   "facilityId": "fac.wind",
+   "roleType": "direct",
+   "slot": "gen",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": 30,
+   "effect": {
+    "out": {
+     "day": 30,
+     "evening": 40,
+     "night": 50
+    },
+    "ecoDelta": -2
+   },
+   "requiredResources": [
+    "風車",
+    "部品"
+   ],
+   "tradeoffs": "風が弱い日は発電が減る",
+   "work": "風車を組み立てて、夜も風で発電する",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_hydro_aqua",
+   "stageId": "stage03",
+   "solutionId": "sol_hydro",
+   "monsterId": "aqua",
+   "capabilityId": "hydro_power",
+   "facilityId": "fac.hydro",
+   "roleType": "direct",
+   "slot": "gen",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "aqua-ener"
+   ],
+   "unlockStage": "stage03",
+   "cost": 30,
+   "effect": {
+    "out": {
+     "day": 40,
+     "evening": 40,
+     "night": 40
+    },
+    "ecoDelta": -6
+   },
+   "requiredResources": [
+    "ダム・水路"
+   ],
+   "tradeoffs": "川の生き物への影響がある",
+   "work": "川の流れで、一日中おなじだけ発電する",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_battery_tech",
+   "stageId": "stage03",
+   "solutionId": "sol_battery",
+   "monsterId": "tech",
+   "capabilityId": "power_control",
+   "facilityId": "fac.battery",
+   "roleType": "direct",
+   "slot": "storage",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": 25,
+   "effect": {
+    "cap": 50,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "バッテリー"
+   ],
+   "tradeoffs": "バッテリーの費用がかかる",
+   "work": "昼に余った電気を大型バッテリーにためる",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_battery_link",
+   "stageId": "stage03",
+   "solutionId": "sol_battery",
+   "monsterId": "link",
+   "capabilityId": "communication",
+   "facilityId": "fac.battery",
+   "roleType": "direct",
+   "slot": "storage",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": 20,
+   "effect": {
+    "cap": 30,
+    "ecoDelta": 0
+   },
+   "requiredResources": [
+    "通信",
+    "バッテリー"
+   ],
+   "tradeoffs": "ためられる量は少なめ",
+   "work": "地域のバッテリーをつなぎ、電気を分け合う",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_smart_tech",
+   "stageId": "stage03",
+   "solutionId": "sol_smart",
+   "monsterId": "tech",
+   "capabilityId": "power_control",
+   "facilityId": "fac.powerplant",
+   "roleType": "direct",
+   "slot": "saving",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [
+    "ener-tech"
+   ],
+   "unlockStage": "stage03",
+   "cost": 20,
+   "effect": {
+    "cut": 0.15,
+    "shift": 0,
+    "ecoDelta": 2
+   },
+   "requiredResources": [
+    "制御システム"
+   ],
+   "tradeoffs": "システムづくりの費用がかかる",
+   "work": "電気の流れを自動で調整して、むだを減らす",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_shift_link",
+   "stageId": "stage03",
+   "solutionId": "sol_shift",
+   "monsterId": "link",
+   "capabilityId": "info_sharing",
+   "facilityId": "fac.powerplant",
+   "roleType": "direct",
+   "slot": "saving",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": 15,
+   "effect": {
+    "cut": 0,
+    "shift": 15,
+    "ecoDelta": 1
+   },
+   "requiredResources": [
+    "通信"
+   ],
+   "tradeoffs": "みんなの協力が必要",
+   "work": "「昼に使ってね」と伝えて、夕方の電気を昼へずらす",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_save_coin",
+   "stageId": "stage03",
+   "solutionId": "sol_save",
+   "monsterId": "coin",
+   "capabilityId": "budget_planning",
+   "facilityId": "fac.town",
+   "roleType": "direct",
+   "slot": "saving",
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": 10,
+   "effect": {
+    "cut": 0.1,
+    "shift": 0,
+    "ecoDelta": 1
+   },
+   "requiredResources": [
+    "計画"
+   ],
+   "tradeoffs": "がまんが続くと協力が減ることも",
+   "work": "省エネの計画を立てて、電気代と使う量を減らす",
+   "simulated": true,
+   "trap": false
+  },
+  {
+   "actionId": "a_03_trap-bigplant_gear",
+   "stageId": "stage03",
+   "solutionId": "trap_bigplant",
+   "monsterId": "gear",
+   "capabilityId": "facility_build",
+   "facilityId": "fac.town",
+   "roleType": "direct",
+   "slot": null,
+   "requiredTechnologyIds": [],
+   "boostTechnologyIds": [],
+   "unlockStage": "stage03",
+   "cost": null,
+   "effect": {},
+   "requiredResources": [],
+   "tradeoffs": "予算が足りず、昼に余る問題も残る",
+   "work": "大きな発電所を新しく建てる（気になる案）",
+   "simulated": false,
+   "trap": true
+  }
+ ]
+}

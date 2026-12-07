@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "note": "All in-game images. status: approved = final for this build, provisional = usable but to be improved, missing = not yet produced (fallback in use). Generated via Canva AI (user's connected account) from text prompts and/or the user-provided approved reference sheets (references/ in the dev kit), then background-removed locally with rembg (isnet-anime). Procedural = drawn in code at runtime (src/game/paint.ts, src/ui/components/Icon.tsx).",
+  "generatedOn": "2026-11-29",
+  "assets": [
+    {
+      "path": "assets/bg/title.jpg",
+      "kind": "background",
+      "source": "Canva AI text-to-image (no text/logo baked in)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/tech.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (No.001)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/agri.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 + title design",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/ener.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI text-to-image (original lion-cub design; reference-based version was rejected by the content filter for resemblance)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/logi.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/01 title (beagle design)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/aqua.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (No.005)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/seed.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (No.007)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/dro.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/09 (No.006 drone)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/friz.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (No.006 penguin)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/gear.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (golem) + gear arms per data/monsters.json",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/coin.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI text-to-image (golden-tailed squirrel per data/monsters.json)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/cure.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (rabbit) with flower ears per data",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/link.webp",
+      "kind": "monster-portrait",
+      "source": "Canva AI image-to-image from references/08 (bird) + antenna per data",
+      "status": "approved"
+    },
+    {
+      "path": "assets/monsters/{id}_2.webp / {id}_3.webp",
+      "kind": "evolution-portrait",
+      "source": "-",
+      "status": "missing",
+      "fallback": "UI shows '新しい姿の画像は制作中' and silhouette; see ASSET_REQUESTS.md"
+    },
+    {
+      "path": "assets/chars/hero_boy.webp",
+      "kind": "protagonist",
+      "source": "Canva AI image-to-image from references/01 hero",
+      "status": "approved",
+      "runtimeRecolor": "hair & jacket presets (src/game/recolor.ts)"
+    },
+    {
+      "path": "assets/chars/hero_girl.webp",
+      "kind": "protagonist",
+      "source": "Canva AI image-to-image (same outfit style)",
+      "status": "approved",
+      "runtimeRecolor": "hair & jacket presets"
+    },
+    {
+      "path": "assets/chars/boy_front|back|side.webp",
+      "kind": "map-sprite",
+      "source": "Canva AI turnaround sheet, sliced",
+      "status": "approved"
+    },
+    {
+      "path": "assets/chars/girl_front|back|side.webp",
+      "kind": "map-sprite",
+      "source": "Canva AI turnaround sheet, sliced",
+      "status": "approved"
+    },
+    {
+      "path": "assets/chars/dr_mira.webp",
+      "kind": "npc-portrait",
+      "source": "Canva AI text-to-image",
+      "status": "approved"
+    },
+    {
+      "path": "assets/chars/npc_*.webp (11)",
+      "kind": "npc-portrait",
+      "source": "Canva AI lineup sheets, sliced",
+      "status": "approved",
+      "note": "Also used (scaled) as map sprites; chibi NPC map sprites requested in ASSET_REQUESTS.md"
+    },
+    {
+      "path": "assets/buildings/lab.webp",
+      "kind": "building",
+      "source": "Canva AI text-to-image (3/4 top-down)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/buildings/shop.webp",
+      "kind": "building",
+      "source": "Canva AI text-to-image",
+      "status": "approved"
+    },
+    {
+      "path": "assets/buildings/house.webp",
+      "kind": "building",
+      "source": "Canva AI text-to-image",
+      "status": "approved"
+    },
+    {
+      "path": "assets/buildings/delivery.webp",
+      "kind": "building",
+      "source": "Canva AI text-to-image",
+      "status": "approved"
+    },
+    {
+      "path": "assets/buildings/farm.webp",
+      "kind": "building",
+      "source": "Canva AI text-to-image (3/4 top-down)",
+      "status": "approved"
+    },
+    {
+      "path": "assets/buildings/gate.webp",
+      "kind": "building",
+      "source": "Canva AI text-to-image (3/4 top-down)",
+      "status": "approved"
+    },
+    {
+      "path": "procedural: trees, bushes, flowers, rocks, fences, lamps, signs, crates, vegetable crates, chests, fountain, tent, truck, hut, windmill, solar panel, caves, crystals, ground (grass/paths/plazas/fields/water/channels)",
+      "kind": "props",
+      "source": "src/game/paint.ts (cel-shaded canvas drawing, navy outline)",
+      "status": "provisional"
+    },
+    {
+      "path": "procedural: home & lab interiors (CSS)",
+      "kind": "background",
+      "source": "src/styles/screens.css",
+      "status": "provisional",
+      "note": "Generated illustrated interiors requested in ASSET_REQUESTS.md"
+    },
+    {
+      "path": "procedural: UI icons",
+      "kind": "ui",
+      "source": "src/ui/components/Icon.tsx (SVG)",
+      "status": "approved"
+    },
+    {
+      "path": "procedural: logo",
+      "kind": "ui",
+      "source": "src/ui/components/common.tsx Logo (SVG, dynamic — not baked into background)",
+      "status": "provisional",
+      "note": "Official MIRADAS logo not included in kit"
+    },
+    {
+      "path": "audio (procedural)",
+      "kind": "bgm/se",
+      "source": "src/core/audio.ts (WebAudio synthesis; original)",
+      "status": "provisional"
+    }
+  ]
+}

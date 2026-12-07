@@ -1,0 +1,4 @@
+﻿id,target_path,slot,grade,note
+fac.solar,public/assets/facilities/solar.webp,fac.solar,A,未充足枠に採用
+fac.wind,public/assets/facilities/wind.webp,fac.wind,A,未充足枠に採用
+fac.battery,public/assets/facilities/battery.webp,fac.battery,A,未充足枠に採用

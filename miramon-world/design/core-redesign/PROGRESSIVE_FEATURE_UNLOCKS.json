@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "note": "段階的に開放する機能。関係のある要素だけを増やして自由度を上げる（無関係な選択肢は増やさない）。unlockAfter = そのステージのクリア後。",
+  "features": [
+    { "id": "guided_board", "label": "1問ずつ答えるボード（はじめて向け）", "stage": "stage01", "unlockAfter": null, "note": "第1ステージは1問ずつ。全体マップでの自由な線つなぎもいつでも使える" },
+    { "id": "choice_reflection", "label": "選んだ理由のふりかえり（選択式）", "stage": "stage01", "unlockAfter": null },
+    { "id": "real_world_discovery", "label": "現実世界への扉", "stage": "stage01", "unlockAfter": "stage01" },
+    { "id": "company_zukan", "label": "図鑑：現実の会社・仕事", "stage": "stage01", "unlockAfter": "stage01", "note": "現実世界への扉で見つけた事例だけ名前を表示" },
+    { "id": "short_reason", "label": "理由を短く書く（任意）", "stage": "stage02", "unlockAfter": "stage01" },
+    { "id": "applied_mission", "label": "応用ミッション", "stage": "stage01", "unlockAfter": "stage01" },
+    { "id": "own_solution", "label": "じぶんの解決策（探究ボーナス）", "stage": "stage03", "unlockAfter": "stage03", "note": "初期実装は第3ステージクリア後のふりかえりの1か所のみ" },
+    { "id": "own_solution_cost", "label": "じぶんの解決策：お金・資源・デメリット", "stage": "stage04", "unlockAfter": "stage04", "note": "未実装（第4ステージ以降）" },
+    { "id": "own_solution_jobs", "label": "じぶんの解決策：だれが得をするか・現実の仕事", "stage": "stage05", "unlockAfter": "stage05", "note": "未実装（第5ステージ以降）" },
+    { "id": "teacher_mission", "label": "先生がつくる応用ミッション", "stage": null, "unlockAfter": null, "note": "構想のみ（未実装）" }
+  ]
+}

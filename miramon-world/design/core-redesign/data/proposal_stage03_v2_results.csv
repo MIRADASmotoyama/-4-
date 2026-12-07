@@ -1,0 +1,617 @@
+﻿key,gen1,gen2,storage,saving,cost,env,out,success,failType,final,demand,stars,dominatedBy,techs,minimal
+gen=-+- storage=- saving=-,,,,,0,90,31,false,amount,40/40/40,70/130/90,1/3/3,,,false
+gen=-+- storage=- saving=- +aqua-ener,,,,,10,90,31,false,amount,40/40/40,70/130/90,1/3/3,,aqua-ener,false
+gen=-+- storage=- saving=- +ener-tech,,,,,10,91,34,false,amount,40/40/40,63/117/81,1/3/3,,ener-tech,false
+gen=-+- storage=- saving=- +aqua-ener+ener-tech,,,,,20,91,34,false,amount,40/40/40,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=- saving=tech,,,,tech,20,92,36,false,amount,40/40/40,59/110/76,1/3/3,,,false
+gen=-+- storage=- saving=tech +aqua-ener,,,,tech,30,92,36,false,amount,40/40/40,59/110/76,1/3/3,,aqua-ener,false
+gen=-+- storage=- saving=tech +ener-tech,,,,tech,30,93,41,false,amount,40/40/40,52/97/67,1/3/3,,ener-tech,false
+gen=-+- storage=- saving=tech +aqua-ener+ener-tech,,,,tech,40,93,41,false,amount,40/40/40,52/97/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=- saving=link,,,,link,15,91,36,false,amount,40/40/40,90/110/90,1/3/3,,,false
+gen=-+- storage=- saving=link +aqua-ener,,,,link,25,91,36,false,amount,40/40/40,90/110/90,1/3/3,,aqua-ener,false
+gen=-+- storage=- saving=link +ener-tech,,,,link,25,92,41,false,amount,40/40/40,83/97/81,1/3/3,,ener-tech,false
+gen=-+- storage=- saving=link +aqua-ener+ener-tech,,,,link,35,92,41,false,amount,40/40/40,83/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=- saving=coin,,,,coin,10,91,34,false,amount,40/40/40,63/117/81,1/3/3,,,false
+gen=-+- storage=- saving=coin +aqua-ener,,,,coin,20,91,34,false,amount,40/40/40,63/117/81,1/3/3,,aqua-ener,false
+gen=-+- storage=- saving=coin +ener-tech,,,,coin,20,92,38,false,amount,40/40/40,56/104/72,1/3/3,,ener-tech,false
+gen=-+- storage=- saving=coin +aqua-ener+ener-tech,,,,coin,30,92,38,false,amount,40/40/40,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=tech saving=-,,,tech,,35,90,31,false,amount,40/40/40,70/130/90,1/3/3,,,false
+gen=-+- storage=tech saving=- +aqua-ener,,,tech,,45,90,31,false,amount,40/40/40,70/130/90,1/3/3,,aqua-ener,false
+gen=-+- storage=tech saving=- +ener-tech,,,tech,,45,91,34,false,amount,40/40/40,63/117/81,1/3/3,,ener-tech,false
+gen=-+- storage=tech saving=- +aqua-ener+ener-tech,,,tech,,55,91,34,false,amount,40/40/40,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=tech saving=link,,,tech,link,50,91,36,false,amount,40/40/40,90/110/90,1/3/3,,,false
+gen=-+- storage=tech saving=link +aqua-ener,,,tech,link,60,91,36,false,amount,40/40/40,90/110/90,1/3/3,,aqua-ener,false
+gen=-+- storage=tech saving=link +ener-tech,,,tech,link,60,92,41,false,amount,40/40/40,83/97/81,1/3/3,,ener-tech,false
+gen=-+- storage=tech saving=link +aqua-ener+ener-tech,,,tech,link,70,92,41,false,amount,40/40/40,83/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=tech saving=coin,,,tech,coin,45,91,34,false,amount,40/40/40,63/117/81,1/3/3,,,false
+gen=-+- storage=tech saving=coin +aqua-ener,,,tech,coin,55,91,34,false,amount,40/40/40,63/117/81,1/3/3,,aqua-ener,false
+gen=-+- storage=tech saving=coin +ener-tech,,,tech,coin,55,92,38,false,amount,40/40/40,56/104/72,1/3/3,,ener-tech,false
+gen=-+- storage=tech saving=coin +aqua-ener+ener-tech,,,tech,coin,65,92,38,false,amount,40/40/40,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=link saving=-,,,link,,20,90,31,false,amount,40/40/40,70/130/90,1/3/3,,,false
+gen=-+- storage=link saving=- +aqua-ener,,,link,,30,90,31,false,amount,40/40/40,70/130/90,1/3/3,,aqua-ener,false
+gen=-+- storage=link saving=- +ener-tech,,,link,,30,91,34,false,amount,40/40/40,63/117/81,1/3/3,,ener-tech,false
+gen=-+- storage=link saving=- +aqua-ener+ener-tech,,,link,,40,91,34,false,amount,40/40/40,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=link saving=tech,,,link,tech,40,92,36,false,amount,40/40/40,59/110/76,1/3/3,,,false
+gen=-+- storage=link saving=tech +aqua-ener,,,link,tech,50,92,36,false,amount,40/40/40,59/110/76,1/3/3,,aqua-ener,false
+gen=-+- storage=link saving=tech +ener-tech,,,link,tech,50,93,41,false,amount,40/40/40,52/97/67,1/3/3,,ener-tech,false
+gen=-+- storage=link saving=tech +aqua-ener+ener-tech,,,link,tech,60,93,41,false,amount,40/40/40,52/97/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=link saving=coin,,,link,coin,30,91,34,false,amount,40/40/40,63/117/81,1/3/3,,,false
+gen=-+- storage=link saving=coin +aqua-ener,,,link,coin,40,91,34,false,amount,40/40/40,63/117/81,1/3/3,,aqua-ener,false
+gen=-+- storage=link saving=coin +ener-tech,,,link,coin,40,92,38,false,amount,40/40/40,56/104/72,1/3/3,,ener-tech,false
+gen=-+- storage=link saving=coin +aqua-ener+ener-tech,,,link,coin,50,92,38,false,amount,40/40/40,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=friz saving=-,,,friz,,15,91,36,false,amount,40/40/40,70/110/90,1/3/3,,,false
+gen=-+- storage=friz saving=- +aqua-ener,,,friz,,25,91,36,false,amount,40/40/40,70/110/90,1/3/3,,aqua-ener,false
+gen=-+- storage=friz saving=- +ener-tech,,,friz,,25,92,41,false,amount,40/40/40,63/97/81,1/3/3,,ener-tech,false
+gen=-+- storage=friz saving=- +aqua-ener+ener-tech,,,friz,,35,92,41,false,amount,40/40/40,63/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=friz saving=tech,,,friz,tech,35,93,44,false,amount,40/40/40,59/90/76,1/3/3,,,false
+gen=-+- storage=friz saving=tech +aqua-ener,,,friz,tech,45,93,44,false,amount,40/40/40,59/90/76,1/3/3,,aqua-ener,false
+gen=-+- storage=friz saving=tech +ener-tech,,,friz,tech,45,94,52,false,amount,40/40/40,52/77/67,1/3/3,,ener-tech,false
+gen=-+- storage=friz saving=tech +aqua-ener+ener-tech,,,friz,tech,55,94,52,false,amount,40/40/40,52/77/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=friz saving=link,,,friz,link,30,92,44,false,amount,40/40/40,90/90/90,1/3/3,,,false
+gen=-+- storage=friz saving=link +aqua-ener,,,friz,link,40,92,44,false,amount,40/40/40,90/90/90,1/3/3,,aqua-ener,false
+gen=-+- storage=friz saving=link +ener-tech,,,friz,link,40,93,48,false,amount,40/40/40,83/77/81,1/3/3,,ener-tech,false
+gen=-+- storage=friz saving=link +aqua-ener+ener-tech,,,friz,link,50,93,48,false,amount,40/40/40,83/77/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+- storage=friz saving=coin,,,friz,coin,25,92,41,false,amount,40/40/40,63/97/81,1/3/3,,,false
+gen=-+- storage=friz saving=coin +aqua-ener,,,friz,coin,35,92,41,false,amount,40/40/40,63/97/81,1/3/3,,aqua-ener,false
+gen=-+- storage=friz saving=coin +ener-tech,,,friz,coin,35,93,48,false,amount,40/40/40,56/84/72,1/3/3,,ener-tech,false
+gen=-+- storage=friz saving=coin +aqua-ener+ener-tech,,,friz,coin,45,93,48,false,amount,40/40/40,56/84/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=- saving=-,,ener,,,25,90,44,false,amount,130/60/40,70/130/90,1/3/3,,,false
+gen=-+ener storage=- saving=- +aqua-ener,,ener,,,35,90,44,false,amount,130/60/40,70/130/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=- saving=- +ener-tech,,ener,,,35,91,49,false,amount,130/60/40,63/117/81,1/3/3,,ener-tech,false
+gen=-+ener storage=- saving=- +aqua-ener+ener-tech,,ener,,,45,91,49,false,amount,130/60/40,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=- saving=tech,,ener,,tech,45,92,53,false,amount,130/60/40,59/110/76,1/3/3,,,false
+gen=-+ener storage=- saving=tech +aqua-ener,,ener,,tech,55,92,53,false,amount,130/60/40,59/110/76,1/3/3,,aqua-ener,false
+gen=-+ener storage=- saving=tech +ener-tech,,ener,,tech,55,93,60,false,amount,130/60/40,52/97/67,1/3/3,,ener-tech,false
+gen=-+ener storage=- saving=tech +aqua-ener+ener-tech,,ener,,tech,65,93,60,false,amount,130/60/40,52/97/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=- saving=link,,ener,,link,40,91,44,false,amount,130/60/40,90/110/90,1/3/3,,,false
+gen=-+ener storage=- saving=link +aqua-ener,,ener,,link,50,91,44,false,amount,130/60/40,90/110/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=- saving=link +ener-tech,,ener,,link,50,92,49,false,amount,130/60/40,83/97/81,1/3/3,,ener-tech,false
+gen=-+ener storage=- saving=link +aqua-ener+ener-tech,,ener,,link,60,92,49,false,amount,130/60/40,83/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=- saving=coin,,ener,,coin,35,91,49,false,amount,130/60/40,63/117/81,1/3/3,,,false
+gen=-+ener storage=- saving=coin +aqua-ener,,ener,,coin,45,91,49,false,amount,130/60/40,63/117/81,1/3/3,,aqua-ener,false
+gen=-+ener storage=- saving=coin +ener-tech,,ener,,coin,45,92,56,false,amount,130/60/40,56/104/72,1/3/3,,ener-tech,false
+gen=-+ener storage=- saving=coin +aqua-ener+ener-tech,,ener,,coin,55,92,56,false,amount,130/60/40,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=tech saving=-,,ener,tech,,60,90,44,false,amount,130/110/40,70/130/90,1/3/3,,,false
+gen=-+ener storage=tech saving=- +aqua-ener,,ener,tech,,70,90,44,false,amount,130/110/40,70/130/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=tech saving=- +ener-tech,,ener,tech,,70,91,49,false,amount,130/110/40,63/117/81,1/3/3,,ener-tech,false
+gen=-+ener storage=tech saving=- +aqua-ener+ener-tech,,ener,tech,,80,91,49,false,amount,130/110/40,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=tech saving=link,,ener,tech,link,75,91,44,false,amount,130/100/40,90/110/90,1/3/3,,,false
+gen=-+ener storage=tech saving=link +aqua-ener,,ener,tech,link,85,91,44,false,amount,130/100/40,90/110/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=tech saving=link +ener-tech,,ener,tech,link,85,92,62,false,amount,130/97/50,83/97/81,1/3/3,,ener-tech,false
+gen=-+ener storage=tech saving=link +aqua-ener+ener-tech,,ener,tech,link,95,92,62,false,amount,130/97/50,83/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=tech saving=coin,,ener,tech,coin,70,91,49,false,amount,130/110/40,63/117/81,1/3/3,,,false
+gen=-+ener storage=tech saving=coin +aqua-ener,,ener,tech,coin,80,91,49,false,amount,130/110/40,63/117/81,1/3/3,,aqua-ener,false
+gen=-+ener storage=tech saving=coin +ener-tech,,ener,tech,coin,80,92,64,false,amount,130/104/46,56/104/72,1/3/3,,ener-tech,false
+gen=-+ener storage=tech saving=coin +aqua-ener+ener-tech,,ener,tech,coin,90,92,64,false,amount,130/104/46,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=link saving=-,,ener,link,,45,90,44,false,amount,130/90/40,70/130/90,1/3/3,,,false
+gen=-+ener storage=link saving=- +aqua-ener,,ener,link,,55,90,44,false,amount,130/90/40,70/130/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=link saving=- +ener-tech,,ener,link,,55,91,49,false,amount,130/90/40,63/117/81,1/3/3,,ener-tech,false
+gen=-+ener storage=link saving=- +aqua-ener+ener-tech,,ener,link,,65,91,49,false,amount,130/90/40,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=link saving=tech,,ener,link,tech,65,92,53,false,amount,130/90/40,59/110/76,1/3/3,,,false
+gen=-+ener storage=link saving=tech +aqua-ener,,ener,link,tech,75,92,53,false,amount,130/90/40,59/110/76,1/3/3,,aqua-ener,false
+gen=-+ener storage=link saving=tech +ener-tech,,ener,link,tech,75,93,60,false,amount,130/90/40,52/97/67,1/3/3,,ener-tech,false
+gen=-+ener storage=link saving=tech +aqua-ener+ener-tech,,ener,link,tech,85,93,60,false,amount,130/90/40,52/97/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=link saving=coin,,ener,link,coin,55,91,49,false,amount,130/90/40,63/117/81,1/3/3,,,false
+gen=-+ener storage=link saving=coin +aqua-ener,,ener,link,coin,65,91,49,false,amount,130/90/40,63/117/81,1/3/3,,aqua-ener,false
+gen=-+ener storage=link saving=coin +ener-tech,,ener,link,coin,65,92,56,false,amount,130/90/40,56/104/72,1/3/3,,ener-tech,false
+gen=-+ener storage=link saving=coin +aqua-ener+ener-tech,,ener,link,coin,75,92,56,false,amount,130/90/40,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=friz saving=-,,ener,friz,,40,91,44,false,amount,130/60/40,70/110/90,1/3/3,,,false
+gen=-+ener storage=friz saving=- +aqua-ener,,ener,friz,,50,91,44,false,amount,130/60/40,70/110/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=friz saving=- +ener-tech,,ener,friz,,50,92,49,false,amount,130/60/40,63/97/81,1/3/3,,ener-tech,false
+gen=-+ener storage=friz saving=- +aqua-ener+ener-tech,,ener,friz,,60,92,49,false,amount,130/60/40,63/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=friz saving=tech,,ener,friz,tech,60,93,53,false,amount,130/60/40,59/90/76,1/3/3,,,false
+gen=-+ener storage=friz saving=tech +aqua-ener,,ener,friz,tech,70,93,53,false,amount,130/60/40,59/90/76,1/3/3,,aqua-ener,false
+gen=-+ener storage=friz saving=tech +ener-tech,,ener,friz,tech,70,94,60,false,amount,130/60/40,52/77/67,1/3/3,,ener-tech,false
+gen=-+ener storage=friz saving=tech +aqua-ener+ener-tech,,ener,friz,tech,80,94,60,false,amount,130/60/40,52/77/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=friz saving=link,,ener,friz,link,55,92,44,false,amount,130/60/40,90/90/90,1/3/3,,,false
+gen=-+ener storage=friz saving=link +aqua-ener,,ener,friz,link,65,92,44,false,amount,130/60/40,90/90/90,1/3/3,,aqua-ener,false
+gen=-+ener storage=friz saving=link +ener-tech,,ener,friz,link,65,93,49,false,amount,130/60/40,83/77/81,1/3/3,,ener-tech,false
+gen=-+ener storage=friz saving=link +aqua-ener+ener-tech,,ener,friz,link,75,93,49,false,amount,130/60/40,83/77/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+ener storage=friz saving=coin,,ener,friz,coin,50,92,49,false,amount,130/60/40,63/97/81,1/3/3,,,false
+gen=-+ener storage=friz saving=coin +aqua-ener,,ener,friz,coin,60,92,49,false,amount,130/60/40,63/97/81,1/3/3,,aqua-ener,false
+gen=-+ener storage=friz saving=coin +ener-tech,,ener,friz,coin,60,93,56,false,amount,130/60/40,56/84/72,1/3/3,,ener-tech,false
+gen=-+ener storage=friz saving=coin +aqua-ener+ener-tech,,ener,friz,coin,70,93,56,false,amount,130/60/40,56/84/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=- saving=-,,aqua,,,40,84,62,false,amount,80/80/80,70/130/90,1/2/3,,,false
+gen=-+aqua storage=- saving=- +aqua-ener,,aqua,,,50,84,69,false,amount,90/90/90,70/130/90,1/2/3,,aqua-ener,false
+gen=-+aqua storage=- saving=- +ener-tech,,aqua,,,50,85,68,false,amount,80/80/80,63/117/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=- saving=- +aqua-ener+ener-tech,,aqua,,,60,85,77,false,amount,90/90/90,63/117/81,1/2/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=- saving=tech,,aqua,,tech,60,86,73,false,amount,80/80/80,59/110/76,1/2/3,,,false
+gen=-+aqua storage=- saving=tech +aqua-ener,,aqua,,tech,70,86,82,false,amount,90/90/90,59/110/76,1/2/3,,aqua-ener,false
+gen=-+aqua storage=- saving=tech +ener-tech,,aqua,,tech,70,87,82,false,amount,80/80/80,52/97/67,1/2/3,,ener-tech,false
+gen=-+aqua storage=- saving=tech +aqua-ener+ener-tech,,aqua,,tech,80,87,93,false,amount,90/90/90,52/97/67,1/2/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=- saving=link,,aqua,,link,55,85,73,false,amount,80/80/80,90/110/90,1/2/3,,,false
+gen=-+aqua storage=- saving=link +aqua-ener,,aqua,,link,65,85,82,false,amount,90/90/90,90/110/90,1/2/3,,aqua-ener,false
+gen=-+aqua storage=- saving=link +ener-tech,,aqua,,link,65,86,82,false,amount,80/80/80,83/97/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=- saving=link +aqua-ener+ener-tech,,aqua,,link,75,86,93,false,amount,90/90/90,83/97/81,1/2/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=- saving=coin,,aqua,,coin,50,85,68,false,amount,80/80/80,63/117/81,1/2/3,,,false
+gen=-+aqua storage=- saving=coin +aqua-ener,,aqua,,coin,60,85,77,false,amount,90/90/90,63/117/81,1/2/3,,aqua-ener,false
+gen=-+aqua storage=- saving=coin +ener-tech,,aqua,,coin,60,86,77,false,amount,80/80/80,56/104/72,1/2/3,,ener-tech,false
+gen=-+aqua storage=- saving=coin +aqua-ener+ener-tech,,aqua,,coin,70,86,87,false,amount,90/90/90,56/104/72,1/2/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=tech saving=-,,aqua,tech,,75,84,69,false,amount,80/90/80,70/130/90,1/2/3,,,false
+gen=-+aqua storage=tech saving=- +aqua-ener,,aqua,tech,,85,84,85,false,amount,90/110/90,70/130/90,1/2/3,,aqua-ener,false
+gen=-+aqua storage=tech saving=- +ener-tech,,aqua,tech,,85,85,83,false,amount,80/97/80,63/117/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,,aqua,tech,,95,85,100,true,,90/117/90,63/117/81,2/2/3,gen=-+aqua storage=tech saving=coin +ener-tech,aqua-ener+ener-tech,true
+gen=-+aqua storage=tech saving=link,,aqua,tech,link,90,85,73,false,amount,80/80/80,90/110/90,1/2/3,,,false
+gen=-+aqua storage=tech saving=link +aqua-ener,,aqua,tech,link,100,85,82,false,amount,90/90/90,90/110/90,1/2/3,,aqua-ener,false
+gen=-+aqua storage=tech saving=link +ener-tech,,aqua,tech,link,100,86,82,false,amount,80/80/80,83/97/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=tech saving=link +aqua-ener+ener-tech,,aqua,tech,link,110,86,100,true,,90/97/90,83/97/81,2/2/2,gen=-+aqua storage=tech saving=coin +ener-tech,aqua-ener+ener-tech,false
+gen=-+aqua storage=tech saving=coin,,aqua,tech,coin,85,85,83,false,amount,80/97/80,63/117/81,1/2/3,,,false
+gen=-+aqua storage=tech saving=coin +aqua-ener,,aqua,tech,coin,95,85,100,true,,90/117/90,63/117/81,2/2/3,gen=-+aqua storage=tech saving=coin +ener-tech,aqua-ener,true
+gen=-+aqua storage=tech saving=coin +ener-tech,,aqua,tech,coin,95,86,100,true,,80/104/80,56/104/72,2/2/3,gen=-+aqua storage=link saving=tech +aqua-ener,ener-tech,true
+gen=-+aqua storage=tech saving=coin +aqua-ener+ener-tech,,aqua,tech,coin,105,86,100,true,,90/104/90,56/104/72,2/2/2,gen=-+aqua storage=tech saving=coin +ener-tech,aqua-ener+ener-tech,false
+gen=-+aqua storage=link saving=-,,aqua,link,,60,84,69,false,amount,80/90/80,70/130/90,1/2/3,,,false
+gen=-+aqua storage=link saving=- +aqua-ener,,aqua,link,,70,84,85,false,amount,90/110/90,70/130/90,1/2/3,,aqua-ener,false
+gen=-+aqua storage=link saving=- +ener-tech,,aqua,link,,70,85,83,false,amount,80/97/80,63/117/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=link saving=- +aqua-ener+ener-tech,,aqua,link,,80,85,100,true,,90/117/90,63/117/81,2/2/3,gen=-+aqua storage=link saving=coin +ener-tech,aqua-ener+ener-tech,true
+gen=-+aqua storage=link saving=tech,,aqua,link,tech,80,86,92,false,amount,80/101/80,59/110/76,1/2/3,,,false
+gen=-+aqua storage=link saving=tech +aqua-ener,,aqua,link,tech,90,86,100,true,,90/110/90,59/110/76,2/2/3,gen=-+aqua storage=link saving=tech +ener-tech,aqua-ener,true
+gen=-+aqua storage=link saving=tech +ener-tech,,aqua,link,tech,90,87,100,true,,80/97/80,52/97/67,2/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener,ener-tech,true
+gen=-+aqua storage=link saving=tech +aqua-ener+ener-tech,,aqua,link,tech,100,87,100,true,,90/97/90,52/97/67,2/2/3,gen=-+aqua storage=link saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=-+aqua storage=link saving=coin,,aqua,link,coin,70,85,83,false,amount,80/97/80,63/117/81,1/2/3,,,false
+gen=-+aqua storage=link saving=coin +aqua-ener,,aqua,link,coin,80,85,100,true,,90/117/90,63/117/81,2/2/3,gen=-+aqua storage=link saving=coin +ener-tech,aqua-ener,true
+gen=-+aqua storage=link saving=coin +ener-tech,,aqua,link,coin,80,86,100,true,,80/104/80,56/104/72,2/2/3,,ener-tech,true
+gen=-+aqua storage=link saving=coin +aqua-ener+ener-tech,,aqua,link,coin,90,86,100,true,,90/104/90,56/104/72,2/2/3,gen=-+aqua storage=link saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=-+aqua storage=friz saving=-,,aqua,friz,,55,85,73,false,amount,80/80/80,70/110/90,1/2/3,,,false
+gen=-+aqua storage=friz saving=- +aqua-ener,,aqua,friz,,65,85,82,false,amount,90/90/90,70/110/90,1/2/3,,aqua-ener,false
+gen=-+aqua storage=friz saving=- +ener-tech,,aqua,friz,,65,86,82,false,amount,80/80/80,63/97/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=friz saving=- +aqua-ener+ener-tech,,aqua,friz,,75,86,93,false,amount,90/90/90,63/97/81,1/2/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=friz saving=tech,,aqua,friz,tech,75,87,89,false,amount,80/80/80,59/90/76,1/2/3,,,false
+gen=-+aqua storage=friz saving=tech +aqua-ener,,aqua,friz,tech,85,87,100,true,,90/90/90,59/90/76,2/2/3,gen=-+aqua storage=friz saving=tech +ener-tech,aqua-ener,true
+gen=-+aqua storage=friz saving=tech +ener-tech,,aqua,friz,tech,85,88,104,true,,80/80/80,52/77/67,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,true
+gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,,aqua,friz,tech,95,88,117,true,,90/90/90,52/77/67,3/3/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=friz saving=link,,aqua,friz,link,70,86,89,false,amount,80/80/80,90/90/90,1/2/3,,,false
+gen=-+aqua storage=friz saving=link +aqua-ener,,aqua,friz,link,80,86,100,true,,90/90/90,90/90/90,2/2/3,,aqua-ener,true
+gen=-+aqua storage=friz saving=link +ener-tech,,aqua,friz,link,80,87,96,false,amount,80/80/80,83/77/81,1/2/3,,ener-tech,false
+gen=-+aqua storage=friz saving=link +aqua-ener+ener-tech,,aqua,friz,link,90,87,108,true,,90/90/90,83/77/81,2/2/3,,aqua-ener+ener-tech,false
+gen=-+aqua storage=friz saving=coin,,aqua,friz,coin,65,86,82,false,amount,80/80/80,63/97/81,1/2/3,,,false
+gen=-+aqua storage=friz saving=coin +aqua-ener,,aqua,friz,coin,75,86,93,false,amount,90/90/90,63/97/81,1/2/3,,aqua-ener,false
+gen=-+aqua storage=friz saving=coin +ener-tech,,aqua,friz,coin,75,87,95,false,amount,80/80/80,56/84/72,1/2/3,,ener-tech,false
+gen=-+aqua storage=friz saving=coin +aqua-ener+ener-tech,,aqua,friz,coin,85,87,107,true,,90/90/90,56/84/72,2/2/3,,aqua-ener+ener-tech,true
+gen=-+gear storage=- saving=-,,gear,,,40,88,62,false,amount,70/80/90,70/130/90,1/3/3,,,false
+gen=-+gear storage=- saving=- +aqua-ener,,gear,,,50,88,62,false,amount,70/80/90,70/130/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=- saving=- +ener-tech,,gear,,,50,89,68,false,amount,70/80/90,63/117/81,1/3/3,,ener-tech,false
+gen=-+gear storage=- saving=- +aqua-ener+ener-tech,,gear,,,60,89,68,false,amount,70/80/90,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=- saving=tech,,gear,,tech,60,90,73,false,amount,70/80/90,59/110/76,1/3/3,,,false
+gen=-+gear storage=- saving=tech +aqua-ener,,gear,,tech,70,90,73,false,amount,70/80/90,59/110/76,1/3/3,,aqua-ener,false
+gen=-+gear storage=- saving=tech +ener-tech,,gear,,tech,70,91,82,false,amount,70/80/90,52/97/67,1/3/3,,ener-tech,false
+gen=-+gear storage=- saving=tech +aqua-ener+ener-tech,,gear,,tech,80,91,82,false,amount,70/80/90,52/97/67,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=- saving=link,,gear,,link,55,89,73,false,amount,70/80/90,90/110/90,1/3/3,,,false
+gen=-+gear storage=- saving=link +aqua-ener,,gear,,link,65,89,73,false,amount,70/80/90,90/110/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=- saving=link +ener-tech,,gear,,link,65,90,82,false,amount,70/80/90,83/97/81,1/3/3,,ener-tech,false
+gen=-+gear storage=- saving=link +aqua-ener+ener-tech,,gear,,link,75,90,82,false,amount,70/80/90,83/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=- saving=coin,,gear,,coin,50,89,68,false,amount,70/80/90,63/117/81,1/3/3,,,false
+gen=-+gear storage=- saving=coin +aqua-ener,,gear,,coin,60,89,68,false,amount,70/80/90,63/117/81,1/3/3,,aqua-ener,false
+gen=-+gear storage=- saving=coin +ener-tech,,gear,,coin,60,90,77,false,amount,70/80/90,56/104/72,1/3/3,,ener-tech,false
+gen=-+gear storage=- saving=coin +aqua-ener+ener-tech,,gear,,coin,70,90,77,false,amount,70/80/90,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=tech saving=-,,gear,tech,,75,88,62,false,amount,70/80/90,70/130/90,1/3/3,,,false
+gen=-+gear storage=tech saving=- +aqua-ener,,gear,tech,,85,88,62,false,amount,70/80/90,70/130/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=tech saving=- +ener-tech,,gear,tech,,85,89,74,false,amount,70/87/90,63/117/81,1/3/3,,ener-tech,false
+gen=-+gear storage=tech saving=- +aqua-ener+ener-tech,,gear,tech,,95,89,74,false,amount,70/87/90,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=tech saving=link,,gear,tech,link,90,89,73,false,amount,70/80/90,90/110/90,1/3/3,,,false
+gen=-+gear storage=tech saving=link +aqua-ener,,gear,tech,link,100,89,73,false,amount,70/80/90,90/110/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=tech saving=link +ener-tech,,gear,tech,link,100,90,82,false,amount,70/80/90,83/97/81,1/3/3,,ener-tech,false
+gen=-+gear storage=tech saving=link +aqua-ener+ener-tech,,gear,tech,link,110,90,82,false,amount,70/80/90,83/97/81,1/3/2,,aqua-ener+ener-tech,false
+gen=-+gear storage=tech saving=coin,,gear,tech,coin,85,89,74,false,amount,70/87/90,63/117/81,1/3/3,,,false
+gen=-+gear storage=tech saving=coin +aqua-ener,,gear,tech,coin,95,89,74,false,amount,70/87/90,63/117/81,1/3/3,,aqua-ener,false
+gen=-+gear storage=tech saving=coin +ener-tech,,gear,tech,coin,95,90,90,false,amount,70/94/90,56/104/72,1/3/3,,ener-tech,false
+gen=-+gear storage=tech saving=coin +aqua-ener+ener-tech,,gear,tech,coin,105,90,90,false,amount,70/94/90,56/104/72,1/3/2,,aqua-ener+ener-tech,false
+gen=-+gear storage=link saving=-,,gear,link,,60,88,62,false,amount,70/80/90,70/130/90,1/3/3,,,false
+gen=-+gear storage=link saving=- +aqua-ener,,gear,link,,70,88,62,false,amount,70/80/90,70/130/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=link saving=- +ener-tech,,gear,link,,70,89,74,false,amount,70/87/90,63/117/81,1/3/3,,ener-tech,false
+gen=-+gear storage=link saving=- +aqua-ener+ener-tech,,gear,link,,80,89,74,false,amount,70/87/90,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=link saving=tech,,gear,link,tech,80,90,83,false,amount,70/91/90,59/110/76,1/3/3,,,false
+gen=-+gear storage=link saving=tech +aqua-ener,,gear,link,tech,90,90,83,false,amount,70/91/90,59/110/76,1/3/3,,aqua-ener,false
+gen=-+gear storage=link saving=tech +ener-tech,,gear,link,tech,90,91,100,true,,70/97/90,52/97/67,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,true
+gen=-+gear storage=link saving=tech +aqua-ener+ener-tech,,gear,link,tech,100,91,100,true,,70/97/90,52/97/67,2/3/3,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=-+gear storage=link saving=coin,,gear,link,coin,70,89,74,false,amount,70/87/90,63/117/81,1/3/3,,,false
+gen=-+gear storage=link saving=coin +aqua-ener,,gear,link,coin,80,89,74,false,amount,70/87/90,63/117/81,1/3/3,,aqua-ener,false
+gen=-+gear storage=link saving=coin +ener-tech,,gear,link,coin,80,90,90,false,amount,70/94/90,56/104/72,1/3/3,,ener-tech,false
+gen=-+gear storage=link saving=coin +aqua-ener+ener-tech,,gear,link,coin,90,90,90,false,amount,70/94/90,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=friz saving=-,,gear,friz,,55,89,73,false,amount,70/80/90,70/110/90,1/3/3,,,false
+gen=-+gear storage=friz saving=- +aqua-ener,,gear,friz,,65,89,73,false,amount,70/80/90,70/110/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=friz saving=- +ener-tech,,gear,friz,,65,90,82,false,amount,70/80/90,63/97/81,1/3/3,,ener-tech,false
+gen=-+gear storage=friz saving=- +aqua-ener+ener-tech,,gear,friz,,75,90,82,false,amount,70/80/90,63/97/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=friz saving=tech,,gear,friz,tech,75,91,89,false,amount,70/80/90,59/90/76,1/3/3,,,false
+gen=-+gear storage=friz saving=tech +aqua-ener,,gear,friz,tech,85,91,89,false,amount,70/80/90,59/90/76,1/3/3,,aqua-ener,false
+gen=-+gear storage=friz saving=tech +ener-tech,,gear,friz,tech,85,92,104,true,,70/80/90,52/77/67,2/3/3,,ener-tech,true
+gen=-+gear storage=friz saving=tech +aqua-ener+ener-tech,,gear,friz,tech,95,92,104,true,,70/80/90,52/77/67,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=-+gear storage=friz saving=link,,gear,friz,link,70,90,78,false,amount,70/80/90,90/90/90,1/3/3,,,false
+gen=-+gear storage=friz saving=link +aqua-ener,,gear,friz,link,80,90,78,false,amount,70/80/90,90/90/90,1/3/3,,aqua-ener,false
+gen=-+gear storage=friz saving=link +ener-tech,,gear,friz,link,80,91,84,false,amount,70/80/90,83/77/81,1/3/3,,ener-tech,false
+gen=-+gear storage=friz saving=link +aqua-ener+ener-tech,,gear,friz,link,90,91,84,false,amount,70/80/90,83/77/81,1/3/3,,aqua-ener+ener-tech,false
+gen=-+gear storage=friz saving=coin,,gear,friz,coin,65,90,82,false,amount,70/80/90,63/97/81,1/3/3,,,false
+gen=-+gear storage=friz saving=coin +aqua-ener,,gear,friz,coin,75,90,82,false,amount,70/80/90,63/97/81,1/3/3,,aqua-ener,false
+gen=-+gear storage=friz saving=coin +ener-tech,,gear,friz,coin,75,91,95,false,amount,70/80/90,56/84/72,1/3/3,,ener-tech,false
+gen=-+gear storage=friz saving=coin +aqua-ener+ener-tech,,gear,friz,coin,85,91,95,false,amount,70/80/90,56/84/72,1/3/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=- saving=-,,old:thermal,,,30,76,62,false,amount+env,80/80/80,70/130/90,1/1/3,,,false
+gen=-+old:thermal storage=- saving=- +aqua-ener,,old:thermal,,,40,76,62,false,amount+env,80/80/80,70/130/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=- saving=- +ener-tech,,old:thermal,,,40,77,68,false,amount+env,80/80/80,63/117/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=- saving=- +aqua-ener+ener-tech,,old:thermal,,,50,77,68,false,amount+env,80/80/80,63/117/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=- saving=tech,,old:thermal,,tech,50,78,73,false,amount+env,80/80/80,59/110/76,1/1/3,,,false
+gen=-+old:thermal storage=- saving=tech +aqua-ener,,old:thermal,,tech,60,78,73,false,amount+env,80/80/80,59/110/76,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=- saving=tech +ener-tech,,old:thermal,,tech,60,79,82,false,amount+env,80/80/80,52/97/67,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=- saving=tech +aqua-ener+ener-tech,,old:thermal,,tech,70,79,82,false,amount+env,80/80/80,52/97/67,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=- saving=link,,old:thermal,,link,45,77,73,false,amount+env,80/80/80,90/110/90,1/1/3,,,false
+gen=-+old:thermal storage=- saving=link +aqua-ener,,old:thermal,,link,55,77,73,false,amount+env,80/80/80,90/110/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=- saving=link +ener-tech,,old:thermal,,link,55,78,82,false,amount+env,80/80/80,83/97/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=- saving=link +aqua-ener+ener-tech,,old:thermal,,link,65,78,82,false,amount+env,80/80/80,83/97/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=- saving=coin,,old:thermal,,coin,40,77,68,false,amount+env,80/80/80,63/117/81,1/1/3,,,false
+gen=-+old:thermal storage=- saving=coin +aqua-ener,,old:thermal,,coin,50,77,68,false,amount+env,80/80/80,63/117/81,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=- saving=coin +ener-tech,,old:thermal,,coin,50,78,77,false,amount+env,80/80/80,56/104/72,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=- saving=coin +aqua-ener+ener-tech,,old:thermal,,coin,60,78,77,false,amount+env,80/80/80,56/104/72,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=tech saving=-,,old:thermal,tech,,65,76,69,false,amount+env,80/90/80,70/130/90,1/1/3,,,false
+gen=-+old:thermal storage=tech saving=- +aqua-ener,,old:thermal,tech,,75,76,69,false,amount+env,80/90/80,70/130/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=tech saving=- +ener-tech,,old:thermal,tech,,75,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=tech saving=- +aqua-ener+ener-tech,,old:thermal,tech,,85,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=tech saving=link,,old:thermal,tech,link,80,77,73,false,amount+env,80/80/80,90/110/90,1/1/3,,,false
+gen=-+old:thermal storage=tech saving=link +aqua-ener,,old:thermal,tech,link,90,77,73,false,amount+env,80/80/80,90/110/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=tech saving=link +ener-tech,,old:thermal,tech,link,90,78,82,false,amount+env,80/80/80,83/97/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=tech saving=link +aqua-ener+ener-tech,,old:thermal,tech,link,100,78,82,false,amount+env,80/80/80,83/97/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=tech saving=coin,,old:thermal,tech,coin,75,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,,false
+gen=-+old:thermal storage=tech saving=coin +aqua-ener,,old:thermal,tech,coin,85,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=tech saving=coin +ener-tech,,old:thermal,tech,coin,85,78,100,false,env,80/104/80,56/104/72,2/1/3,,ener-tech,false
+gen=-+old:thermal storage=tech saving=coin +aqua-ener+ener-tech,,old:thermal,tech,coin,95,78,100,false,env,80/104/80,56/104/72,2/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=link saving=-,,old:thermal,link,,50,76,69,false,amount+env,80/90/80,70/130/90,1/1/3,,,false
+gen=-+old:thermal storage=link saving=- +aqua-ener,,old:thermal,link,,60,76,69,false,amount+env,80/90/80,70/130/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=link saving=- +ener-tech,,old:thermal,link,,60,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=link saving=- +aqua-ener+ener-tech,,old:thermal,link,,70,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=link saving=tech,,old:thermal,link,tech,70,78,92,false,amount+env,80/101/80,59/110/76,1/1/3,,,false
+gen=-+old:thermal storage=link saving=tech +aqua-ener,,old:thermal,link,tech,80,78,92,false,amount+env,80/101/80,59/110/76,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=link saving=tech +ener-tech,,old:thermal,link,tech,80,79,100,false,env,80/97/80,52/97/67,2/1/3,,ener-tech,false
+gen=-+old:thermal storage=link saving=tech +aqua-ener+ener-tech,,old:thermal,link,tech,90,79,100,false,env,80/97/80,52/97/67,2/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=link saving=coin,,old:thermal,link,coin,60,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,,false
+gen=-+old:thermal storage=link saving=coin +aqua-ener,,old:thermal,link,coin,70,77,83,false,amount+env,80/97/80,63/117/81,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=link saving=coin +ener-tech,,old:thermal,link,coin,70,78,100,false,env,80/104/80,56/104/72,2/1/3,,ener-tech,false
+gen=-+old:thermal storage=link saving=coin +aqua-ener+ener-tech,,old:thermal,link,coin,80,78,100,false,env,80/104/80,56/104/72,2/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=friz saving=-,,old:thermal,friz,,45,77,73,false,amount+env,80/80/80,70/110/90,1/1/3,,,false
+gen=-+old:thermal storage=friz saving=- +aqua-ener,,old:thermal,friz,,55,77,73,false,amount+env,80/80/80,70/110/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=friz saving=- +ener-tech,,old:thermal,friz,,55,78,82,false,amount+env,80/80/80,63/97/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=friz saving=- +aqua-ener+ener-tech,,old:thermal,friz,,65,78,82,false,amount+env,80/80/80,63/97/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=friz saving=tech,,old:thermal,friz,tech,65,79,89,false,amount+env,80/80/80,59/90/76,1/1/3,,,false
+gen=-+old:thermal storage=friz saving=tech +aqua-ener,,old:thermal,friz,tech,75,79,89,false,amount+env,80/80/80,59/90/76,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=friz saving=tech +ener-tech,,old:thermal,friz,tech,75,80,104,true,,80/80/80,52/77/67,2/2/3,,ener-tech,true
+gen=-+old:thermal storage=friz saving=tech +aqua-ener+ener-tech,,old:thermal,friz,tech,85,80,104,true,,80/80/80,52/77/67,2/2/3,gen=-+aqua storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=friz saving=link,,old:thermal,friz,link,60,78,89,false,amount+env,80/80/80,90/90/90,1/1/3,,,false
+gen=-+old:thermal storage=friz saving=link +aqua-ener,,old:thermal,friz,link,70,78,89,false,amount+env,80/80/80,90/90/90,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=friz saving=link +ener-tech,,old:thermal,friz,link,70,79,96,false,amount+env,80/80/80,83/77/81,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=friz saving=link +aqua-ener+ener-tech,,old:thermal,friz,link,80,79,96,false,amount+env,80/80/80,83/77/81,1/1/3,,aqua-ener+ener-tech,false
+gen=-+old:thermal storage=friz saving=coin,,old:thermal,friz,coin,55,78,82,false,amount+env,80/80/80,63/97/81,1/1/3,,,false
+gen=-+old:thermal storage=friz saving=coin +aqua-ener,,old:thermal,friz,coin,65,78,82,false,amount+env,80/80/80,63/97/81,1/1/3,,aqua-ener,false
+gen=-+old:thermal storage=friz saving=coin +ener-tech,,old:thermal,friz,coin,65,79,95,false,amount+env,80/80/80,56/84/72,1/1/3,,ener-tech,false
+gen=-+old:thermal storage=friz saving=coin +aqua-ener+ener-tech,,old:thermal,friz,coin,75,79,95,false,amount+env,80/80/80,56/84/72,1/1/3,,aqua-ener+ener-tech,false
+gen=ener+aqua storage=- saving=-,ener,aqua,,,65,84,77,false,amount,170/100/80,70/130/90,1/2/3,,,false
+gen=ener+aqua storage=- saving=- +aqua-ener,ener,aqua,,,75,84,85,false,amount,180/110/90,70/130/90,1/2/3,,aqua-ener,false
+gen=ener+aqua storage=- saving=- +ener-tech,ener,aqua,,,75,85,85,false,amount,170/100/80,63/117/81,1/2/3,,ener-tech,false
+gen=ener+aqua storage=- saving=- +aqua-ener+ener-tech,ener,aqua,,,85,85,94,false,amount,180/110/90,63/117/81,1/2/3,,aqua-ener+ener-tech,false
+gen=ener+aqua storage=- saving=tech,ener,aqua,,tech,85,86,91,false,amount,170/100/80,59/110/76,1/2/3,,,false
+gen=ener+aqua storage=- saving=tech +aqua-ener,ener,aqua,,tech,95,86,100,true,,180/110/90,59/110/76,2/2/3,gen=-+aqua storage=link saving=tech +aqua-ener,aqua-ener,true
+gen=ener+aqua storage=- saving=tech +ener-tech,ener,aqua,,tech,95,87,103,true,,170/100/80,52/97/67,2/2/3,gen=-+aqua storage=friz saving=tech +ener-tech,ener-tech,true
+gen=ener+aqua storage=- saving=tech +aqua-ener+ener-tech,ener,aqua,,tech,105,87,113,true,,180/110/90,52/97/67,3/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=- saving=link,ener,aqua,,link,80,85,89,false,amount,170/100/80,90/110/90,1/2/3,,,false
+gen=ener+aqua storage=- saving=link +aqua-ener,ener,aqua,,link,90,85,100,true,,180/110/90,90/110/90,2/2/3,gen=-+aqua storage=link saving=- +aqua-ener+ener-tech,aqua-ener,true
+gen=ener+aqua storage=- saving=link +ener-tech,ener,aqua,,link,90,86,99,false,amount,170/100/80,83/97/81,1/2/3,,ener-tech,false
+gen=ener+aqua storage=- saving=link +aqua-ener+ener-tech,ener,aqua,,link,100,86,111,true,,180/110/90,83/97/81,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=- saving=coin,ener,aqua,,coin,75,85,85,false,amount,170/100/80,63/117/81,1/2/3,,,false
+gen=ener+aqua storage=- saving=coin +aqua-ener,ener,aqua,,coin,85,85,94,false,amount,180/110/90,63/117/81,1/2/3,,aqua-ener,false
+gen=ener+aqua storage=- saving=coin +ener-tech,ener,aqua,,coin,85,86,96,false,amount,170/100/80,56/104/72,1/2/3,,ener-tech,false
+gen=ener+aqua storage=- saving=coin +aqua-ener+ener-tech,ener,aqua,,coin,95,86,106,true,,180/110/90,56/104/72,2/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,true
+gen=ener+aqua storage=tech saving=-,ener,aqua,tech,,100,84,100,true,,170/130/90,70/130/90,2/2/3,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,,true
+gen=ener+aqua storage=tech saving=- +aqua-ener,ener,aqua,tech,,110,84,100,true,,180/130/90,70/130/90,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,false
+gen=ener+aqua storage=tech saving=- +ener-tech,ener,aqua,tech,,110,85,100,true,,170/117/81,63/117/81,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,ener-tech,false
+gen=ener+aqua storage=tech saving=- +aqua-ener+ener-tech,ener,aqua,tech,,120,85,100,true,,180/117/90,63/117/81,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=tech saving=link,ener,aqua,tech,link,115,85,100,true,,170/110/90,90/110/90,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,,false
+gen=ener+aqua storage=tech saving=link +aqua-ener,ener,aqua,tech,link,125,85,100,true,,180/110/90,90/110/90,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,false
+gen=ener+aqua storage=tech saving=link +ener-tech,ener,aqua,tech,link,125,86,100,true,,170/100/81,83/97/81,2/2/2,gen=-+aqua storage=tech saving=link +aqua-ener+ener-tech,ener-tech,false
+gen=ener+aqua storage=tech saving=link +aqua-ener+ener-tech,ener,aqua,tech,link,135,86,111,false,budget,180/110/90,83/97/81,3/2/1,,aqua-ener+ener-tech,false
+gen=ener+aqua storage=tech saving=coin,ener,aqua,tech,coin,110,85,100,true,,170/117/81,63/117/81,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,,false
+gen=ener+aqua storage=tech saving=coin +aqua-ener,ener,aqua,tech,coin,120,85,100,true,,180/117/90,63/117/81,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,false
+gen=ener+aqua storage=tech saving=coin +ener-tech,ener,aqua,tech,coin,120,86,100,true,,170/104/80,56/104/72,2/2/2,gen=-+aqua storage=tech saving=link +aqua-ener+ener-tech,ener-tech,false
+gen=ener+aqua storage=tech saving=coin +aqua-ener+ener-tech,ener,aqua,tech,coin,130,86,106,false,budget,180/110/90,56/104/72,2/2/1,,aqua-ener+ener-tech,false
+gen=ener+aqua storage=link saving=-,ener,aqua,link,,85,84,89,false,amount,170/130/80,70/130/90,1/2/3,,,false
+gen=ener+aqua storage=link saving=- +aqua-ener,ener,aqua,link,,95,84,100,true,,180/130/90,70/130/90,2/2/3,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,true
+gen=ener+aqua storage=link saving=- +ener-tech,ener,aqua,link,,95,85,100,true,,170/117/81,63/117/81,2/2/3,gen=-+aqua storage=tech saving=coin +ener-tech,ener-tech,true
+gen=ener+aqua storage=link saving=- +aqua-ener+ener-tech,ener,aqua,link,,105,85,100,true,,180/117/90,63/117/81,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=link saving=tech,ener,aqua,link,tech,105,86,100,true,,170/110/80,59/110/76,2/2/2,gen=-+aqua storage=tech saving=coin +ener-tech,,true
+gen=ener+aqua storage=link saving=tech +aqua-ener,ener,aqua,link,tech,115,86,100,true,,180/110/90,59/110/76,2/2/2,gen=-+aqua storage=tech saving=link +aqua-ener+ener-tech,aqua-ener,false
+gen=ener+aqua storage=link saving=tech +ener-tech,ener,aqua,link,tech,115,87,103,true,,170/100/80,52/97/67,2/2/2,gen=-+aqua storage=friz saving=tech +ener-tech,ener-tech,false
+gen=ener+aqua storage=link saving=tech +aqua-ener+ener-tech,ener,aqua,link,tech,125,87,113,true,,180/110/90,52/97/67,3/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=link saving=coin,ener,aqua,link,coin,95,85,100,true,,170/117/81,63/117/81,2/2/3,gen=-+aqua storage=tech saving=coin +ener-tech,,true
+gen=ener+aqua storage=link saving=coin +aqua-ener,ener,aqua,link,coin,105,85,100,true,,180/117/90,63/117/81,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,false
+gen=ener+aqua storage=link saving=coin +ener-tech,ener,aqua,link,coin,105,86,100,true,,170/104/80,56/104/72,2/2/2,gen=-+aqua storage=tech saving=coin +ener-tech,ener-tech,false
+gen=ener+aqua storage=link saving=coin +aqua-ener+ener-tech,ener,aqua,link,coin,115,86,106,true,,180/110/90,56/104/72,2/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=friz saving=-,ener,aqua,friz,,80,85,89,false,amount,170/100/80,70/110/90,1/2/3,,,false
+gen=ener+aqua storage=friz saving=- +aqua-ener,ener,aqua,friz,,90,85,100,true,,180/110/90,70/110/90,2/2/3,gen=-+aqua storage=link saving=- +aqua-ener+ener-tech,aqua-ener,true
+gen=ener+aqua storage=friz saving=- +ener-tech,ener,aqua,friz,,90,86,99,false,amount,170/100/80,63/97/81,1/2/3,,ener-tech,false
+gen=ener+aqua storage=friz saving=- +aqua-ener+ener-tech,ener,aqua,friz,,100,86,111,true,,180/110/90,63/97/81,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=friz saving=tech,ener,aqua,friz,tech,100,87,105,true,,170/100/80,59/90/76,2/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,,true
+gen=ener+aqua storage=friz saving=tech +aqua-ener,ener,aqua,friz,tech,110,87,118,true,,180/110/90,59/90/76,3/2/2,gen=ener+aqua storage=friz saving=tech +ener-tech,aqua-ener,false
+gen=ener+aqua storage=friz saving=tech +ener-tech,ener,aqua,friz,tech,110,88,119,true,,170/100/80,52/77/67,3/3/2,gen=ener+gear storage=friz saving=tech +ener-tech,ener-tech,false
+gen=ener+aqua storage=friz saving=tech +aqua-ener+ener-tech,ener,aqua,friz,tech,120,88,134,true,,180/110/90,52/77/67,3/3/2,,aqua-ener+ener-tech,false
+gen=ener+aqua storage=friz saving=link,ener,aqua,friz,link,95,86,89,false,amount,170/100/80,90/90/90,1/2/3,,,false
+gen=ener+aqua storage=friz saving=link +aqua-ener,ener,aqua,friz,link,105,86,100,true,,180/110/90,90/90/90,2/2/2,gen=-+aqua storage=tech saving=coin +ener-tech,aqua-ener,false
+gen=ener+aqua storage=friz saving=link +ener-tech,ener,aqua,friz,link,105,87,99,false,amount,170/100/80,83/77/81,1/2/2,,ener-tech,false
+gen=ener+aqua storage=friz saving=link +aqua-ener+ener-tech,ener,aqua,friz,link,115,87,111,true,,180/110/90,83/77/81,3/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=ener+aqua storage=friz saving=coin,ener,aqua,friz,coin,90,86,99,false,amount,170/100/80,63/97/81,1/2/3,,,false
+gen=ener+aqua storage=friz saving=coin +aqua-ener,ener,aqua,friz,coin,100,86,111,true,,180/110/90,63/97/81,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener,false
+gen=ener+aqua storage=friz saving=coin +ener-tech,ener,aqua,friz,coin,100,87,111,true,,170/100/80,56/84/72,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,ener-tech,true
+gen=ener+aqua storage=friz saving=coin +aqua-ener+ener-tech,ener,aqua,friz,coin,110,87,125,true,,180/110/90,56/84/72,3/2/2,gen=ener+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=- saving=-,ener,gear,,,65,88,77,false,amount,160/100/90,70/130/90,1/3/3,,,false
+gen=ener+gear storage=- saving=- +aqua-ener,ener,gear,,,75,88,77,false,amount,160/100/90,70/130/90,1/3/3,,aqua-ener,false
+gen=ener+gear storage=- saving=- +ener-tech,ener,gear,,,75,89,85,false,amount,160/100/90,63/117/81,1/3/3,,ener-tech,false
+gen=ener+gear storage=- saving=- +aqua-ener+ener-tech,ener,gear,,,85,89,85,false,amount,160/100/90,63/117/81,1/3/3,,aqua-ener+ener-tech,false
+gen=ener+gear storage=- saving=tech,ener,gear,,tech,85,90,91,false,amount,160/100/90,59/110/76,1/3/3,,,false
+gen=ener+gear storage=- saving=tech +aqua-ener,ener,gear,,tech,95,90,91,false,amount,160/100/90,59/110/76,1/3/3,,aqua-ener,false
+gen=ener+gear storage=- saving=tech +ener-tech,ener,gear,,tech,95,91,103,true,,160/100/90,52/97/67,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,true
+gen=ener+gear storage=- saving=tech +aqua-ener+ener-tech,ener,gear,,tech,105,91,103,true,,160/100/90,52/97/67,2/3/2,gen=-+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=- saving=link,ener,gear,,link,80,89,91,false,amount,160/100/90,90/110/90,1/3/3,,,false
+gen=ener+gear storage=- saving=link +aqua-ener,ener,gear,,link,90,89,91,false,amount,160/100/90,90/110/90,1/3/3,,aqua-ener,false
+gen=ener+gear storage=- saving=link +ener-tech,ener,gear,,link,90,90,103,true,,160/100/90,83/97/81,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,true
+gen=ener+gear storage=- saving=link +aqua-ener+ener-tech,ener,gear,,link,100,90,103,true,,160/100/90,83/97/81,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=- saving=coin,ener,gear,,coin,75,89,85,false,amount,160/100/90,63/117/81,1/3/3,,,false
+gen=ener+gear storage=- saving=coin +aqua-ener,ener,gear,,coin,85,89,85,false,amount,160/100/90,63/117/81,1/3/3,,aqua-ener,false
+gen=ener+gear storage=- saving=coin +ener-tech,ener,gear,,coin,85,90,96,false,amount,160/100/90,56/104/72,1/3/3,,ener-tech,false
+gen=ener+gear storage=- saving=coin +aqua-ener+ener-tech,ener,gear,,coin,95,90,96,false,amount,160/100/90,56/104/72,1/3/3,,aqua-ener+ener-tech,false
+gen=ener+gear storage=tech saving=-,ener,gear,tech,,100,88,100,true,,160/130/90,70/130/90,2/3/3,gen=-+aqua storage=friz saving=tech +ener-tech,,true
+gen=ener+gear storage=tech saving=- +aqua-ener,ener,gear,tech,,110,88,100,true,,160/130/90,70/130/90,2/3/2,gen=-+aqua storage=friz saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=tech saving=- +ener-tech,ener,gear,tech,,110,89,100,true,,160/117/90,63/117/81,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,ener-tech,false
+gen=ener+gear storage=tech saving=- +aqua-ener+ener-tech,ener,gear,tech,,120,89,100,true,,160/117/90,63/117/81,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=tech saving=link,ener,gear,tech,link,115,89,100,true,,160/110/90,90/110/90,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,,false
+gen=ener+gear storage=tech saving=link +aqua-ener,ener,gear,tech,link,125,89,100,true,,160/110/90,90/110/90,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=tech saving=link +ener-tech,ener,gear,tech,link,125,90,103,true,,160/100/90,83/97/81,2/3/2,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,false
+gen=ener+gear storage=tech saving=link +aqua-ener+ener-tech,ener,gear,tech,link,135,90,103,false,budget,160/100/90,83/97/81,2/3/1,,aqua-ener+ener-tech,false
+gen=ener+gear storage=tech saving=coin,ener,gear,tech,coin,110,89,100,true,,160/117/90,63/117/81,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,,false
+gen=ener+gear storage=tech saving=coin +aqua-ener,ener,gear,tech,coin,120,89,100,true,,160/117/90,63/117/81,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=tech saving=coin +ener-tech,ener,gear,tech,coin,120,90,100,true,,160/104/90,56/104/72,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,ener-tech,false
+gen=ener+gear storage=tech saving=coin +aqua-ener+ener-tech,ener,gear,tech,coin,130,90,100,false,budget,160/104/90,56/104/72,2/3/1,,aqua-ener+ener-tech,false
+gen=ener+gear storage=link saving=-,ener,gear,link,,85,88,100,true,,160/130/90,70/130/90,2/3/3,gen=-+aqua storage=friz saving=tech +ener-tech,,true
+gen=ener+gear storage=link saving=- +aqua-ener,ener,gear,link,,95,88,100,true,,160/130/90,70/130/90,2/3/3,gen=-+aqua storage=friz saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=link saving=- +ener-tech,ener,gear,link,,95,89,100,true,,160/117/90,63/117/81,2/3/3,gen=-+gear storage=link saving=tech +ener-tech,ener-tech,false
+gen=ener+gear storage=link saving=- +aqua-ener+ener-tech,ener,gear,link,,105,89,100,true,,160/117/90,63/117/81,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=link saving=tech,ener,gear,link,tech,105,90,100,true,,160/110/90,59/110/76,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,,false
+gen=ener+gear storage=link saving=tech +aqua-ener,ener,gear,link,tech,115,90,100,true,,160/110/90,59/110/76,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=link saving=tech +ener-tech,ener,gear,link,tech,115,91,103,true,,160/100/90,52/97/67,2/3/2,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,false
+gen=ener+gear storage=link saving=tech +aqua-ener+ener-tech,ener,gear,link,tech,125,91,103,true,,160/100/90,52/97/67,2/3/2,gen=-+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=link saving=coin,ener,gear,link,coin,95,89,100,true,,160/117/90,63/117/81,2/3/3,gen=-+gear storage=link saving=tech +ener-tech,,false
+gen=ener+gear storage=link saving=coin +aqua-ener,ener,gear,link,coin,105,89,100,true,,160/117/90,63/117/81,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=link saving=coin +ener-tech,ener,gear,link,coin,105,90,100,true,,160/104/90,56/104/72,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,ener-tech,false
+gen=ener+gear storage=link saving=coin +aqua-ener+ener-tech,ener,gear,link,coin,115,90,100,true,,160/104/90,56/104/72,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=friz saving=-,ener,gear,friz,,80,89,91,false,amount,160/100/90,70/110/90,1/3/3,,,false
+gen=ener+gear storage=friz saving=- +aqua-ener,ener,gear,friz,,90,89,91,false,amount,160/100/90,70/110/90,1/3/3,,aqua-ener,false
+gen=ener+gear storage=friz saving=- +ener-tech,ener,gear,friz,,90,90,103,true,,160/100/90,63/97/81,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,ener-tech,true
+gen=ener+gear storage=friz saving=- +aqua-ener+ener-tech,ener,gear,friz,,100,90,103,true,,160/100/90,63/97/81,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=friz saving=tech,ener,gear,friz,tech,100,91,111,true,,160/100/90,59/90/76,3/3/3,gen=ener+gear storage=friz saving=coin +ener-tech,,true
+gen=ener+gear storage=friz saving=tech +aqua-ener,ener,gear,friz,tech,110,91,111,true,,160/100/90,59/90/76,3/3/2,gen=ener+gear storage=friz saving=tech,aqua-ener,false
+gen=ener+gear storage=friz saving=tech +ener-tech,ener,gear,friz,tech,110,92,130,true,,160/100/90,52/77/67,3/3/2,,ener-tech,false
+gen=ener+gear storage=friz saving=tech +aqua-ener+ener-tech,ener,gear,friz,tech,120,92,130,true,,160/100/90,52/77/67,3/3/2,gen=ener+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=friz saving=link,ener,gear,friz,link,95,90,100,true,,160/100/90,90/90/90,2/3/3,gen=-+gear storage=link saving=tech +ener-tech,,true
+gen=ener+gear storage=friz saving=link +aqua-ener,ener,gear,friz,link,105,90,100,true,,160/100/90,90/90/90,2/3/2,gen=-+gear storage=link saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=friz saving=link +ener-tech,ener,gear,friz,link,105,91,111,true,,160/100/90,83/77/81,3/3/2,gen=ener+gear storage=friz saving=tech,ener-tech,false
+gen=ener+gear storage=friz saving=link +aqua-ener+ener-tech,ener,gear,friz,link,115,91,111,true,,160/100/90,83/77/81,3/3/2,gen=ener+gear storage=friz saving=tech,aqua-ener+ener-tech,false
+gen=ener+gear storage=friz saving=coin,ener,gear,friz,coin,90,90,103,true,,160/100/90,63/97/81,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,,true
+gen=ener+gear storage=friz saving=coin +aqua-ener,ener,gear,friz,coin,100,90,103,true,,160/100/90,63/97/81,2/3/3,gen=-+gear storage=friz saving=tech +ener-tech,aqua-ener,false
+gen=ener+gear storage=friz saving=coin +ener-tech,ener,gear,friz,coin,100,91,119,true,,160/100/90,56/84/72,3/3/3,,ener-tech,false
+gen=ener+gear storage=friz saving=coin +aqua-ener+ener-tech,ener,gear,friz,coin,110,91,119,true,,160/100/90,56/84/72,3/3/2,gen=ener+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=- saving=-,ener,old:thermal,,,55,76,77,false,amount+env,170/100/80,70/130/90,1/1/3,,,false
+gen=ener+old:thermal storage=- saving=- +aqua-ener,ener,old:thermal,,,65,76,77,false,amount+env,170/100/80,70/130/90,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=- saving=- +ener-tech,ener,old:thermal,,,65,77,85,false,amount+env,170/100/80,63/117/81,1/1/3,,ener-tech,false
+gen=ener+old:thermal storage=- saving=- +aqua-ener+ener-tech,ener,old:thermal,,,75,77,85,false,amount+env,170/100/80,63/117/81,1/1/3,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=- saving=tech,ener,old:thermal,,tech,75,78,91,false,amount+env,170/100/80,59/110/76,1/1/3,,,false
+gen=ener+old:thermal storage=- saving=tech +aqua-ener,ener,old:thermal,,tech,85,78,91,false,amount+env,170/100/80,59/110/76,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=- saving=tech +ener-tech,ener,old:thermal,,tech,85,79,103,false,env,170/100/80,52/97/67,2/1/3,,ener-tech,false
+gen=ener+old:thermal storage=- saving=tech +aqua-ener+ener-tech,ener,old:thermal,,tech,95,79,103,false,env,170/100/80,52/97/67,2/1/3,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=- saving=link,ener,old:thermal,,link,70,77,89,false,amount+env,170/100/80,90/110/90,1/1/3,,,false
+gen=ener+old:thermal storage=- saving=link +aqua-ener,ener,old:thermal,,link,80,77,89,false,amount+env,170/100/80,90/110/90,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=- saving=link +ener-tech,ener,old:thermal,,link,80,78,99,false,amount+env,170/100/80,83/97/81,1/1/3,,ener-tech,false
+gen=ener+old:thermal storage=- saving=link +aqua-ener+ener-tech,ener,old:thermal,,link,90,78,99,false,amount+env,170/100/80,83/97/81,1/1/3,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=- saving=coin,ener,old:thermal,,coin,65,77,85,false,amount+env,170/100/80,63/117/81,1/1/3,,,false
+gen=ener+old:thermal storage=- saving=coin +aqua-ener,ener,old:thermal,,coin,75,77,85,false,amount+env,170/100/80,63/117/81,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=- saving=coin +ener-tech,ener,old:thermal,,coin,75,78,96,false,amount+env,170/100/80,56/104/72,1/1/3,,ener-tech,false
+gen=ener+old:thermal storage=- saving=coin +aqua-ener+ener-tech,ener,old:thermal,,coin,85,78,96,false,amount+env,170/100/80,56/104/72,1/1/3,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=tech saving=-,ener,old:thermal,tech,,90,76,100,false,env,170/130/90,70/130/90,2/1/3,,,false
+gen=ener+old:thermal storage=tech saving=- +aqua-ener,ener,old:thermal,tech,,100,76,100,false,env,170/130/90,70/130/90,2/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=tech saving=- +ener-tech,ener,old:thermal,tech,,100,77,100,false,env,170/117/81,63/117/81,2/1/3,,ener-tech,false
+gen=ener+old:thermal storage=tech saving=- +aqua-ener+ener-tech,ener,old:thermal,tech,,110,77,100,false,env,170/117/81,63/117/81,2/1/2,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=tech saving=link,ener,old:thermal,tech,link,105,77,100,false,env,170/110/90,90/110/90,2/1/2,,,false
+gen=ener+old:thermal storage=tech saving=link +aqua-ener,ener,old:thermal,tech,link,115,77,100,false,env,170/110/90,90/110/90,2/1/2,,aqua-ener,false
+gen=ener+old:thermal storage=tech saving=link +ener-tech,ener,old:thermal,tech,link,115,78,100,false,env,170/100/81,83/97/81,2/1/2,,ener-tech,false
+gen=ener+old:thermal storage=tech saving=link +aqua-ener+ener-tech,ener,old:thermal,tech,link,125,78,100,false,env,170/100/81,83/97/81,2/1/2,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=tech saving=coin,ener,old:thermal,tech,coin,100,77,100,false,env,170/117/81,63/117/81,2/1/3,,,false
+gen=ener+old:thermal storage=tech saving=coin +aqua-ener,ener,old:thermal,tech,coin,110,77,100,false,env,170/117/81,63/117/81,2/1/2,,aqua-ener,false
+gen=ener+old:thermal storage=tech saving=coin +ener-tech,ener,old:thermal,tech,coin,110,78,100,false,env,170/104/80,56/104/72,2/1/2,,ener-tech,false
+gen=ener+old:thermal storage=tech saving=coin +aqua-ener+ener-tech,ener,old:thermal,tech,coin,120,78,100,false,env,170/104/80,56/104/72,2/1/2,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=link saving=-,ener,old:thermal,link,,75,76,89,false,amount+env,170/130/80,70/130/90,1/1/3,,,false
+gen=ener+old:thermal storage=link saving=- +aqua-ener,ener,old:thermal,link,,85,76,89,false,amount+env,170/130/80,70/130/90,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=link saving=- +ener-tech,ener,old:thermal,link,,85,77,100,false,env,170/117/81,63/117/81,2/1/3,,ener-tech,false
+gen=ener+old:thermal storage=link saving=- +aqua-ener+ener-tech,ener,old:thermal,link,,95,77,100,false,env,170/117/81,63/117/81,2/1/3,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=link saving=tech,ener,old:thermal,link,tech,95,78,100,false,env,170/110/80,59/110/76,2/1/3,,,false
+gen=ener+old:thermal storage=link saving=tech +aqua-ener,ener,old:thermal,link,tech,105,78,100,false,env,170/110/80,59/110/76,2/1/2,,aqua-ener,false
+gen=ener+old:thermal storage=link saving=tech +ener-tech,ener,old:thermal,link,tech,105,79,103,false,env,170/100/80,52/97/67,2/1/2,,ener-tech,false
+gen=ener+old:thermal storage=link saving=tech +aqua-ener+ener-tech,ener,old:thermal,link,tech,115,79,103,false,env,170/100/80,52/97/67,2/1/2,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=link saving=coin,ener,old:thermal,link,coin,85,77,100,false,env,170/117/81,63/117/81,2/1/3,,,false
+gen=ener+old:thermal storage=link saving=coin +aqua-ener,ener,old:thermal,link,coin,95,77,100,false,env,170/117/81,63/117/81,2/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=link saving=coin +ener-tech,ener,old:thermal,link,coin,95,78,100,false,env,170/104/80,56/104/72,2/1/3,,ener-tech,false
+gen=ener+old:thermal storage=link saving=coin +aqua-ener+ener-tech,ener,old:thermal,link,coin,105,78,100,false,env,170/104/80,56/104/72,2/1/2,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=friz saving=-,ener,old:thermal,friz,,70,77,89,false,amount+env,170/100/80,70/110/90,1/1/3,,,false
+gen=ener+old:thermal storage=friz saving=- +aqua-ener,ener,old:thermal,friz,,80,77,89,false,amount+env,170/100/80,70/110/90,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=friz saving=- +ener-tech,ener,old:thermal,friz,,80,78,99,false,amount+env,170/100/80,63/97/81,1/1/3,,ener-tech,false
+gen=ener+old:thermal storage=friz saving=- +aqua-ener+ener-tech,ener,old:thermal,friz,,90,78,99,false,amount+env,170/100/80,63/97/81,1/1/3,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=friz saving=tech,ener,old:thermal,friz,tech,90,79,105,false,env,170/100/80,59/90/76,2/1/3,,,false
+gen=ener+old:thermal storage=friz saving=tech +aqua-ener,ener,old:thermal,friz,tech,100,79,105,false,env,170/100/80,59/90/76,2/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=friz saving=tech +ener-tech,ener,old:thermal,friz,tech,100,80,119,true,,170/100/80,52/77/67,3/2/3,gen=ener+gear storage=friz saving=coin +ener-tech,ener-tech,false
+gen=ener+old:thermal storage=friz saving=tech +aqua-ener+ener-tech,ener,old:thermal,friz,tech,110,80,119,true,,170/100/80,52/77/67,3/2/2,gen=ener+aqua storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=friz saving=link,ener,old:thermal,friz,link,85,78,89,false,amount+env,170/100/80,90/90/90,1/1/3,,,false
+gen=ener+old:thermal storage=friz saving=link +aqua-ener,ener,old:thermal,friz,link,95,78,89,false,amount+env,170/100/80,90/90/90,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=friz saving=link +ener-tech,ener,old:thermal,friz,link,95,79,99,false,amount+env,170/100/80,83/77/81,1/1/3,,ener-tech,false
+gen=ener+old:thermal storage=friz saving=link +aqua-ener+ener-tech,ener,old:thermal,friz,link,105,79,99,false,amount+env,170/100/80,83/77/81,1/1/2,,aqua-ener+ener-tech,false
+gen=ener+old:thermal storage=friz saving=coin,ener,old:thermal,friz,coin,80,78,99,false,amount+env,170/100/80,63/97/81,1/1/3,,,false
+gen=ener+old:thermal storage=friz saving=coin +aqua-ener,ener,old:thermal,friz,coin,90,78,99,false,amount+env,170/100/80,63/97/81,1/1/3,,aqua-ener,false
+gen=ener+old:thermal storage=friz saving=coin +ener-tech,ener,old:thermal,friz,coin,90,79,111,false,env,170/100/80,56/84/72,3/1/3,,ener-tech,false
+gen=ener+old:thermal storage=friz saving=coin +aqua-ener+ener-tech,ener,old:thermal,friz,coin,100,79,111,false,env,170/100/80,56/84/72,3/1/3,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=- saving=-,aqua,gear,,,80,82,92,false,amount,110/120/130,70/130/90,1/2/3,,,false
+gen=aqua+gear storage=- saving=- +aqua-ener,aqua,gear,,,90,82,100,true,,120/130/140,70/130/90,2/2/3,gen=-+aqua storage=link saving=- +aqua-ener+ener-tech,aqua-ener,true
+gen=aqua+gear storage=- saving=- +ener-tech,aqua,gear,,,90,83,103,true,,110/120/130,63/117/81,2/2/3,gen=-+aqua storage=friz saving=tech +ener-tech,ener-tech,true
+gen=aqua+gear storage=- saving=- +aqua-ener+ener-tech,aqua,gear,,,100,83,111,true,,120/130/140,63/117/81,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=aqua+gear storage=- saving=tech,aqua,gear,,tech,100,84,109,true,,110/120/130,59/110/76,2/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,,true
+gen=aqua+gear storage=- saving=tech +aqua-ener,aqua,gear,,tech,110,84,118,true,,120/130/140,59/110/76,3/2/2,gen=ener+aqua storage=friz saving=tech +aqua-ener,aqua-ener,false
+gen=aqua+gear storage=- saving=tech +ener-tech,aqua,gear,,tech,110,85,124,true,,110/120/130,52/97/67,3/2/2,gen=ener+aqua storage=friz saving=coin +aqua-ener+ener-tech,ener-tech,false
+gen=aqua+gear storage=- saving=tech +aqua-ener+ener-tech,aqua,gear,,tech,120,85,134,true,,120/130/140,52/97/67,3/2/2,gen=ener+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=aqua+gear storage=- saving=link,aqua,gear,,link,95,83,109,true,,110/120/130,90/110/90,2/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,,true
+gen=aqua+gear storage=- saving=link +aqua-ener,aqua,gear,,link,105,83,118,true,,120/130/140,90/110/90,3/2/2,gen=ener+gear storage=friz saving=coin +ener-tech,aqua-ener,false
+gen=aqua+gear storage=- saving=link +ener-tech,aqua,gear,,link,105,84,124,true,,110/120/130,83/97/81,3/2/2,,ener-tech,false
+gen=aqua+gear storage=- saving=link +aqua-ener+ener-tech,aqua,gear,,link,115,84,134,true,,120/130/140,83/97/81,3/2/2,gen=aqua+gear storage=friz saving=coin +ener-tech,aqua-ener+ener-tech,false
+gen=aqua+gear storage=- saving=coin,aqua,gear,,coin,90,83,103,true,,110/120/130,63/117/81,2/2/3,gen=-+aqua storage=friz saving=tech +ener-tech,,true
+gen=aqua+gear storage=- saving=coin +aqua-ener,aqua,gear,,coin,100,83,111,true,,120/130/140,63/117/81,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener,false
+gen=aqua+gear storage=- saving=coin +ener-tech,aqua,gear,,coin,100,84,115,true,,110/120/130,56/104/72,3/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,ener-tech,false
+gen=aqua+gear storage=- saving=coin +aqua-ener+ener-tech,aqua,gear,,coin,110,84,125,true,,120/130/140,56/104/72,3/2/2,gen=ener+aqua storage=friz saving=coin +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=aqua+gear storage=tech saving=-,aqua,gear,tech,,115,82,100,true,,110/130/130,70/130/90,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,,true
+gen=aqua+gear storage=tech saving=- +aqua-ener,aqua,gear,tech,,125,82,100,true,,120/130/140,70/130/90,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,false
+gen=aqua+gear storage=tech saving=- +ener-tech,aqua,gear,tech,,125,83,103,true,,110/120/130,63/117/81,2/2/2,gen=-+aqua storage=friz saving=tech +ener-tech,ener-tech,false
+gen=aqua+gear storage=tech saving=- +aqua-ener+ener-tech,aqua,gear,tech,,135,83,111,false,budget,120/130/140,63/117/81,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=tech saving=link,aqua,gear,tech,link,130,83,109,false,budget,110/120/130,90/110/90,2/2/1,,,false
+gen=aqua+gear storage=tech saving=link +aqua-ener,aqua,gear,tech,link,140,83,118,false,budget,120/130/140,90/110/90,3/2/1,,aqua-ener,false
+gen=aqua+gear storage=tech saving=link +ener-tech,aqua,gear,tech,link,140,84,124,false,budget,110/120/130,83/97/81,3/2/1,,ener-tech,false
+gen=aqua+gear storage=tech saving=link +aqua-ener+ener-tech,aqua,gear,tech,link,150,84,134,false,budget,120/130/140,83/97/81,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=tech saving=coin,aqua,gear,tech,coin,125,83,103,true,,110/120/130,63/117/81,2/2/2,gen=-+aqua storage=friz saving=tech +ener-tech,,false
+gen=aqua+gear storage=tech saving=coin +aqua-ener,aqua,gear,tech,coin,135,83,111,false,budget,120/130/140,63/117/81,3/2/1,,aqua-ener,false
+gen=aqua+gear storage=tech saving=coin +ener-tech,aqua,gear,tech,coin,135,84,115,false,budget,110/120/130,56/104/72,3/2/1,,ener-tech,false
+gen=aqua+gear storage=tech saving=coin +aqua-ener+ener-tech,aqua,gear,tech,coin,145,84,125,false,budget,120/130/140,56/104/72,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=link saving=-,aqua,gear,link,,100,82,100,true,,110/130/130,70/130/90,2/2/3,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,,true
+gen=aqua+gear storage=link saving=- +aqua-ener,aqua,gear,link,,110,82,100,true,,120/130/140,70/130/90,2/2/2,gen=-+aqua storage=tech saving=- +aqua-ener+ener-tech,aqua-ener,false
+gen=aqua+gear storage=link saving=- +ener-tech,aqua,gear,link,,110,83,103,true,,110/120/130,63/117/81,2/2/2,gen=-+aqua storage=friz saving=tech +ener-tech,ener-tech,false
+gen=aqua+gear storage=link saving=- +aqua-ener+ener-tech,aqua,gear,link,,120,83,111,true,,120/130/140,63/117/81,3/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener+ener-tech,false
+gen=aqua+gear storage=link saving=tech,aqua,gear,link,tech,120,84,109,true,,110/120/130,59/110/76,2/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,,false
+gen=aqua+gear storage=link saving=tech +aqua-ener,aqua,gear,link,tech,130,84,118,false,budget,120/130/140,59/110/76,3/2/1,,aqua-ener,false
+gen=aqua+gear storage=link saving=tech +ener-tech,aqua,gear,link,tech,130,85,124,false,budget,110/120/130,52/97/67,3/2/1,,ener-tech,false
+gen=aqua+gear storage=link saving=tech +aqua-ener+ener-tech,aqua,gear,link,tech,140,85,134,false,budget,120/130/140,52/97/67,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=link saving=coin,aqua,gear,link,coin,110,83,103,true,,110/120/130,63/117/81,2/2/2,gen=-+aqua storage=friz saving=tech +ener-tech,,false
+gen=aqua+gear storage=link saving=coin +aqua-ener,aqua,gear,link,coin,120,83,111,true,,120/130/140,63/117/81,3/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener,false
+gen=aqua+gear storage=link saving=coin +ener-tech,aqua,gear,link,coin,120,84,115,true,,110/120/130,56/104/72,3/2/2,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,ener-tech,false
+gen=aqua+gear storage=link saving=coin +aqua-ener+ener-tech,aqua,gear,link,coin,130,84,125,false,budget,120/130/140,56/104/72,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=friz saving=-,aqua,gear,friz,,95,83,109,true,,110/120/130,70/110/90,2/2/3,gen=-+aqua storage=friz saving=tech +aqua-ener+ener-tech,,true
+gen=aqua+gear storage=friz saving=- +aqua-ener,aqua,gear,friz,,105,83,118,true,,120/130/140,70/110/90,3/2/2,gen=ener+gear storage=friz saving=coin +ener-tech,aqua-ener,false
+gen=aqua+gear storage=friz saving=- +ener-tech,aqua,gear,friz,,105,84,124,true,,110/120/130,63/97/81,3/2/2,,ener-tech,false
+gen=aqua+gear storage=friz saving=- +aqua-ener+ener-tech,aqua,gear,friz,,115,84,134,true,,120/130/140,63/97/81,3/2/2,gen=aqua+gear storage=friz saving=coin +ener-tech,aqua-ener+ener-tech,false
+gen=aqua+gear storage=friz saving=tech,aqua,gear,friz,tech,115,85,133,true,,110/120/130,59/90/76,3/2/2,gen=aqua+gear storage=friz saving=coin +ener-tech,,false
+gen=aqua+gear storage=friz saving=tech +aqua-ener,aqua,gear,friz,tech,125,85,144,true,,120/130/140,59/90/76,3/2/2,gen=aqua+gear storage=friz saving=tech +ener-tech,aqua-ener,false
+gen=aqua+gear storage=friz saving=tech +ener-tech,aqua,gear,friz,tech,125,86,156,true,,110/120/130,52/77/67,3/2/2,,ener-tech,false
+gen=aqua+gear storage=friz saving=tech +aqua-ener+ener-tech,aqua,gear,friz,tech,135,86,169,false,budget,120/130/140,52/77/67,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=friz saving=link,aqua,gear,friz,link,110,84,122,true,,110/120/130,90/90/90,3/2/2,gen=ener+aqua storage=friz saving=coin +aqua-ener+ener-tech,,false
+gen=aqua+gear storage=friz saving=link +aqua-ener,aqua,gear,friz,link,120,84,133,true,,120/130/140,90/90/90,3/2/2,gen=ener+aqua storage=friz saving=tech +aqua-ener+ener-tech,aqua-ener,false
+gen=aqua+gear storage=friz saving=link +ener-tech,aqua,gear,friz,link,120,85,133,true,,110/120/130,83/77/81,3/2/2,gen=ener+aqua storage=friz saving=tech +aqua-ener+ener-tech,ener-tech,false
+gen=aqua+gear storage=friz saving=link +aqua-ener+ener-tech,aqua,gear,friz,link,130,85,145,false,budget,120/130/140,83/77/81,3/2/1,,aqua-ener+ener-tech,false
+gen=aqua+gear storage=friz saving=coin,aqua,gear,friz,coin,105,84,124,true,,110/120/130,63/97/81,3/2/2,,,false
+gen=aqua+gear storage=friz saving=coin +aqua-ener,aqua,gear,friz,coin,115,84,134,true,,120/130/140,63/97/81,3/2/2,gen=aqua+gear storage=friz saving=coin +ener-tech,aqua-ener,false
+gen=aqua+gear storage=friz saving=coin +ener-tech,aqua,gear,friz,coin,115,85,143,true,,110/120/130,56/84/72,3/2/2,,ener-tech,false
+gen=aqua+gear storage=friz saving=coin +aqua-ener+ener-tech,aqua,gear,friz,coin,125,85,155,true,,120/130/140,56/84/72,3/2/2,gen=aqua+gear storage=friz saving=tech +ener-tech,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=- saving=-,aqua,old:thermal,,,70,70,92,false,amount+env,120/120/120,70/130/90,1/1/3,,,false
+gen=aqua+old:thermal storage=- saving=- +aqua-ener,aqua,old:thermal,,,80,70,100,false,env,130/130/130,70/130/90,2/1/3,,aqua-ener,false
+gen=aqua+old:thermal storage=- saving=- +ener-tech,aqua,old:thermal,,,80,71,103,false,env,120/120/120,63/117/81,2/1/3,,ener-tech,false
+gen=aqua+old:thermal storage=- saving=- +aqua-ener+ener-tech,aqua,old:thermal,,,90,71,111,false,env,130/130/130,63/117/81,3/1/3,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=- saving=tech,aqua,old:thermal,,tech,90,72,109,false,env,120/120/120,59/110/76,2/1/3,,,false
+gen=aqua+old:thermal storage=- saving=tech +aqua-ener,aqua,old:thermal,,tech,100,72,118,false,env,130/130/130,59/110/76,3/1/3,,aqua-ener,false
+gen=aqua+old:thermal storage=- saving=tech +ener-tech,aqua,old:thermal,,tech,100,73,124,false,env,120/120/120,52/97/67,3/1/3,,ener-tech,false
+gen=aqua+old:thermal storage=- saving=tech +aqua-ener+ener-tech,aqua,old:thermal,,tech,110,73,134,false,env,130/130/130,52/97/67,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=- saving=link,aqua,old:thermal,,link,85,71,109,false,env,120/120/120,90/110/90,2/1/3,,,false
+gen=aqua+old:thermal storage=- saving=link +aqua-ener,aqua,old:thermal,,link,95,71,118,false,env,130/130/130,90/110/90,3/1/3,,aqua-ener,false
+gen=aqua+old:thermal storage=- saving=link +ener-tech,aqua,old:thermal,,link,95,72,124,false,env,120/120/120,83/97/81,3/1/3,,ener-tech,false
+gen=aqua+old:thermal storage=- saving=link +aqua-ener+ener-tech,aqua,old:thermal,,link,105,72,134,false,env,130/130/130,83/97/81,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=- saving=coin,aqua,old:thermal,,coin,80,71,103,false,env,120/120/120,63/117/81,2/1/3,,,false
+gen=aqua+old:thermal storage=- saving=coin +aqua-ener,aqua,old:thermal,,coin,90,71,111,false,env,130/130/130,63/117/81,3/1/3,,aqua-ener,false
+gen=aqua+old:thermal storage=- saving=coin +ener-tech,aqua,old:thermal,,coin,90,72,115,false,env,120/120/120,56/104/72,3/1/3,,ener-tech,false
+gen=aqua+old:thermal storage=- saving=coin +aqua-ener+ener-tech,aqua,old:thermal,,coin,100,72,125,false,env,130/130/130,56/104/72,3/1/3,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=tech saving=-,aqua,old:thermal,tech,,105,70,100,false,env,120/130/120,70/130/90,2/1/2,,,false
+gen=aqua+old:thermal storage=tech saving=- +aqua-ener,aqua,old:thermal,tech,,115,70,100,false,env,130/130/130,70/130/90,2/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=tech saving=- +ener-tech,aqua,old:thermal,tech,,115,71,103,false,env,120/120/120,63/117/81,2/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=tech saving=- +aqua-ener+ener-tech,aqua,old:thermal,tech,,125,71,111,false,env,130/130/130,63/117/81,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=tech saving=link,aqua,old:thermal,tech,link,120,71,109,false,env,120/120/120,90/110/90,2/1/2,,,false
+gen=aqua+old:thermal storage=tech saving=link +aqua-ener,aqua,old:thermal,tech,link,130,71,118,false,env+budget,130/130/130,90/110/90,3/1/1,,aqua-ener,false
+gen=aqua+old:thermal storage=tech saving=link +ener-tech,aqua,old:thermal,tech,link,130,72,124,false,env+budget,120/120/120,83/97/81,3/1/1,,ener-tech,false
+gen=aqua+old:thermal storage=tech saving=link +aqua-ener+ener-tech,aqua,old:thermal,tech,link,140,72,134,false,env+budget,130/130/130,83/97/81,3/1/1,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=tech saving=coin,aqua,old:thermal,tech,coin,115,71,103,false,env,120/120/120,63/117/81,2/1/2,,,false
+gen=aqua+old:thermal storage=tech saving=coin +aqua-ener,aqua,old:thermal,tech,coin,125,71,111,false,env,130/130/130,63/117/81,3/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=tech saving=coin +ener-tech,aqua,old:thermal,tech,coin,125,72,115,false,env,120/120/120,56/104/72,3/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=tech saving=coin +aqua-ener+ener-tech,aqua,old:thermal,tech,coin,135,72,125,false,env+budget,130/130/130,56/104/72,3/1/1,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=link saving=-,aqua,old:thermal,link,,90,70,100,false,env,120/130/120,70/130/90,2/1/3,,,false
+gen=aqua+old:thermal storage=link saving=- +aqua-ener,aqua,old:thermal,link,,100,70,100,false,env,130/130/130,70/130/90,2/1/3,,aqua-ener,false
+gen=aqua+old:thermal storage=link saving=- +ener-tech,aqua,old:thermal,link,,100,71,103,false,env,120/120/120,63/117/81,2/1/3,,ener-tech,false
+gen=aqua+old:thermal storage=link saving=- +aqua-ener+ener-tech,aqua,old:thermal,link,,110,71,111,false,env,130/130/130,63/117/81,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=link saving=tech,aqua,old:thermal,link,tech,110,72,109,false,env,120/120/120,59/110/76,2/1/2,,,false
+gen=aqua+old:thermal storage=link saving=tech +aqua-ener,aqua,old:thermal,link,tech,120,72,118,false,env,130/130/130,59/110/76,3/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=link saving=tech +ener-tech,aqua,old:thermal,link,tech,120,73,124,false,env,120/120/120,52/97/67,3/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=link saving=tech +aqua-ener+ener-tech,aqua,old:thermal,link,tech,130,73,134,false,env+budget,130/130/130,52/97/67,3/1/1,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=link saving=coin,aqua,old:thermal,link,coin,100,71,103,false,env,120/120/120,63/117/81,2/1/3,,,false
+gen=aqua+old:thermal storage=link saving=coin +aqua-ener,aqua,old:thermal,link,coin,110,71,111,false,env,130/130/130,63/117/81,3/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=link saving=coin +ener-tech,aqua,old:thermal,link,coin,110,72,115,false,env,120/120/120,56/104/72,3/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=link saving=coin +aqua-ener+ener-tech,aqua,old:thermal,link,coin,120,72,125,false,env,130/130/130,56/104/72,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=friz saving=-,aqua,old:thermal,friz,,85,71,109,false,env,120/120/120,70/110/90,2/1/3,,,false
+gen=aqua+old:thermal storage=friz saving=- +aqua-ener,aqua,old:thermal,friz,,95,71,118,false,env,130/130/130,70/110/90,3/1/3,,aqua-ener,false
+gen=aqua+old:thermal storage=friz saving=- +ener-tech,aqua,old:thermal,friz,,95,72,124,false,env,120/120/120,63/97/81,3/1/3,,ener-tech,false
+gen=aqua+old:thermal storage=friz saving=- +aqua-ener+ener-tech,aqua,old:thermal,friz,,105,72,134,false,env,130/130/130,63/97/81,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=friz saving=tech,aqua,old:thermal,friz,tech,105,73,133,false,env,120/120/120,59/90/76,3/1/2,,,false
+gen=aqua+old:thermal storage=friz saving=tech +aqua-ener,aqua,old:thermal,friz,tech,115,73,144,false,env,130/130/130,59/90/76,3/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=friz saving=tech +ener-tech,aqua,old:thermal,friz,tech,115,74,156,false,env,120/120/120,52/77/67,3/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=friz saving=tech +aqua-ener+ener-tech,aqua,old:thermal,friz,tech,125,74,169,false,env,130/130/130,52/77/67,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=friz saving=link,aqua,old:thermal,friz,link,100,72,133,false,env,120/120/120,90/90/90,3/1/3,,,false
+gen=aqua+old:thermal storage=friz saving=link +aqua-ener,aqua,old:thermal,friz,link,110,72,144,false,env,130/130/130,90/90/90,3/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=friz saving=link +ener-tech,aqua,old:thermal,friz,link,110,73,145,false,env,120/120/120,83/77/81,3/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=friz saving=link +aqua-ener+ener-tech,aqua,old:thermal,friz,link,120,73,157,false,env,130/130/130,83/77/81,3/1/2,,aqua-ener+ener-tech,false
+gen=aqua+old:thermal storage=friz saving=coin,aqua,old:thermal,friz,coin,95,72,124,false,env,120/120/120,63/97/81,3/1/3,,,false
+gen=aqua+old:thermal storage=friz saving=coin +aqua-ener,aqua,old:thermal,friz,coin,105,72,134,false,env,130/130/130,63/97/81,3/1/2,,aqua-ener,false
+gen=aqua+old:thermal storage=friz saving=coin +ener-tech,aqua,old:thermal,friz,coin,105,73,143,false,env,120/120/120,56/84/72,3/1/2,,ener-tech,false
+gen=aqua+old:thermal storage=friz saving=coin +aqua-ener+ener-tech,aqua,old:thermal,friz,coin,115,73,155,false,env,130/130/130,56/84/72,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=- saving=-,gear,old:thermal,,,70,74,92,false,amount+env,110/120/130,70/130/90,1/1/3,,,false
+gen=gear+old:thermal storage=- saving=- +aqua-ener,gear,old:thermal,,,80,74,92,false,amount+env,110/120/130,70/130/90,1/1/3,,aqua-ener,false
+gen=gear+old:thermal storage=- saving=- +ener-tech,gear,old:thermal,,,80,75,103,false,env,110/120/130,63/117/81,2/1/3,,ener-tech,false
+gen=gear+old:thermal storage=- saving=- +aqua-ener+ener-tech,gear,old:thermal,,,90,75,103,false,env,110/120/130,63/117/81,2/1/3,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=- saving=tech,gear,old:thermal,,tech,90,76,109,false,env,110/120/130,59/110/76,2/1/3,,,false
+gen=gear+old:thermal storage=- saving=tech +aqua-ener,gear,old:thermal,,tech,100,76,109,false,env,110/120/130,59/110/76,2/1/3,,aqua-ener,false
+gen=gear+old:thermal storage=- saving=tech +ener-tech,gear,old:thermal,,tech,100,77,124,false,env,110/120/130,52/97/67,3/1/3,,ener-tech,false
+gen=gear+old:thermal storage=- saving=tech +aqua-ener+ener-tech,gear,old:thermal,,tech,110,77,124,false,env,110/120/130,52/97/67,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=- saving=link,gear,old:thermal,,link,85,75,109,false,env,110/120/130,90/110/90,2/1/3,,,false
+gen=gear+old:thermal storage=- saving=link +aqua-ener,gear,old:thermal,,link,95,75,109,false,env,110/120/130,90/110/90,2/1/3,,aqua-ener,false
+gen=gear+old:thermal storage=- saving=link +ener-tech,gear,old:thermal,,link,95,76,124,false,env,110/120/130,83/97/81,3/1/3,,ener-tech,false
+gen=gear+old:thermal storage=- saving=link +aqua-ener+ener-tech,gear,old:thermal,,link,105,76,124,false,env,110/120/130,83/97/81,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=- saving=coin,gear,old:thermal,,coin,80,75,103,false,env,110/120/130,63/117/81,2/1/3,,,false
+gen=gear+old:thermal storage=- saving=coin +aqua-ener,gear,old:thermal,,coin,90,75,103,false,env,110/120/130,63/117/81,2/1/3,,aqua-ener,false
+gen=gear+old:thermal storage=- saving=coin +ener-tech,gear,old:thermal,,coin,90,76,115,false,env,110/120/130,56/104/72,3/1/3,,ener-tech,false
+gen=gear+old:thermal storage=- saving=coin +aqua-ener+ener-tech,gear,old:thermal,,coin,100,76,115,false,env,110/120/130,56/104/72,3/1/3,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=tech saving=-,gear,old:thermal,tech,,105,74,100,false,env,110/130/130,70/130/90,2/1/2,,,false
+gen=gear+old:thermal storage=tech saving=- +aqua-ener,gear,old:thermal,tech,,115,74,100,false,env,110/130/130,70/130/90,2/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=tech saving=- +ener-tech,gear,old:thermal,tech,,115,75,103,false,env,110/120/130,63/117/81,2/1/2,,ener-tech,false
+gen=gear+old:thermal storage=tech saving=- +aqua-ener+ener-tech,gear,old:thermal,tech,,125,75,103,false,env,110/120/130,63/117/81,2/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=tech saving=link,gear,old:thermal,tech,link,120,75,109,false,env,110/120/130,90/110/90,2/1/2,,,false
+gen=gear+old:thermal storage=tech saving=link +aqua-ener,gear,old:thermal,tech,link,130,75,109,false,env+budget,110/120/130,90/110/90,2/1/1,,aqua-ener,false
+gen=gear+old:thermal storage=tech saving=link +ener-tech,gear,old:thermal,tech,link,130,76,124,false,env+budget,110/120/130,83/97/81,3/1/1,,ener-tech,false
+gen=gear+old:thermal storage=tech saving=link +aqua-ener+ener-tech,gear,old:thermal,tech,link,140,76,124,false,env+budget,110/120/130,83/97/81,3/1/1,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=tech saving=coin,gear,old:thermal,tech,coin,115,75,103,false,env,110/120/130,63/117/81,2/1/2,,,false
+gen=gear+old:thermal storage=tech saving=coin +aqua-ener,gear,old:thermal,tech,coin,125,75,103,false,env,110/120/130,63/117/81,2/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=tech saving=coin +ener-tech,gear,old:thermal,tech,coin,125,76,115,false,env,110/120/130,56/104/72,3/1/2,,ener-tech,false
+gen=gear+old:thermal storage=tech saving=coin +aqua-ener+ener-tech,gear,old:thermal,tech,coin,135,76,115,false,env+budget,110/120/130,56/104/72,3/1/1,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=link saving=-,gear,old:thermal,link,,90,74,100,false,env,110/130/130,70/130/90,2/1/3,,,false
+gen=gear+old:thermal storage=link saving=- +aqua-ener,gear,old:thermal,link,,100,74,100,false,env,110/130/130,70/130/90,2/1/3,,aqua-ener,false
+gen=gear+old:thermal storage=link saving=- +ener-tech,gear,old:thermal,link,,100,75,103,false,env,110/120/130,63/117/81,2/1/3,,ener-tech,false
+gen=gear+old:thermal storage=link saving=- +aqua-ener+ener-tech,gear,old:thermal,link,,110,75,103,false,env,110/120/130,63/117/81,2/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=link saving=tech,gear,old:thermal,link,tech,110,76,109,false,env,110/120/130,59/110/76,2/1/2,,,false
+gen=gear+old:thermal storage=link saving=tech +aqua-ener,gear,old:thermal,link,tech,120,76,109,false,env,110/120/130,59/110/76,2/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=link saving=tech +ener-tech,gear,old:thermal,link,tech,120,77,124,false,env,110/120/130,52/97/67,3/1/2,,ener-tech,false
+gen=gear+old:thermal storage=link saving=tech +aqua-ener+ener-tech,gear,old:thermal,link,tech,130,77,124,false,env+budget,110/120/130,52/97/67,3/1/1,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=link saving=coin,gear,old:thermal,link,coin,100,75,103,false,env,110/120/130,63/117/81,2/1/3,,,false
+gen=gear+old:thermal storage=link saving=coin +aqua-ener,gear,old:thermal,link,coin,110,75,103,false,env,110/120/130,63/117/81,2/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=link saving=coin +ener-tech,gear,old:thermal,link,coin,110,76,115,false,env,110/120/130,56/104/72,3/1/2,,ener-tech,false
+gen=gear+old:thermal storage=link saving=coin +aqua-ener+ener-tech,gear,old:thermal,link,coin,120,76,115,false,env,110/120/130,56/104/72,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=friz saving=-,gear,old:thermal,friz,,85,75,109,false,env,110/120/130,70/110/90,2/1/3,,,false
+gen=gear+old:thermal storage=friz saving=- +aqua-ener,gear,old:thermal,friz,,95,75,109,false,env,110/120/130,70/110/90,2/1/3,,aqua-ener,false
+gen=gear+old:thermal storage=friz saving=- +ener-tech,gear,old:thermal,friz,,95,76,124,false,env,110/120/130,63/97/81,3/1/3,,ener-tech,false
+gen=gear+old:thermal storage=friz saving=- +aqua-ener+ener-tech,gear,old:thermal,friz,,105,76,124,false,env,110/120/130,63/97/81,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=friz saving=tech,gear,old:thermal,friz,tech,105,77,133,false,env,110/120/130,59/90/76,3/1/2,,,false
+gen=gear+old:thermal storage=friz saving=tech +aqua-ener,gear,old:thermal,friz,tech,115,77,133,false,env,110/120/130,59/90/76,3/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=friz saving=tech +ener-tech,gear,old:thermal,friz,tech,115,78,156,false,env,110/120/130,52/77/67,3/1/2,,ener-tech,false
+gen=gear+old:thermal storage=friz saving=tech +aqua-ener+ener-tech,gear,old:thermal,friz,tech,125,78,156,false,env,110/120/130,52/77/67,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=friz saving=link,gear,old:thermal,friz,link,100,76,122,false,env,110/120/130,90/90/90,3/1/3,,,false
+gen=gear+old:thermal storage=friz saving=link +aqua-ener,gear,old:thermal,friz,link,110,76,122,false,env,110/120/130,90/90/90,3/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=friz saving=link +ener-tech,gear,old:thermal,friz,link,110,77,133,false,env,110/120/130,83/77/81,3/1/2,,ener-tech,false
+gen=gear+old:thermal storage=friz saving=link +aqua-ener+ener-tech,gear,old:thermal,friz,link,120,77,133,false,env,110/120/130,83/77/81,3/1/2,,aqua-ener+ener-tech,false
+gen=gear+old:thermal storage=friz saving=coin,gear,old:thermal,friz,coin,95,76,124,false,env,110/120/130,63/97/81,3/1/3,,,false
+gen=gear+old:thermal storage=friz saving=coin +aqua-ener,gear,old:thermal,friz,coin,105,76,124,false,env,110/120/130,63/97/81,3/1/2,,aqua-ener,false
+gen=gear+old:thermal storage=friz saving=coin +ener-tech,gear,old:thermal,friz,coin,105,77,143,false,env,110/120/130,56/84/72,3/1/2,,ener-tech,false
+gen=gear+old:thermal storage=friz saving=coin +aqua-ener+ener-tech,gear,old:thermal,friz,coin,115,77,143,false,env,110/120/130,56/84/72,3/1/2,,aqua-ener+ener-tech,false

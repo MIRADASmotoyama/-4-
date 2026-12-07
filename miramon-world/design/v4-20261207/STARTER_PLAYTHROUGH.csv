@@ -1,0 +1,13 @@
+﻿starter,stage,first_trial,first_turns,board,party,final,final_turns,boss_hp_left,party_hp,region,page_errors
+tech,stage01,retreat,2,success,tech+aqua+agri,win,4,0,tech:74 aqua:98 agri:98,cleared,0
+tech,stage02,retreat,2,success,tech+aqua+gear,win,4,0,tech:70 aqua:96 gear:96,cleared,0
+tech,stage03,retreat,2,success,tech+ener+gear,win,4,0,tech:54 gear:84 ener:84,cleared,0
+agri,stage01,retreat,2,success,agri+aqua+friz,win,4,0,agri:74 aqua:98 friz:98,cleared,0
+agri,stage02,retreat,2,success,agri+aqua+gear,win,4,0,agri:70 aqua:96 gear:96,cleared,0
+agri,stage03,retreat,2,success,agri+ener+gear,win,4,0,agri:70 gear:100 ener:100,cleared,0
+ener,stage01,retreat,2,success,ener+aqua+agri,win,4,0,ener:74 aqua:98 agri:98,cleared,0
+ener,stage02,retreat,2,success,ener+aqua+gear,win,4,0,ener:70 aqua:96 gear:96,cleared,0
+ener,stage03,retreat,2,success,ener+gear+tech,win,4,0,ener:54 gear:84 tech:84,cleared,0
+logi,stage01,retreat,2,success,logi+aqua+agri,win,4,0,logi:74 aqua:98 agri:98,cleared,0
+logi,stage02,retreat,2,success,logi+aqua+gear,win,4,0,logi:70 aqua:96 gear:96,cleared,0
+logi,stage03,retreat,2,success,logi+ener+gear,win,4,0,logi:54 gear:84 ener:84,cleared,0

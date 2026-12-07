@@ -1,0 +1,7 @@
+﻿id,name,form,size,path,source_png,status
+agri_2,アグリード,2,512x512,public/assets/monsters/agri_2.webp,png/agri_2.png,candidate_check_existing_registry
+ener_2,ボルティア,2,512x512,public/assets/monsters/ener_2.webp,png/ener_2.png,candidate_check_existing_registry
+logi_2,ロジダッシュ,2,512x512,public/assets/monsters/logi_2.webp,png/logi_2.png,candidate_check_existing_registry
+aqua_2,アクアリオ,2,512x512,public/assets/monsters/aqua_2.webp,png/aqua_2.png,candidate_check_existing_registry
+seed_2,シードリア,2,512x512,public/assets/monsters/seed_2.webp,png/seed_2.png,candidate_check_existing_registry
+friz_2,フリザード,2,512x512,public/assets/monsters/friz_2.webp,png/friz_2.png,candidate_check_existing_registry

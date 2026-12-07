@@ -1,0 +1,229 @@
+{
+ "STYLE": "Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+ "prompts": [
+  {
+   "id": "sprite.mon.tech",
+   "file": "public/assets/sprites/mon_tech_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"テックモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.agri",
+   "file": "public/assets/sprites/mon_agri_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"アグリモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.ener",
+   "file": "public/assets/sprites/mon_ener_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"エネルモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.logi",
+   "file": "public/assets/sprites/mon_logi_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"ロジモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.aqua",
+   "file": "public/assets/sprites/mon_aqua_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"アクアモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.seed",
+   "file": "public/assets/sprites/mon_seed_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"シードモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.dro",
+   "file": "public/assets/sprites/mon_dro_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"ドロモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.friz",
+   "file": "public/assets/sprites/mon_friz_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"フリズモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.gear",
+   "file": "public/assets/sprites/mon_gear_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"ギアモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.coin",
+   "file": "public/assets/sprites/mon_coin_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"コインモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.cure",
+   "file": "public/assets/sprites/mon_cure_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"キュアモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.mon.link",
+   "file": "public/assets/sprites/mon_link_walk.webp",
+   "size": "各コマ 192x192 × 4方向 × 4コマ（シート 768x768）",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 grid (rows: front, back, left, right; columns: 4 walking frames) of the chibi version of \"リンクモン\", top-down RPG 3/4 view, consistent proportions in every frame, transparent background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.hero.walk",
+   "file": "public/assets/sprites/hero_{boy|girl}_walk.webp",
+   "size": "各コマ 256x320 × 4方向 × 4コマ",
+   "transparent": true,
+   "prompt": "Sprite sheet 4x4 (front, back, left, right × 4 walking frames) of the existing chibi protagonist (spiky brown hair, goggles, red hooded jacket, white star T-shirt, dark shorts, backpack, red sneakers), top-down RPG 3/4 view, transparent background. Keep red jacket and brown hair exactly (recolored in game). [STYLE]"
+  },
+  {
+   "id": "sprite.npc.chibi",
+   "file": "public/assets/sprites/npc_<id>_chibi.webp",
+   "size": "各 360px高",
+   "transparent": true,
+   "prompt": "Lineup sheet of 6 super-deformed chibi (2.5 heads tall) map sprites, front view, evenly spaced, transparent or white background, each matching these existing characters' outfits: ミラ博士, お母さん, 店員ハナ, 農家ゲン, 配送係ソラ, 助手カイ, 農家ミドリ, 農業会社タケダ, 配送担当アカネ, 市場マル, ウメおばあちゃん, 研究者シズク (split into two sheets of 6). [STYLE]"
+  },
+  {
+   "id": "fac.powerplant",
+   "file": "public/assets/facilities/powerplant.webp",
+   "size": "768x768",
+   "transparent": true,
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small mountain power plant. Isolated on transparent background. [STYLE]"
+  },
+  {
+   "id": "fac.solar",
+   "file": "public/assets/facilities/solar.webp",
+   "size": "768x768",
+   "transparent": true,
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a field of solar panels on a mountain slope. Isolated on transparent background. [STYLE]"
+  },
+  {
+   "id": "fac.hydro",
+   "file": "public/assets/facilities/hydro.webp",
+   "size": "768x768",
+   "transparent": true,
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small hydro power station beside a waterfall. Isolated on transparent background. [STYLE]"
+  },
+  {
+   "id": "fac.wind",
+   "file": "public/assets/facilities/wind.webp",
+   "size": "768x768",
+   "transparent": true,
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: three wind turbines on a grassy ridge. Isolated on transparent background. [STYLE]"
+  },
+  {
+   "id": "fac.battery",
+   "file": "public/assets/facilities/battery.webp",
+   "size": "768x768",
+   "transparent": true,
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a battery storage building with glowing panels. Isolated on transparent background. [STYLE]"
+  },
+  {
+   "id": "fac.town",
+   "file": "public/assets/facilities/town.webp",
+   "size": "768x768",
+   "transparent": true,
+   "prompt": "Single facility game asset, top-down 3/4 view like the existing MIRAMON WORLD buildings: a small mountain town at night with warm lit windows. Isolated on transparent background. [STYLE]"
+  },
+  {
+   "id": "sprite.work.tech",
+   "file": "public/assets/sprites/work_tech.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, typing on a floating holographic tablet, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.agri",
+   "file": "public/assets/sprites/work_agri.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, holding a hoe and a basket of vegetables, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.ener",
+   "file": "public/assets/sprites/work_ener.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, raising both paws with crackling electric sparks, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.logi",
+   "file": "public/assets/sprites/work_logi.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, carrying a stack of delivery boxes, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.aqua",
+   "file": "public/assets/sprites/work_aqua.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, spraying a gentle arc of water, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.seed",
+   "file": "public/assets/sprites/work_seed.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, holding up a young sprout in a pot, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.dro",
+   "file": "public/assets/sprites/work_dro.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, hovering and scanning with a light beam, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.friz",
+   "file": "public/assets/sprites/work_friz.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, blowing a cold frosty breath, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.gear",
+   "file": "public/assets/sprites/work_gear.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, tightening a bolt with a big wrench, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.coin",
+   "file": "public/assets/sprites/work_coin.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, holding a budget clipboard and a coin, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.cure",
+   "file": "public/assets/sprites/work_cure.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, holding a test tube and a first-aid kit, transparent background, same official design and colors, no background, no text. [STYLE]"
+  },
+  {
+   "id": "sprite.work.link",
+   "file": "public/assets/sprites/work_link.webp",
+   "size": "512x512",
+   "transparent": true,
+   "prompt": "Full-body work pose of the monster from the reference art, sending signal waves from its antenna, transparent background, same official design and colors, no background, no text. [STYLE]"
+  }
+ ]
+}

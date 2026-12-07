@@ -1,0 +1,12 @@
+companyId,name,kind,businessCaseId,verificationStatus,officialSourceUrl,sourceCheckedAt,shownInGame,note
+kubota,クボタ,company,kubota_smartagri,verified,https://www.kubota.co.jp/innovation/smartagri/,2026-12-03,yes,公式サイトを取得し、紹介文の内容が載っていることを確認
+sakata,サカタのタネ,company,sakata_seeds,verified,https://www.sakataseed.co.jp/,2026-12-03,yes,公式サイトを取得し、紹介文の内容が載っていることを確認
+nichirei_logi,ニチレイ・ロジグループ,company,nichirei_coldchain,verified,https://www.nichirei-logi.co.jp/business/,2026-12-03,yes,公式サイトを取得し、紹介文の内容が載っていることを確認
+job_farming,農家・農業法人などの生産の仕事,job,job_farming_production,generic,,,yes,特定の団体ではない仕事の種類の紹介（確認対象外）
+job_irrigation,農業用の水を管理する仕事,job,job_irrigation_water,generic,,,yes,特定の団体ではない仕事の種類の紹介（確認対象外）
+yamato,ヤマト運輸,company,yamato_cool,unverified,,,role-only,公式サイトにこの環境から接続できず未確認（DNS/ネットワーク制限）。ゲームでは名前・内容を出さず役割のみ表示
+nittsu,日本通運,company,nittsu_medical,unverified,,,role-only,公式サイトにこの環境から接続できず未確認（DNS/ネットワーク制限）。ゲームでは名前・内容を出さず役割のみ表示
+pub_water,市町村などの水道事業（水道局）,public,pub_water_supply,generic,,,yes,特定の団体ではない仕事の種類の紹介（確認対象外）
+pub_health,保健所・病院などの医療と衛生,public,pub_health_hygiene,generic,,,yes,特定の団体ではない仕事の種類の紹介（確認対象外）
+pub_disaster,自治体の防災・消防,public,pub_disaster_info,generic,,,yes,特定の団体ではない仕事の種類の紹介（確認対象外）
+pub_power,電気をつくる・送る仕事（電力の事業）,public,pub_power_grid,generic,,,yes,特定の団体ではない仕事の種類の紹介（確認対象外）

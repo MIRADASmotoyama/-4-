@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "status": "canonical names; balancing and artwork provisional",
+  "monsters": [
+    {
+      "id": "tech",
+      "number": 1,
+      "name": "テックモン",
+      "attribute": "技術",
+      "design": "青白い小型ロボット",
+      "personality": "好奇心旺盛",
+      "fieldSkill": "機械の修理",
+      "projectSkill": "情報分析・自動化",
+      "location": "研究所",
+      "recruitment": "機械修理",
+      "starter": true,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "テックモン",
+          "skill": "情報分析・自動化"
+        },
+        {
+          "form": 2,
+          "name": "テックギア",
+          "skill": "設備の自動化"
+        },
+        {
+          "form": 3,
+          "name": "テックカイザー",
+          "skill": "複数施設のAI制御"
+        }
+      ],
+      "assetKey": "tech"
+    },
+    {
+      "id": "agri",
+      "number": 2,
+      "name": "アグリモン",
+      "attribute": "農業・食品",
+      "design": "麦と葉をまとった小動物",
+      "personality": "食いしん坊",
+      "fieldSkill": "植物を育てる",
+      "projectSkill": "食料生産",
+      "location": "農場",
+      "recruitment": "作物育成",
+      "starter": true,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "アグリモン",
+          "skill": "食料生産"
+        },
+        {
+          "form": 2,
+          "name": "アグリード",
+          "skill": "生産量向上"
+        },
+        {
+          "form": 3,
+          "name": "グランアグリ",
+          "skill": "持続可能な大規模農業"
+        }
+      ],
+      "assetKey": "agri"
+    },
+    {
+      "id": "ener",
+      "number": 3,
+      "name": "エネルモン",
+      "attribute": "エネルギー",
+      "design": "稲妻の尾を持つ黄色い生き物",
+      "personality": "元気",
+      "fieldSkill": "通電",
+      "projectSkill": "発電・電力供給",
+      "location": "発電施設",
+      "recruitment": "回路パズル",
+      "starter": true,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "エネルモン",
+          "skill": "発電・電力供給"
+        },
+        {
+          "form": 2,
+          "name": "ボルティア",
+          "skill": "発電・蓄電"
+        },
+        {
+          "form": 3,
+          "name": "ライジンボルト",
+          "skill": "電力網の最適化"
+        }
+      ],
+      "assetKey": "ener"
+    },
+    {
+      "id": "logi",
+      "number": 4,
+      "name": "ロジモン",
+      "attribute": "物流・流通",
+      "design": "荷物を背負った犬型",
+      "personality": "仲間思い",
+      "fieldSkill": "荷物運搬",
+      "projectSkill": "配送効率化",
+      "location": "街道",
+      "recruitment": "配達",
+      "starter": true,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "ロジモン",
+          "skill": "配送効率化"
+        },
+        {
+          "form": 2,
+          "name": "ロジダッシュ",
+          "skill": "高速配送"
+        },
+        {
+          "form": 3,
+          "name": "ロジグリフォン",
+          "skill": "広域輸送"
+        }
+      ],
+      "assetKey": "logi"
+    },
+    {
+      "id": "aqua",
+      "number": 5,
+      "name": "アクアモン",
+      "attribute": "水",
+      "design": "水晶の甲羅を持つ青いカメ",
+      "personality": "穏やか",
+      "fieldSkill": "水を流す",
+      "projectSkill": "水の確保・供給",
+      "location": "水晶の洞窟",
+      "recruitment": "水路パズル",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "アクアモン",
+          "skill": "水の確保・供給"
+        },
+        {
+          "form": 2,
+          "name": "アクアリオ",
+          "skill": "水路整備"
+        },
+        {
+          "form": 3,
+          "name": "アクアガーディアン",
+          "skill": "広域水管理"
+        }
+      ],
+      "assetKey": "aqua"
+    },
+    {
+      "id": "seed",
+      "number": 6,
+      "name": "シードモン",
+      "attribute": "品種・研究",
+      "design": "種と花を持つ森の精霊",
+      "personality": "恥ずかしがり屋",
+      "fieldSkill": "種を発見",
+      "projectSkill": "品種改良",
+      "location": "秘密の森",
+      "recruitment": "3種の種を探す",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "シードモン",
+          "skill": "品種改良"
+        },
+        {
+          "form": 2,
+          "name": "シードリア",
+          "skill": "耐病性のある品種開発"
+        },
+        {
+          "form": 3,
+          "name": "フローラジェネシス",
+          "skill": "環境に適した作物研究"
+        }
+      ],
+      "assetKey": "seed"
+    },
+    {
+      "id": "dro",
+      "number": 7,
+      "name": "ドロモン",
+      "attribute": "技術・農業",
+      "design": "小型飛行ドローン",
+      "personality": "せっかち",
+      "fieldSkill": "上空から調査",
+      "projectSkill": "農作業自動化",
+      "location": "農業研究施設",
+      "recruitment": "設計図と部品収集",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "ドロモン",
+          "skill": "農作業自動化"
+        },
+        {
+          "form": 2,
+          "name": "ドロフライ",
+          "skill": "自動巡回"
+        },
+        {
+          "form": 3,
+          "name": "ドロスカイ",
+          "skill": "広域農業管理"
+        }
+      ],
+      "assetKey": "dro"
+    },
+    {
+      "id": "friz",
+      "number": 8,
+      "name": "フリズモン",
+      "attribute": "冷却・保存",
+      "design": "氷の羽のペンギン",
+      "personality": "のんびり屋",
+      "fieldSkill": "冷却",
+      "projectSkill": "食品保存",
+      "location": "氷の洞窟",
+      "recruitment": "氷結晶の運搬",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "フリズモン",
+          "skill": "食品保存"
+        },
+        {
+          "form": 2,
+          "name": "フリザード",
+          "skill": "大型冷却"
+        },
+        {
+          "form": 3,
+          "name": "グレイシア",
+          "skill": "低温物流網"
+        }
+      ],
+      "assetKey": "friz"
+    },
+    {
+      "id": "gear",
+      "number": 9,
+      "name": "ギアモン",
+      "attribute": "製造・機械",
+      "design": "歯車の腕のゴーレム",
+      "personality": "職人気質",
+      "fieldSkill": "機械組立",
+      "projectSkill": "製造・加工・建設",
+      "location": "廃工場",
+      "recruitment": "歯車パズル",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "ギアモン",
+          "skill": "製造・加工・建設"
+        },
+        {
+          "form": 2,
+          "name": "ギアロック",
+          "skill": "設備製造"
+        },
+        {
+          "form": 3,
+          "name": "ギアタイタン",
+          "skill": "大型インフラ建設"
+        }
+      ],
+      "assetKey": "gear"
+    },
+    {
+      "id": "coin",
+      "number": 10,
+      "name": "コインモン",
+      "attribute": "金融",
+      "design": "金色の尾のリス",
+      "personality": "計画的",
+      "fieldSkill": "資金の確認",
+      "projectSkill": "予算管理・資金計画",
+      "location": "商店街",
+      "recruitment": "予算内で道具購入",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "コインモン",
+          "skill": "予算管理・資金計画"
+        },
+        {
+          "form": 2,
+          "name": "ゴルディア",
+          "skill": "事業予算計画"
+        },
+        {
+          "form": 3,
+          "name": "トレジャーレオン",
+          "skill": "複数事業の資金計画"
+        }
+      ],
+      "assetKey": "coin"
+    },
+    {
+      "id": "cure",
+      "number": 11,
+      "name": "キュアモン",
+      "attribute": "医療・健康",
+      "design": "花の耳を持つ白桃色ウサギ",
+      "personality": "優しい",
+      "fieldSkill": "薬草探索",
+      "projectSkill": "医療支援",
+      "location": "花の草原",
+      "recruitment": "薬草を集め仲間を助ける",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "キュアモン",
+          "skill": "医療支援"
+        },
+        {
+          "form": 2,
+          "name": "キュアベル",
+          "skill": "医療支援の拡充"
+        },
+        {
+          "form": 3,
+          "name": "セラフィキュア",
+          "skill": "地域医療支援"
+        }
+      ],
+      "assetKey": "cure"
+    },
+    {
+      "id": "link",
+      "number": 12,
+      "name": "リンクモン",
+      "attribute": "通信・情報",
+      "design": "アンテナと光る翼を持つ鳥",
+      "personality": "おしゃべり",
+      "fieldSkill": "信号の発見",
+      "projectSkill": "通信・情報伝達",
+      "location": "通信塔",
+      "recruitment": "アンテナ調整",
+      "starter": false,
+      "evolutions": [
+        {
+          "form": 1,
+          "name": "リンクモン",
+          "skill": "通信・情報伝達"
+        },
+        {
+          "form": 2,
+          "name": "リンクウィング",
+          "skill": "通信網整備"
+        },
+        {
+          "form": 3,
+          "name": "スカイリンク",
+          "skill": "広域通信"
+        }
+      ],
+      "assetKey": "link"
+    }
+  ]
+}

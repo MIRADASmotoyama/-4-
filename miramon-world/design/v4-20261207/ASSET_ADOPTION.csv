@@ -1,0 +1,446 @@
+﻿pack_file,folder,decision,destination,used_in,reason
+latest/effects_sheet.webp,latest,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/evolution.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/heal.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/ice.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/level_up.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/lightning.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/miralink.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/recruit.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/sandstorm.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/shield.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/slash.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/vine.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/effects/water.webp,latest/effects,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/mastermind_teaser.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/prologue_departure.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/stage1_boss.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/stage1_restore.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/stage2_boss.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/stage2_restore.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/stage3_boss.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/stage3_restore.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+latest/event_concepts/starter_selection.webp,latest/event_concepts,参考,,,06_LATEST_ASSET_ADDENDUM：イベントCG候補・FX候補。今回は本編に組み込まず参考扱い
+additions/board/blackout.webp,additions/board,採用,public/assets/v4/board/blackout.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/clean_water.webp,additions/board,採用,public/assets/v4/board/clean_water.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/delivery_problem.webp,additions/board,採用,public/assets/v4/board/delivery_problem.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/delivery_solution.webp,additions/board,採用,public/assets/v4/board/delivery_solution.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/dirty_water.webp,additions/board,採用,public/assets/v4/board/dirty_water.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/drought.webp,additions/board,採用,public/assets/v4/board/drought.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/food_shortage.webp,additions/board,採用,public/assets/v4/board/food_shortage.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/food_waste.webp,additions/board,採用,public/assets/v4/board/food_waste.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/generation.webp,additions/board,採用,public/assets/v4/board/generation.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/happy_residents.webp,additions/board,採用,public/assets/v4/board/happy_residents.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/household_burden.webp,additions/board,採用,public/assets/v4/board/household_burden.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/labor_shortage.webp,additions/board,採用,public/assets/v4/board/labor_shortage.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/leak.webp,additions/board,採用,public/assets/v4/board/leak.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/low_battery.webp,additions/board,採用,public/assets/v4/board/low_battery.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/market.webp,additions/board,採用,public/assets/v4/board/market.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/monitor.webp,additions/board,採用,public/assets/v4/board/monitor.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/peak_demand.webp,additions/board,採用,public/assets/v4/board/peak_demand.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/powered_homes.webp,additions/board,採用,public/assets/v4/board/powered_homes.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/production_solution.webp,additions/board,採用,public/assets/v4/board/production_solution.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/purify.webp,additions/board,採用,public/assets/v4/board/purify.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/repair.webp,additions/board,採用,public/assets/v4/board/repair.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/save_energy.webp,additions/board,採用,public/assets/v4/board/save_energy.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/storage.webp,additions/board,採用,public/assets/v4/board/storage.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/storage_problem.webp,additions/board,採用,public/assets/v4/board/storage_problem.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/storage_solution.webp,additions/board,採用,public/assets/v4/board/storage_solution.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/water_solution.webp,additions/board,採用,public/assets/v4/board/water_solution.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/water_supply.webp,additions/board,採用,public/assets/v4/board/water_supply.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/board/withered_crops.webp,additions/board,採用,public/assets/v4/board/withered_crops.webp,5つの問いのボード,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/restoration/aquavalley_after.webp,additions/restoration,採用,public/assets/v4/restore/aquavalley_after.webp,ふりかえり（解決前・後）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/restoration/aquavalley_before.webp,additions/restoration,採用,public/assets/v4/restore/aquavalley_before.webp,ふりかえり（解決前・後）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/restoration/greenland_after.webp,additions/restoration,採用,public/assets/v4/restore/greenland_after.webp,ふりかえり（解決前・後）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/restoration/greenland_before.webp,additions/restoration,採用,public/assets/v4/restore/greenland_before.webp,ふりかえり（解決前・後）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/restoration/voltmountain_after.webp,additions/restoration,採用,public/assets/v4/restore/voltmountain_after.webp,ふりかえり（解決前・後）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/restoration/voltmountain_before.webp,additions/restoration,採用,public/assets/v4/restore/voltmountain_before.webp,ふりかえり（解決前・後）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/barrier_break.png,additions/effects,採用,public/assets/v4/fx/barrier_break.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/barrier_break.svg,additions/effects,採用,public/assets/v4/fx/barrier_break.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/evolution.png,additions/effects,採用,public/assets/v4/fx/evolution.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/evolution.svg,additions/effects,採用,public/assets/v4/fx/evolution.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/heal.png,additions/effects,採用,public/assets/v4/fx/heal.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/heal.svg,additions/effects,採用,public/assets/v4/fx/heal.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/ice.png,additions/effects,採用,public/assets/v4/fx/ice.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/ice.svg,additions/effects,採用,public/assets/v4/fx/ice.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/level_up.png,additions/effects,採用,public/assets/v4/fx/level_up.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/level_up.svg,additions/effects,採用,public/assets/v4/fx/level_up.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/lightning.png,additions/effects,採用,public/assets/v4/fx/lightning.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/lightning.svg,additions/effects,採用,public/assets/v4/fx/lightning.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/miralink.png,additions/effects,採用,public/assets/v4/fx/miralink.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/miralink.svg,additions/effects,採用,public/assets/v4/fx/miralink.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/recruit.png,additions/effects,採用,public/assets/v4/fx/recruit.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/recruit.svg,additions/effects,採用,public/assets/v4/fx/recruit.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/reward.png,additions/effects,採用,public/assets/v4/fx/reward.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/reward.svg,additions/effects,採用,public/assets/v4/fx/reward.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/sandstorm.png,additions/effects,採用,public/assets/v4/fx/sandstorm.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/sandstorm.svg,additions/effects,採用,public/assets/v4/fx/sandstorm.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/shield.png,additions/effects,採用,public/assets/v4/fx/shield.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/shield.svg,additions/effects,採用,public/assets/v4/fx/shield.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/slash.png,additions/effects,採用,public/assets/v4/fx/slash.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/slash.svg,additions/effects,採用,public/assets/v4/fx/slash.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/vine.png,additions/effects,採用,public/assets/v4/fx/vine.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/vine.svg,additions/effects,採用,public/assets/v4/fx/vine.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/water.png,additions/effects,採用,public/assets/v4/fx/water.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/effects/water.svg,additions/effects,採用,public/assets/v4/fx/water.webp,ボス戦の演出,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/battle_bg/grantor.webp,additions/battle_bg,採用,public/assets/v4/battle_bg/grantor.webp,ボス戦の背景,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/battle_bg/sandrain.webp,additions/battle_bg,採用,public/assets/v4/battle_bg/sandrain.webp,ボス戦の背景,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/battle_bg/voltreis.webp,additions/battle_bg,採用,public/assets/v4/battle_bg/voltreis.webp,ボス戦の背景,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/items/chest.webp,additions/items,採用,public/assets/v4/items/chest.webp,登録のみ（装備画面は既存アイコン）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/items/coin.webp,additions/items,採用,public/assets/v4/items/coin.webp,登録のみ（装備画面は既存アイコン）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/items/energy_shard.webp,additions/items,採用,public/assets/v4/items/energy_shard.webp,登録のみ（装備画面は既存アイコン）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/items/notebook.webp,additions/items,採用,public/assets/v4/items/notebook.webp,登録のみ（装備画面は既存アイコン）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/items/repair_parts.webp,additions/items,採用,public/assets/v4/items/repair_parts.webp,登録のみ（装備画面は既存アイコン）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/items/scope.webp,additions/items,採用,public/assets/v4/items/scope.webp,登録のみ（装備画面は既存アイコン）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/boss_key.png,additions/icons,採用,public/assets/v4/icons/boss_key.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/boss_key.svg,additions/icons,採用,public/assets/v4/icons/boss_key.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/cash.png,additions/icons,採用,public/assets/v4/icons/cash.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/cash.svg,additions/icons,採用,public/assets/v4/icons/cash.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/cause.png,additions/icons,採用,public/assets/v4/icons/cause.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/cause.svg,additions/icons,採用,public/assets/v4/icons/cause.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/day.png,additions/icons,採用,public/assets/v4/icons/day.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/day.svg,additions/icons,採用,public/assets/v4/icons/day.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/evening.png,additions/icons,採用,public/assets/v4/icons/evening.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/evening.svg,additions/icons,採用,public/assets/v4/icons/evening.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/guard_shield.png,additions/icons,採用,public/assets/v4/icons/guard_shield.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/guard_shield.svg,additions/icons,採用,public/assets/v4/icons/guard_shield.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/heal_potion.png,additions/icons,採用,public/assets/v4/icons/heal_potion.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/heal_potion.svg,additions/icons,採用,public/assets/v4/icons/heal_potion.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/impact.png,additions/icons,採用,public/assets/v4/icons/impact.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/impact.svg,additions/icons,採用,public/assets/v4/icons/impact.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/invest.png,additions/icons,採用,public/assets/v4/icons/invest.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/invest.svg,additions/icons,採用,public/assets/v4/icons/invest.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/news.png,additions/icons,採用,public/assets/v4/icons/news.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/news.svg,additions/icons,採用,public/assets/v4/icons/news.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/night.png,additions/icons,採用,public/assets/v4/icons/night.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/night.svg,additions/icons,採用,public/assets/v4/icons/night.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/price_down.png,additions/icons,採用,public/assets/v4/icons/price_down.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/price_down.svg,additions/icons,採用,public/assets/v4/icons/price_down.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/price_up.png,additions/icons,採用,public/assets/v4/icons/price_up.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/price_up.svg,additions/icons,採用,public/assets/v4/icons/price_up.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/report.png,additions/icons,採用,public/assets/v4/icons/report.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/report.svg,additions/icons,採用,public/assets/v4/icons/report.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/research_chip.png,additions/icons,採用,public/assets/v4/icons/research_chip.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/research_chip.svg,additions/icons,採用,public/assets/v4/icons/research_chip.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/saving_jar.png,additions/icons,採用,public/assets/v4/icons/saving_jar.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/saving_jar.svg,additions/icons,採用,public/assets/v4/icons/saving_jar.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/solution.png,additions/icons,採用,public/assets/v4/icons/solution.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/solution.svg,additions/icons,採用,public/assets/v4/icons/solution.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/training_weight.png,additions/icons,採用,public/assets/v4/icons/training_weight.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/training_weight.svg,additions/icons,採用,public/assets/v4/icons/training_weight.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/wallet.png,additions/icons,採用,public/assets/v4/icons/wallet.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/wallet.svg,additions/icons,採用,public/assets/v4/icons/wallet.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/xp_star.png,additions/icons,採用,public/assets/v4/icons/xp_star.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/icons/xp_star.svg,additions/icons,採用,public/assets/v4/icons/xp_star.webp,登録のみ（一部を画面で使用）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/ebara.webp,additions/company,採用,public/assets/v4/company/ebara.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/kubota.webp,additions/company,採用,public/assets/v4/company/kubota.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/kurita.webp,additions/company,採用,public/assets/v4/company/kurita.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/metawater.webp,additions/company,採用,public/assets/v4/company/metawater.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/nichirei_logi.webp,additions/company,採用,public/assets/v4/company/nichirei_logi.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/omron_ss.webp,additions/company,採用,public/assets/v4/company/omron_ss.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/company/toshiba.webp,additions/company,採用,public/assets/v4/company/toshiba.webp,ふりかえり（実在企業）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/cold.webp,additions/investment,採用,public/assets/v4/invest/cold.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/electric.webp,additions/investment,採用,public/assets/v4/invest/electric.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/farm.webp,additions/investment,採用,public/assets/v4/invest/farm.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/food.webp,additions/investment,採用,public/assets/v4/invest/food.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/monitor.webp,additions/investment,採用,public/assets/v4/invest/monitor.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/purify.webp,additions/investment,採用,public/assets/v4/invest/purify.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/smart.webp,additions/investment,採用,public/assets/v4/invest/smart.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/storage.webp,additions/investment,採用,public/assets/v4/invest/storage.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+additions/investment/water.webp,additions/investment,採用,public/assets/v4/invest/water.webp,投資のれんしゅう・ふりかえり,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+official/agri.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/agri_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/agri_3.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/aqua.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/aqua_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/aqua_3.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/coin.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/cure.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/dro.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/ener.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/ener_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/friz.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/friz_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/gear.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/link.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/logi.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/logi_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/logi_3.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/seed.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/seed_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/tech.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/tech_2.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+official/tech_3.png,official,保護,,,既存の正式原画。public/assets/monsters/ の同じ原画をそのまま使用（上書きなし）
+final/prologue/agri.webp,final/prologue,既存を使用,assets/monsters/agri.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/prologue/ener.webp,final/prologue,既存を使用,assets/monsters/ener.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/prologue/logi.webp,final/prologue,既存を使用,assets/monsters/logi.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/prologue/tech.webp,final/prologue,既存を使用,assets/monsters/tech.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_agri.png,final/markers,既存を使用,assets/monsters/agri.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_aqua.png,final/markers,既存を使用,assets/monsters/aqua.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_coin.png,final/markers,既存を使用,assets/monsters/coin.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_cure.png,final/markers,既存を使用,assets/monsters/cure.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_dro.png,final/markers,既存を使用,assets/monsters/dro.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_ener.png,final/markers,既存を使用,assets/monsters/ener.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_friz.png,final/markers,既存を使用,assets/monsters/friz.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_gear.png,final/markers,既存を使用,assets/monsters/gear.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_link.png,final/markers,既存を使用,assets/monsters/link.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_logi.png,final/markers,既存を使用,assets/monsters/logi.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_seed.png,final/markers,既存を使用,assets/monsters/seed.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/markers/mon_tech.png,final/markers,既存を使用,assets/monsters/tech.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/battery.webp,final/facility,既存を使用,assets/facilities/battery.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/clinic.webp,final/facility,既存を使用,assets/jobs/clinic.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/delivery.webp,final/facility,既存を使用,assets/buildings/delivery.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/farm.webp,final/facility,既存を使用,assets/jobs/farm.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/hydro.webp,final/facility,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/facility/market.webp,final/facility,既存を使用,assets/v4/board/market.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/monitor.webp,final/facility,既存を使用,assets/v4/board/monitor.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/pipe.webp,final/facility,既存を使用,assets/facilities/pipe.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/powerplant.webp,final/facility,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/facility/purifier.webp,final/facility,既存を使用,assets/facilities/purifier.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/solar.webp,final/facility,既存を使用,assets/facilities/solar.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/spring.webp,final/facility,既存を使用,assets/facilities/spring.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/storage.webp,final/facility,既存を使用,assets/v4/board/storage.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/tank.webp,final/facility,既存を使用,assets/facilities/tank.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/town.webp,final/facility,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/facility/village.webp,final/facility,既存を使用,assets/facilities/village.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/water.webp,final/facility,既存を使用,assets/v4/fx/water.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/facility/wind.webp,final/facility,既存を使用,assets/facilities/wind.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/dr_mira.webp,final/characters,既存を使用,assets/chars/dr_mira.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/hero_boy.webp,final/characters,既存を使用,assets/chars/hero_boy.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/hero_girl.webp,final/characters,既存を使用,assets/chars/hero_girl.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_assistant.webp,final/characters,既存を使用,assets/chars/npc_assistant.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_clerk.webp,final/characters,既存を使用,assets/chars/npc_clerk.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_courier.webp,final/characters,既存を使用,assets/chars/npc_courier.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_driver.webp,final/characters,既存を使用,assets/chars/npc_driver.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_farmer.webp,final/characters,既存を使用,assets/chars/npc_farmer.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_farmerw.webp,final/characters,既存を使用,assets/chars/npc_farmerw.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_grandma.webp,final/characters,既存を使用,assets/chars/npc_grandma.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_manager.webp,final/characters,既存を使用,assets/chars/npc_manager.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_mother.webp,final/characters,既存を使用,assets/chars/npc_mother.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_researcher.webp,final/characters,既存を使用,assets/chars/npc_researcher.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/npc_seller.webp,final/characters,既存を使用,assets/chars/npc_seller.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/walk/boy_back.webp,final/characters/walk,既存を使用,assets/chars/boy_back.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/walk/boy_front.webp,final/characters/walk,既存を使用,assets/chars/boy_front.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/walk/boy_side.webp,final/characters/walk,既存を使用,assets/chars/boy_side.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/walk/girl_back.webp,final/characters/walk,既存を使用,assets/chars/girl_back.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/walk/girl_front.webp,final/characters/walk,既存を使用,assets/chars/girl_front.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/characters/walk/girl_side.webp,final/characters/walk,既存を使用,assets/chars/girl_side.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/actions/agri_cultivation.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/agri_harvest.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/agri_water_saving.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/aqua_purification.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/aqua_water_distribution.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/aqua_water_intake.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/coin_budget.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/coin_cost_comparison.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/coin_investment_plan.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/cure_hygiene.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/cure_medical_facility.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/dro_anomaly_detection.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/dro_field_survey.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/dro_pipe_inspection.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/ener_energy_storage.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/ener_power_transmission.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/ener_solar_power.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/friz_cold_transport.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/friz_refrigeration.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/friz_temperature_monitoring.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/gear_installation.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/gear_manufacturing.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/gear_repair.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/link_communication.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/link_information_sharing.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/link_remote_connection.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/logi_loading.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/logi_medical_supplies.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/logi_transport.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/seed_drought_resistance.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/seed_seed_research.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/seed_variety_comparison.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/tech_data_analysis.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/tech_machine_automation.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/actions/tech_system_control.webp,final/specialty/actions,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/specialty/roles/agri.webp,final/specialty/roles,既存を使用,assets/monsters/agri.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/aqua.webp,final/specialty/roles,既存を使用,assets/monsters/aqua.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/coin.webp,final/specialty/roles,既存を使用,assets/monsters/coin.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/cure.webp,final/specialty/roles,既存を使用,assets/monsters/cure.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/dro.webp,final/specialty/roles,既存を使用,assets/monsters/dro.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/ener.webp,final/specialty/roles,既存を使用,assets/monsters/ener.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/friz.webp,final/specialty/roles,既存を使用,assets/monsters/friz.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/gear.webp,final/specialty/roles,既存を使用,assets/monsters/gear.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/link.webp,final/specialty/roles,既存を使用,assets/monsters/link.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/logi.webp,final/specialty/roles,既存を使用,assets/monsters/logi.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/seed.webp,final/specialty/roles,既存を使用,assets/monsters/seed.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/specialty/roles/tech.webp,final/specialty/roles,既存を使用,assets/monsters/tech.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/miralink/tech/agri-aqua.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/agri-seed.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/agri-tech.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/aqua-ener.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/coin-tech.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/cure-link.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/cure-logi.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/dro-gear.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/ener-friz.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/ener-tech.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/friz-logi.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/gear-tech.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech/link-tech.webp,final/miralink/tech,不採用,,,平面の図解アイコンで既存の技術絵と画風が合わない。同じパックの tech_scene を採用
+final/miralink/tech_scene/agri-aqua.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/agri-aqua.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/agri-seed.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/agri-seed.webp ; public/assets/techs/agri-seed.webp,研究所のミラリンク説明・図鑑の技術詳細・図鑑の技術カード（絵がなかった5種）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/agri-tech.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/agri-tech.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/aqua-ener.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/aqua-ener.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/coin-tech.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/coin-tech.webp ; public/assets/techs/coin-tech.webp,研究所のミラリンク説明・図鑑の技術詳細・図鑑の技術カード（絵がなかった5種）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/cure-link.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/cure-link.webp ; public/assets/techs/cure-link.webp,研究所のミラリンク説明・図鑑の技術詳細・図鑑の技術カード（絵がなかった5種）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/cure-logi.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/cure-logi.webp ; public/assets/techs/cure-logi.webp,研究所のミラリンク説明・図鑑の技術詳細・図鑑の技術カード（絵がなかった5種）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/dro-gear.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/dro-gear.webp ; public/assets/techs/dro-gear.webp,研究所のミラリンク説明・図鑑の技術詳細・図鑑の技術カード（絵がなかった5種）,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/ener-friz.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/ener-friz.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/ener-tech.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/ener-tech.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/friz-logi.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/friz-logi.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/gear-tech.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/gear-tech.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/tech_scene/link-tech.webp,final/miralink/tech_scene,採用,public/assets/v4/link/scene/link-tech.webp,研究所のミラリンク説明・図鑑の技術詳細,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/cutin/agri-aqua.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/agri-seed.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/agri-tech.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/aqua-ener.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/coin-tech.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/cure-link.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/cure-logi.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/dro-gear.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/ener-friz.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/ener-tech.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/friz-logi.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/gear-tech.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/cutin/link-tech.webp,final/miralink/cutin,参考,,,05_FINAL_INTEGRATION の指示どおり、カットインは今の進化形態の正式原画2体を動的に重ねる。静止カットインは代替見本
+final/miralink/fx/agri-aqua.webp,final/miralink/fx,採用,public/assets/v4/link/fx/agri-aqua.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/agri-seed.webp,final/miralink/fx,採用,public/assets/v4/link/fx/agri-seed.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/agri-tech.webp,final/miralink/fx,採用,public/assets/v4/link/fx/agri-tech.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/aqua-ener.webp,final/miralink/fx,採用,public/assets/v4/link/fx/aqua-ener.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/coin-tech.webp,final/miralink/fx,採用,public/assets/v4/link/fx/coin-tech.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/cure-link.webp,final/miralink/fx,採用,public/assets/v4/link/fx/cure-link.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/cure-logi.webp,final/miralink/fx,採用,public/assets/v4/link/fx/cure-logi.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/dro-gear.webp,final/miralink/fx,採用,public/assets/v4/link/fx/dro-gear.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/ener-friz.webp,final/miralink/fx,採用,public/assets/v4/link/fx/ener-friz.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/ener-tech.webp,final/miralink/fx,採用,public/assets/v4/link/fx/ener-tech.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/friz-logi.webp,final/miralink/fx,採用,public/assets/v4/link/fx/friz-logi.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/gear-tech.webp,final/miralink/fx,採用,public/assets/v4/link/fx/gear-tech.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/fx/link-tech.webp,final/miralink/fx,採用,public/assets/v4/link/fx/link-tech.webp,ボス戦のミラリンク・カットイン,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+final/miralink/card/agri-aqua.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/agri-seed.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/agri-tech.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/aqua-ener.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/coin-tech.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/cure-link.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/cure-logi.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/dro-gear.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/ener-friz.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/ener-tech.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/friz-logi.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/gear-tech.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/miralink/card/link-tech.webp,final/miralink/card,参考,,,第2・3ボードへのミラリンク効果が未接続のため、カード表示は今回なし
+final/background/delivery_inside.webp,final/background,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/background/ice_storage.webp,final/background,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/background/miralink.webp,final/background,既存を使用,assets/v4/fx/miralink.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/background/shop.webp,final/background,既存を使用,assets/buildings/shop.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/ebara.webp,final/company_context,既存を使用,assets/v4/company/ebara.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/kubota.webp,final/company_context,既存を使用,assets/v4/company/kubota.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/kurita.webp,final/company_context,既存を使用,assets/v4/company/kurita.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/metawater.webp,final/company_context,既存を使用,assets/v4/company/metawater.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/nichirei_logi.webp,final/company_context,既存を使用,assets/v4/company/nichirei_logi.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/omron_ss.webp,final/company_context,既存を使用,assets/v4/company/omron_ss.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/company_context/toshiba.webp,final/company_context,既存を使用,assets/v4/company/toshiba.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/learning/evo_challenge.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/learning/knowledge_book.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/learning/local_delivery.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/learning/local_farm.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/learning/local_storage.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/learning/local_water.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/learning/seed_quiz.webp,final/learning,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/ev_channel.webp,final/legacy/cards,既存を使用,assets/cards/ev_channel.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_farm60.webp,final/legacy/cards,既存を使用,assets/cards/ev_farm60.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_forest.webp,final/legacy/cards,既存を使用,assets/cards/ev_forest.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_forestroute.webp,final/legacy/cards,既存を使用,assets/cards/ev_forestroute.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_health.webp,final/legacy/cards,既存を使用,assets/cards/ev_health.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_household.webp,final/legacy/cards,既存を使用,assets/cards/ev_household.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_labor.webp,final/legacy/cards,既存を使用,assets/cards/ev_labor.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_loss.webp,final/legacy/cards,既存を使用,assets/cards/ev_loss.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_night.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/ev_plant.webp,final/legacy/cards,既存を使用,assets/cards/ev_plant.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_price.webp,final/legacy/cards,既存を使用,assets/cards/ev_price.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_pricelog.webp,final/legacy/cards,既存を使用,assets/cards/ev_pricelog.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_rain.webp,final/legacy/cards,既存を使用,assets/cards/ev_rain.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_retention.webp,final/legacy/cards,既存を使用,assets/cards/ev_retention.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_river.webp,final/legacy/cards,既存を使用,assets/cards/ev_river.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_shelf.webp,final/legacy/cards,既存を使用,assets/cards/ev_shelf.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_spring.webp,final/legacy/cards,既存を使用,assets/cards/ev_spring.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_truck.webp,final/legacy/cards,既存を使用,assets/cards/ev_truck.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_village.webp,final/legacy/cards,既存を使用,assets/cards/ev_village.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_waste.webp,final/legacy/cards,既存を使用,assets/cards/ev_waste.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/ev_water60.webp,final/legacy/cards,既存を使用,assets/cards/ev_water60.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_blackout.webp,final/legacy/cards,既存を使用,assets/cards/map_blackout.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_cold.webp,final/legacy/cards,既存を使用,assets/cards/map_cold.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_dark.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/map_demand.webp,final/legacy/cards,既存を使用,assets/cards/map_demand.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_dirty.webp,final/legacy/cards,既存を使用,assets/cards/map_dirty.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_farmwater.webp,final/legacy/cards,既存を使用,assets/cards/map_farmwater.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_household.webp,final/legacy/cards,既存を使用,assets/cards/map_household.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_labor.webp,final/legacy/cards,既存を使用,assets/cards/map_labor.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_late.webp,final/legacy/cards,既存を使用,assets/cards/map_late.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_leak.webp,final/legacy/cards,既存を使用,assets/cards/map_leak.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_loss.webp,final/legacy/cards,既存を使用,assets/cards/map_loss.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_lowsupply.webp,final/legacy/cards,既存を使用,assets/cards/map_lowsupply.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_nostorage.webp,final/legacy/cards,既存を使用,assets/cards/map_nostorage.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_oldplant.webp,final/legacy/cards,既存を使用,assets/cards/map_oldplant.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_peak.webp,final/legacy/cards,既存を使用,assets/cards/map_peak.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_price.webp,final/legacy/cards,既存を使用,assets/cards/map_price.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_prod.webp,final/legacy/cards,既存を使用,assets/cards/map_prod.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_rain.webp,final/legacy/cards,既存を使用,assets/cards/map_rain.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_reach.webp,final/legacy/cards,既存を使用,assets/cards/map_reach.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_restaurant.webp,final/legacy/cards,既存を使用,assets/cards/map_restaurant.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_safewater.webp,final/legacy/cards,既存を使用,assets/cards/map_safewater.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_shops.webp,final/legacy/cards,既存を使用,assets/cards/map_shops.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_shortage.webp,final/legacy/cards,既存を使用,assets/cards/map_shortage.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_sick.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/map_spoil.webp,final/legacy/cards,既存を使用,assets/cards/map_spoil.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_springlow.webp,final/legacy/cards,既存を使用,assets/cards/map_springlow.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_truck.webp,final/legacy/cards,既存を使用,assets/cards/map_truck.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_unsafe.webp,final/legacy/cards,既存を使用,assets/cards/map_unsafe.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/map_waste.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/map_water.webp,final/legacy/cards,既存を使用,assets/cards/map_water.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_auto.webp,final/legacy/cards,既存を使用,assets/cards/sol_auto.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_battery.webp,final/legacy/cards,既存を使用,assets/cards/sol_battery.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_bigplant.webp,final/legacy/cards,既存を使用,assets/cards/sol_bigplant.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_bottle.webp,final/legacy/cards,既存を使用,assets/cards/sol_bottle.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_breed.webp,final/legacy/cards,既存を使用,assets/cards/sol_breed.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_cold.webp,final/legacy/cards,既存を使用,assets/cards/sol_cold.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_data.webp,final/legacy/cards,既存を使用,assets/cards/sol_data.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_forest.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/sol_grow.webp,final/legacy/cards,既存を使用,assets/cards/sol_grow.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_hydro.webp,final/legacy/cards,既存を使用,assets/cards/sol_hydro.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_logi.webp,final/legacy/cards,既存を使用,assets/cards/sol_logi.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_monitor.webp,final/legacy/cards,既存を使用,assets/cards/sol_monitor.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_pipe.webp,final/legacy/cards,既存を使用,assets/cards/sol_pipe.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_price.webp,final/legacy/cards,既存を使用,assets/cards/sol_price.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_purify.webp,final/legacy/cards,既存を使用,assets/cards/sol_purify.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_routeA.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/sol_routeB.webp,final/legacy/cards,既存を使用,assets/cards/sol_routeB.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_save.webp,final/legacy/cards,既存を使用,assets/cards/sol_save.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_shift.webp,final/legacy/cards,既存を使用,assets/cards/sol_shift.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_smart.webp,final/legacy/cards,既存を使用,assets/cards/sol_smart.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_solar.webp,final/legacy/cards,既存を使用,assets/cards/sol_solar.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_water.webp,final/legacy/cards,既存を使用,assets/cards/sol_water.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/sol_wind.webp,final/legacy/cards,既存を使用,assets/cards/sol_wind.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_clinic.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/stake_farmers.webp,final/legacy/cards,既存を使用,assets/cards/stake_farmers.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_future.webp,final/legacy/cards,既存を使用,assets/cards/stake_future.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_government.webp,final/legacy/cards,既存を使用,assets/cards/stake_government.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_logistics.webp,final/legacy/cards,既存を使用,assets/cards/stake_logistics.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_market.webp,final/legacy/cards,既存を使用,assets/cards/stake_market.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_nature.webp,final/legacy/cards,既存を使用,assets/cards/stake_nature.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_plant.webp,final/legacy/cards,参考,,,今回の画面に使う場所がない／既存の表示で足りている（専門能力の小型サムネ・マーカー等）。次回の UI 改修候補
+final/legacy/cards/stake_residents.webp,final/legacy/cards,既存を使用,assets/cards/stake_residents.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_restaurant.webp,final/legacy/cards,既存を使用,assets/cards/stake_restaurant.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+final/legacy/cards/stake_school.webp,final/legacy/cards,既存を使用,assets/cards/stake_school.webp,,同じ名前の素材が既に public/assets にあり、画面はそれを使用（今回のコピーは不要）
+candidates/home.jpg,candidates,保留,,,既存候補・要確認（manifest の区分どおり）
+bosses/grantor.webp,bosses,採用,public/assets/v4/bosses/grantor.webp,ボス戦,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+bosses/sandrain.webp,bosses,採用,public/assets/v4/bosses/sandrain.webp,ボス戦,webp に変換して新しいパスに追加（既存ファイルの上書きなし）
+bosses/voltreis.webp,bosses,採用,public/assets/v4/bosses/voltreis.webp,ボス戦,webp に変換して新しいパスに追加（既存ファイルの上書きなし）

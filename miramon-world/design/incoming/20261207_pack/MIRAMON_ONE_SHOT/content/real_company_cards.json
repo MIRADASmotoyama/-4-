@@ -1,0 +1,215 @@
+[
+  {
+    "id": "kubota",
+    "displayName": "株式会社クボタ",
+    "stage": "stage01",
+    "monsterTags": [
+      "agri",
+      "tech"
+    ],
+    "field": "農業機械・スマート農業",
+    "business": "農業機械を作り、データや自動運転を使った農作業の支援にも取り組んでいる。",
+    "socialContribution": "農作業を助け、食料生産を支える。",
+    "sourceUrl": "https://www.kubota.co.jp/corporate/business/agriculture/index.html",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": null,
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/kubota.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "食料・水・環境を支える技術を通じて、人々が豊かに暮らせる未来を目指す。",
+    "philosophySourceUrl": "https://www.kubota.co.jp/corporate/identity/index.html",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "agri",
+      "aqua",
+      "tech"
+    ]
+  },
+  {
+    "id": "nichirei_logi",
+    "displayName": "ニチレイロジグループ",
+    "stage": "stage01",
+    "monsterTags": [
+      "friz",
+      "logi"
+    ],
+    "field": "低温物流",
+    "business": "冷蔵倉庫で食品などを保管し、温度を管理しながら運ぶ事業を行っている。",
+    "socialContribution": "食品が必要な場所へ届く仕組みを支える。",
+    "sourceUrl": "https://www.nichirei.co.jp/corpo/outline/group/logi.html",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": "friz-logi",
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/nichirei_logi.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "食がもたらす価値を未来へつなぐというグループの使命のもと、低温物流の専門性やネットワークを活用する。",
+    "philosophySourceUrl": "https://www.nichirei.co.jp/corpo/management/philosophy.html",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "friz",
+      "logi"
+    ]
+  },
+  {
+    "id": "metawater",
+    "displayName": "メタウォーター株式会社",
+    "stage": "stage02",
+    "monsterTags": [
+      "aqua",
+      "gear"
+    ],
+    "field": "浄水処理",
+    "business": "浄水場で水をろ過する機械や運転を支える電気設備などの設計・製造・維持管理に取り組む。",
+    "socialContribution": "水を使える状態にする施設を支える。",
+    "sourceUrl": "https://www.metawater.co.jp/solution/water/",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": null,
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/metawater.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "地域社会と協力し、水や環境の課題解決に取り組み、持続可能な暮らしを支える。",
+    "philosophySourceUrl": "https://www.metawater.co.jp/sustainability/concept/",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "aqua",
+      "gear"
+    ]
+  },
+  {
+    "id": "ebara",
+    "displayName": "株式会社荏原製作所",
+    "stage": "stage02",
+    "monsterTags": [
+      "aqua",
+      "gear"
+    ],
+    "field": "ポンプ・水インフラ",
+    "business": "水を運ぶポンプや浄水場などの設備を提供し、点検整備にも取り組む。",
+    "socialContribution": "生活や産業で使う水を運ぶ仕組みを支える。",
+    "sourceUrl": "https://www.ebara.com/jp-ja/ir/shareholder/strength/",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": null,
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/ebara.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "技術や製品・サービスを通して、産業や生活を支え、豊かで安心できる社会の実現に貢献する。",
+    "philosophySourceUrl": "https://www.ebara.com/jp-ja/sustainability/think/ebara-identity/",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "gear",
+      "aqua"
+    ]
+  },
+  {
+    "id": "kurita",
+    "displayName": "栗田工業株式会社",
+    "stage": "stage02",
+    "monsterTags": [
+      "aqua",
+      "tech"
+    ],
+    "field": "水処理",
+    "business": "水処理薬品・装置・メンテナンスなどを組み合わせて、産業で使う水の処理を支援する。",
+    "socialContribution": "産業に必要な水や水環境を支える。",
+    "sourceUrl": "https://www.kurita-water.com/solution/index.html",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": "aqua:form2",
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/kurita.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "水を深く研究し、水の新しい価値を見つけて、人と自然が共に暮らせる環境を目指す。",
+    "philosophySourceUrl": "https://www.kurita-water.com/company/philosophy.html",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "aqua",
+      "tech"
+    ]
+  },
+  {
+    "id": "toshiba",
+    "displayName": "東芝グループ",
+    "stage": "stage03",
+    "monsterTags": [
+      "ener",
+      "aqua"
+    ],
+    "field": "再生可能エネルギー",
+    "business": "水力や太陽光などの発電設備、発電システムの構築を支援している。",
+    "socialContribution": "電気をつくる設備を支える。",
+    "sourceUrl": "https://www.global.toshiba/jp/products-solutions/social/energy/solution-product/renewable-energy.html",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": null,
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/toshiba.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "人と地球の未来を考え、新たな価値を生み出すことを目指す。",
+    "philosophySourceUrl": "https://www.global.toshiba/jp/outline/corporate/philosophy.html",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "ener",
+      "tech",
+      "gear"
+    ]
+  },
+  {
+    "id": "omron_ss",
+    "displayName": "オムロン ソーシアルソリューションズ",
+    "stage": "stage03",
+    "monsterTags": [
+      "ener",
+      "tech"
+    ],
+    "field": "蓄電システム",
+    "business": "太陽光発電と組み合わせて電気をため、生活に合わせて使える蓄電システムを提供している。",
+    "socialContribution": "電気を必要なときに使う仕組みを支える。",
+    "sourceUrl": "https://socialsolution.omron.com/jp/ja/products_service/energy/product/",
+    "sourceChecked": "2026-12-07",
+    "extraUnlock": "ener:form2",
+    "illustration": "generic technology icon only; no logo",
+    "notice": "実在企業の事業紹介。協賛・推奨ではありません。投資の対象ではありません。",
+    "genericContextArt": "assets/final/company_context/omron_ss.webp",
+    "artNotice": "業界一般のイメージイラスト。実在企業の施設・社員・商品を描いたものではありません。",
+    "purpose": "公式事業説明をもとに業界の役割を紹介。協賛・推奨ではない。",
+    "corporatePhilosophyVerified": true,
+    "dreamNotice": "ミラモンの夢と現実の企業が目指す社会を比較する教材。キャラクターの夢はオリジナルで、企業公認・協賛ではありません。",
+    "philosophySummary": "人々が安心して快適に暮らし続けられる社会の実現を目指す。",
+    "philosophySourceUrl": "https://socialsolution.omron.com/jp/ja/corporate/sustainability/",
+    "philosophyCheckedDate": "2026-12-07",
+    "philosophySourceType": "公式理念ページの要約・引用ではない",
+    "dreamConnectionMonsterTags": [
+      "tech",
+      "link",
+      "ener"
+    ]
+  }
+]

@@ -1,0 +1,641 @@
+﻿key,water,farm,storage,delivery,techCount,cost,budget,waterCap,production,retention,preserved,deliveryCap,out,env,overBudget,success,firstHint,firstPlayOK,dominatedBy,techs,monsters,minimal
+water=- farm=- storage=- delivery=-,,,,,0,0,120,60,60,0.8,48,70,48,90,false,false,farm,true,,,,false
+water=- farm=- storage=- delivery=- +agri-aqua,,,,,1,10,120,80,60,0.8,48,70,48,90,false,false,farm,true,,agri-aqua,,false
+water=- farm=- storage=- delivery=- +agri-tech,,,,,1,10,120,60,60,0.8,48,70,48,92,false,false,storage,true,,agri-tech,,false
+water=- farm=- storage=- delivery=- +agri-aqua+agri-tech,,,,,2,20,120,80,70,0.8,56,70,56,92,false,false,farm,true,,agri-aqua+agri-tech,,false
+water=- farm=- storage=- delivery=- +ener-friz,,,,,1,15,120,60,60,0.95,57,70,57,89,false,false,farm,true,,ener-friz,,false
+water=- farm=- storage=- delivery=- +agri-aqua+ener-friz,,,,,2,25,120,80,60,0.95,57,70,57,89,false,false,farm,true,,agri-aqua+ener-friz,,false
+water=- farm=- storage=- delivery=- +agri-tech+ener-friz,,,,,2,25,120,60,60,0.95,57,70,57,91,false,false,water,true,,agri-tech+ener-friz,,false
+water=- farm=- storage=- delivery=- +agri-aqua+agri-tech+ener-friz,,,,,3,35,120,80,70,0.95,66,70,66,91,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,,false
+water=- farm=- storage=- delivery=- +friz-logi,,,,,1,10,120,60,60,0.9,54,80,54,90,false,false,farm,true,,friz-logi,,false
+water=- farm=- storage=- delivery=- +agri-aqua+friz-logi,,,,,2,20,120,80,60,0.9,54,80,54,90,false,false,farm,true,,agri-aqua+friz-logi,,false
+water=- farm=- storage=- delivery=- +agri-tech+friz-logi,,,,,2,20,120,60,60,0.9,54,80,54,92,false,false,water,true,,agri-tech+friz-logi,,false
+water=- farm=- storage=- delivery=- +agri-aqua+agri-tech+friz-logi,,,,,3,30,120,80,70,0.9,63,80,63,92,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,,false
+water=- farm=- storage=- delivery=- +ener-friz+friz-logi,,,,,2,25,120,60,60,1,60,80,60,89,false,false,farm,true,,ener-friz+friz-logi,,false
+water=- farm=- storage=- delivery=- +agri-aqua+ener-friz+friz-logi,,,,,3,35,120,80,60,1,60,80,60,89,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,,false
+water=- farm=- storage=- delivery=- +agri-tech+ener-friz+friz-logi,,,,,3,35,120,60,60,1,60,80,60,91,false,false,water,true,,agri-tech+ener-friz+friz-logi,,false
+water=- farm=- storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,,,,4,45,120,80,70,1,70,80,70,91,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,,false
+water=- farm=- storage=- delivery=logi,,,,logi,0,20,120,60,60,0.8,48,110,48,88,false,false,farm,true,,,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua,,,,logi,1,30,120,80,60,0.8,48,110,48,88,false,false,farm,true,,agri-aqua,logi,false
+water=- farm=- storage=- delivery=logi +agri-tech,,,,logi,1,30,120,60,60,0.8,48,110,48,90,false,false,storage,true,,agri-tech,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+agri-tech,,,,logi,2,40,120,80,70,0.8,56,110,56,90,false,false,farm,true,,agri-aqua+agri-tech,logi,false
+water=- farm=- storage=- delivery=logi +ener-friz,,,,logi,1,35,120,60,60,0.95,57,110,57,87,false,false,farm,true,,ener-friz,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+ener-friz,,,,logi,2,45,120,80,60,0.95,57,110,57,87,false,false,farm,true,,agri-aqua+ener-friz,logi,false
+water=- farm=- storage=- delivery=logi +agri-tech+ener-friz,,,,logi,2,45,120,60,60,0.95,57,110,57,89,false,false,water,true,,agri-tech+ener-friz,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,,,,logi,3,55,120,80,70,0.95,66,110,66,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,logi,false
+water=- farm=- storage=- delivery=logi +friz-logi,,,,logi,1,30,120,60,60,0.9,54,120,54,88,false,false,farm,true,,friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+friz-logi,,,,logi,2,40,120,80,60,0.9,54,120,54,88,false,false,farm,true,,agri-aqua+friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +agri-tech+friz-logi,,,,logi,2,40,120,60,60,0.9,54,120,54,90,false,false,water,true,,agri-tech+friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,,,,logi,3,50,120,80,70,0.9,63,120,63,90,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +ener-friz+friz-logi,,,,logi,2,45,120,60,60,1,60,120,60,87,false,false,farm,true,,ener-friz+friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,,,,logi,3,55,120,80,60,1,60,120,60,87,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +agri-tech+ener-friz+friz-logi,,,,logi,3,55,120,60,60,1,60,120,60,89,false,false,water,true,,agri-tech+ener-friz+friz-logi,logi,false
+water=- farm=- storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,,,logi,4,65,120,80,70,1,70,120,70,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,logi,false
+water=- farm=- storage=friz delivery=-,,,friz,,0,25,120,60,60,1,60,70,60,88,false,false,farm,true,,,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua,,,friz,,1,35,120,80,60,1,60,70,60,88,false,false,farm,true,,agri-aqua,friz,false
+water=- farm=- storage=friz delivery=- +agri-tech,,,friz,,1,35,120,60,60,1,60,70,60,90,false,false,water,true,,agri-tech,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+agri-tech,,,friz,,2,45,120,80,70,1,70,70,70,90,false,false,farm,true,,agri-aqua+agri-tech,friz,false
+water=- farm=- storage=friz delivery=- +ener-friz,,,friz,,1,40,120,60,60,1,60,70,60,87,false,false,farm,true,,ener-friz,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+ener-friz,,,friz,,2,50,120,80,60,1,60,70,60,87,false,false,farm,true,,agri-aqua+ener-friz,friz,false
+water=- farm=- storage=friz delivery=- +agri-tech+ener-friz,,,friz,,2,50,120,60,60,1,60,70,60,89,false,false,water,true,,agri-tech+ener-friz,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,,,friz,,3,60,120,80,70,1,70,70,70,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,friz,false
+water=- farm=- storage=friz delivery=- +friz-logi,,,friz,,1,35,120,60,60,1,60,80,60,88,false,false,farm,true,,friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+friz-logi,,,friz,,2,45,120,80,60,1,60,80,60,88,false,false,farm,true,,agri-aqua+friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +agri-tech+friz-logi,,,friz,,2,45,120,60,60,1,60,80,60,90,false,false,water,true,,agri-tech+friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,,,friz,,3,55,120,80,70,1,70,80,70,90,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +ener-friz+friz-logi,,,friz,,2,50,120,60,60,1,60,80,60,87,false,false,farm,true,,ener-friz+friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,,,friz,,3,60,120,80,60,1,60,80,60,87,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +agri-tech+ener-friz+friz-logi,,,friz,,3,60,120,60,60,1,60,80,60,89,false,false,water,true,,agri-tech+ener-friz+friz-logi,friz,false
+water=- farm=- storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,,friz,,4,70,120,80,70,1,70,80,70,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,friz,false
+water=- farm=- storage=friz delivery=logi,,,friz,logi,0,45,120,60,60,1,60,110,60,86,false,false,farm,true,,,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua,,,friz,logi,1,55,120,80,60,1,60,110,60,86,false,false,farm,true,,agri-aqua,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-tech,,,friz,logi,1,55,120,60,60,1,60,110,60,88,false,false,water,true,,agri-tech,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+agri-tech,,,friz,logi,2,65,120,80,70,1,70,110,70,88,false,false,farm,true,,agri-aqua+agri-tech,friz+logi,false
+water=- farm=- storage=friz delivery=logi +ener-friz,,,friz,logi,1,60,120,60,60,1,60,110,60,85,false,false,farm,true,,ener-friz,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+ener-friz,,,friz,logi,2,70,120,80,60,1,60,110,60,85,false,false,farm,true,,agri-aqua+ener-friz,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-tech+ener-friz,,,friz,logi,2,70,120,60,60,1,60,110,60,87,false,false,water,true,,agri-tech+ener-friz,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,,,friz,logi,3,80,120,80,70,1,70,110,70,87,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,friz+logi,false
+water=- farm=- storage=friz delivery=logi +friz-logi,,,friz,logi,1,55,120,60,60,1,60,120,60,86,false,false,farm,true,,friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+friz-logi,,,friz,logi,2,65,120,80,60,1,60,120,60,86,false,false,farm,true,,agri-aqua+friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-tech+friz-logi,,,friz,logi,2,65,120,60,60,1,60,120,60,88,false,false,water,true,,agri-tech+friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,,,friz,logi,3,75,120,80,70,1,70,120,70,88,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +ener-friz+friz-logi,,,friz,logi,2,70,120,60,60,1,60,120,60,85,false,false,farm,true,,ener-friz+friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,,,friz,logi,3,80,120,80,60,1,60,120,60,85,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,,,friz,logi,3,80,120,60,60,1,60,120,60,87,false,false,water,true,,agri-tech+ener-friz+friz-logi,friz+logi,false
+water=- farm=- storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,,friz,logi,4,90,120,80,70,1,70,120,70,87,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,friz+logi,false
+water=- farm=agri storage=- delivery=-,,agri,,,0,25,120,60,60,0.8,48,70,48,87,false,false,water,true,,,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua,,agri,,,1,35,120,80,80,0.8,64,70,64,87,false,false,water,true,,agri-aqua,agri,false
+water=- farm=agri storage=- delivery=- +agri-tech,,agri,,,1,35,120,60,60,0.8,48,70,48,89,false,false,water,true,,agri-tech,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+agri-tech,,agri,,,2,45,120,80,80,0.8,64,70,64,89,false,false,water,true,,agri-aqua+agri-tech,agri,false
+water=- farm=agri storage=- delivery=- +ener-friz,,agri,,,1,40,120,60,60,0.95,57,70,57,86,false,false,water,true,,ener-friz,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+ener-friz,,agri,,,2,50,120,80,80,0.95,76,70,70,86,false,false,water,true,,agri-aqua+ener-friz,agri,false
+water=- farm=agri storage=- delivery=- +agri-tech+ener-friz,,agri,,,2,50,120,60,60,0.95,57,70,57,88,false,false,water,true,,agri-tech+ener-friz,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+agri-tech+ener-friz,,agri,,,3,60,120,80,80,0.95,76,70,70,88,false,false,water,true,,agri-aqua+agri-tech+ener-friz,agri,false
+water=- farm=agri storage=- delivery=- +friz-logi,,agri,,,1,35,120,60,60,0.9,54,80,54,87,false,false,water,true,,friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+friz-logi,,agri,,,2,45,120,80,80,0.9,72,80,72,87,false,false,water,true,,agri-aqua+friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +agri-tech+friz-logi,,agri,,,2,45,120,60,60,0.9,54,80,54,89,false,false,water,true,,agri-tech+friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+agri-tech+friz-logi,,agri,,,3,55,120,80,80,0.9,72,80,72,89,false,false,water,true,,agri-aqua+agri-tech+friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +ener-friz+friz-logi,,agri,,,2,50,120,60,60,1,60,80,60,86,false,false,water,true,,ener-friz+friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+ener-friz+friz-logi,,agri,,,3,60,120,80,80,1,80,80,80,86,false,false,water,true,,agri-aqua+ener-friz+friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +agri-tech+ener-friz+friz-logi,,agri,,,3,60,120,60,60,1,60,80,60,88,false,false,water,true,,agri-tech+ener-friz+friz-logi,agri,false
+water=- farm=agri storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,agri,,,4,70,120,80,80,1,80,80,80,88,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,agri,false
+water=- farm=agri storage=- delivery=logi,,agri,,logi,0,45,120,60,60,0.8,48,110,48,85,false,false,water,true,,,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua,,agri,,logi,1,55,120,80,80,0.8,64,110,64,85,false,false,water,true,,agri-aqua,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-tech,,agri,,logi,1,55,120,60,60,0.8,48,110,48,87,false,false,water,true,,agri-tech,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+agri-tech,,agri,,logi,2,65,120,80,80,0.8,64,110,64,87,false,false,water,true,,agri-aqua+agri-tech,agri+logi,false
+water=- farm=agri storage=- delivery=logi +ener-friz,,agri,,logi,1,60,120,60,60,0.95,57,110,57,84,false,false,water,true,,ener-friz,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+ener-friz,,agri,,logi,2,70,120,80,80,0.95,76,110,76,84,false,false,water,true,,agri-aqua+ener-friz,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-tech+ener-friz,,agri,,logi,2,70,120,60,60,0.95,57,110,57,86,false,false,water,true,,agri-tech+ener-friz,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,,agri,,logi,3,80,120,80,80,0.95,76,110,76,86,false,false,water,true,,agri-aqua+agri-tech+ener-friz,agri+logi,false
+water=- farm=agri storage=- delivery=logi +friz-logi,,agri,,logi,1,55,120,60,60,0.9,54,120,54,85,false,false,water,true,,friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+friz-logi,,agri,,logi,2,65,120,80,80,0.9,72,120,72,85,false,false,water,true,,agri-aqua+friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-tech+friz-logi,,agri,,logi,2,65,120,60,60,0.9,54,120,54,87,false,false,water,true,,agri-tech+friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,,agri,,logi,3,75,120,80,80,0.9,72,120,72,87,false,false,water,true,,agri-aqua+agri-tech+friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +ener-friz+friz-logi,,agri,,logi,2,70,120,60,60,1,60,120,60,84,false,false,water,true,,ener-friz+friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,,agri,,logi,3,80,120,80,80,1,80,120,80,84,false,false,water,true,,agri-aqua+ener-friz+friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-tech+ener-friz+friz-logi,,agri,,logi,3,80,120,60,60,1,60,120,60,86,false,false,water,true,,agri-tech+ener-friz+friz-logi,agri+logi,false
+water=- farm=agri storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,agri,,logi,4,90,120,80,80,1,80,120,80,86,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,agri+logi,false
+water=- farm=agri storage=friz delivery=-,,agri,friz,,0,50,120,60,60,1,60,70,60,85,false,false,water,true,,,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua,,agri,friz,,1,60,120,80,80,1,80,70,70,85,false,false,water,true,,agri-aqua,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-tech,,agri,friz,,1,60,120,60,60,1,60,70,60,87,false,false,water,true,,agri-tech,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+agri-tech,,agri,friz,,2,70,120,80,80,1,80,70,70,87,false,false,water,true,,agri-aqua+agri-tech,agri+friz,false
+water=- farm=agri storage=friz delivery=- +ener-friz,,agri,friz,,1,65,120,60,60,1,60,70,60,84,false,false,water,true,,ener-friz,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+ener-friz,,agri,friz,,2,75,120,80,80,1,80,70,70,84,false,false,water,true,,agri-aqua+ener-friz,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-tech+ener-friz,,agri,friz,,2,75,120,60,60,1,60,70,60,86,false,false,water,true,,agri-tech+ener-friz,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,,agri,friz,,3,85,120,80,80,1,80,70,70,86,false,false,water,true,,agri-aqua+agri-tech+ener-friz,agri+friz,false
+water=- farm=agri storage=friz delivery=- +friz-logi,,agri,friz,,1,60,120,60,60,1,60,80,60,85,false,false,water,true,,friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+friz-logi,,agri,friz,,2,70,120,80,80,1,80,80,80,85,false,false,water,true,,agri-aqua+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-tech+friz-logi,,agri,friz,,2,70,120,60,60,1,60,80,60,87,false,false,water,true,,agri-tech+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,,agri,friz,,3,80,120,80,80,1,80,80,80,87,false,false,water,true,,agri-aqua+agri-tech+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +ener-friz+friz-logi,,agri,friz,,2,75,120,60,60,1,60,80,60,84,false,false,water,true,,ener-friz+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,,agri,friz,,3,85,120,80,80,1,80,80,80,84,false,false,water,true,,agri-aqua+ener-friz+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-tech+ener-friz+friz-logi,,agri,friz,,3,85,120,60,60,1,60,80,60,86,false,false,water,true,,agri-tech+ener-friz+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,agri,friz,,4,95,120,80,80,1,80,80,80,86,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,agri+friz,false
+water=- farm=agri storage=friz delivery=logi,,agri,friz,logi,0,70,120,60,60,1,60,110,60,83,false,false,water,true,,,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua,,agri,friz,logi,1,80,120,80,80,1,80,110,80,83,false,false,water,true,,agri-aqua,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-tech,,agri,friz,logi,1,80,120,60,60,1,60,110,60,85,false,false,water,true,,agri-tech,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+agri-tech,,agri,friz,logi,2,90,120,80,80,1,80,110,80,85,false,false,water,true,,agri-aqua+agri-tech,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +ener-friz,,agri,friz,logi,1,85,120,60,60,1,60,110,60,82,false,false,water,true,,ener-friz,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+ener-friz,,agri,friz,logi,2,95,120,80,80,1,80,110,80,82,false,false,water,true,,agri-aqua+ener-friz,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-tech+ener-friz,,agri,friz,logi,2,95,120,60,60,1,60,110,60,84,false,false,water,true,,agri-tech+ener-friz,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,,agri,friz,logi,3,105,120,80,80,1,80,110,80,84,false,false,water,true,,agri-aqua+agri-tech+ener-friz,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +friz-logi,,agri,friz,logi,1,80,120,60,60,1,60,120,60,83,false,false,water,true,,friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+friz-logi,,agri,friz,logi,2,90,120,80,80,1,80,120,80,83,false,false,water,true,,agri-aqua+friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-tech+friz-logi,,agri,friz,logi,2,90,120,60,60,1,60,120,60,85,false,false,water,true,,agri-tech+friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,,agri,friz,logi,3,100,120,80,80,1,80,120,80,85,false,false,water,true,,agri-aqua+agri-tech+friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +ener-friz+friz-logi,,agri,friz,logi,2,95,120,60,60,1,60,120,60,82,false,false,water,true,,ener-friz+friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,,agri,friz,logi,3,105,120,80,80,1,80,120,80,82,false,false,water,true,,agri-aqua+ener-friz+friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,,agri,friz,logi,3,105,120,60,60,1,60,120,60,84,false,false,water,true,,agri-tech+ener-friz+friz-logi,agri+friz+logi,false
+water=- farm=agri storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,agri,friz,logi,4,115,120,80,80,1,80,120,80,84,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,agri+friz+logi,false
+water=- farm=tech storage=- delivery=-,,tech,,,0,35,120,60,60,0.8,48,70,48,90,false,false,water,true,,,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua,,tech,,,1,45,120,80,80,0.8,64,70,64,90,false,false,water,true,,agri-aqua,tech,false
+water=- farm=tech storage=- delivery=- +agri-tech,,tech,,,1,45,120,60,60,0.8,48,70,48,92,false,false,water,true,,agri-tech,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+agri-tech,,tech,,,2,55,120,80,80,0.8,64,70,64,92,false,false,water,true,,agri-aqua+agri-tech,tech,false
+water=- farm=tech storage=- delivery=- +ener-friz,,tech,,,1,50,120,60,60,0.95,57,70,57,89,false,false,water,true,,ener-friz,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+ener-friz,,tech,,,2,60,120,80,80,0.95,76,70,70,89,false,false,water,true,,agri-aqua+ener-friz,tech,false
+water=- farm=tech storage=- delivery=- +agri-tech+ener-friz,,tech,,,2,60,120,60,60,0.95,57,70,57,91,false,false,water,true,,agri-tech+ener-friz,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+agri-tech+ener-friz,,tech,,,3,70,120,80,80,0.95,76,70,70,91,false,false,water,true,,agri-aqua+agri-tech+ener-friz,tech,false
+water=- farm=tech storage=- delivery=- +friz-logi,,tech,,,1,45,120,60,60,0.9,54,80,54,90,false,false,water,true,,friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+friz-logi,,tech,,,2,55,120,80,80,0.9,72,80,72,90,false,false,water,true,,agri-aqua+friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +agri-tech+friz-logi,,tech,,,2,55,120,60,60,0.9,54,80,54,92,false,false,water,true,,agri-tech+friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+agri-tech+friz-logi,,tech,,,3,65,120,80,80,0.9,72,80,72,92,false,false,water,true,,agri-aqua+agri-tech+friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +ener-friz+friz-logi,,tech,,,2,60,120,60,60,1,60,80,60,89,false,false,water,true,,ener-friz+friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+ener-friz+friz-logi,,tech,,,3,70,120,80,80,1,80,80,80,89,false,false,water,true,,agri-aqua+ener-friz+friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +agri-tech+ener-friz+friz-logi,,tech,,,3,70,120,60,60,1,60,80,60,91,false,false,water,true,,agri-tech+ener-friz+friz-logi,tech,false
+water=- farm=tech storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,tech,,,4,80,120,80,80,1,80,80,80,91,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,tech,false
+water=- farm=tech storage=- delivery=logi,,tech,,logi,0,55,120,60,60,0.8,48,110,48,88,false,false,water,true,,,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua,,tech,,logi,1,65,120,80,80,0.8,64,110,64,88,false,false,water,true,,agri-aqua,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-tech,,tech,,logi,1,65,120,60,60,0.8,48,110,48,90,false,false,water,true,,agri-tech,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+agri-tech,,tech,,logi,2,75,120,80,80,0.8,64,110,64,90,false,false,water,true,,agri-aqua+agri-tech,tech+logi,false
+water=- farm=tech storage=- delivery=logi +ener-friz,,tech,,logi,1,70,120,60,60,0.95,57,110,57,87,false,false,water,true,,ener-friz,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+ener-friz,,tech,,logi,2,80,120,80,80,0.95,76,110,76,87,false,false,water,true,,agri-aqua+ener-friz,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-tech+ener-friz,,tech,,logi,2,80,120,60,60,0.95,57,110,57,89,false,false,water,true,,agri-tech+ener-friz,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,,tech,,logi,3,90,120,80,80,0.95,76,110,76,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz,tech+logi,false
+water=- farm=tech storage=- delivery=logi +friz-logi,,tech,,logi,1,65,120,60,60,0.9,54,120,54,88,false,false,water,true,,friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+friz-logi,,tech,,logi,2,75,120,80,80,0.9,72,120,72,88,false,false,water,true,,agri-aqua+friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-tech+friz-logi,,tech,,logi,2,75,120,60,60,0.9,54,120,54,90,false,false,water,true,,agri-tech+friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,,tech,,logi,3,85,120,80,80,0.9,72,120,72,90,false,false,water,true,,agri-aqua+agri-tech+friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +ener-friz+friz-logi,,tech,,logi,2,80,120,60,60,1,60,120,60,87,false,false,water,true,,ener-friz+friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,,tech,,logi,3,90,120,80,80,1,80,120,80,87,false,false,water,true,,agri-aqua+ener-friz+friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-tech+ener-friz+friz-logi,,tech,,logi,3,90,120,60,60,1,60,120,60,89,false,false,water,true,,agri-tech+ener-friz+friz-logi,tech+logi,false
+water=- farm=tech storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,tech,,logi,4,100,120,80,80,1,80,120,80,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,tech+logi,false
+water=- farm=tech storage=friz delivery=-,,tech,friz,,0,60,120,60,60,1,60,70,60,88,false,false,water,true,,,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua,,tech,friz,,1,70,120,80,80,1,80,70,70,88,false,false,water,true,,agri-aqua,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-tech,,tech,friz,,1,70,120,60,60,1,60,70,60,90,false,false,water,true,,agri-tech,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+agri-tech,,tech,friz,,2,80,120,80,80,1,80,70,70,90,false,false,water,true,,agri-aqua+agri-tech,tech+friz,false
+water=- farm=tech storage=friz delivery=- +ener-friz,,tech,friz,,1,75,120,60,60,1,60,70,60,87,false,false,water,true,,ener-friz,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+ener-friz,,tech,friz,,2,85,120,80,80,1,80,70,70,87,false,false,water,true,,agri-aqua+ener-friz,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-tech+ener-friz,,tech,friz,,2,85,120,60,60,1,60,70,60,89,false,false,water,true,,agri-tech+ener-friz,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,,tech,friz,,3,95,120,80,80,1,80,70,70,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz,tech+friz,false
+water=- farm=tech storage=friz delivery=- +friz-logi,,tech,friz,,1,70,120,60,60,1,60,80,60,88,false,false,water,true,,friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+friz-logi,,tech,friz,,2,80,120,80,80,1,80,80,80,88,false,false,water,true,,agri-aqua+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-tech+friz-logi,,tech,friz,,2,80,120,60,60,1,60,80,60,90,false,false,water,true,,agri-tech+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,,tech,friz,,3,90,120,80,80,1,80,80,80,90,false,false,water,true,,agri-aqua+agri-tech+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +ener-friz+friz-logi,,tech,friz,,2,85,120,60,60,1,60,80,60,87,false,false,water,true,,ener-friz+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,,tech,friz,,3,95,120,80,80,1,80,80,80,87,false,false,water,true,,agri-aqua+ener-friz+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-tech+ener-friz+friz-logi,,tech,friz,,3,95,120,60,60,1,60,80,60,89,false,false,water,true,,agri-tech+ener-friz+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,tech,friz,,4,105,120,80,80,1,80,80,80,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,tech+friz,false
+water=- farm=tech storage=friz delivery=logi,,tech,friz,logi,0,80,120,60,60,1,60,110,60,86,false,false,water,true,,,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua,,tech,friz,logi,1,90,120,80,80,1,80,110,80,86,false,false,water,true,,agri-aqua,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-tech,,tech,friz,logi,1,90,120,60,60,1,60,110,60,88,false,false,water,true,,agri-tech,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+agri-tech,,tech,friz,logi,2,100,120,80,80,1,80,110,80,88,false,false,water,true,,agri-aqua+agri-tech,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +ener-friz,,tech,friz,logi,1,95,120,60,60,1,60,110,60,85,false,false,water,true,,ener-friz,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+ener-friz,,tech,friz,logi,2,105,120,80,80,1,80,110,80,85,false,false,water,true,,agri-aqua+ener-friz,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-tech+ener-friz,,tech,friz,logi,2,105,120,60,60,1,60,110,60,87,false,false,water,true,,agri-tech+ener-friz,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,,tech,friz,logi,3,115,120,80,80,1,80,110,80,87,false,false,water,true,,agri-aqua+agri-tech+ener-friz,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +friz-logi,,tech,friz,logi,1,90,120,60,60,1,60,120,60,86,false,false,water,true,,friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+friz-logi,,tech,friz,logi,2,100,120,80,80,1,80,120,80,86,false,false,water,true,,agri-aqua+friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-tech+friz-logi,,tech,friz,logi,2,100,120,60,60,1,60,120,60,88,false,false,water,true,,agri-tech+friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,,tech,friz,logi,3,110,120,80,80,1,80,120,80,88,false,false,water,true,,agri-aqua+agri-tech+friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +ener-friz+friz-logi,,tech,friz,logi,2,105,120,60,60,1,60,120,60,85,false,false,water,true,,ener-friz+friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,,tech,friz,logi,3,115,120,80,80,1,80,120,80,85,false,false,water,true,,agri-aqua+ener-friz+friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,,tech,friz,logi,3,115,120,60,60,1,60,120,60,87,false,false,water,true,,agri-tech+ener-friz+friz-logi,tech+friz+logi,false
+water=- farm=tech storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,tech,friz,logi,4,125,120,80,80,1,80,120,80,87,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,tech+friz+logi,false
+water=- farm=seed storage=- delivery=-,,seed,,,0,30,120,60,60,0.8,48,70,48,95,false,false,water,true,,,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua,,seed,,,1,40,120,80,80,0.8,64,70,64,95,false,false,water,true,,agri-aqua,seed,false
+water=- farm=seed storage=- delivery=- +agri-tech,,seed,,,1,40,120,60,60,0.8,48,70,48,97,false,false,water,true,,agri-tech,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+agri-tech,,seed,,,2,50,120,80,80,0.8,64,70,64,97,false,false,water,true,,agri-aqua+agri-tech,seed,false
+water=- farm=seed storage=- delivery=- +ener-friz,,seed,,,1,45,120,60,60,0.95,57,70,57,94,false,false,water,true,,ener-friz,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+ener-friz,,seed,,,2,55,120,80,80,0.95,76,70,70,94,false,false,water,true,,agri-aqua+ener-friz,seed,false
+water=- farm=seed storage=- delivery=- +agri-tech+ener-friz,,seed,,,2,55,120,60,60,0.95,57,70,57,96,false,false,water,true,,agri-tech+ener-friz,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+agri-tech+ener-friz,,seed,,,3,65,120,80,80,0.95,76,70,70,96,false,false,water,true,,agri-aqua+agri-tech+ener-friz,seed,false
+water=- farm=seed storage=- delivery=- +friz-logi,,seed,,,1,40,120,60,60,0.9,54,80,54,95,false,false,water,true,,friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+friz-logi,,seed,,,2,50,120,80,80,0.9,72,80,72,95,false,false,water,true,,agri-aqua+friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +agri-tech+friz-logi,,seed,,,2,50,120,60,60,0.9,54,80,54,97,false,false,water,true,,agri-tech+friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+agri-tech+friz-logi,,seed,,,3,60,120,80,80,0.9,72,80,72,97,false,false,water,true,,agri-aqua+agri-tech+friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +ener-friz+friz-logi,,seed,,,2,55,120,60,60,1,60,80,60,94,false,false,water,true,,ener-friz+friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+ener-friz+friz-logi,,seed,,,3,65,120,80,80,1,80,80,80,94,false,false,water,true,,agri-aqua+ener-friz+friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +agri-tech+ener-friz+friz-logi,,seed,,,3,65,120,60,60,1,60,80,60,96,false,false,water,true,,agri-tech+ener-friz+friz-logi,seed,false
+water=- farm=seed storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,seed,,,4,75,120,80,80,1,80,80,80,96,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,seed,false
+water=- farm=seed storage=- delivery=logi,,seed,,logi,0,50,120,60,60,0.8,48,110,48,93,false,false,water,true,,,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua,,seed,,logi,1,60,120,80,80,0.8,64,110,64,93,false,false,water,true,,agri-aqua,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-tech,,seed,,logi,1,60,120,60,60,0.8,48,110,48,95,false,false,water,true,,agri-tech,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+agri-tech,,seed,,logi,2,70,120,80,80,0.8,64,110,64,95,false,false,water,true,,agri-aqua+agri-tech,seed+logi,false
+water=- farm=seed storage=- delivery=logi +ener-friz,,seed,,logi,1,65,120,60,60,0.95,57,110,57,92,false,false,water,true,,ener-friz,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+ener-friz,,seed,,logi,2,75,120,80,80,0.95,76,110,76,92,false,false,water,true,,agri-aqua+ener-friz,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-tech+ener-friz,,seed,,logi,2,75,120,60,60,0.95,57,110,57,94,false,false,water,true,,agri-tech+ener-friz,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,,seed,,logi,3,85,120,80,80,0.95,76,110,76,94,false,false,water,true,,agri-aqua+agri-tech+ener-friz,seed+logi,false
+water=- farm=seed storage=- delivery=logi +friz-logi,,seed,,logi,1,60,120,60,60,0.9,54,120,54,93,false,false,water,true,,friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+friz-logi,,seed,,logi,2,70,120,80,80,0.9,72,120,72,93,false,false,water,true,,agri-aqua+friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-tech+friz-logi,,seed,,logi,2,70,120,60,60,0.9,54,120,54,95,false,false,water,true,,agri-tech+friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,,seed,,logi,3,80,120,80,80,0.9,72,120,72,95,false,false,water,true,,agri-aqua+agri-tech+friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +ener-friz+friz-logi,,seed,,logi,2,75,120,60,60,1,60,120,60,92,false,false,water,true,,ener-friz+friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,,seed,,logi,3,85,120,80,80,1,80,120,80,92,false,false,water,true,,agri-aqua+ener-friz+friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-tech+ener-friz+friz-logi,,seed,,logi,3,85,120,60,60,1,60,120,60,94,false,false,water,true,,agri-tech+ener-friz+friz-logi,seed+logi,false
+water=- farm=seed storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,seed,,logi,4,95,120,80,80,1,80,120,80,94,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,seed+logi,false
+water=- farm=seed storage=friz delivery=-,,seed,friz,,0,55,120,60,60,1,60,70,60,93,false,false,water,true,,,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua,,seed,friz,,1,65,120,80,80,1,80,70,70,93,false,false,water,true,,agri-aqua,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-tech,,seed,friz,,1,65,120,60,60,1,60,70,60,95,false,false,water,true,,agri-tech,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+agri-tech,,seed,friz,,2,75,120,80,80,1,80,70,70,95,false,false,water,true,,agri-aqua+agri-tech,seed+friz,false
+water=- farm=seed storage=friz delivery=- +ener-friz,,seed,friz,,1,70,120,60,60,1,60,70,60,92,false,false,water,true,,ener-friz,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+ener-friz,,seed,friz,,2,80,120,80,80,1,80,70,70,92,false,false,water,true,,agri-aqua+ener-friz,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-tech+ener-friz,,seed,friz,,2,80,120,60,60,1,60,70,60,94,false,false,water,true,,agri-tech+ener-friz,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,,seed,friz,,3,90,120,80,80,1,80,70,70,94,false,false,water,true,,agri-aqua+agri-tech+ener-friz,seed+friz,false
+water=- farm=seed storage=friz delivery=- +friz-logi,,seed,friz,,1,65,120,60,60,1,60,80,60,93,false,false,water,true,,friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+friz-logi,,seed,friz,,2,75,120,80,80,1,80,80,80,93,false,false,water,true,,agri-aqua+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-tech+friz-logi,,seed,friz,,2,75,120,60,60,1,60,80,60,95,false,false,water,true,,agri-tech+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,,seed,friz,,3,85,120,80,80,1,80,80,80,95,false,false,water,true,,agri-aqua+agri-tech+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +ener-friz+friz-logi,,seed,friz,,2,80,120,60,60,1,60,80,60,92,false,false,water,true,,ener-friz+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,,seed,friz,,3,90,120,80,80,1,80,80,80,92,false,false,water,true,,agri-aqua+ener-friz+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-tech+ener-friz+friz-logi,,seed,friz,,3,90,120,60,60,1,60,80,60,94,false,false,water,true,,agri-tech+ener-friz+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,seed,friz,,4,100,120,80,80,1,80,80,80,94,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,seed+friz,false
+water=- farm=seed storage=friz delivery=logi,,seed,friz,logi,0,75,120,60,60,1,60,110,60,91,false,false,water,true,,,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua,,seed,friz,logi,1,85,120,80,80,1,80,110,80,91,false,false,water,true,,agri-aqua,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-tech,,seed,friz,logi,1,85,120,60,60,1,60,110,60,93,false,false,water,true,,agri-tech,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+agri-tech,,seed,friz,logi,2,95,120,80,80,1,80,110,80,93,false,false,water,true,,agri-aqua+agri-tech,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +ener-friz,,seed,friz,logi,1,90,120,60,60,1,60,110,60,90,false,false,water,true,,ener-friz,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+ener-friz,,seed,friz,logi,2,100,120,80,80,1,80,110,80,90,false,false,water,true,,agri-aqua+ener-friz,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-tech+ener-friz,,seed,friz,logi,2,100,120,60,60,1,60,110,60,92,false,false,water,true,,agri-tech+ener-friz,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,,seed,friz,logi,3,110,120,80,80,1,80,110,80,92,false,false,water,true,,agri-aqua+agri-tech+ener-friz,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +friz-logi,,seed,friz,logi,1,85,120,60,60,1,60,120,60,91,false,false,water,true,,friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+friz-logi,,seed,friz,logi,2,95,120,80,80,1,80,120,80,91,false,false,water,true,,agri-aqua+friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-tech+friz-logi,,seed,friz,logi,2,95,120,60,60,1,60,120,60,93,false,false,water,true,,agri-tech+friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,,seed,friz,logi,3,105,120,80,80,1,80,120,80,93,false,false,water,true,,agri-aqua+agri-tech+friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +ener-friz+friz-logi,,seed,friz,logi,2,100,120,60,60,1,60,120,60,90,false,false,water,true,,ener-friz+friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,,seed,friz,logi,3,110,120,80,80,1,80,120,80,90,false,false,water,true,,agri-aqua+ener-friz+friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,,seed,friz,logi,3,110,120,60,60,1,60,120,60,92,false,false,water,true,,agri-tech+ener-friz+friz-logi,seed+friz+logi,false
+water=- farm=seed storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,seed,friz,logi,4,120,120,80,80,1,80,120,80,92,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,seed+friz+logi,false
+water=- farm=dro storage=- delivery=-,,dro,,,0,30,120,60,60,0.8,48,70,48,90,false,false,water,true,,,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua,,dro,,,1,40,120,80,80,0.8,64,70,64,90,false,false,water,true,,agri-aqua,dro,false
+water=- farm=dro storage=- delivery=- +agri-tech,,dro,,,1,40,120,60,60,0.8,48,70,48,92,false,false,water,true,,agri-tech,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+agri-tech,,dro,,,2,50,120,80,80,0.8,64,70,64,92,false,false,water,true,,agri-aqua+agri-tech,dro,false
+water=- farm=dro storage=- delivery=- +ener-friz,,dro,,,1,45,120,60,60,0.95,57,70,57,89,false,false,water,true,,ener-friz,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+ener-friz,,dro,,,2,55,120,80,80,0.95,76,70,70,89,false,false,water,true,,agri-aqua+ener-friz,dro,false
+water=- farm=dro storage=- delivery=- +agri-tech+ener-friz,,dro,,,2,55,120,60,60,0.95,57,70,57,91,false,false,water,true,,agri-tech+ener-friz,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+agri-tech+ener-friz,,dro,,,3,65,120,80,80,0.95,76,70,70,91,false,false,water,true,,agri-aqua+agri-tech+ener-friz,dro,false
+water=- farm=dro storage=- delivery=- +friz-logi,,dro,,,1,40,120,60,60,0.9,54,80,54,90,false,false,water,true,,friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+friz-logi,,dro,,,2,50,120,80,80,0.9,72,80,72,90,false,false,water,true,,agri-aqua+friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +agri-tech+friz-logi,,dro,,,2,50,120,60,60,0.9,54,80,54,92,false,false,water,true,,agri-tech+friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+agri-tech+friz-logi,,dro,,,3,60,120,80,80,0.9,72,80,72,92,false,false,water,true,,agri-aqua+agri-tech+friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +ener-friz+friz-logi,,dro,,,2,55,120,60,60,1,60,80,60,89,false,false,water,true,,ener-friz+friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+ener-friz+friz-logi,,dro,,,3,65,120,80,80,1,80,80,80,89,false,false,water,true,,agri-aqua+ener-friz+friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +agri-tech+ener-friz+friz-logi,,dro,,,3,65,120,60,60,1,60,80,60,91,false,false,water,true,,agri-tech+ener-friz+friz-logi,dro,false
+water=- farm=dro storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,dro,,,4,75,120,80,80,1,80,80,80,91,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,dro,false
+water=- farm=dro storage=- delivery=logi,,dro,,logi,0,50,120,60,60,0.8,48,110,48,88,false,false,water,true,,,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua,,dro,,logi,1,60,120,80,80,0.8,64,110,64,88,false,false,water,true,,agri-aqua,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-tech,,dro,,logi,1,60,120,60,60,0.8,48,110,48,90,false,false,water,true,,agri-tech,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+agri-tech,,dro,,logi,2,70,120,80,80,0.8,64,110,64,90,false,false,water,true,,agri-aqua+agri-tech,dro+logi,false
+water=- farm=dro storage=- delivery=logi +ener-friz,,dro,,logi,1,65,120,60,60,0.95,57,110,57,87,false,false,water,true,,ener-friz,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+ener-friz,,dro,,logi,2,75,120,80,80,0.95,76,110,76,87,false,false,water,true,,agri-aqua+ener-friz,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-tech+ener-friz,,dro,,logi,2,75,120,60,60,0.95,57,110,57,89,false,false,water,true,,agri-tech+ener-friz,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,,dro,,logi,3,85,120,80,80,0.95,76,110,76,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz,dro+logi,false
+water=- farm=dro storage=- delivery=logi +friz-logi,,dro,,logi,1,60,120,60,60,0.9,54,120,54,88,false,false,water,true,,friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+friz-logi,,dro,,logi,2,70,120,80,80,0.9,72,120,72,88,false,false,water,true,,agri-aqua+friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-tech+friz-logi,,dro,,logi,2,70,120,60,60,0.9,54,120,54,90,false,false,water,true,,agri-tech+friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,,dro,,logi,3,80,120,80,80,0.9,72,120,72,90,false,false,water,true,,agri-aqua+agri-tech+friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +ener-friz+friz-logi,,dro,,logi,2,75,120,60,60,1,60,120,60,87,false,false,water,true,,ener-friz+friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,,dro,,logi,3,85,120,80,80,1,80,120,80,87,false,false,water,true,,agri-aqua+ener-friz+friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-tech+ener-friz+friz-logi,,dro,,logi,3,85,120,60,60,1,60,120,60,89,false,false,water,true,,agri-tech+ener-friz+friz-logi,dro+logi,false
+water=- farm=dro storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,dro,,logi,4,95,120,80,80,1,80,120,80,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,dro+logi,false
+water=- farm=dro storage=friz delivery=-,,dro,friz,,0,55,120,60,60,1,60,70,60,88,false,false,water,true,,,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua,,dro,friz,,1,65,120,80,80,1,80,70,70,88,false,false,water,true,,agri-aqua,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-tech,,dro,friz,,1,65,120,60,60,1,60,70,60,90,false,false,water,true,,agri-tech,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+agri-tech,,dro,friz,,2,75,120,80,80,1,80,70,70,90,false,false,water,true,,agri-aqua+agri-tech,dro+friz,false
+water=- farm=dro storage=friz delivery=- +ener-friz,,dro,friz,,1,70,120,60,60,1,60,70,60,87,false,false,water,true,,ener-friz,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+ener-friz,,dro,friz,,2,80,120,80,80,1,80,70,70,87,false,false,water,true,,agri-aqua+ener-friz,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-tech+ener-friz,,dro,friz,,2,80,120,60,60,1,60,70,60,89,false,false,water,true,,agri-tech+ener-friz,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,,dro,friz,,3,90,120,80,80,1,80,70,70,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz,dro+friz,false
+water=- farm=dro storage=friz delivery=- +friz-logi,,dro,friz,,1,65,120,60,60,1,60,80,60,88,false,false,water,true,,friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+friz-logi,,dro,friz,,2,75,120,80,80,1,80,80,80,88,false,false,water,true,,agri-aqua+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-tech+friz-logi,,dro,friz,,2,75,120,60,60,1,60,80,60,90,false,false,water,true,,agri-tech+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,,dro,friz,,3,85,120,80,80,1,80,80,80,90,false,false,water,true,,agri-aqua+agri-tech+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +ener-friz+friz-logi,,dro,friz,,2,80,120,60,60,1,60,80,60,87,false,false,water,true,,ener-friz+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,,dro,friz,,3,90,120,80,80,1,80,80,80,87,false,false,water,true,,agri-aqua+ener-friz+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-tech+ener-friz+friz-logi,,dro,friz,,3,90,120,60,60,1,60,80,60,89,false,false,water,true,,agri-tech+ener-friz+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,,dro,friz,,4,100,120,80,80,1,80,80,80,89,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,dro+friz,false
+water=- farm=dro storage=friz delivery=logi,,dro,friz,logi,0,75,120,60,60,1,60,110,60,86,false,false,water,true,,,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua,,dro,friz,logi,1,85,120,80,80,1,80,110,80,86,false,false,water,true,,agri-aqua,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-tech,,dro,friz,logi,1,85,120,60,60,1,60,110,60,88,false,false,water,true,,agri-tech,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+agri-tech,,dro,friz,logi,2,95,120,80,80,1,80,110,80,88,false,false,water,true,,agri-aqua+agri-tech,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +ener-friz,,dro,friz,logi,1,90,120,60,60,1,60,110,60,85,false,false,water,true,,ener-friz,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+ener-friz,,dro,friz,logi,2,100,120,80,80,1,80,110,80,85,false,false,water,true,,agri-aqua+ener-friz,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-tech+ener-friz,,dro,friz,logi,2,100,120,60,60,1,60,110,60,87,false,false,water,true,,agri-tech+ener-friz,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,,dro,friz,logi,3,110,120,80,80,1,80,110,80,87,false,false,water,true,,agri-aqua+agri-tech+ener-friz,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +friz-logi,,dro,friz,logi,1,85,120,60,60,1,60,120,60,86,false,false,water,true,,friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+friz-logi,,dro,friz,logi,2,95,120,80,80,1,80,120,80,86,false,false,water,true,,agri-aqua+friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-tech+friz-logi,,dro,friz,logi,2,95,120,60,60,1,60,120,60,88,false,false,water,true,,agri-tech+friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,,dro,friz,logi,3,105,120,80,80,1,80,120,80,88,false,false,water,true,,agri-aqua+agri-tech+friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +ener-friz+friz-logi,,dro,friz,logi,2,100,120,60,60,1,60,120,60,85,false,false,water,true,,ener-friz+friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,,dro,friz,logi,3,110,120,80,80,1,80,120,80,85,false,false,water,true,,agri-aqua+ener-friz+friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,,dro,friz,logi,3,110,120,60,60,1,60,120,60,87,false,false,water,true,,agri-tech+ener-friz+friz-logi,dro+friz+logi,false
+water=- farm=dro storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,,dro,friz,logi,4,120,120,80,80,1,80,120,80,87,false,false,water,true,,agri-aqua+agri-tech+ener-friz+friz-logi,dro+friz+logi,false
+water=aqua farm=- storage=- delivery=-,aqua,,,,0,25,120,110,60,0.8,48,70,48,90,false,false,farm,true,,,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua,aqua,,,,1,35,120,130,60,0.8,48,70,48,90,false,false,farm,true,,agri-aqua,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-tech,aqua,,,,1,35,120,110,70,0.8,56,70,56,92,false,false,farm,true,,agri-tech,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+agri-tech,aqua,,,,2,45,120,130,70,0.8,56,70,56,92,false,false,farm,true,,agri-aqua+agri-tech,aqua,false
+water=aqua farm=- storage=- delivery=- +ener-friz,aqua,,,,1,40,120,110,60,0.95,57,70,57,89,false,false,farm,true,,ener-friz,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+ener-friz,aqua,,,,2,50,120,130,60,0.95,57,70,57,89,false,false,farm,true,,agri-aqua+ener-friz,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-tech+ener-friz,aqua,,,,2,50,120,110,70,0.95,66,70,66,91,false,false,farm,true,,agri-tech+ener-friz,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+agri-tech+ener-friz,aqua,,,,3,60,120,130,70,0.95,66,70,66,91,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,aqua,false
+water=aqua farm=- storage=- delivery=- +friz-logi,aqua,,,,1,35,120,110,60,0.9,54,80,54,90,false,false,farm,true,,friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+friz-logi,aqua,,,,2,45,120,130,60,0.9,54,80,54,90,false,false,farm,true,,agri-aqua+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-tech+friz-logi,aqua,,,,2,45,120,110,70,0.9,63,80,63,92,false,false,farm,true,,agri-tech+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+agri-tech+friz-logi,aqua,,,,3,55,120,130,70,0.9,63,80,63,92,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +ener-friz+friz-logi,aqua,,,,2,50,120,110,60,1,60,80,60,89,false,false,farm,true,,ener-friz+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+ener-friz+friz-logi,aqua,,,,3,60,120,130,60,1,60,80,60,89,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-tech+ener-friz+friz-logi,aqua,,,,3,60,120,110,70,1,70,80,70,91,false,false,farm,true,,agri-tech+ener-friz+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,,,,4,70,120,130,70,1,70,80,70,91,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua,false
+water=aqua farm=- storage=- delivery=logi,aqua,,,logi,0,45,120,110,60,0.8,48,110,48,88,false,false,farm,true,,,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua,aqua,,,logi,1,55,120,130,60,0.8,48,110,48,88,false,false,farm,true,,agri-aqua,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-tech,aqua,,,logi,1,55,120,110,70,0.8,56,110,56,90,false,false,farm,true,,agri-tech,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+agri-tech,aqua,,,logi,2,65,120,130,70,0.8,56,110,56,90,false,false,farm,true,,agri-aqua+agri-tech,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +ener-friz,aqua,,,logi,1,60,120,110,60,0.95,57,110,57,87,false,false,farm,true,,ener-friz,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+ener-friz,aqua,,,logi,2,70,120,130,60,0.95,57,110,57,87,false,false,farm,true,,agri-aqua+ener-friz,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-tech+ener-friz,aqua,,,logi,2,70,120,110,70,0.95,66,110,66,89,false,false,farm,true,,agri-tech+ener-friz,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,,,logi,3,80,120,130,70,0.95,66,110,66,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +friz-logi,aqua,,,logi,1,55,120,110,60,0.9,54,120,54,88,false,false,farm,true,,friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+friz-logi,aqua,,,logi,2,65,120,130,60,0.9,54,120,54,88,false,false,farm,true,,agri-aqua+friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-tech+friz-logi,aqua,,,logi,2,65,120,110,70,0.9,63,120,63,90,false,false,farm,true,,agri-tech+friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,,,logi,3,75,120,130,70,0.9,63,120,63,90,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +ener-friz+friz-logi,aqua,,,logi,2,70,120,110,60,1,60,120,60,87,false,false,farm,true,,ener-friz+friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,,,logi,3,80,120,130,60,1,60,120,60,87,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-tech+ener-friz+friz-logi,aqua,,,logi,3,80,120,110,70,1,70,120,70,89,false,false,farm,true,,agri-tech+ener-friz+friz-logi,aqua+logi,false
+water=aqua farm=- storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,,,logi,4,90,120,130,70,1,70,120,70,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+logi,false
+water=aqua farm=- storage=friz delivery=-,aqua,,friz,,0,50,120,110,60,1,60,70,60,88,false,false,farm,true,,,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua,aqua,,friz,,1,60,120,130,60,1,60,70,60,88,false,false,farm,true,,agri-aqua,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-tech,aqua,,friz,,1,60,120,110,70,1,70,70,70,90,false,false,farm,true,,agri-tech,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+agri-tech,aqua,,friz,,2,70,120,130,70,1,70,70,70,90,false,false,farm,true,,agri-aqua+agri-tech,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +ener-friz,aqua,,friz,,1,65,120,110,60,1,60,70,60,87,false,false,farm,true,,ener-friz,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+ener-friz,aqua,,friz,,2,75,120,130,60,1,60,70,60,87,false,false,farm,true,,agri-aqua+ener-friz,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-tech+ener-friz,aqua,,friz,,2,75,120,110,70,1,70,70,70,89,false,false,farm,true,,agri-tech+ener-friz,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,aqua,,friz,,3,85,120,130,70,1,70,70,70,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +friz-logi,aqua,,friz,,1,60,120,110,60,1,60,80,60,88,false,false,farm,true,,friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+friz-logi,aqua,,friz,,2,70,120,130,60,1,60,80,60,88,false,false,farm,true,,agri-aqua+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-tech+friz-logi,aqua,,friz,,2,70,120,110,70,1,70,80,70,90,false,false,farm,true,,agri-tech+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,aqua,,friz,,3,80,120,130,70,1,70,80,70,90,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +ener-friz+friz-logi,aqua,,friz,,2,75,120,110,60,1,60,80,60,87,false,false,farm,true,,ener-friz+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,aqua,,friz,,3,85,120,130,60,1,60,80,60,87,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-tech+ener-friz+friz-logi,aqua,,friz,,3,85,120,110,70,1,70,80,70,89,false,false,farm,true,,agri-tech+ener-friz+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,,friz,,4,95,120,130,70,1,70,80,70,89,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+friz,false
+water=aqua farm=- storage=friz delivery=logi,aqua,,friz,logi,0,70,120,110,60,1,60,110,60,86,false,false,farm,true,,,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua,aqua,,friz,logi,1,80,120,130,60,1,60,110,60,86,false,false,farm,true,,agri-aqua,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-tech,aqua,,friz,logi,1,80,120,110,70,1,70,110,70,88,false,false,farm,true,,agri-tech,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+agri-tech,aqua,,friz,logi,2,90,120,130,70,1,70,110,70,88,false,false,farm,true,,agri-aqua+agri-tech,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +ener-friz,aqua,,friz,logi,1,85,120,110,60,1,60,110,60,85,false,false,farm,true,,ener-friz,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+ener-friz,aqua,,friz,logi,2,95,120,130,60,1,60,110,60,85,false,false,farm,true,,agri-aqua+ener-friz,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-tech+ener-friz,aqua,,friz,logi,2,95,120,110,70,1,70,110,70,87,false,false,farm,true,,agri-tech+ener-friz,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,,friz,logi,3,105,120,130,70,1,70,110,70,87,false,false,farm,true,,agri-aqua+agri-tech+ener-friz,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +friz-logi,aqua,,friz,logi,1,80,120,110,60,1,60,120,60,86,false,false,farm,true,,friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+friz-logi,aqua,,friz,logi,2,90,120,130,60,1,60,120,60,86,false,false,farm,true,,agri-aqua+friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-tech+friz-logi,aqua,,friz,logi,2,90,120,110,70,1,70,120,70,88,false,false,farm,true,,agri-tech+friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,,friz,logi,3,100,120,130,70,1,70,120,70,88,false,false,farm,true,,agri-aqua+agri-tech+friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +ener-friz+friz-logi,aqua,,friz,logi,2,95,120,110,60,1,60,120,60,85,false,false,farm,true,,ener-friz+friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,,friz,logi,3,105,120,130,60,1,60,120,60,85,false,false,farm,true,,agri-aqua+ener-friz+friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,aqua,,friz,logi,3,105,120,110,70,1,70,120,70,87,false,false,farm,true,,agri-tech+ener-friz+friz-logi,aqua+friz+logi,false
+water=aqua farm=- storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,,friz,logi,4,115,120,130,70,1,70,120,70,87,false,false,farm,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+friz+logi,false
+water=aqua farm=agri storage=- delivery=-,aqua,agri,,,0,50,120,110,100,0.8,80,70,70,87,false,false,storage,true,,,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua,aqua,agri,,,1,60,120,130,100,0.8,80,70,70,87,false,false,storage,true,,agri-aqua,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-tech,aqua,agri,,,1,60,120,110,110,0.8,88,70,70,89,false,false,storage,true,,agri-tech,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+agri-tech,aqua,agri,,,2,70,120,130,110,0.8,88,70,70,89,false,false,storage,true,,agri-aqua+agri-tech,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +ener-friz,aqua,agri,,,1,65,120,110,100,0.95,95,70,70,86,false,false,delivery,true,,ener-friz,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+ener-friz,aqua,agri,,,2,75,120,130,100,0.95,95,70,70,86,false,false,delivery,true,,agri-aqua+ener-friz,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-tech+ener-friz,aqua,agri,,,2,75,120,110,110,0.95,104,70,70,88,false,false,delivery,true,,agri-tech+ener-friz,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+agri-tech+ener-friz,aqua,agri,,,3,85,120,130,110,0.95,104,70,70,88,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +friz-logi,aqua,agri,,,1,60,120,110,100,0.9,90,80,80,87,false,false,storage,true,,friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+friz-logi,aqua,agri,,,2,70,120,130,100,0.9,90,80,80,87,false,false,storage,true,,agri-aqua+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-tech+friz-logi,aqua,agri,,,2,70,120,110,110,0.9,99,80,80,89,false,false,delivery,true,,agri-tech+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+agri-tech+friz-logi,aqua,agri,,,3,80,120,130,110,0.9,99,80,80,89,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +ener-friz+friz-logi,aqua,agri,,,2,75,120,110,100,1,100,80,80,86,false,false,delivery,true,,ener-friz+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+ener-friz+friz-logi,aqua,agri,,,3,85,120,130,100,1,100,80,80,86,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-tech+ener-friz+friz-logi,aqua,agri,,,3,85,120,110,110,1,110,80,80,88,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,agri,,,4,95,120,130,110,1,110,80,80,88,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+agri,false
+water=aqua farm=agri storage=- delivery=logi,aqua,agri,,logi,0,70,120,110,100,0.8,80,110,80,85,false,false,storage,true,,,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-aqua,aqua,agri,,logi,1,80,120,130,100,0.8,80,110,80,85,false,false,storage,true,,agri-aqua,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-tech,aqua,agri,,logi,1,80,120,110,110,0.8,88,110,88,87,false,false,storage,true,,agri-tech,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+agri-tech,aqua,agri,,logi,2,90,120,130,110,0.8,88,110,88,87,false,false,storage,true,,agri-aqua+agri-tech,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +ener-friz,aqua,agri,,logi,1,85,120,110,100,0.95,95,110,95,84,false,true,storage,true,,ener-friz,aqua+agri+logi,true
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+ener-friz,aqua,agri,,logi,2,95,120,130,100,0.95,95,110,95,84,false,true,storage,true,water=aqua farm=agri storage=- delivery=logi +ener-friz,agri-aqua+ener-friz,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,aqua,agri,,logi,2,95,120,110,110,0.95,104,110,100,86,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +ener-friz,agri-tech+ener-friz,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,agri,,logi,3,105,120,130,110,0.95,104,110,100,86,false,true,storage,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +friz-logi,aqua,agri,,logi,1,80,120,110,100,0.9,90,120,90,85,false,true,storage,true,,friz-logi,aqua+agri+logi,true
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+friz-logi,aqua,agri,,logi,2,90,120,130,100,0.9,90,120,90,85,false,true,storage,true,water=aqua farm=agri storage=- delivery=logi +friz-logi,agri-aqua+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-tech+friz-logi,aqua,agri,,logi,2,90,120,110,110,0.9,99,120,99,87,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +friz-logi,agri-tech+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,agri,,logi,3,100,120,130,110,0.9,99,120,99,87,false,true,storage,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+friz-logi,agri-aqua+agri-tech+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +ener-friz+friz-logi,aqua,agri,,logi,2,95,120,110,100,1,100,120,100,84,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,ener-friz+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,agri,,logi,3,105,120,130,100,1,100,120,100,84,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+ener-friz+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz+friz-logi,aqua,agri,,logi,3,105,120,110,110,1,110,120,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,agri,,logi,4,115,120,130,110,1,110,120,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+agri+logi,false
+water=aqua farm=agri storage=friz delivery=-,aqua,agri,friz,,0,75,120,110,100,1,100,70,70,85,false,false,delivery,true,,,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua,aqua,agri,friz,,1,85,120,130,100,1,100,70,70,85,false,false,delivery,true,,agri-aqua,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-tech,aqua,agri,friz,,1,85,120,110,110,1,110,70,70,87,false,false,delivery,true,,agri-tech,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+agri-tech,aqua,agri,friz,,2,95,120,130,110,1,110,70,70,87,false,false,delivery,true,,agri-aqua+agri-tech,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +ener-friz,aqua,agri,friz,,1,90,120,110,100,1,100,70,70,84,false,false,delivery,true,,ener-friz,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+ener-friz,aqua,agri,friz,,2,100,120,130,100,1,100,70,70,84,false,false,delivery,true,,agri-aqua+ener-friz,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-tech+ener-friz,aqua,agri,friz,,2,100,120,110,110,1,110,70,70,86,false,false,delivery,true,,agri-tech+ener-friz,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,aqua,agri,friz,,3,110,120,130,110,1,110,70,70,86,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +friz-logi,aqua,agri,friz,,1,85,120,110,100,1,100,80,80,85,false,false,delivery,true,,friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+friz-logi,aqua,agri,friz,,2,95,120,130,100,1,100,80,80,85,false,false,delivery,true,,agri-aqua+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-tech+friz-logi,aqua,agri,friz,,2,95,120,110,110,1,110,80,80,87,false,false,delivery,true,,agri-tech+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,aqua,agri,friz,,3,105,120,130,110,1,110,80,80,87,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +ener-friz+friz-logi,aqua,agri,friz,,2,100,120,110,100,1,100,80,80,84,false,false,delivery,true,,ener-friz+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,aqua,agri,friz,,3,110,120,130,100,1,100,80,80,84,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-tech+ener-friz+friz-logi,aqua,agri,friz,,3,110,120,110,110,1,110,80,80,86,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,agri,friz,,4,120,120,130,110,1,110,80,80,86,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+agri+friz,false
+water=aqua farm=agri storage=friz delivery=logi,aqua,agri,friz,logi,0,95,120,110,100,1,100,110,100,83,false,true,,true,,,aqua+agri+friz+logi,true
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua,aqua,agri,friz,logi,1,105,120,130,100,1,100,110,100,83,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-tech,aqua,agri,friz,logi,1,105,120,110,110,1,110,110,100,85,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-tech,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+agri-tech,aqua,agri,friz,logi,2,115,120,130,110,1,110,110,100,85,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +ener-friz,aqua,agri,friz,logi,1,110,120,110,100,1,100,110,100,82,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,ener-friz,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+ener-friz,aqua,agri,friz,logi,2,120,120,130,100,1,100,110,100,82,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+ener-friz,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-tech+ener-friz,aqua,agri,friz,logi,2,120,120,110,110,1,110,110,100,84,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,agri,friz,logi,3,130,120,130,110,1,110,110,100,84,true,false,budget,true,,agri-aqua+agri-tech+ener-friz,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +friz-logi,aqua,agri,friz,logi,1,105,120,110,100,1,100,120,100,83,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+friz-logi,aqua,agri,friz,logi,2,115,120,130,100,1,100,120,100,83,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-tech+friz-logi,aqua,agri,friz,logi,2,115,120,110,110,1,110,120,100,85,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-tech+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,agri,friz,logi,3,125,120,130,110,1,110,120,100,85,true,false,budget,true,,agri-aqua+agri-tech+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +ener-friz+friz-logi,aqua,agri,friz,logi,2,120,120,110,100,1,100,120,100,82,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,ener-friz+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,agri,friz,logi,3,130,120,130,100,1,100,120,100,82,true,false,budget,true,,agri-aqua+ener-friz+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,aqua,agri,friz,logi,3,130,120,110,110,1,110,120,100,84,true,false,budget,true,,agri-tech+ener-friz+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=agri storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,agri,friz,logi,4,140,120,130,110,1,110,120,100,84,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+agri+friz+logi,false
+water=aqua farm=tech storage=- delivery=-,aqua,tech,,,0,60,120,110,110,0.8,88,70,70,90,false,false,storage,true,,,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua,aqua,tech,,,1,70,120,130,110,0.8,88,70,70,90,false,false,storage,true,,agri-aqua,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-tech,aqua,tech,,,1,70,120,110,110,0.8,88,70,70,92,false,false,storage,true,,agri-tech,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+agri-tech,aqua,tech,,,2,80,120,130,120,0.8,96,70,70,92,false,false,delivery,true,,agri-aqua+agri-tech,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +ener-friz,aqua,tech,,,1,75,120,110,110,0.95,104,70,70,89,false,false,delivery,true,,ener-friz,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+ener-friz,aqua,tech,,,2,85,120,130,110,0.95,104,70,70,89,false,false,delivery,true,,agri-aqua+ener-friz,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-tech+ener-friz,aqua,tech,,,2,85,120,110,110,0.95,104,70,70,91,false,false,delivery,true,,agri-tech+ener-friz,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+agri-tech+ener-friz,aqua,tech,,,3,95,120,130,120,0.95,114,70,70,91,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +friz-logi,aqua,tech,,,1,70,120,110,110,0.9,99,80,80,90,false,false,delivery,true,,friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+friz-logi,aqua,tech,,,2,80,120,130,110,0.9,99,80,80,90,false,false,delivery,true,,agri-aqua+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-tech+friz-logi,aqua,tech,,,2,80,120,110,110,0.9,99,80,80,92,false,false,delivery,true,,agri-tech+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+agri-tech+friz-logi,aqua,tech,,,3,90,120,130,120,0.9,108,80,80,92,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +ener-friz+friz-logi,aqua,tech,,,2,85,120,110,110,1,110,80,80,89,false,false,delivery,true,,ener-friz+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+ener-friz+friz-logi,aqua,tech,,,3,95,120,130,110,1,110,80,80,89,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-tech+ener-friz+friz-logi,aqua,tech,,,3,95,120,110,110,1,110,80,80,91,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,tech,,,4,105,120,130,120,1,120,80,80,91,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+tech,false
+water=aqua farm=tech storage=- delivery=logi,aqua,tech,,logi,0,80,120,110,110,0.8,88,110,88,88,false,false,storage,true,,,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-aqua,aqua,tech,,logi,1,90,120,130,110,0.8,88,110,88,88,false,false,storage,true,,agri-aqua,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-tech,aqua,tech,,logi,1,90,120,110,110,0.8,88,110,88,90,false,false,storage,true,,agri-tech,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+agri-tech,aqua,tech,,logi,2,100,120,130,120,0.8,96,110,96,90,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+friz-logi,agri-aqua+agri-tech,aqua+tech+logi,true
+water=aqua farm=tech storage=- delivery=logi +ener-friz,aqua,tech,,logi,1,95,120,110,110,0.95,104,110,100,87,false,true,storage,true,,ener-friz,aqua+tech+logi,true
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+ener-friz,aqua,tech,,logi,2,105,120,130,110,0.95,104,110,100,87,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +ener-friz,agri-aqua+ener-friz,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,aqua,tech,,logi,2,105,120,110,110,0.95,104,110,100,89,false,true,water,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,tech,,logi,3,115,120,130,120,0.95,114,110,100,89,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +friz-logi,aqua,tech,,logi,1,90,120,110,110,0.9,99,120,99,88,false,true,storage,true,,friz-logi,aqua+tech+logi,true
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+friz-logi,aqua,tech,,logi,2,100,120,130,110,0.9,99,120,99,88,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +friz-logi,agri-aqua+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-tech+friz-logi,aqua,tech,,logi,2,100,120,110,110,0.9,99,120,99,90,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-tech+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,tech,,logi,3,110,120,130,120,0.9,108,120,100,90,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +ener-friz+friz-logi,aqua,tech,,logi,2,105,120,110,110,1,110,120,100,87,false,true,,true,water=aqua farm=tech storage=- delivery=logi +ener-friz,ener-friz+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,tech,,logi,3,115,120,130,110,1,110,120,100,87,false,true,,true,water=aqua farm=tech storage=- delivery=logi +ener-friz,agri-aqua+ener-friz+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz+friz-logi,aqua,tech,,logi,3,115,120,110,110,1,110,120,100,89,false,true,water,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,tech,,logi,4,125,120,130,120,1,120,120,100,89,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+tech+logi,false
+water=aqua farm=tech storage=friz delivery=-,aqua,tech,friz,,0,85,120,110,110,1,110,70,70,88,false,false,delivery,true,,,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua,aqua,tech,friz,,1,95,120,130,110,1,110,70,70,88,false,false,delivery,true,,agri-aqua,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-tech,aqua,tech,friz,,1,95,120,110,110,1,110,70,70,90,false,false,delivery,true,,agri-tech,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+agri-tech,aqua,tech,friz,,2,105,120,130,120,1,120,70,70,90,false,false,delivery,true,,agri-aqua+agri-tech,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +ener-friz,aqua,tech,friz,,1,100,120,110,110,1,110,70,70,87,false,false,delivery,true,,ener-friz,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+ener-friz,aqua,tech,friz,,2,110,120,130,110,1,110,70,70,87,false,false,delivery,true,,agri-aqua+ener-friz,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-tech+ener-friz,aqua,tech,friz,,2,110,120,110,110,1,110,70,70,89,false,false,delivery,true,,agri-tech+ener-friz,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,aqua,tech,friz,,3,120,120,130,120,1,120,70,70,89,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +friz-logi,aqua,tech,friz,,1,95,120,110,110,1,110,80,80,88,false,false,delivery,true,,friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+friz-logi,aqua,tech,friz,,2,105,120,130,110,1,110,80,80,88,false,false,delivery,true,,agri-aqua+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-tech+friz-logi,aqua,tech,friz,,2,105,120,110,110,1,110,80,80,90,false,false,delivery,true,,agri-tech+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,aqua,tech,friz,,3,115,120,130,120,1,120,80,80,90,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +ener-friz+friz-logi,aqua,tech,friz,,2,110,120,110,110,1,110,80,80,87,false,false,delivery,true,,ener-friz+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,aqua,tech,friz,,3,120,120,130,110,1,110,80,80,87,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-tech+ener-friz+friz-logi,aqua,tech,friz,,3,120,120,110,110,1,110,80,80,89,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,tech,friz,,4,130,120,130,120,1,120,80,80,89,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+tech+friz,false
+water=aqua farm=tech storage=friz delivery=logi,aqua,tech,friz,logi,0,105,120,110,110,1,110,110,100,86,false,true,,true,water=aqua farm=seed storage=friz delivery=logi,,aqua+tech+friz+logi,true
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua,aqua,tech,friz,logi,1,115,120,130,110,1,110,110,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-tech,aqua,tech,friz,logi,1,115,120,110,110,1,110,110,100,88,false,true,water,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-tech,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+agri-tech,aqua,tech,friz,logi,2,125,120,130,120,1,120,110,100,88,true,false,budget,true,,agri-aqua+agri-tech,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +ener-friz,aqua,tech,friz,logi,1,120,120,110,110,1,110,110,100,85,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,ener-friz,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+ener-friz,aqua,tech,friz,logi,2,130,120,130,110,1,110,110,100,85,true,false,budget,true,,agri-aqua+ener-friz,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-tech+ener-friz,aqua,tech,friz,logi,2,130,120,110,110,1,110,110,100,87,true,false,budget,true,,agri-tech+ener-friz,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,tech,friz,logi,3,140,120,130,120,1,120,110,100,87,true,false,budget,true,,agri-aqua+agri-tech+ener-friz,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +friz-logi,aqua,tech,friz,logi,1,115,120,110,110,1,110,120,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+friz-logi,aqua,tech,friz,logi,2,125,120,130,110,1,110,120,100,86,true,false,budget,true,,agri-aqua+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-tech+friz-logi,aqua,tech,friz,logi,2,125,120,110,110,1,110,120,100,88,true,false,budget,true,,agri-tech+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,tech,friz,logi,3,135,120,130,120,1,120,120,100,88,true,false,budget,true,,agri-aqua+agri-tech+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +ener-friz+friz-logi,aqua,tech,friz,logi,2,130,120,110,110,1,110,120,100,85,true,false,budget,true,,ener-friz+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,tech,friz,logi,3,140,120,130,110,1,110,120,100,85,true,false,budget,true,,agri-aqua+ener-friz+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,aqua,tech,friz,logi,3,140,120,110,110,1,110,120,100,87,true,false,budget,true,,agri-tech+ener-friz+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=tech storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,tech,friz,logi,4,150,120,130,120,1,120,120,100,87,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+tech+friz+logi,false
+water=aqua farm=seed storage=- delivery=-,aqua,seed,,,0,55,120,110,100,0.8,80,70,70,95,false,false,storage,true,,,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua,aqua,seed,,,1,65,120,130,100,0.8,80,70,70,95,false,false,storage,true,,agri-aqua,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-tech,aqua,seed,,,1,65,120,110,110,0.8,88,70,70,97,false,false,storage,true,,agri-tech,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+agri-tech,aqua,seed,,,2,75,120,130,110,0.8,88,70,70,97,false,false,storage,true,,agri-aqua+agri-tech,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +ener-friz,aqua,seed,,,1,70,120,110,100,0.95,95,70,70,94,false,false,delivery,true,,ener-friz,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+ener-friz,aqua,seed,,,2,80,120,130,100,0.95,95,70,70,94,false,false,delivery,true,,agri-aqua+ener-friz,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-tech+ener-friz,aqua,seed,,,2,80,120,110,110,0.95,104,70,70,96,false,false,delivery,true,,agri-tech+ener-friz,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+agri-tech+ener-friz,aqua,seed,,,3,90,120,130,110,0.95,104,70,70,96,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +friz-logi,aqua,seed,,,1,65,120,110,100,0.9,90,80,80,95,false,false,storage,true,,friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+friz-logi,aqua,seed,,,2,75,120,130,100,0.9,90,80,80,95,false,false,storage,true,,agri-aqua+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-tech+friz-logi,aqua,seed,,,2,75,120,110,110,0.9,99,80,80,97,false,false,delivery,true,,agri-tech+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+agri-tech+friz-logi,aqua,seed,,,3,85,120,130,110,0.9,99,80,80,97,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +ener-friz+friz-logi,aqua,seed,,,2,80,120,110,100,1,100,80,80,94,false,false,delivery,true,,ener-friz+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+ener-friz+friz-logi,aqua,seed,,,3,90,120,130,100,1,100,80,80,94,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-tech+ener-friz+friz-logi,aqua,seed,,,3,90,120,110,110,1,110,80,80,96,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,seed,,,4,100,120,130,110,1,110,80,80,96,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+seed,false
+water=aqua farm=seed storage=- delivery=logi,aqua,seed,,logi,0,75,120,110,100,0.8,80,110,80,93,false,false,storage,true,,,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-aqua,aqua,seed,,logi,1,85,120,130,100,0.8,80,110,80,93,false,false,storage,true,,agri-aqua,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-tech,aqua,seed,,logi,1,85,120,110,110,0.8,88,110,88,95,false,false,storage,true,,agri-tech,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+agri-tech,aqua,seed,,logi,2,95,120,130,110,0.8,88,110,88,95,false,false,storage,true,,agri-aqua+agri-tech,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +ener-friz,aqua,seed,,logi,1,90,120,110,100,0.95,95,110,95,92,false,true,storage,true,,ener-friz,aqua+seed+logi,true
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+ener-friz,aqua,seed,,logi,2,100,120,130,100,0.95,95,110,95,92,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +ener-friz,agri-aqua+ener-friz,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,aqua,seed,,logi,2,100,120,110,110,0.95,104,110,100,94,false,true,storage,true,,agri-tech+ener-friz,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,seed,,logi,3,110,120,130,110,0.95,104,110,100,94,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +friz-logi,aqua,seed,,logi,1,85,120,110,100,0.9,90,120,90,93,false,true,storage,true,,friz-logi,aqua+seed+logi,true
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+friz-logi,aqua,seed,,logi,2,95,120,130,100,0.9,90,120,90,93,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +friz-logi,agri-aqua+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-tech+friz-logi,aqua,seed,,logi,2,95,120,110,110,0.9,99,120,99,95,false,true,storage,true,,agri-tech+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,seed,,logi,3,105,120,130,110,0.9,99,120,99,95,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+friz-logi,agri-aqua+agri-tech+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +ener-friz+friz-logi,aqua,seed,,logi,2,100,120,110,100,1,100,120,100,92,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,ener-friz+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,seed,,logi,3,110,120,130,100,1,100,120,100,92,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+ener-friz+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz+friz-logi,aqua,seed,,logi,3,110,120,110,110,1,110,120,100,94,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,seed,,logi,4,120,120,130,110,1,110,120,100,94,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+seed+logi,false
+water=aqua farm=seed storage=friz delivery=-,aqua,seed,friz,,0,80,120,110,100,1,100,70,70,93,false,false,delivery,true,,,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua,aqua,seed,friz,,1,90,120,130,100,1,100,70,70,93,false,false,delivery,true,,agri-aqua,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-tech,aqua,seed,friz,,1,90,120,110,110,1,110,70,70,95,false,false,delivery,true,,agri-tech,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+agri-tech,aqua,seed,friz,,2,100,120,130,110,1,110,70,70,95,false,false,delivery,true,,agri-aqua+agri-tech,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +ener-friz,aqua,seed,friz,,1,95,120,110,100,1,100,70,70,92,false,false,delivery,true,,ener-friz,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+ener-friz,aqua,seed,friz,,2,105,120,130,100,1,100,70,70,92,false,false,delivery,true,,agri-aqua+ener-friz,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-tech+ener-friz,aqua,seed,friz,,2,105,120,110,110,1,110,70,70,94,false,false,delivery,true,,agri-tech+ener-friz,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,aqua,seed,friz,,3,115,120,130,110,1,110,70,70,94,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +friz-logi,aqua,seed,friz,,1,90,120,110,100,1,100,80,80,93,false,false,delivery,true,,friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+friz-logi,aqua,seed,friz,,2,100,120,130,100,1,100,80,80,93,false,false,delivery,true,,agri-aqua+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-tech+friz-logi,aqua,seed,friz,,2,100,120,110,110,1,110,80,80,95,false,false,delivery,true,,agri-tech+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,aqua,seed,friz,,3,110,120,130,110,1,110,80,80,95,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +ener-friz+friz-logi,aqua,seed,friz,,2,105,120,110,100,1,100,80,80,92,false,false,delivery,true,,ener-friz+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,aqua,seed,friz,,3,115,120,130,100,1,100,80,80,92,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-tech+ener-friz+friz-logi,aqua,seed,friz,,3,115,120,110,110,1,110,80,80,94,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,seed,friz,,4,125,120,130,110,1,110,80,80,94,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+seed+friz,false
+water=aqua farm=seed storage=friz delivery=logi,aqua,seed,friz,logi,0,100,120,110,100,1,100,110,100,91,false,true,,true,,,aqua+seed+friz+logi,true
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua,aqua,seed,friz,logi,1,110,120,130,100,1,100,110,100,91,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-tech,aqua,seed,friz,logi,1,110,120,110,110,1,110,110,100,93,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-tech,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+agri-tech,aqua,seed,friz,logi,2,120,120,130,110,1,110,110,100,93,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +ener-friz,aqua,seed,friz,logi,1,115,120,110,100,1,100,110,100,90,false,true,,true,water=aqua farm=tech storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,ener-friz,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+ener-friz,aqua,seed,friz,logi,2,125,120,130,100,1,100,110,100,90,true,false,budget,true,,agri-aqua+ener-friz,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-tech+ener-friz,aqua,seed,friz,logi,2,125,120,110,110,1,110,110,100,92,true,false,budget,true,,agri-tech+ener-friz,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,seed,friz,logi,3,135,120,130,110,1,110,110,100,92,true,false,budget,true,,agri-aqua+agri-tech+ener-friz,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +friz-logi,aqua,seed,friz,logi,1,110,120,110,100,1,100,120,100,91,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+friz-logi,aqua,seed,friz,logi,2,120,120,130,100,1,100,120,100,91,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-tech+friz-logi,aqua,seed,friz,logi,2,120,120,110,110,1,110,120,100,93,false,true,,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-tech+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,seed,friz,logi,3,130,120,130,110,1,110,120,100,93,true,false,budget,true,,agri-aqua+agri-tech+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +ener-friz+friz-logi,aqua,seed,friz,logi,2,125,120,110,100,1,100,120,100,90,true,false,budget,true,,ener-friz+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,seed,friz,logi,3,135,120,130,100,1,100,120,100,90,true,false,budget,true,,agri-aqua+ener-friz+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,aqua,seed,friz,logi,3,135,120,110,110,1,110,120,100,92,true,false,budget,true,,agri-tech+ener-friz+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=seed storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,seed,friz,logi,4,145,120,130,110,1,110,120,100,92,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+seed+friz+logi,false
+water=aqua farm=dro storage=- delivery=-,aqua,dro,,,0,55,120,110,105,0.8,84,70,70,90,false,false,storage,true,,,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua,aqua,dro,,,1,65,120,130,105,0.8,84,70,70,90,false,false,storage,true,,agri-aqua,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-tech,aqua,dro,,,1,65,120,110,110,0.8,88,70,70,92,false,false,storage,true,,agri-tech,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+agri-tech,aqua,dro,,,2,75,120,130,115,0.8,92,70,70,92,false,false,storage,true,,agri-aqua+agri-tech,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +ener-friz,aqua,dro,,,1,70,120,110,105,0.95,99,70,70,89,false,false,delivery,true,,ener-friz,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+ener-friz,aqua,dro,,,2,80,120,130,105,0.95,99,70,70,89,false,false,delivery,true,,agri-aqua+ener-friz,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-tech+ener-friz,aqua,dro,,,2,80,120,110,110,0.95,104,70,70,91,false,false,delivery,true,,agri-tech+ener-friz,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+agri-tech+ener-friz,aqua,dro,,,3,90,120,130,115,0.95,109,70,70,91,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +friz-logi,aqua,dro,,,1,65,120,110,105,0.9,94,80,80,90,false,false,delivery,true,,friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+friz-logi,aqua,dro,,,2,75,120,130,105,0.9,94,80,80,90,false,false,delivery,true,,agri-aqua+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-tech+friz-logi,aqua,dro,,,2,75,120,110,110,0.9,99,80,80,92,false,false,delivery,true,,agri-tech+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+agri-tech+friz-logi,aqua,dro,,,3,85,120,130,115,0.9,103,80,80,92,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +ener-friz+friz-logi,aqua,dro,,,2,80,120,110,105,1,105,80,80,89,false,false,delivery,true,,ener-friz+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+ener-friz+friz-logi,aqua,dro,,,3,90,120,130,105,1,105,80,80,89,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-tech+ener-friz+friz-logi,aqua,dro,,,3,90,120,110,110,1,110,80,80,91,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,dro,,,4,100,120,130,115,1,115,80,80,91,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+dro,false
+water=aqua farm=dro storage=- delivery=logi,aqua,dro,,logi,0,75,120,110,105,0.8,84,110,84,88,false,false,storage,true,,,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-aqua,aqua,dro,,logi,1,85,120,130,105,0.8,84,110,84,88,false,false,storage,true,,agri-aqua,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-tech,aqua,dro,,logi,1,85,120,110,110,0.8,88,110,88,90,false,false,storage,true,,agri-tech,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+agri-tech,aqua,dro,,logi,2,95,120,130,115,0.8,92,110,92,90,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +ener-friz,agri-aqua+agri-tech,aqua+dro+logi,true
+water=aqua farm=dro storage=- delivery=logi +ener-friz,aqua,dro,,logi,1,90,120,110,105,0.95,99,110,99,87,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +friz-logi,ener-friz,aqua+dro+logi,true
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+ener-friz,aqua,dro,,logi,2,100,120,130,105,0.95,99,110,99,87,false,true,storage,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+friz-logi,agri-aqua+ener-friz,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-tech+ener-friz,aqua,dro,,logi,2,100,120,110,110,0.95,104,110,100,89,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,dro,,logi,3,110,120,130,115,0.95,109,110,100,89,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +friz-logi,aqua,dro,,logi,1,85,120,110,105,0.9,94,120,94,88,false,true,storage,true,,friz-logi,aqua+dro+logi,true
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+friz-logi,aqua,dro,,logi,2,95,120,130,105,0.9,94,120,94,88,false,true,storage,true,water=aqua farm=tech storage=- delivery=logi +friz-logi,agri-aqua+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-tech+friz-logi,aqua,dro,,logi,2,95,120,110,110,0.9,99,120,99,90,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+friz-logi,agri-tech+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,dro,,logi,3,105,120,130,115,0.9,103,120,100,90,false,true,storage,true,water=aqua farm=seed storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +ener-friz+friz-logi,aqua,dro,,logi,2,100,120,110,105,1,105,120,100,87,false,true,,true,water=aqua farm=tech storage=- delivery=logi +ener-friz,ener-friz+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,dro,,logi,3,110,120,130,105,1,105,120,100,87,false,true,,true,water=aqua farm=tech storage=- delivery=logi +ener-friz,agri-aqua+ener-friz+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-tech+ener-friz+friz-logi,aqua,dro,,logi,3,110,120,110,110,1,110,120,100,89,false,true,water,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-tech+ener-friz+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=- delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,dro,,logi,4,120,120,130,115,1,115,120,100,89,false,true,,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+dro+logi,false
+water=aqua farm=dro storage=friz delivery=-,aqua,dro,friz,,0,80,120,110,105,1,105,70,70,88,false,false,delivery,true,,,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua,aqua,dro,friz,,1,90,120,130,105,1,105,70,70,88,false,false,delivery,true,,agri-aqua,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-tech,aqua,dro,friz,,1,90,120,110,110,1,110,70,70,90,false,false,delivery,true,,agri-tech,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+agri-tech,aqua,dro,friz,,2,100,120,130,115,1,115,70,70,90,false,false,delivery,true,,agri-aqua+agri-tech,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +ener-friz,aqua,dro,friz,,1,95,120,110,105,1,105,70,70,87,false,false,delivery,true,,ener-friz,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+ener-friz,aqua,dro,friz,,2,105,120,130,105,1,105,70,70,87,false,false,delivery,true,,agri-aqua+ener-friz,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-tech+ener-friz,aqua,dro,friz,,2,105,120,110,110,1,110,70,70,89,false,false,delivery,true,,agri-tech+ener-friz,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+agri-tech+ener-friz,aqua,dro,friz,,3,115,120,130,115,1,115,70,70,89,false,false,delivery,true,,agri-aqua+agri-tech+ener-friz,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +friz-logi,aqua,dro,friz,,1,90,120,110,105,1,105,80,80,88,false,false,delivery,true,,friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+friz-logi,aqua,dro,friz,,2,100,120,130,105,1,105,80,80,88,false,false,delivery,true,,agri-aqua+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-tech+friz-logi,aqua,dro,friz,,2,100,120,110,110,1,110,80,80,90,false,false,delivery,true,,agri-tech+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+agri-tech+friz-logi,aqua,dro,friz,,3,110,120,130,115,1,115,80,80,90,false,false,delivery,true,,agri-aqua+agri-tech+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +ener-friz+friz-logi,aqua,dro,friz,,2,105,120,110,105,1,105,80,80,87,false,false,delivery,true,,ener-friz+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+ener-friz+friz-logi,aqua,dro,friz,,3,115,120,130,105,1,105,80,80,87,false,false,delivery,true,,agri-aqua+ener-friz+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-tech+ener-friz+friz-logi,aqua,dro,friz,,3,115,120,110,110,1,110,80,80,89,false,false,delivery,true,,agri-tech+ener-friz+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=- +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,dro,friz,,4,125,120,130,115,1,115,80,80,89,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+dro+friz,false
+water=aqua farm=dro storage=friz delivery=logi,aqua,dro,friz,logi,0,100,120,110,105,1,105,110,100,86,false,true,,true,water=aqua farm=seed storage=friz delivery=logi,,aqua+dro+friz+logi,true
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua,aqua,dro,friz,logi,1,110,120,130,105,1,105,110,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-tech,aqua,dro,friz,logi,1,110,120,110,110,1,110,110,100,88,false,true,water,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-tech,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+agri-tech,aqua,dro,friz,logi,2,120,120,130,115,1,115,110,100,88,false,true,,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+agri-tech,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +ener-friz,aqua,dro,friz,logi,1,115,120,110,105,1,105,110,100,85,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,ener-friz,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+ener-friz,aqua,dro,friz,logi,2,125,120,130,105,1,105,110,100,85,true,false,budget,true,,agri-aqua+ener-friz,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-tech+ener-friz,aqua,dro,friz,logi,2,125,120,110,110,1,110,110,100,87,true,false,budget,true,,agri-tech+ener-friz,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz,aqua,dro,friz,logi,3,135,120,130,115,1,115,110,100,87,true,false,budget,true,,agri-aqua+agri-tech+ener-friz,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +friz-logi,aqua,dro,friz,logi,1,110,120,110,105,1,105,120,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+friz-logi,aqua,dro,friz,logi,2,120,120,130,105,1,105,120,100,86,false,true,,true,water=aqua farm=agri storage=- delivery=logi +agri-tech+ener-friz,agri-aqua+friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-tech+friz-logi,aqua,dro,friz,logi,2,120,120,110,110,1,110,120,100,88,false,true,water,true,water=aqua farm=tech storage=- delivery=logi +agri-tech+ener-friz,agri-tech+friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+agri-tech+friz-logi,aqua,dro,friz,logi,3,130,120,130,115,1,115,120,100,88,true,false,budget,true,,agri-aqua+agri-tech+friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +ener-friz+friz-logi,aqua,dro,friz,logi,2,125,120,110,105,1,105,120,100,85,true,false,budget,true,,ener-friz+friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+ener-friz+friz-logi,aqua,dro,friz,logi,3,135,120,130,105,1,105,120,100,85,true,false,budget,true,,agri-aqua+ener-friz+friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-tech+ener-friz+friz-logi,aqua,dro,friz,logi,3,135,120,110,110,1,110,120,100,87,true,false,budget,true,,agri-tech+ener-friz+friz-logi,aqua+dro+friz+logi,false
+water=aqua farm=dro storage=friz delivery=logi +agri-aqua+agri-tech+ener-friz+friz-logi,aqua,dro,friz,logi,4,145,120,130,115,1,115,120,100,87,true,false,budget,true,,agri-aqua+agri-tech+ener-friz+friz-logi,aqua+dro+friz+logi,false

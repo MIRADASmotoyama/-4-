@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "note": "クリア後の応用ミッション。正解は1つではない。必要な『役割（能力）』がそろっているかで判定する（模範解答との一致ではない）。",
+  "missions": [
+    {
+      "id": "m_medicine_village",
+      "unlockAfter": "stage01",
+      "title": "山の村へ、くすりを届けよう",
+      "story": "山おくの村で、冷やしておかないといけない くすり が足りなくなった。道はせまく、とちゅうはとても暑い。",
+      "question": "どんな仕事（役割）が必要かな？ 3ひきまで選んで、チームをつくろう。",
+      "maxTeam": 3,
+      "requirements": [
+        { "id": "carry", "label": "村まで運ぶ", "anyCapabilities": ["transport", "precision_work"], "hint": "せまい山道でも、くすりを運べる仕事は？" },
+        { "id": "cool", "label": "冷やしたまま守る", "anyCapabilities": ["cooling_storage"], "hint": "暑い道でも、くすりの温度を保つ仕事は？" }
+      ],
+      "bonuses": [
+        { "id": "power", "label": "冷やす機械に電気を送る（サポート）", "anyCapabilities": ["power_generation"] },
+        { "id": "health", "label": "くすりを正しく使えるよう村の人を支える（サポート）", "anyCapabilities": ["medical_support", "hygiene_check"] },
+        { "id": "info", "label": "村と連絡をとって、必要な量を知る（サポート）", "anyCapabilities": ["communication", "info_sharing"] }
+      ],
+      "learning": "「運ぶ」と「冷やす」は別の仕事。2つを組み合わせると、温度を守ったまま届けられる。現実では、温度を管理しながら医薬品を運ぶ物流の仕事がある。",
+      "reward": { "mira": 20 }
+    }
+  ]
+}

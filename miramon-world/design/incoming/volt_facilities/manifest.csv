@@ -1,0 +1,5 @@
+﻿id,name,file,target,size,status
+fac.solar,太陽光発電,assets/public/assets/facilities/solar.webp,public/assets/facilities/solar.webp,768x768,candidate
+fac.wind,風力発電,assets/public/assets/facilities/wind.webp,public/assets/facilities/wind.webp,768x768,candidate
+fac.battery,蓄電施設,assets/public/assets/facilities/battery.webp,public/assets/facilities/battery.webp,768x768,candidate
+proposal.substation,変電所,optional/substation.webp,,768x768,optional_unregistered

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "note": "進化（第2形態）で覚える新しい仕事。進化チャレンジで知った「産業」の知識（curriculum.json levels[2]）が、そのまま新しい置き場所・仕事になる。数値は架空の学習モデル。効果は控えめで、1体が置けるのは1か所だけ（強い1体で全部は解けない）。",
+  "jobs": [
+    { "monster": "tech", "form": 2, "stage": "stage02", "slot": "pipe", "name": "自動バルブ", "work": "センサーでもれを見つけ、機械が自動でバルブを閉める", "knowledge": "センサー・コンピューターの技術は、水道など ほかの産業を支えている", "option": { "id": "tech", "cost": 25, "leak": 0.08, "ecoDelta": 0 } },
+    { "monster": "agri", "form": 2, "stage": "stage01", "slot": "water", "name": "ため池と水やりの工夫", "work": "雨水をため池にため、必要な分だけ畑にまく", "knowledge": "農業は、水・種・機械・保管など たくさんの仕事とつながっている", "option": { "id": "agri", "cost": 20, "capacity": 88, "ecoDelta": 2 } },
+    { "monster": "ener", "form": 2, "stage": "stage03", "slot": "storage", "name": "電気をためる管理", "work": "昼にあまった電気をバッテリーにため、夜に送る", "knowledge": "エネルギーの産業には、つくる・送る・ためる・上手に使う の仕事がある", "option": { "id": "ener", "label": "蓄電の管理", "cost": 20, "ecoDelta": 0, "cap": 40 } },
+    { "monster": "logi", "form": 2, "stage": "stage01", "slot": "storage", "name": "傷む前に運ぶ", "work": "倉庫で待たせず、すぐに仕分けて運ぶ", "knowledge": "物流は、倉庫・仕分け・配達がつながって はやく届ける仕事", "option": { "id": "logi", "cost": 20, "retention": 0.85, "ecoDelta": -1 } },
+    { "monster": "aqua", "form": 2, "stage": "stage02", "slot": "monitor", "name": "水質と水圧の見張り", "work": "水のにごりと水圧をはかり、もれる場所を早く見つける", "knowledge": "水の産業には、集める・きれいにする・送る・見張る 仕事がある", "option": { "id": "aqua", "cost": 20, "leakCut": 0.06, "ecoDelta": 0 } },
+    { "monster": "seed", "form": 2, "stage": "stage01", "slot": "storage", "name": "傷みにくい品種", "work": "長く保存しても傷みにくい品種を育てる", "knowledge": "種苗の産業は、何年もかけて新しい品種を研究している", "option": { "id": "seed", "cost": 20, "retention": 0.86, "ecoDelta": 1 } },
+    { "monster": "friz", "form": 2, "stage": "stage03", "slot": "saving", "name": "昼の電気で先に冷やす", "work": "電気があまる昼のうちに冷やしておき、夕方の電気を減らす", "knowledge": "冷蔵倉庫は電気をたくさん使う。使う時間をずらすと町全体が助かる", "option": { "id": "friz", "label": "昼に先に冷やす（夕方→昼へ10）", "cost": 15, "ecoDelta": 1, "cut": 0, "shift": 10 } }
+  ]
+}

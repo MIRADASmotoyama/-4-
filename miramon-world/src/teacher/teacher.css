@@ -1,0 +1,17 @@
+body { margin: 0; font-family: 'M PLUS Rounded 1c', system-ui, sans-serif; background: #f3f6fb; color: #1d2b53; }
+.t-wrap { max-width: 980px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.t-card { background: #fff; border: 2px solid #1d2b53; border-radius: 12px; padding: 12px; }
+.t-card h2 { margin: 0 0 8px; font-size: 18px; }
+.t-warn { background: #fff4e0; border-color: #c27c00; font-size: 14px; }
+textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 12px; min-height: 60px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid #c9d3e6; padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: #eef3fb; width: 160px; }
+button { font-family: inherit; font-size: 15px; font-weight: 700; padding: 6px 14px; border-radius: 10px; border: 2px solid #1d2b53; background: #ffe27a; cursor: pointer; margin-right: 6px; }
+button.sub { background: #e9f0ff; }
+button:disabled { opacity: 0.4; cursor: default; }
+.t-crit { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.t-crit input { width: 60px; font-size: 16px; }
+.t-muted { color: #5b6b8c; font-size: 13px; }
+.t-ok { color: #1f8f3e; font-weight: 700; }
+.t-ng { color: #c2410c; font-weight: 700; }

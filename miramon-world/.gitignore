@@ -1,0 +1,19 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+dist-teacher/
+
+# ChatGPT handoff ZIPs (extracted copies are kept under design/incoming/<pack>/)
+design/incoming/_original_zips/**/*.zip
+
+# next-gen hand-off ZIPs are delivered directly (not committed); rebuild with scripts/make-handoff-nextgen.sh
+artifacts/release/nextgen-2026120[5-9]/
+
+# 2026-12-07 pack: source images are not committed (adopted ones are converted to public/assets/v4 by scripts/import_pack_assets.py)
+design/incoming/20261207_pack/MIRAMON_ONE_SHOT/assets/
+
+# 12/07 hand-off ZIPs are delivered directly (not committed); rebuild with scripts/make-handoff-v4.sh
+artifacts/release/v4-*/

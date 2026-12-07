@@ -1,0 +1,48 @@
+# Publishes MIRAMON WORLD (体験版) to GitHub Pages under /miramon-world/.
+# The existing site at the repository root (index.html) is kept as-is in the same deployment.
+name: Deploy MIRAMON WORLD to GitHub Pages
+on:
+  push:
+    branches: [claude/lucid-ramanujan-0hfeh4]
+    paths: ['miramon-world/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: miramon-world/package-lock.json
+      - name: Build the game
+        working-directory: miramon-world
+        run: |
+          npm ci
+          npm run build
+      - name: Assemble site (existing root page + game)
+        run: |
+          mkdir -p _site/miramon-world
+          cp index.html _site/ 2>/dev/null || true
+          cp -r miramon-world/dist/. _site/miramon-world/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}miramon-world/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
