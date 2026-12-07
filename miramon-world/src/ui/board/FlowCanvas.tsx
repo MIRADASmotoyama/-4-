@@ -74,7 +74,7 @@ const SolNode = memo(function SolNode({ data }: NodeProps<Node<SolData>>) {
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className="bn-title" style={{ fontSize: 14.5 }}>{sol.title}</div>
           <div className="row" style={{ gap: 4, marginTop: 4 }}>
-            <div className="bn-mons">{monsters.length ? monsters.map((m) => <MonImg key={m} id={m as MonsterId} />) : <span style={{ fontSize: 11.5 }}>担当：まだ</span>}</div>
+            <div className="bn-mons">{monsters.length ? monsters.map((m) => <MonImg key={m} id={m as MonsterId} />) : <span style={{ fontSize: 14 }}>担当：まだ</span>}</div>
             <button type="button" className="bn-btn nodrag" style={{ marginLeft: 'auto' }} data-testid={`solopen-${sol.id}`} onClick={(e) => { e.stopPropagation(); a.openSolution(sol.id); }}>くわしく</button>
           </div>
         </div>

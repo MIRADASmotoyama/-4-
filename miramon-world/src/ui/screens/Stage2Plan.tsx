@@ -113,7 +113,7 @@ export function Stage2() {
                   <div key={sl} className={`card plan-card ${focus === info.part && sl !== 'monitor' ? 'focus' : ''}`} style={{ flex: 1 }} data-testid={`s2card-${sl}`}>
                     <div className="row" style={{ gap: 6 }}><Icon name={info.icon} size={28} /><b style={{ fontSize: 18 }}>{info.label}</b></div>
                     <div className="badge-row">{sl !== 'monitor' ? badge(info.part) : <span className="need-badge inline optional">なくてもOK</span>}</div>
-                    <div className="muted" style={{ fontSize: 13, fontWeight: 800 }}>{info.what}</div>
+                    <div className="muted" style={{ fontSize: 14, fontWeight: 800 }}>{info.what}</div>
                     <div className="opt-list">
                       {(options02(sl) as { id: string; cost: number; evo?: boolean; capacity?: number; leak?: number; leakCut?: number }[]).filter((o) => !o.evo || owned.includes(o.id as MonsterId)).map((o) => {
                         const job = o.evo ? evoJobFor('stage02', sl, o.id) : undefined;
@@ -155,7 +155,7 @@ export function Stage2() {
               <b><Icon name="coin" size={20} />事業予算と効果</b>
               <table><tbody>{rows.map((x) => <tr key={x.key}><th>{x.label}{x.who ? `（${MONSTER_MAP[x.who as MonsterId]?.name ?? x.who}）` : ''}</th><td>{x.cost}</td><td className="eff">{x.effect}</td></tr>)}</tbody></table>
               <Meter label="合計" value={r.cost} max={160} goal={STAGE02.budget} color={r.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE02.budget}`} />
-              <div className="muted" style={{ fontSize: 12 }}>事業予算はおさいふとは別。何回でも試せるよ。</div>
+              <div className="muted" style={{ fontSize: 14 }}>事業予算はおさいふとは別。何回でも試せるよ。</div>
             </div>
             <Btn variant="gold" size="big" disabled={r.overBudget} onClick={() => { setResult(r); setTries((t) => t + 1); toTop(); sfx(r.success ? 'fanfare' : 'ng'); if (!r.success) editedAfterApproval('stage02'); }} testId="btn-run2">実行！</Btn>
             <BackToBoard stage="stage02" />

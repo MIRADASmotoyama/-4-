@@ -375,7 +375,7 @@ function BeforeAfter({ slot: main, label, icon }: { slot: string; label: string;
   return (
     <div className="pic" data-art={slot}>
       {hasOfficialArt(slot) ? <Art slot={slot} fit="cover" style={{ width: '100%', height: '100%' }} /> : (
-        <div className="art-pending" style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 4, fontSize: 10.5, fontWeight: 800, color: '#5a6a90' }}>
+        <div className="art-pending" style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 4, fontSize: 14, fontWeight: 800, color: '#5a6a90' }}>
           <Icon name={icon} size={26} />イラスト準備中
         </div>
       )}
@@ -435,8 +435,8 @@ function PlanPanel({ def, st, phase, owned, clues, statuses, mapEval, stakeEval,
           return (
             <div key={s.id} className="row" style={{ gap: 6, background: placed ? '#fff6c9' : '#fff', border: '3px solid #1d2b53', borderRadius: 12, padding: 4 }}>
               <Art slot={s.art} size={40} style={{ borderRadius: 8 }} />
-              <div style={{ flex: 1, fontSize: 13, fontWeight: 900, lineHeight: 1.2 }}>{s.title}{placed && <div style={{ display: 'flex', gap: 2, marginTop: 2 }}>{placed.monsters.map((m) => <MonImg key={m} id={m as MonsterId} style={{ width: 22, height: 22, objectFit: 'contain' }} />)}</div>}</div>
-              <button type="button" className="pb-tool" style={{ height: 32, padding: '0 8px', fontSize: 13 }} onClick={() => onAddSol(s.id)} data-testid={`sol-add-${s.id}`}>{placed ? 'くわしく' : '置く'}</button>
+              <div style={{ flex: 1, fontSize: 14, fontWeight: 900, lineHeight: 1.2 }}>{s.title}{placed && <div style={{ display: 'flex', gap: 2, marginTop: 2 }}>{placed.monsters.map((m) => <MonImg key={m} id={m as MonsterId} style={{ width: 22, height: 22, objectFit: 'contain' }} />)}</div>}</div>
+              <button type="button" className="pb-tool" style={{ height: 32, padding: '0 8px', fontSize: 14 }} onClick={() => onAddSol(s.id)} data-testid={`sol-add-${s.id}`}>{placed ? 'くわしく' : '置く'}</button>
             </div>
           );
         })}
@@ -712,7 +712,7 @@ function ReviewPhase({ def, st, owned, clues }: { def: BoardDef; st: BoardState;
             <span className="note">{c.note}</span>
           </div>
         ))}
-        <div className="muted" style={{ fontSize: 13, marginTop: 6 }}>★が少ない観点は、ボードにもどって見直すとプランがもっと良くなるよ（★が少なくても実行できます）。</div>
+        <div className="muted" style={{ fontSize: 14, marginTop: 6 }}>★が少ない観点は、ボードにもどって見直すとプランがもっと良くなるよ（★が少なくても実行できます）。</div>
       </div>
     </>
   );

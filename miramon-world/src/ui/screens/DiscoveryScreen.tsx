@@ -40,7 +40,7 @@ function CaseCard({ c }: { c: BusinessCase }) {
       <div className="card dc-case unverified" data-testid={`case-${c.companyId}`}>
         <div className="row"><span className="z-kind real">確認中</span><b>この仕事をしている会社もあるよ</b></div>
         <div style={{ fontSize: 15, fontWeight: 700 }}>仕事：{c.businessTitle.replace('（候補）', '')}</div>
-        <div className="muted" style={{ fontSize: 13 }}>公式の情報をまだ確認できていないので、会社の名前は出していません。</div>
+        <div className="muted" style={{ fontSize: 14 }}>公式の情報をまだ確認できていないので、会社の名前は出していません。</div>
       </div>
     );
   }
@@ -62,7 +62,7 @@ function CaseCard({ c }: { c: BusinessCase }) {
           {c.customerType && <div><b>だれのため？</b>{c.customerType}</div>}
           {c.revenueModel && <div><b>お金はどこから？</b>{c.revenueModel}</div>}
           <div><b>くわしく：</b>{c.detailedExplanation}</div>
-          {c.verificationStatus === 'verified' && <div className="muted" style={{ fontSize: 13 }}>出典：公式サイト {c.officialSourceUrl}（確認日 {c.sourceCheckedAt}）／学ぶための紹介で、広告や投資のすすめではありません。</div>}
+          {c.verificationStatus === 'verified' && <div className="muted" style={{ fontSize: 14 }}>出典：公式サイト {c.officialSourceUrl}（確認日 {c.sourceCheckedAt}）／学ぶための紹介で、広告や投資のすすめではありません。</div>}
           <div><Btn size="small" onClick={() => setMore(false)}>とじる</Btn></div>
         </div>
       ) : <div><Btn size="small" icon="book" onClick={() => setMore(true)} testId={`case-open-${c.companyId}`}>詳しく見る</Btn></div>}
@@ -147,7 +147,7 @@ export function DiscoveryScreen() {
                   <Art key={sl} slot={sl} fit="cover" style={{ width: 200, height: 150, borderRadius: 12, border: '3px solid #1d2b53' }} />
                 ))}
               </div>
-              <div className="muted" style={{ fontSize: 13 }}>※イメージのイラストです（実在の会社・場所ではありません）。</div>
+              <div className="muted" style={{ fontSize: 14 }}>※イメージのイラストです（実在の会社・場所ではありません）。</div>
               <div className="muted">ミラモンの「能力」は、現実の人たちの「仕事」とつながっているよ。</div>
             </div>
           )}
@@ -233,7 +233,7 @@ export function MissionScreen() {
               </ul>
               {res.success && <div className="row" style={{ gap: 6 }}>{team.map((mid) => <WorkScene key={mid} monsterId={mid} context="mission" w={160} h={90}><span /></WorkScene>)}</div>}
               {res.success && <div style={{ fontWeight: 800 }}>{m.learning}</div>}
-              <div className="muted" style={{ fontSize: 13 }}>答えは1つではないよ。ほかのチームでも試してみよう。</div>
+              <div className="muted" style={{ fontSize: 14 }}>答えは1つではないよ。ほかのチームでも試してみよう。</div>
             </div>
           )}
         </div>

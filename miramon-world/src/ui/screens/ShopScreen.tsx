@@ -66,7 +66,7 @@ export function ShopScreen() {
             <img src={CHARACTERS.clerk.portrait} alt="" style={{ height: '100%', maxHeight: 560, objectFit: 'contain', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,0.25))' }} />
             <div className="panel" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, fontSize: 16, padding: 12 }}>
               {s.flags['p.cleared'] ? '野菜もたくさん届いたよ！ 冒険に役立つ道具や、研究所の飾りもあるよ。' : 'いらっしゃい！'}
-              <div className="muted" style={{ fontSize: 13 }}>※ミラはゲームの中だけのお金。本物のお金では買えません。</div>
+              <div className="muted" style={{ fontSize: 14 }}>※ミラはゲームの中だけのお金。本物のお金では買えません。</div>
             </div>
           </div>
           <div className="scroll grid" style={{ flex: 1, gridTemplateColumns: 'repeat(3, 1fr)', alignContent: 'start' }}>
@@ -75,7 +75,7 @@ export function ShopScreen() {
                 <Art slot={`item.${x.id}`} size={72} iconScale={0.85} style={{ margin: '0 auto' }} />
                 <div style={{ fontWeight: 900, fontSize: 18 }}>{x.name}</div>
                 <div className="chip"><span className="coin" style={{ width: 22, height: 22, fontSize: 11 }}>M</span>{x.price}</div>
-                {(s.items[x.id] ?? 0) > 0 && <div className="muted" style={{ fontSize: 13 }}>持っている：{s.items[x.id]}</div>}
+                {(s.items[x.id] ?? 0) > 0 && <div className="muted" style={{ fontSize: 14 }}>持っている：{s.items[x.id]}</div>}
               </div>
             ))}
           </div>
@@ -84,7 +84,7 @@ export function ShopScreen() {
               <div className="row"><Art slot={`item.${it.id}`} size={80} iconScale={0.85} /><div style={{ fontSize: 24, fontWeight: 900 }}>{it.name}</div></div>
               <div style={{ fontSize: 17, fontWeight: 700 }}>{it.desc}</div>
               {it.effect && <div className="shop-effect" data-testid="shop-effect"><b>買うとどうなる？</b>{it.effect}</div>}
-              {(it.id === 'scope' || it.id === 'map_pin') && (s.items[it.id] ?? 0) > 0 && <div className="muted" style={{ fontSize: 13 }}>もう持っているよ。1つあれば効果があるので、2つ目はいらないね。</div>}
+              {(it.id === 'scope' || it.id === 'map_pin') && (s.items[it.id] ?? 0) > 0 && <div className="muted" style={{ fontSize: 14 }}>もう持っているよ。1つあれば効果があるので、2つ目はいらないね。</div>}
               {(equip || foodExp) && owned.length > 0 && (
                 <div className="shop-target" data-testid="shop-target">
                   <b>{equip ? 'だれに装備する？' : 'だれにあげる？（研究所で）'}</b>
@@ -95,7 +95,7 @@ export function ShopScreen() {
               {!equip && <div className="row"><Btn size="small" onClick={() => setN(Math.max(1, n - 1))}>－</Btn><div className="big-num" style={{ width: 60, textAlign: 'center' }}>{n}</div><Btn size="small" onClick={() => setN(Math.min(9, n + 1))}>＋</Btn></div>}
               <div style={{ fontSize: 20, fontWeight: 900 }}>合計 {total} ミラ</div>
               <div style={{ fontSize: 15, fontWeight: 800 }} data-testid="shop-after">買ったあとのおさいふ：{Math.max(0, s.mira - total)} ミラ</div>
-              <div className="muted" style={{ fontSize: 13 }} data-testid="shop-tip"><Icon name="hint" size={16} />{MONEY_TIPS[(it.id.length + n) % MONEY_TIPS.length]}</div>
+              <div className="muted" style={{ fontSize: 14 }} data-testid="shop-tip"><Icon name="hint" size={16} />{MONEY_TIPS[(it.id.length + n) % MONEY_TIPS.length]}</div>
               <Btn variant="gold" onClick={buy} disabled={!canBuy(s.mira, it.price ?? 0, count) || (equip && (!tm || !!tm.gear))} testId="btn-buy">{equip ? '買って装備する' : '買う'}</Btn>
               {!canBuy(s.mira, it.price ?? 0, count) && <div className="muted">ミラが足りないよ。住民の依頼で集められるよ（ストーリーのクリアにお金は必要ありません）</div>}
             </div>

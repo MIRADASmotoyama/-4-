@@ -329,7 +329,7 @@ function DecorTab() {
             const has = (s.items[d.id] ?? 0) > 0;
             return (
               <div key={d.id} className={`card ${has ? 'click' : ''} ${placed.includes(d.id) ? 'sel' : ''}`} style={{ opacity: has ? 1 : 0.45 }} onClick={() => has && toggle(d.id)} data-testid={`decor-${d.id}`}>
-                <div className="row"><Icon name={d.icon} size={44} /><div><b>{d.name}</b><div style={{ fontSize: 13, fontWeight: 700 }}>{has ? d.desc : `ミラマートや冒険で手に入る${d.price ? `（${d.price}ミラ）` : ''}`}</div></div></div>
+                <div className="row"><Icon name={d.icon} size={44} /><div><b>{d.name}</b><div style={{ fontSize: 14, fontWeight: 700 }}>{has ? d.desc : `ミラマートや冒険で手に入る${d.price ? `（${d.price}ミラ）` : ''}`}</div></div></div>
               </div>
             );
           })}

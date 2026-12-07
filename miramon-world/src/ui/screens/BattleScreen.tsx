@@ -63,8 +63,8 @@ export function PartyScreen() {
                   {i >= 0 && <span className="no">{i + 1}</span>}
                   <MonImg id={id} form={g.save.monsters[id]?.form} />
                   <div>{monName(id)}</div>
-                  <div style={{ fontSize: 12, fontWeight: 800 }}>Lv.{g.save.monsters[id]?.level}・{sp?.name}</div>
-                  <div className="muted" style={{ fontSize: 12 }}>{sp ? actPreview(id, { kind: 'special' }) : ''}</div>
+                  <div className="pc-sub">Lv.{g.save.monsters[id]?.level}・{sp?.name}</div>
+                  <div className="muted pc-sub" style={{ fontWeight: 700 }}>{sp ? actPreview(id, { kind: 'special' }) : ''}</div>
                 </div>
               );
             })}
@@ -222,7 +222,7 @@ export function BattleScreen() {
           {move.type === 'all' && move.ifChargeInterrupted !== undefined && st.weakened && <div style={{ color: '#1f8a3a' }}>蓄電を止めたので弱くなる！</div>}
         </div>
       )}
-      <div className="bt-gauge" data-testid="bt-gauge"><div className="row" style={{ justifyContent: 'space-between' }}><span>ミラリンク</span><span>{st.gauge}/{GAUGE_MAX}</span></div><div className="bt-hp"><i style={{ width: `${st.gauge}%` }} /></div><div style={{ fontSize: 12 }}>1ターンで +{GAUGE_GAIN}。満タンで連携技</div>
+      <div className="bt-gauge" data-testid="bt-gauge"><div className="row" style={{ justifyContent: 'space-between' }}><span>ミラリンク</span><span>{st.gauge}/{GAUGE_MAX}</span></div><div className="bt-hp"><i style={{ width: `${st.gauge}%` }} /></div><div style={{ fontSize: 14 }}>1ターンで +{GAUGE_GAIN}。満タンで連携技</div>
         {links.length > 0 && !tipSeen && !st.result && <div className="bt-tip" data-testid="bt-link-tip"><b>ミラリンクが使える！</b> 青い連携技ボタンをおすと、2体が力を合わせる。2体ともそのターンの行動を使うよ。<button type="button" onClick={dismissTip} data-testid="bt-link-tip-ok">わかった</button></div>}</div>
       <div className="bt-log" data-testid="bt-log">{(st.log.length ? st.log.slice(-6) : [line ?? `${boss.name}があらわれた！`]).map((l, i) => <div key={i}>{l}</div>)}</div>
       <div className="bt-party">
@@ -259,7 +259,7 @@ export function BattleScreen() {
           {links.map((l) => <Btn key={l.id} variant="blue" size="small" icon="link" onClick={() => chooseLink(l.id)} testId={`bt-link-${l.id}`}>{l.battleMove}</Btn>)}
           <Btn size="small" icon="hint" onClick={() => setShowHint(!showHint)} testId="bt-hint">作戦のヒント</Btn>
           <Btn variant="gold" size="big" disabled={!ready || !!st.result} onClick={confirm} testId="bt-confirm">決定！</Btn>
-          <div className="muted" style={{ fontSize: 12, color: '#fff', textShadow: '0 1px 2px #000' }}>順番：ぼうぎょ → じゃま → 回復 → こうげき → ボス</div>
+          <div className="muted" style={{ fontSize: 14, color: '#fff', textShadow: '0 1px 2px #000' }}>順番：ぼうぎょ → じゃま → 回復 → こうげき → ボス</div>
         </div>
       </div>
       {showHint && !st.result && (

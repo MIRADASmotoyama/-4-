@@ -48,7 +48,7 @@ export function RequestsScreen() {
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body">
           <div className="scroll req-list" style={{ width: 360 }}>
-            <div className="muted" style={{ fontSize: 13, padding: '0 6px 6px' }}>依頼は1回ずつ。お金をためなくても、ストーリーはクリアできるよ。</div>
+            <div className="muted" style={{ fontSize: 14, padding: '0 6px 6px' }}>依頼は1回ずつ。お金をためなくても、ストーリーはクリアできるよ。</div>
             {list.length === 0 && <Panel>プロローグをクリアすると、町の人から依頼が届くよ。</Panel>}
             {list.map((x) => (
               <div key={x.id} className={`card click req-card ${sel === x.id ? 'sel' : ''} ${isDone(s, x.id) ? 'done' : ''}`} onClick={() => pick(x.id)} data-testid={`req-${x.id}`}>

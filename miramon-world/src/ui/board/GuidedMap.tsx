@@ -31,7 +31,7 @@ export function GuidedMap({ def, st, clues, onCorrect, say }: { def: BoardDef; s
       <div className="gq-head">
         <span className="gq-badge">1問ずつ</span>
         <b>{q ? `しつもん ${n + 1}/${qs.length}：${q.label}` : `全部のつながりが見えたよ！（${qs.length}/${qs.length}）`}</b>
-        <span className="muted" style={{ fontSize: 13 }}>カードを2つタップして自分でつないでもOK</span>
+        <span className="muted" style={{ fontSize: 14 }}>カードを2つタップして自分でつないでもOK</span>
         <button type="button" className="pb-tool" onClick={() => setOpen(false)} data-testid="guide-close" style={{ marginLeft: 'auto' }}>たたむ</button>
       </div>
       {q && (q.steps.every(isOpen) ? (

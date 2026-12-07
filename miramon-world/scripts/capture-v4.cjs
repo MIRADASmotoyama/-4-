@@ -35,17 +35,45 @@ async function pickEv(page) {
 }
 async function predictAll(page) { for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`); }
 
+// v4.1 F: measured on every screenshot — tap targets under 44px and visible text under 14px (canvas excluded)
+const MEASURE = () => {
+  const vis = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const label = (el) => (el.getAttribute('data-testid') || el.className || el.tagName).toString().slice(0, 40) + ' 「' + (el.innerText || el.value || '').replace(/\s+/g, ' ').slice(0, 16) + '」';
+  // sizes in CSS px of the 1280-wide stage (the game scales the stage to the window: iPad 1024 → ×0.8)
+  const st = document.querySelector('[data-testid=stage]');
+  const scale = st ? st.getBoundingClientRect().width / st.offsetWidth : 1;
+  const small = [];
+  let deviceSmall = 0;
+  for (const el of document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button]')) {
+    if (!vis(el)) continue;
+    const r = el.getBoundingClientRect();
+    const w = r.width / scale, h = r.height / scale;
+    if (h < 43.5 || w < 43.5) small.push(`${label(el)} ${Math.round(w)}x${Math.round(h)}`);
+    if (r.height < 43.5 || r.width < 43.5) deviceSmall++;
+  }
+  const tiny = new Set();
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const el = n.parentElement;
+    if (!el || !n.textContent.trim() || !vis(el)) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 13.5) tiny.add(`${label(el)} ${fs}px`);
+  }
+  return { scale: Math.round(scale * 1000) / 1000, deviceSmall, small: small.slice(0, 40), tiny: [...tiny].slice(0, 40), deviceTextNote: scale < 1 ? `text ${Math.round(14 * scale * 10) / 10}px on screen for 14px` : '' };
+};
+
 (async () => {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
   const b = await chromium.launch(exe ? { executablePath: exe } : {});
   const errors = [];
+  const ui = [];
   for (const [dev, [W, H]] of Object.entries(SIZES)) {
     const dir = path.join(OUT, dev);
     fs.mkdirSync(dir, { recursive: true });
     const ctx = await b.newContext({ viewport: { width: W, height: H } });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`${dev}: ${e}`));
-    const shot = (n) => page.screenshot({ path: path.join(dir, `${n}.png`) });
+    const shot = async (n) => { await page.screenshot({ path: path.join(dir, `${n}.png`) }); ui.push({ dev, shot: n, ...(await page.evaluate(MEASURE)) }); };
     const mw = (fn, ...a) => page.evaluate(([f, x]) => window.__MW[f](...x), [fn, a]);
     const sv = () => page.evaluate(() => window.__MW.store.get().save);
     const adv = async (sel, n = 80) => { for (let i = 0; i < n; i++) { if (await page.locator(sel).count()) return true; const box = page.locator('[data-testid=dialogue] .box'); if (await box.count()) await box.click().catch(() => {}); await page.waitForTimeout(150); } return false; };
@@ -140,5 +168,7 @@ async function predictAll(page) { for (const w of ['residents', 'farmers', 'indu
     await ctx.close();
   }
   console.log('page errors', errors.length, errors.slice(0, 5));
+  fs.writeFileSync(path.join(OUT, 'ui_check.json'), JSON.stringify({ rule: 'tap targets >= 44px and visible text >= 14px, in CSS px of the 1280-wide stage (small/tiny). deviceSmall = targets under 44 px on the actual window after the stage is scaled (iPad 1024x768: x0.8)', pages: ui.length, smallTargets: ui.reduce((n, u) => n + u.small.length, 0), smallText: ui.reduce((n, u) => n + u.tiny.length, 0), deviceSmallTargets: ui.reduce((n, u) => n + u.deviceSmall, 0), detail: ui.filter((u) => u.small.length || u.tiny.length) }, null, 1));
+  console.log('ui check', ui.length, 'pages; small targets', ui.reduce((n, u) => n + u.small.length, 0), 'small text', ui.reduce((n, u) => n + u.tiny.length, 0));
   await b.close();
 })();

@@ -104,8 +104,8 @@ export function InquiryScreen() {
           {cur && (
             <div className="col" style={{ gap: 8 }}>
               <div className="row"><span className="chip" data-testid="inq-status">{STATUS_LABEL[cur.status]}</span><span className="muted">第{cur.version}版</span>{cur.teacherComment && <span className="chip" style={{ background: '#fff6c9' }} data-testid="inq-comment">先生より：{cur.teacherComment}</span>}{cur.oral && <span className="chip">口頭で説明ずみ</span>}</div>
-              {locked && <div className="muted" style={{ fontSize: 13 }}>先生の確認待ちだよ。なおすと新しい版になって、もう一度見てもらうことになるよ。</div>}
-              {cur.status === 'approved' && <div className="muted" style={{ fontSize: 13 }}>確定ずみ。書きなおすと新しい版として、先生がもう一度見てくれるよ（今のポイントはそのまま）。</div>}
+              {locked && <div className="muted" style={{ fontSize: 14 }}>先生の確認待ちだよ。なおすと新しい版になって、もう一度見てもらうことになるよ。</div>}
+              {cur.status === 'approved' && <div className="muted" style={{ fontSize: 14 }}>確定ずみ。書きなおすと新しい版として、先生がもう一度見てくれるよ（今のポイントはそのまま）。</div>}
               <b>① どんな方法で解決する？</b>
               <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>{(METHOD_IDEAS[stage] ?? []).map((t) => <button key={t} type="button" className={`tab ${cur.method === t ? 'on' : ''}`} onClick={() => edit({ method: t })}>{t}</button>)}</div>
               <input className="inq-input" maxLength={INQUIRY.limits.method} value={cur.method} placeholder="じぶんの言葉で書いてもいいよ" onChange={(e) => edit({ method: e.target.value })} data-testid="inq-method" />
@@ -125,8 +125,8 @@ export function InquiryScreen() {
                 <button type="button" className={`tab ${cur.kind === 'game' ? 'on' : ''}`} disabled={!gameSummary} onClick={() => edit({ kind: 'game', gameResult: gameSummary })} data-testid="inq-kind-game">ゲームの計画でためした</button>
                 <button type="button" className={`tab ${cur.kind === 'inquiry' ? 'on' : ''}`} onClick={() => edit({ kind: 'inquiry', gameResult: '' })} data-testid="inq-kind-inquiry">現実で調べたい（ゲームではためしていない）</button>
               </div>
-              {cur.kind === 'game' && cur.gameResult && <div className="muted" style={{ fontSize: 13 }}>{cur.gameResult}</div>}
-              {cur.kind === 'inquiry' && <div className="muted" style={{ fontSize: 13 }}>ゲームでは計算していない案だよ。ほんとうにうまくいくかは、調べたり先生と話したりして考えよう。</div>}
+              {cur.kind === 'game' && cur.gameResult && <div className="muted" style={{ fontSize: 14 }}>{cur.gameResult}</div>}
+              {cur.kind === 'inquiry' && <div className="muted" style={{ fontSize: 14 }}>ゲームでは計算していない案だよ。ほんとうにうまくいくかは、調べたり先生と話したりして考えよう。</div>}
               <div className="row" style={{ gap: 8 }}>
                 <Btn variant="gold" onClick={send} disabled={!canSubmit(cur)} testId="inq-submit">先生に出す</Btn>
                 {cur.status !== 'draft' && <Btn size="small" onClick={showCode} testId="inq-show-code">提出コードを表示</Btn>}
@@ -137,7 +137,7 @@ export function InquiryScreen() {
                 <div className="card" style={{ padding: 8 }}>
                   <b>提出コード（先生に見せよう）</b>
                   <textarea readOnly className="inq-code" value={code} data-testid="inq-code" onFocus={(e) => e.currentTarget.select()} />
-                  <div className="muted" style={{ fontSize: 12 }}>このゲームはインターネットに送りません。コードは先生の確認ツールで読みこみます。</div>
+                  <div className="muted" style={{ fontSize: 14 }}>このゲームはインターネットに送りません。コードは先生の確認ツールで読みこみます。</div>
                 </div>
               )}
               <div className="card" style={{ padding: 8 }}>
@@ -158,7 +158,7 @@ export function InquiryScreen() {
             <button type="button" className="pb-tool" onClick={() => setShowKey((v) => !v)} data-testid="inq-key-toggle">先生用：確認キーの登録（試作）</button>
             {showKey && (
               <div className="card" style={{ padding: 8, marginTop: 4 }}>
-                <div className="muted" style={{ fontSize: 12 }}>先生の確認ツールに表示される「MWK1.」のコードを、先生が入力します。試作版のため、正式な先生の認証ではありません。登録ずみ：{s.inquiry.teacherKeys.map((k) => k.keyId).join('、') || 'なし'}</div>
+                <div className="muted" style={{ fontSize: 14 }}>先生の確認ツールに表示される「MWK1.」のコードを、先生が入力します。試作版のため、正式な先生の認証ではありません。登録ずみ：{s.inquiry.teacherKeys.map((k) => k.keyId).join('、') || 'なし'}</div>
                 <textarea className="inq-code" value={keyText} onChange={(e) => setKeyText(e.target.value)} data-testid="inq-key" />
                 <Btn size="small" onClick={addKey} disabled={!keyText.trim()} testId="inq-key-add">登録</Btn>
               </div>

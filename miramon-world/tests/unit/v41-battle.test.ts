@@ -62,4 +62,24 @@ describe('v4.1 battle', () => {
     for (let i = 0; i < 40 && !s.result; i++) s = resolveTurn(s, autoActs(s, ['agri-aqua']));
     expect(s.result).toBe('win');
   });
+  it('link: used → gauge 0 → refills (+25/turn) → usable again; not usable when a member is down or not in the party', () => {
+    let s = startBattle('stage01', 'final', ['agri', 'aqua', 'logi']);
+    s = { ...s, boss: { ...s.boss, hp: 9999 } }; // keep the battle going to watch the gauge
+    while (s.gauge < GAUGE_MAX) s = resolveTurn(s, [{ kind: 'guard' }, { kind: 'guard' }, { kind: 'guard' }]);
+    expect(usableLinks(s, ['agri-aqua']).map((l) => l.id)).toEqual(['agri-aqua']);
+    const link: Act = { kind: 'link', link: 'agri-aqua' };
+    s = resolveTurn(s, [link, link, { kind: 'guard' }]);
+    expect(s.gauge).toBe(0);
+    expect(usableLinks(s, ['agri-aqua'])).toEqual([]);
+    for (let t = 0; t < 4; t++) s = resolveTurn(s, [{ kind: 'guard' }, { kind: 'guard' }, { kind: 'guard' }]);
+    expect(s.gauge).toBe(GAUGE_MAX);
+    expect(usableLinks(s, ['agri-aqua']).map((l) => l.id)).toEqual(['agri-aqua']);
+    // a member is down → the link cannot be used
+    const down = { ...s, party: s.party.map((f) => (f.id === 'aqua' ? { ...f, hp: 0 } : f)) };
+    expect(usableLinks(down, ['agri-aqua'])).toEqual([]);
+    // a member is not in the party → not usable
+    let t2 = startBattle('stage01', 'final', ['agri', 'logi']);
+    t2 = { ...t2, gauge: GAUGE_MAX };
+    expect(usableLinks(t2, ['agri-aqua'])).toEqual([]);
+  });
 });

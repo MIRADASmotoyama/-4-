@@ -30,7 +30,7 @@
 .bt-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(1.05); }
 .bt-top { position: absolute; top: 14px; left: 18px; right: 18px; display: flex; gap: 14px; align-items: flex-start; }
 .bt-bossbar { flex: 1; background: var(--cream); border: 4px solid var(--ink); border-radius: 18px; padding: 8px 14px; box-shadow: var(--shadow); }
-.bt-hp { position: relative; height: 18px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.bt-hp { position: relative; height: 22px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
 .bt-hp > i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(180deg, #7be07b, #3fa34d); transition: width .4s; }
 .bt-hp.boss > i { background: linear-gradient(180deg, #ff9a7a, #e94b3c); }
 .bt-hp > b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; }
@@ -65,9 +65,13 @@
 .reduce-motion .bt-cutin, .reduce-motion .bt-fx, .reduce-motion .bt-boss.hit { animation: none; }
 
 /* party select */
-.party-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.party-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; padding: 4px; }
+/* v4.1 F: the start/close buttons stay on screen at 1280×720 and 1024×768 (the card grid scrolls instead) */
+[data-testid=party] .sheet-body > * { flex-shrink: 0; }
+[data-testid=party] .sheet-body > .party-grid { flex-shrink: 1; }
+.party-card .pc-sub { font-size: 14px; font-weight: 800; line-height: 1.25; }
 .party-card { position: relative; background: #fff; border: 4px solid var(--ink); border-radius: 16px; padding: 6px; text-align: center; cursor: pointer; font-weight: 900; font-size: 15px; }
-.party-card img { width: 100%; height: 96px; object-fit: contain; }
+.party-card img { width: 100%; height: 84px; object-fit: contain; }
 .party-card.sel { background: #fff3b0; box-shadow: 0 0 0 4px var(--gold) inset; }
 .party-card .no { position: absolute; top: 4px; left: 6px; background: var(--gold); border: 2px solid var(--ink); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
 
@@ -97,7 +101,7 @@
 .b5-cand img { width: 100%; height: 80px; object-fit: contain; }
 .b5-cand.sel { background: #fff3b0; box-shadow: 0 0 0 4px var(--gold) inset; }
 .b5-cand.locked { background: #eef0f6; cursor: default; }
-.b5-cand .where { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.b5-cand .where { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
 .b5-meter { display: grid; grid-template-columns: 120px 1fr 90px; gap: 8px; align-items: center; font-weight: 900; }
 .b5-meter .bar { position: relative; height: 22px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
 .b5-meter .bar > i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(180deg, #7be07b, #3fa34d); }
@@ -177,6 +181,8 @@
 /* 12/07: quizzes inside the practice time-travel sit in the page (not a clipped overlay) */
 .pl .quiz-wrap { position: static; inset: auto; background: none; display: block; }
 .pl .quiz-panel { width: 100%; max-width: 100%; max-height: none; overflow: visible; box-shadow: none; }
+.ac-panel .quiz-wrap { position: static; inset: auto; background: none; display: block; }
+.ac-panel .quiz-panel { width: 100%; max-width: 100%; max-height: none; overflow: visible; box-shadow: none; }
 .pl-panel .pl > .row:first-child { padding-right: 150px; }
 /* 12/07 授業ワークシート（ゲーム内版） */
 .ws { display: flex; flex-direction: column; gap: 12px; }
@@ -292,3 +298,12 @@ button.b5-goto { min-height: 44px; }
 .diary-title { font-size: 20px; font-weight: 900; background: #dff3ff; border-radius: 999px; padding: 2px 12px; align-self: flex-start; }
 .diary-sec b { display: block; font-size: 15px; color: var(--ink-soft); }
 .diary-sec.next { background: #fff3b0; border-radius: 12px; padding: 6px 10px; }
+/* v4.1 F: readability — text at least 14px (CSS px of the 1280-wide stage) and tap targets at least 44px.
+   Measured on every captured screen by scripts/capture-v4.cjs (ui_check.json). */
+.chip.mini, .bt-prev, .news .tag, .lg-row .st, .bt-cancel, .zcard .zn, .ztech .zd, .ztech .zstate, .title-foot,
+.party-slot .lv, .mini-mon .lv, .opt-txt, .budget-box table, .time-card .tc-txt, .req-txt, .evo-job, .lv-bonus, .scope-hint,
+.pin-tag, .wf-val, .dio-val, .station .role, .mw-txt .mw-role, .mw-ttl .muted, .dc-dots .tab, .bt-hp > b, .tag { font-size: 14px; }
+.zf { min-height: 44px; font-size: 14px; }
+.bt-cancel { min-height: 44px; }
+.zx-links .chip, [data-testid^=zx-], .zcard-links .chip.click, .chip.click { min-height: 44px; }
+[data-testid^=zpc-mon-] { min-width: 44px; min-height: 44px; }

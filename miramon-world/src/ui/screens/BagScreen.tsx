@@ -138,7 +138,7 @@ export function NotebookScreen() {
                 {got ? (
                   <div className="row" style={{ alignItems: 'flex-start', marginTop: 4 }}>
                     {art && <Art slot={art} size={64} iconScale={0.55} style={{ borderRadius: 10, border: '2px solid #1d2b53', background: '#eef6ff' }} />}
-                    <div><div style={{ fontSize: 15, fontWeight: 700 }}>{c.text}</div><div className="muted" style={{ fontSize: 13 }}>出どころ：{c.source}</div></div>
+                    <div><div style={{ fontSize: 15, fontWeight: 700 }}>{c.text}</div><div className="muted" style={{ fontSize: 14 }}>出どころ：{c.source}</div></div>
                   </div>
                 ) : <div className="muted" style={{ fontSize: 15, textAlign: 'center', padding: '10px 0' }}>まだ見つけていない手がかり{(s.items.scope ?? 0) > 0 && <div className="scope-hint" data-testid={`scope-${c.id}`}><Icon name="scope" size={18} />ミラスコープ：{c.source}を調べてみよう</div>}</div>}
               </div>

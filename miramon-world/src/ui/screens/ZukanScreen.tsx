@@ -49,7 +49,7 @@ export function ZukanScreen() {
           {tab === 'mon' && (
             <>
               <div className="z-filter" data-testid="z-filter">
-                <div className="chip z-count" style={{ fontSize: 13, justifyContent: 'center' }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
+                <div className="chip z-count" style={{ fontSize: 14, justifyContent: 'center' }} title="みつけた数・なかま">みつけた {s.seen.length}/12・なかま {owned}</div>
                 <button type="button" className={`zf ${filter === 'all' ? 'on' : ''}`} onClick={() => setFilter('all')} data-testid="zf-all"><Icon name="book" size={22} />すべて</button>
                 {ATTRS.map((a) => (
                   <button type="button" key={a} className={`zf ${filter === a ? 'on' : ''}`} onClick={() => setFilter(a)} data-testid={`zf-${a}`}>
@@ -117,7 +117,7 @@ export function ZukanScreen() {
                     <div key={f.monster} className={`card know-card ${lv ? '' : 'locked'}`} data-testid={`know-${f.monster}`}>
                       <div className="row"><Icon name={lv ? f.icon : 'lock'} size={30} /><b style={{ fontSize: 19 }}>{lv ? f.field : '？？？'}</b><span className="chip" style={{ marginLeft: 'auto' }}>{lv}/4</span></div>
                       {lv ? f.levels.slice(0, lv).map((t, i) => <div key={i} className="know-line"><b>{LEVEL_NAME[i]}</b>{t}</div>) : <div className="muted">この分野のミラモンと出会うと読めるよ。</div>}
-                      {lv > 0 && lv < 4 && <div className="muted" style={{ fontSize: 13 }}>次のページ：{lv === 1 ? '課題解決で活躍させよう' : lv === 2 ? '第2形態に進化させよう' : '第3形態に進化させよう'}</div>}
+                      {lv > 0 && lv < 4 && <div className="muted" style={{ fontSize: 14 }}>次のページ：{lv === 1 ? '課題解決で活躍させよう' : lv === 2 ? '第2形態に進化させよう' : '第3形態に進化させよう'}</div>}
                     </div>
                   );
                 })}
@@ -185,7 +185,7 @@ export function ZukanScreen() {
                       <>
                         <div className="chip">{c.businessTitle}</div>
                         <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{c.explanationForChildren}</div>
-                        {c.verificationStatus === 'verified' && <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>公式サイト：{c.officialSourceUrl}（確認日 {c.sourceCheckedAt}）</div>}
+                        {c.verificationStatus === 'verified' && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>公式サイト：{c.officialSourceUrl}（確認日 {c.sourceCheckedAt}）</div>}
                       </>
                     ) : <div className="muted" style={{ fontSize: 14 }}>{c.verificationStatus === 'unverified' ? '公式情報を確認中' : `${c.relatedCapabilityIds.slice(0, 2).map(capabilityLabel).join('・')}の仕事。`}{c.verificationStatus !== 'unverified' && '現実世界への扉で見つけよう。'}</div>}
                   </div>
@@ -246,8 +246,8 @@ function MonsterDetail({ id, onJump }: { id: MonsterId; onJump: (tab: Tab, id: s
               {i > 0 && <span className="zarrow">»</span>}
               <div className={`card zevo-c ${own && own.form >= e.form ? 'got' : ''}`}>
                 {e.form === 1 || hasFormArt(id, e.form) ? <MonImg id={id} form={e.form} style={{ width: '100%', height: 58, objectFit: 'contain' }} silhouette={!own || own.form < e.form} /> : <Art slot={`mon.${id}.${e.form}`} size={58} badge={false} style={{ margin: '0 auto', opacity: 0.35, filter: 'grayscale(1)' }} />}
-                <div style={{ fontSize: 11.5, fontWeight: 900, lineHeight: 1.2 }}>{own && own.form >= e.form ? e.name : `第${e.form}形態`}</div>
-                {e.form > 1 && !hasFormArt(id, e.form) && <div className="wip" style={{ fontSize: 10 }}>イラスト準備中</div>}
+                <div style={{ fontSize: 14, fontWeight: 900, lineHeight: 1.2 }}>{own && own.form >= e.form ? e.name : `第${e.form}形態`}</div>
+                {e.form > 1 && !hasFormArt(id, e.form) && <div className="wip" style={{ fontSize: 14 }}>イラスト準備中</div>}
               </div>
             </div>
           ))}

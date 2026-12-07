@@ -143,7 +143,7 @@ function CompanyStep({ stage }: { stage: RegionId }) {
         {cards.map((c) => unlocked(c) ? (
           <div key={c.id} className="inv-model" data-testid={`co-${c.id}`}>
             <img src={`assets/v4/company/${c.id}.webp`} alt="" />
-            <div><b style={{ fontSize: 18 }}>{c.displayName}</b>　<span className="chip mini">{c.field}</span><div style={{ fontWeight: 700 }}>{c.business}</div><div style={{ fontSize: 13 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div></div>
+            <div><b style={{ fontSize: 18 }}>{c.displayName}</b>　<span className="chip mini">{c.field}</span><div style={{ fontWeight: 700 }}>{c.business}</div><div style={{ fontSize: 14 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div></div>
             <span />
           </div>
         ) : (

@@ -56,8 +56,7 @@ test('第1ステージのボード：事実→原因と証拠→仮説の比較�
   await page.click('[data-testid=b5-hypo-0]');
   await expect(page.locator('[data-testid=b5-hypo-weak]')).toBeVisible();
   await page.click('[data-testid=b5-next]');
-  // 3. assign: compare table; aqua is not a companion → go-recruit button
-  await page.click('[data-testid=b5-compare]');
+  // 3. assign: compare table (open by default, can be closed); aqua is not a companion → go-recruit button
   await expect(page.locator('[data-testid=b5-cmp]')).toContainText('費用');
   await expect(page.locator('[data-testid=b5-cmp]')).toContainText('限界');
   await expect(page.locator('[data-testid=b5-goto-aqua]')).toBeVisible();

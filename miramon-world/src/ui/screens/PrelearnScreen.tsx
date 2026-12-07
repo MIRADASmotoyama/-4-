@@ -88,7 +88,7 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
         <>
           <Navi>これから、練習用マネー {fmt(PL_START)} を持って、ミラワールドの「昔」へタイムトラベルするよ。本物の投資用のお金は使わないから、安心して試してね。</Navi>
           <div className="pl-two">
-            <div className="pl-card"><MonImg id="coin" style={{ width: 90, height: 90 }} /><b>貯金（ちょきん箱）</b><div>お金を入れておく。へらないけれど、ふえない。</div><div className="muted" style={{ fontSize: 13 }}>{PL_SAVINGS_NOTE}</div></div>
+            <div className="pl-card"><MonImg id="coin" style={{ width: 90, height: 90 }} /><b>貯金（ちょきん箱）</b><div>お金を入れておく。へらないけれど、ふえない。</div><div className="muted" style={{ fontSize: 14 }}>{PL_SAVINGS_NOTE}</div></div>
             <div className="pl-card"><Art slot="v4.invest.farm" size={90} /><b>投資（ミラモンの事業を応援）</b><div>ミラモンの事業にお金を託す。うまくいくとふえる。うまくいかないとへる。</div></div>
           </div>
           <div className="pl-profit" data-testid="pl-profit">

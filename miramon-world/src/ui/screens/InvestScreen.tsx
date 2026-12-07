@@ -68,7 +68,7 @@ export function InvestScreen() {
             <Btn size="small" disabled={st.cash <= 0} onClick={() => { const n = st.cash; store.setSave((sv) => { toWallet(sv, n); }); sfx('ok'); }} testId="inv-to-wallet-all">現金を全部おさいふへ</Btn>
             <Btn size="small" disabled={s.mira < STEP} onClick={() => { store.setSave((sv) => { fromWallet(sv, STEP); }); sfx('ok'); }} testId="inv-from-wallet">おさいふ → 投資用へ {STEP.toLocaleString()}</Btn>
           </div>
-          <div className="muted" style={{ fontSize: 13, fontWeight: 800 }} data-testid="inv-wallet-rule">きまり：投資用のお金（現金）は、元本も利益も いつでも おさいふへ移せる（移すと冒険の買い物に使える）。事業を売ったお金は、まず投資用のお金に入る。</div>
+          <div className="muted" style={{ fontSize: 14, fontWeight: 800 }} data-testid="inv-wallet-rule">きまり：投資用のお金（現金）は、元本も利益も いつでも おさいふへ移せる（移すと冒険の買い物に使える）。事業を売ったお金は、まず投資用のお金に入る。</div>
           <Panel style={{ padding: 10 }}>
             <b>持っている口（ロット）</b>{st.lots.length > 0 && <Btn size="small" variant="red" onClick={() => setConfirm({ kind: 'sell', ids: st.lots.map((l) => l.id) })} testId="inv-sell-all">全部売る</Btn>}
             <div className="col" style={{ gap: 6, marginTop: 6 }}>
@@ -77,7 +77,7 @@ export function InvestScreen() {
                 const v = lotValue(l);
                 return (
                   <div key={l.id} className="inv-lot" data-testid={`lot-${l.id}`}>
-                    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}><BizIcon id={l.model} size={36} /><div>{MODEL_MAP[l.model]?.name}<div className="muted" style={{ fontSize: 13 }}>{STAGE_NAME[l.acquiredStage]}のあとに購入・元本 {l.principal.toLocaleString()}{l.history.length ? `・変化 ${l.history.map((h) => `${h.pct >= 0 ? '+' : ''}${h.pct}%`).join(' → ')}` : ''}</div></div></div>
+                    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}><BizIcon id={l.model} size={36} /><div>{MODEL_MAP[l.model]?.name}<div className="muted" style={{ fontSize: 14 }}>{STAGE_NAME[l.acquiredStage]}のあとに購入・元本 {l.principal.toLocaleString()}{l.history.length ? `・変化 ${l.history.map((h) => `${h.pct >= 0 ? '+' : ''}${h.pct}%`).join(' → ')}` : ''}</div></div></div>
                     <b className={v >= l.principal ? 'up' : 'down'}>{v.toLocaleString()}</b>
                     <Btn size="small" onClick={() => setConfirm({ kind: 'sell', ids: [l.id] })} testId={`sell-${l.id}`}>売る</Btn>
                   </div>

@@ -92,7 +92,6 @@ export function Board5Screen() {
                 <div className="row" style={{ gap: 6 }}>{slots.map((x, i) => <span key={x.key} className={`chip ${i === slotIdx ? '' : 'mini'}`} style={{ background: i === slotIdx ? '#ffd23f' : plan[x.key] ? '#c8f0b8' : '#fff' }}>{x.label}{plan[x.key] ? '✓' : ''}</span>)}</div>
                 <div className="b5-prompt" data-testid="b5-slot">{sl.label}：{sl.kind === 'route' ? 'どのルートで水を運ぶ？' : `${card?.solution ?? ''}。だれに任せる？`}</div>
                 {sl.optional && <div className="muted" style={{ fontWeight: 800 }}>この枠はなくても成功できることがあるよ（費用と効果をくらべよう）。</div>}
-                <CompareTable stage={stage} slot={sl.key} growth={growth} owned={owned} />
                 <div className="b5-slot">
                   {opts.map((o) => {
                     const mon = isMon(o.id);
@@ -104,8 +103,8 @@ export function Board5Screen() {
                         onClick={() => { if (!have) { sfx('ng'); toast(`${MONSTER_MAP[o.id as MonsterId]?.name ?? o.id}はまだ仲間じゃない。「仲間にしに行く」で会いに行こう`); return; } sfx('click'); setPlan((p) => ({ ...p, [sl.key]: o.id })); setVerified(false); }} data-testid={`b5-opt-${o.id}`}>
                         {mon ? <MonImg id={o.id as MonsterId} form={g.save.monsters[o.id as MonsterId]?.form} silhouette={!have} /> : <Icon name={sl.kind === 'route' ? 'map' : 'home'} size={60} />}
                         <div>{mon ? MONSTER_MAP[o.id as MonsterId].name : o.label}{o.evo ? '（進化）' : ''}</div>
-                        <div style={{ fontSize: 13 }}>{have ? o.effect : 'まだ仲間じゃない'}</div>
-                        <div style={{ fontSize: 13 }}>{o.cost}ミラ</div>
+                        <div style={{ fontSize: 14 }}>{have ? o.effect : 'まだ仲間じゃない'}</div>
+                        <div style={{ fontSize: 14 }}>{o.cost}ミラ</div>
                         {!have && <div className="where">いる場所：{PACK_MON[o.id as MonsterId]?.recruitment.place ?? '？'}</div>}
                         {busy && <div className="where">ほかの枠で活やく中</div>}
                       </button>
@@ -113,8 +112,10 @@ export function Board5Screen() {
                       </div>
                     );
                   })}
-                  {sl.optional && <button type="button" className={`b5-cand ${!cur ? 'sel' : ''}`} onClick={() => { setPlan((p) => ({ ...p, [sl.key]: undefined })); setVerified(false); }} data-testid="b5-opt-none"><Icon name="close" size={60} /><div>なし</div><div style={{ fontSize: 13 }}>費用 0</div></button>}
+                  {sl.optional && <button type="button" className={`b5-cand ${!cur ? 'sel' : ''}`} onClick={() => { setPlan((p) => ({ ...p, [sl.key]: undefined })); setVerified(false); }} data-testid="b5-opt-none"><Icon name="close" size={60} /><div>なし</div><div style={{ fontSize: 14 }}>費用 0</div></button>}
                 </div>
+                {/* v4.1 F: the comparison uses the space under the candidates (open by default) */}
+                <CompareTable stage={stage} slot={sl.key} growth={growth} owned={owned} />
               </div>
             </div>
             <div className="b5-foot">
@@ -305,7 +306,7 @@ function CausesStep({ stage, s, art, clues, links, evidence, hypo, onLink, onEvi
 
 /** 3. 担当：候補の能力・費用・長所・限界をくらべる（数字は既存の計算の選択肢から）。 */
 function CompareTable({ stage, slot, growth, owned }: { stage: B5Stage; slot: string; growth: ReturnType<typeof growthOf>; owned: (id: string) => boolean }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const rows = compareOptions(stage, slot, growth);
   if (rows.length < 2) return null;
   const name = (id: string) => (id in MONSTER_MAP ? MONSTER_MAP[id as MonsterId].name : b5Options(stage, slot, growth).find((o) => o.id === id)?.label ?? id);
