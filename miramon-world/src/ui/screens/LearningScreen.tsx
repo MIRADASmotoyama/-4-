@@ -40,7 +40,7 @@ export function LearningScreen() {
   const slots = writeSlots(s.stages);
   const extra = Object.values(log).filter((e) => e.writtenText && !slots.some((x) => x.eventId === e.eventId));
   const [ch, setCh] = useState<string | null>(null);
-  const tabs: [Tab, string, string][] = [['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者向けレポート', 'poster']];
+  const tabs: [Tab, string, string][] = [['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者レポート', 'poster']];
   return (
     <div className="lg" data-testid="learning">
       <div className="b5-head"><span className="panel-title"><Icon name="poster" size={28} />学習記録</span>

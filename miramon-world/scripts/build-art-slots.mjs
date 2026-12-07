@@ -1,7 +1,7 @@
 // Source of truth for every illustration slot the UI can show.
 // Run: node scripts/build-art-slots.mjs  → writes src/data/art-slots.json
 // Each slot: where the final ChatGPT-made image goes, what the UI shows until then (fallback), and the generation prompt.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 
 const STYLE = 'Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.';
 const D = 'docs/design/2026-11-30';
@@ -184,7 +184,7 @@ for (const [id, name, desc, fb] of fac) add({ id: `fac.${id}`, name: `施設：$
 // ---------------------------------------------------------------- items, techs, rewards, minigame parts
 const items = [['ration', 'おにぎり'], ['snack', 'ミラのおやつ'], ['berry', 'ミラベリー'], ['herb', '薬草'], ['pebble', 'きらきら小石'], ['spark_shard', 'エネルギーのかけら'], ['mira_crystal', 'ミラクリスタル'], ['scope', 'ミラスコープ'], ['map_pin', 'ナビピン'], ['decor_plant', '観葉植物'], ['decor_poster', '世界地図ポスター'], ['decor_rug', 'ミラリンクじゅうたん'], ['decor_cushion', 'ふかふかクッション'], ['notebook', '冒険ノート']];
 for (const [id, n] of items) add({ id: `item.${id}`, name: `アイテム：${n}`, category: 'item', screens: ['ミラマート', 'もちもの', '報酬画面', '図鑑（アイテム）'], purpose: '商品・アイテムの絵', file: `assets/items/${id}.webp`, size: '256x256', aspect: '1:1', transparent: true, reference: [`${D}/05_common_ui.png（ミラマート・もちもの）`], priority: 'B', fallback: `icon:item:${id}`, prompt: `Game item icon on transparent background: ${n}. Chunky, cute, readable at 64px, slight highlight. ${STYLE}` });
-const techs = [['agri-aqua', '灌漑'], ['agri-tech', 'スマート農業'], ['aqua-ener', '水力発電'], ['ener-tech', 'スマートグリッド'], ['ener-friz', '冷蔵・冷凍設備'], ['friz-logi', 'コールドチェーン'], ['cure-link', '遠隔医療'], ['cure-logi', '医療物資輸送'], ['link-tech', 'IoTネットワーク'], ['gear-tech', '工場の自動化']];
+const techs = [['agri-aqua', '灌漑'], ['agri-tech', 'スマート農業'], ['aqua-ener', '水力発電'], ['ener-tech', 'スマートグリッド'], ['ener-friz', '冷蔵・冷凍設備'], ['friz-logi', 'コールドチェーン'], ['cure-link', '遠隔医療'], ['cure-logi', '医療物資輸送'], ['link-tech', 'IoTネットワーク'], ['gear-tech', '工場の自動化'], ['agri-seed', '品種改良・種苗（12/07追加）'], ['dro-gear', 'ドローン点検（12/07追加）'], ['coin-tech', 'キャッシュレス・会計の仕組み（12/07追加）']];
 for (const [id, n] of techs) add({ id: `tech.${id}`, name: `技術図鑑：${n}`, category: 'tech', screens: ['技術図鑑', 'ミラリンク発見演出', '課題解決ボード'], purpose: '技術カードと発見演出の絵', file: `assets/techs/${id}.webp`, size: '512x384', aspect: '4:3', reference: [`${D}/03_zukan_lab_system.png（技術タブ）`], priority: 'A', fallback: `img:assets/monsters/${id.split('-')[0]}.webp`, prompt: `Illustration of the real-world technology "${n}" shown in a friendly game world (no text), e.g. machines and people using it. ${STYLE}` });
 add({ id: 'reward.badge', name: 'クエストクリア報酬（リボン・メダル・宝箱）', category: 'ui', screens: ['報酬画面'], purpose: 'クリア演出の装飾', file: 'assets/ui/reward_set.webp', size: '1024x512', aspect: '2:1', transparent: true, reference: [`${D}/02_delivery_center_sequence.png（⑥報酬）`], priority: 'B', fallback: 'icon:star', prompt: `Set of reward decorations on transparent background: a golden ribbon banner, a medal, an open treasure chest with light, EXP gem, coin pile. ${STYLE}` });
 const parts = [['machine', '配送機械（正面・故障中/稼働中の2枚）', 'a delivery conveyor machine front view with gear sockets, a red error lamp; second image running with green lamp'], ['gear_l', '歯車（大）', 'a large golden gear'], ['gear_m', '歯車（中）', 'a medium golden gear'], ['gear_s', '歯車（小）', 'a small silver gear'], ['bolt', 'ボルト', 'a hex bolt'], ['cable', 'ケーブル', 'a red power cable with plug'], ['pipe_parts', '水路パーツ', 'water channel pieces: straight, corner, T'], ['circuit', '回路パネル', 'circuit wire panels and a battery and a bulb'], ['ice', '氷の結晶', 'a glowing ice crystal'], ['drone_parts', 'ドローン部品', 'propeller, battery, camera parts']];
@@ -274,6 +274,23 @@ add({ id: 'ui.knowledge.book', name: '図鑑「社会の攻略本」の本の枠
 add({ id: 'ui.request.board', name: '住民の依頼の掲示板（木の板・空白の紙）', category: 'ui', screens: ['住民の依頼'], purpose: '12/06追加。依頼一覧の背景。今は色面のみ', file: 'assets/ui/request_board.webp', size: '1600x1000', aspect: '16:10', priority: 'B', reference: ['assets/maps/town.webp'], fallback: 'icon:quest', prompt: `a wooden town notice board with several blank paper notes pinned on it, small roof on top, flowers at the foot, no text on the papers. ${STYLE}` });
 add({ id: 'item.work_gloves', name: '作業グローブ（装備アイテム）', category: 'ui', screens: ['ミラマート', '図鑑'], purpose: '12/06追加。装備アイテムのアイコン（今は星アイコン）', file: 'assets/items/work_gloves.webp', size: '512x512', aspect: '1:1', transparent: true, priority: 'B', reference: ['assets/items/'], fallback: 'icon:star', prompt: `a pair of sturdy yellow-and-blue work gloves sized for a small monster, game item icon, transparent background, no text. ${STYLE}` });
 add({ id: 'ui.evo.challenge', name: '進化チャレンジの枠（光る問題パネル）', category: 'ui', screens: ['研究所：進化チャレンジ'], purpose: '1問チャレンジの演出', file: 'assets/ui/evo_challenge.webp', size: '1200x800', aspect: '3:2', priority: 'B', reference: ['assets/fx/evolve.webp'], fallback: 'icon:up', prompt: `a glowing question panel frame with light rays and sparkles, empty center, no text. ${STYLE}` });
+
+// ---------------------------------------------------------------- 2026-12-07 pack (ChatGPT-made, converted by scripts/import_pack_assets.py)
+// Registered so the asset docs list them as adopted. Screens use these paths directly (battle / board / invest / after-clear).
+const V4 = {
+  bosses: ['boss', 'ボス（初戦・再戦）', ['ボス戦']], battle_bg: ['background', 'ボス戦の背景', ['ボス戦']], fx: ['effect', 'ボス戦・進化・加入の演出', ['ボス戦', '研究所', '加入']],
+  board: ['board-card', '5つの問いのボードの絵', ['課題解決ボード（5段階）']], invest: ['invest', '架空の事業モデル', ['投資のれんしゅう', '地域の変化ニュース']],
+  company: ['company', '実在企業カードの一般的な技術イメージ（ロゴ・人物・商品なし）', ['ふりかえり：現実の会社', '図鑑：企業']],
+  items: ['item', '装備・アイテム', ['装備・アイテム']], restore: ['region', '地域の解決前・解決後', ['ふりかえり', '地域の復旧']], icons: ['ui', '新UIアイコン', ['ボス戦', '投資', '学習記録']],
+};
+const V4DIR = new URL('../public/assets/v4/', import.meta.url);
+for (const [dir, [category, label, screens]] of Object.entries(V4)) {
+  if (!existsSync(new URL(dir + '/', V4DIR))) continue;
+  for (const f of readdirSync(new URL(dir + '/', V4DIR)).filter((x) => x.endsWith('.webp')).sort()) {
+    const id = f.replace(/\.webp$/, '');
+    add({ id: `v4.${dir}.${id}`, name: `${label}：${id}`, category, screens, purpose: '12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）', file: `assets/v4/${dir}/${f}`, size: '-', aspect: '-', priority: 'B', status: 'adopted', source: 'design/incoming/20261207_pack', reference: [], fallback: 'icon:star', prompt: '(ChatGPT made; adopted as is)' });
+  }
+}
 
 // required for the main flow (screens every player sees) vs. quality-up extras
 const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);

@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-06（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（160件）を参照。
+> 最終更新：2026-12-07（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（163件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -38,16 +38,16 @@
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
 | ステージ出発 | `bg.greenland.before` `bg.aquavalley.before` `bg.voltmountain.before` `region.stage04` `region.stage05` `region.stage06` ほか | 9 |
+| 技術図鑑 | `card.sol.forest` `card.sol.routeA` `tech.cure-link` `tech.cure-logi` `tech.agri-seed` `tech.dro-gear` ほか | 7 |
+| ミラリンク発見演出 | `tech.cure-link` `tech.cure-logi` `tech.agri-seed` `tech.dro-gear` `tech.coin-tech` `fx.discovery` | 6 |
 | ワールドマップ（地域パネル） | `region.stage04` `region.stage05` `region.stage06` `region.stage07` `region.stage08` `region.bonus` | 6 |
+| 課題解決ボード | `tech.cure-link` `tech.cure-logi` `tech.agri-seed` `tech.dro-gear` `tech.coin-tech` | 5 |
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
-| 技術図鑑 | `card.sol.forest` `card.sol.routeA` `tech.cure-link` `tech.cure-logi` | 4 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
 | 配送センターの解決（相棒ごとの解き方カード） | `scene.prologue.tech` `scene.prologue.ener` `scene.prologue.logi` `scene.prologue.agri` | 4 |
 | 作戦ボード（第1ステージ） | `icon.local.water` `icon.local.farm` `icon.local.storage` `icon.local.delivery` | 4 |
 | ミラマート | `bg.shop` `item.berry` `item.pebble` `item.work_gloves` | 4 |
 | 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
-| 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
-| 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.hydro` `fac.town` | 3 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 
@@ -71,6 +71,9 @@
 - **施設：ボルトマウンテンの町（夜）** → `public/assets/facilities/town.webp`（768x768・透過）
 - **技術図鑑：遠隔医療** → `public/assets/techs/cure-link.webp`（512x384）
 - **技術図鑑：医療物資輸送** → `public/assets/techs/cure-logi.webp`（512x384）
+- **技術図鑑：品種改良・種苗（12/07追加）** → `public/assets/techs/agri-seed.webp`（512x384）
+- **技術図鑑：ドローン点検（12/07追加）** → `public/assets/techs/dro-gear.webp`（512x384）
+- **技術図鑑：キャッシュレス・会計の仕組み（12/07追加）** → `public/assets/techs/coin-tech.webp`（512x384）
 - **ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）** → `public/assets/minigame/machine.webp`（512x512・透過）
 - **エンディングの一枚絵（主人公と仲間たち）** → `public/assets/ending/ending_main.jpg`（1920x1080）
 - **ジオラマ背景：アクアバレー** → `public/assets/bg/diorama_stage02.jpg`（2400x420）

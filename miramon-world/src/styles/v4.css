@@ -144,3 +144,5 @@
 .zx-mon { background: none; border: 0; padding: 0; cursor: pointer; }
 .chip.click { cursor: pointer; border: 2px solid var(--ink); }
 .zx { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.inv-col > * { flex-shrink: 0; }
+.lg .tabs { padding-right: 150px; flex-wrap: wrap; }
