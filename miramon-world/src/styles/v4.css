@@ -139,3 +139,5 @@
   .print-area, .print-area * { visibility: visible; }
   .print-area { position: fixed; inset: 0; background: #fff; overflow: visible; }
 }
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.news-grid .news { padding: 8px 12px; font-size: 15px; }

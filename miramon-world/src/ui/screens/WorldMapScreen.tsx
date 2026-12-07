@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { arrive } from '../../core/region';
+import type { RegionId } from '../../core/v4';
 import { Btn, CloseBtn, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import worldJson from '../../data/world.json';
@@ -29,12 +31,12 @@ const POS: Record<string, [number, number, string]> = {
   prologue: [20, 62, '#2a5bd7'],
   stage01: [33, 40, '#3fa34d'],
   stage02: [48, 66, '#1fa7d8'],
-  stage03: [58, 30, '#e9a300'],
-  stage04: [72, 64, '#2f7fe0'],
-  stage05: [82, 38, '#8a6fc9'],
-  stage06: [88, 72, '#e46a8c'],
+  stage03: [60, 34, '#e9a300'],
+  stage04: [70, 62, '#2f7fe0'],
+  stage05: [86, 44, '#8a6fc9'],
+  stage06: [90, 76, '#e46a8c'],
   stage07: [64, 84, '#e0733a'],
-  stage08: [50, 18, '#1d2b53'],
+  stage08: [40, 13, '#1d2b53'],
   bonus: [12, 26, '#c99a1c'],
 };
 
@@ -81,7 +83,7 @@ export function WorldMapScreen() {
         const isImpl = !!IMPLEMENTED[w.id];
         const label = stt === 'locked' && w.id !== 'prologue' ? 'locked' : stt;
         return (
-          <div key={w.id} className={`wm-node ${label === 'locked' ? 'locked' : stt === 'open' ? 'open' : ''}`} style={{ left: `${x}%`, top: `${y}%` }} onClick={() => { setSel(w.id); sfx('click'); }} data-testid={`wm-${w.id}`}>
+          <div key={w.id} className={`wm-node ${label === 'locked' ? 'locked' : stt === 'open' ? 'open' : ''}`} style={{ left: `${x}%`, top: `${y}%`, zIndex: isImpl ? 3 : 1 }} onClick={() => { setSel(w.id); sfx('click'); }} data-testid={`wm-${w.id}`}>
             <div className="wm-pin" style={{ background: color, outline: sel === w.id ? '6px solid #ffd23f' : 'none' }}>{stt === 'cleared' ? '★' : label === 'locked' ? <Icon name="lock" size={36} /> : w.id === 'prologue' ? <Icon name="home" size={36} /> : w.id === 'bonus' ? '¥' : w.id.slice(-1)}</div>
             <div className="wm-label">{w.name}{!isImpl && <span className="wip" style={{ marginLeft: 6 }}>開発中</span>}</div>
           </div>
@@ -122,6 +124,8 @@ export function StageIntro() {
     store.setSave((s) => { s.flags[`${stageId}.visited`] = true; });
     runActions([{ type: 'goto', map: impl.map }]);
     if (first) startDialogue(impl.intro);
+    // 2026-12-07: the first boss trial happens on arrival (until it has been done once)
+    if (['stage01', 'stage02', 'stage03'].includes(stageId) && arrive(stageId as RegionId)) startDialogue(`boss_first_${stageId}`);
   };
   const theme: Record<string, string> = { stage01: 'linear-gradient(180deg,#bfe8ff,#9be06a)', stage02: 'linear-gradient(180deg,#bfe8ff,#4cc3f0)', stage03: 'linear-gradient(180deg,#ffe6b0,#9bc96a)' };
   return (

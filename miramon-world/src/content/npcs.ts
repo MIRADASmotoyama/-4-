@@ -11,6 +11,10 @@ export interface CharacterDef {
 const P = (f: string) => `assets/chars/${f}.webp`;
 
 export const CHARACTERS: Record<string, CharacterDef> = {
+  // 2026-12-07 bosses (pack art; shown as dialogue portraits)
+  boss_grantor: { id: 'boss_grantor', name: 'グラントル', role: 'グリーンランドのボス', portrait: 'assets/v4/bosses/grantor.webp', color: '#3f7a2e' },
+  boss_sandrain: { id: 'boss_sandrain', name: 'サンドレイン', role: 'アクアバレーのボス', portrait: 'assets/v4/bosses/sandrain.webp', color: '#b5832e' },
+  boss_voltreis: { id: 'boss_voltreis', name: 'ボルトレイス', role: 'ボルトマウンテンのボス', portrait: 'assets/v4/bosses/voltreis.webp', color: '#4a4f8f' },
   dr_mira: { id: 'dr_mira', name: 'ミラ博士', role: 'ミラモン研究所の所長', portrait: P('dr_mira'), color: '#2a6fd6' },
   mother: { id: 'mother', name: 'お母さん', role: 'キミの家族', portrait: P('npc_mother'), color: '#c76a3a' },
   clerk: { id: 'clerk', name: '店員のハナ', role: 'ミラマートの店員', portrait: P('npc_clerk'), color: '#d0802a' },

@@ -1,0 +1,267 @@
+[
+  {
+    "id": "prologue",
+    "title": "夢を探す旅",
+    "scenes": [
+      {
+        "id": "letter",
+        "place": "自宅",
+        "speaker": "母",
+        "line": "ミラ博士から手紙が届いているよ。これからどんな未来をつくりたいか、聞いてみたら？",
+        "nextAction": "博士の手紙を読む"
+      },
+      {
+        "id": "lab",
+        "place": "研究所",
+        "speaker": "ミラ博士",
+        "line": "世界にはいろいろな夢を持つミラモンがいる。キミも一緒に旅をして、自分の夢を探してみないか？",
+        "nextAction": "相棒診断→自由選択→加入クイズ"
+      },
+      {
+        "id": "delivery",
+        "place": "配送センター",
+        "speaker": "配送員",
+        "line": "野菜を待っている人がいるのに、荷物がまだ届いていないんだ。",
+        "nextAction": "選んだ相棒で解決する"
+      },
+      {
+        "id": "departure",
+        "place": "出発ゲート",
+        "speaker": "ミラ博士",
+        "line": "どの力も大切じゃ。世界には一人だけでは解決できない問題がある。まずはグリーンランドへ行こう。",
+        "nextAction": "stage01を解放"
+      }
+    ]
+  },
+  {
+    "id": "stage01",
+    "title": "グリーンランド｜食料不足",
+    "boss": "grantor",
+    "scenes": [
+      {
+        "id": "arrive",
+        "place": "市場",
+        "speaker": "店員",
+        "line": "棚に並べる野菜が足りないんだ。農場から市場まで、何が起きているのかな？",
+        "nextAction": "市場を調べる"
+      },
+      {
+        "id": "first_boss",
+        "place": "水路入口",
+        "speaker": "グラントル",
+        "line": "この土地のすべての力を、ひとつに集める！",
+        "nextAction": "初戦：根のバリア→撤退"
+      },
+      {
+        "id": "farm",
+        "place": "畑",
+        "speaker": "農家",
+        "line": "水が少なく、作業も間に合わない。たくさん育てるにはどうすればいいかな？",
+        "nextAction": "k_water/k_labor/e_farm60"
+      },
+      {
+        "id": "water",
+        "place": "水源",
+        "speaker": "住民",
+        "line": "水路が干上がっているよ。水源を調べてみよう。",
+        "nextAction": "e_water60"
+      },
+      {
+        "id": "storage",
+        "place": "倉庫",
+        "speaker": "倉庫係",
+        "line": "せっかく作った食べ物が保管中に傷んでしまうんだ。",
+        "nextAction": "k_loss/e_retention"
+      },
+      {
+        "id": "delivery",
+        "place": "配送所",
+        "speaker": "配送員",
+        "line": "運べる量にも限りがあるんだ。市場へ何人分届けられるかな？",
+        "nextAction": "e_delivery70"
+      },
+      {
+        "id": "board",
+        "place": "作戦",
+        "speaker": "ミラ博士",
+        "line": "作る、守る、運ぶ。どこか一つが足りなくても食料は届かない。順に考えよう。",
+        "nextAction": "5段階ボード→鍵"
+      },
+      {
+        "id": "rematch",
+        "place": "水路入口",
+        "speaker": "グラントル",
+        "line": "力を集めれば解決するはずだ！",
+        "nextAction": "最終戦"
+      },
+      {
+        "id": "restore",
+        "place": "市場",
+        "speaker": "店員",
+        "line": "畑から市場まで食料が届いたよ！ ありがとう！",
+        "nextAction": "復旧→学習まとめ→企業紹介→初回投資"
+      },
+      {
+        "id": "cliffhanger",
+        "place": "出発ゲート",
+        "speaker": "ミラ博士",
+        "line": "次は水が不足している町から知らせが来たぞ。",
+        "nextAction": "stage02解放"
+      }
+    ]
+  },
+  {
+    "id": "stage02",
+    "title": "アクアバレー｜水不足",
+    "boss": "sandrain",
+    "scenes": [
+      {
+        "id": "arrive",
+        "place": "村",
+        "speaker": "住民",
+        "line": "井戸の水が少ないんだ。水はあっても安心して使えるか分からないよ。",
+        "nextAction": "水源を探る"
+      },
+      {
+        "id": "first_boss",
+        "place": "貯水池",
+        "speaker": "サンドレイン",
+        "line": "水は一か所に集めれば守れる！",
+        "nextAction": "初戦→撤退"
+      },
+      {
+        "id": "source",
+        "place": "水源",
+        "speaker": "水管理員",
+        "line": "水の量と汚れは別々に調べる必要があるよ。",
+        "nextAction": "既存水源手がかり"
+      },
+      {
+        "id": "purifier",
+        "place": "浄水場",
+        "speaker": "技術員",
+        "line": "水を用途に合う状態にする設備だ。処理した水を送ってみよう。",
+        "nextAction": "既存浄水手がかり"
+      },
+      {
+        "id": "pipes",
+        "place": "配管",
+        "speaker": "住民",
+        "line": "途中の管から水がもれている。浄水だけでは届かないね。",
+        "nextAction": "既存漏水手がかり"
+      },
+      {
+        "id": "health",
+        "place": "村はずれ",
+        "speaker": "キュアモン",
+        "line": "きれいな水と衛生は健康を守るために大切なんだ。",
+        "nextAction": "w_health"
+      },
+      {
+        "id": "board",
+        "place": "作戦",
+        "speaker": "ミラ博士",
+        "line": "水の量と質の両方が大切じゃ。足りない部分を見つけよう。",
+        "nextAction": "5段階ボード→鍵"
+      },
+      {
+        "id": "rematch",
+        "place": "貯水池",
+        "speaker": "サンドレイン",
+        "line": "全部集めれば安心なはずだ！",
+        "nextAction": "最終戦"
+      },
+      {
+        "id": "restore",
+        "place": "村",
+        "speaker": "住民",
+        "line": "水路から水が届いたよ。砂漠でも安心して暮らせるね。",
+        "nextAction": "復旧→投資更新・企業紹介"
+      },
+      {
+        "id": "cliffhanger",
+        "place": "出発ゲート",
+        "speaker": "ミラ博士",
+        "line": "今度は雪山の町で電気が足りないらしい。",
+        "nextAction": "stage03解放"
+      }
+    ]
+  },
+  {
+    "id": "stage03",
+    "title": "ボルトマウンテン｜電力不足",
+    "boss": "voltreis",
+    "scenes": [
+      {
+        "id": "arrive",
+        "place": "町",
+        "speaker": "住民",
+        "line": "夜になると明かりが消えてしまうんだ。電気はいつでも作れるのかな？",
+        "nextAction": "電力設備を調査"
+      },
+      {
+        "id": "first_boss",
+        "place": "発電所前",
+        "speaker": "ボルトレイス",
+        "line": "電気はすべて私が管理する！",
+        "nextAction": "初戦→撤退"
+      },
+      {
+        "id": "solar",
+        "place": "太陽光設備",
+        "speaker": "技術員",
+        "line": "昼は日光があるけれど、夜は太陽光で発電できないよ。",
+        "nextAction": "既存太陽光手がかり"
+      },
+      {
+        "id": "wind",
+        "place": "風力設備",
+        "speaker": "技術員",
+        "line": "風の強さによって発電量は変わるよ。",
+        "nextAction": "既存風力手がかり"
+      },
+      {
+        "id": "battery",
+        "place": "蓄電施設",
+        "speaker": "エネルモン",
+        "line": "余った電気をためて、必要な時間に使おう。",
+        "nextAction": "既存蓄電手がかり"
+      },
+      {
+        "id": "demand",
+        "place": "町",
+        "speaker": "住民",
+        "line": "夕方には料理や暖房、照明をみんなが使うよ。",
+        "nextAction": "既存需要手がかり"
+      },
+      {
+        "id": "board",
+        "place": "作戦",
+        "speaker": "ミラ博士",
+        "line": "一日のどの時間にも必要な電力を届けられるように考えるんじゃ。",
+        "nextAction": "5段階ボード→鍵"
+      },
+      {
+        "id": "rematch",
+        "place": "発電所前",
+        "speaker": "ボルトレイス",
+        "line": "すべての電気をひとつの力に！",
+        "nextAction": "最終戦"
+      },
+      {
+        "id": "restore",
+        "place": "町",
+        "speaker": "住民",
+        "line": "夜にも窓や街灯が明るくなったよ！",
+        "nextAction": "復旧→投資更新・企業紹介"
+      },
+      {
+        "id": "ending",
+        "place": "丘",
+        "speaker": "ミラ博士",
+        "line": "食料も水も電気も、違う仕事の協力で支えられている。キミはどんな未来をつくりたい？",
+        "nextAction": "中間エンディング→自由探索・記述"
+      }
+    ]
+  }
+]

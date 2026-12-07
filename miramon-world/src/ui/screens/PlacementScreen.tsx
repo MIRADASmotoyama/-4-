@@ -17,6 +17,7 @@ import { boardFor } from '../../content/boards';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
+import { approve, editedAfterApproval, openFinalBattle } from '../../core/region';
 
 export function PlacementScreen() {
   const g = useGame();
@@ -71,7 +72,7 @@ function Stage1() {
     }), 900);
     return () => window.clearInterval(id);
   }, [phase]);
-  useEffect(() => { if (phase === 'result') sfx(res.success ? 'fanfare' : 'ng'); }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (phase === 'result') { sfx(res.success ? 'fanfare' : 'ng'); if (!res.success) editedAfterApproval('stage01'); } }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const run = () => {
     if (res.overBudget) { sfx('ng'); return; }
     setTries((t) => t + 1);
@@ -80,21 +81,13 @@ function Stage1() {
   };
   const [resTab, setResTab] = useState<'cmp' | 'work'>('cmp');
   const finished = useRef(false);
+  // 2026-12-07: a successful plan gives the key; the region is restored after the final boss (snapshot of this plan)
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
     const team2 = (Object.values(team) as string[]).filter((id) => !isLocal(id));
-    store.setSave((sv) => {
-      sv.stageBest.stage01 = { success: true, team: team2, score: { 届いた量: res.delivered, 環境: res.environment, 費用: res.cost }, at: Date.now() };
-      for (const id of team2) {
-        const m = sv.monsters[id as MonsterId];
-        if (m) { m.exp += 40; m.level = levelForExp(m.exp); }
-      }
-      sv.usedActions.stage01 = usedActionIds({ stage: 'stage01', team, techs });
-    });
-    closeOverlay();
-    runActions([{ type: 'exp', amount: 10 }, { type: 'fx', kind: 'restore' }]);
-    startDialogue('s1_clear');
+    approve({ stage: 'stage01', team: team2, techs, plan: { ...team }, score: { 届いた量: res.delivered, 環境: res.environment, 費用: res.cost }, usedActions: usedActionIds({ stage: 'stage01', team, techs }) });
+    openFinalBattle('stage01');
   };
   const running = phase !== 'plan';
   const st = running ? step : -1; // animation step: 1 water, 2 crops, 3 storage, 4 trucks, 5 market
@@ -211,7 +204,7 @@ function Stage1() {
               {res.success ? (
                 <>
                   <Btn onClick={() => setPhase('plan')} testId="btn-replan">計画を見直す</Btn>
-                  <Btn variant="gold" icon="next" onClick={finish} testId="btn-finish">グリーンランドへ</Btn>
+                  <Btn variant="gold" icon="next" onClick={finish} testId="btn-finish">作戦の鍵でボスのバリアへ</Btn>
                 </>
               ) : (
                 <>

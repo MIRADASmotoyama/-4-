@@ -1,0 +1,68 @@
+{
+  "rules": "1 point per selected interest; ties all shown; override freely; do not infer ability",
+  "questions": [
+    {
+      "prompt": "街に行ったら何を見てみたい？",
+      "options": [
+        {
+          "label": "機械が動く工場",
+          "monster": "tech"
+        },
+        {
+          "label": "野菜が育つ農場",
+          "monster": "agri"
+        },
+        {
+          "label": "電気を作る発電所",
+          "monster": "ener"
+        },
+        {
+          "label": "荷物が集まる配送所",
+          "monster": "logi"
+        }
+      ]
+    },
+    {
+      "prompt": "困っている人を見たら何をしてみたい？",
+      "options": [
+        {
+          "label": "機械を直す",
+          "monster": "tech"
+        },
+        {
+          "label": "食べ物を作る",
+          "monster": "agri"
+        },
+        {
+          "label": "明かりを届ける",
+          "monster": "ener"
+        },
+        {
+          "label": "必要な荷物を運ぶ",
+          "monster": "logi"
+        }
+      ]
+    },
+    {
+      "prompt": "どんな未来をつくりたい？",
+      "options": [
+        {
+          "label": "技術で仕事が楽になる",
+          "monster": "tech"
+        },
+        {
+          "label": "みんなが食べられる",
+          "monster": "agri"
+        },
+        {
+          "label": "いつでも電気を使える",
+          "monster": "ener"
+        },
+        {
+          "label": "どこへでも物が届く",
+          "monster": "logi"
+        }
+      ]
+    }
+  ]
+}

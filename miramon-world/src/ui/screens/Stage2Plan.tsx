@@ -13,6 +13,7 @@ import { closeOverlay, runActions, startDialogue } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
+import { approve, editedAfterApproval, openFinalBattle } from '../../core/region';
 import { BackToBoard, CompareMini, Meter, boardTeam, giveWorkExp, growthOf, ownedNonBorrowed } from './placementParts';
 
 /** Aqua Valley water-flow diorama: source → purifier → tank → pipes → village.
@@ -92,11 +93,8 @@ export function Stage2() {
     if (finished.current) return;
     finished.current = true;
     const team = [plan.purifier, plan.pipe, plan.monitor].filter(Boolean) as string[];
-    store.setSave((sv) => { sv.stageBest.stage02 = { success: true, team, score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.usedActions.stage02 = usedActionIds({ stage: 'stage02', plan }); sv.flags['stage02.cleared'] = true; sv.stages.stage02 = 'cleared'; sv.stages.stage03 = sv.stages.stage03 === 'cleared' ? 'cleared' : 'open'; });
-    giveWorkExp(team);
-    closeOverlay();
-    runActions([{ type: 'fx', kind: 'restore' }, { type: 'save' }]);
-    startDialogue('s2_clear');
+    approve({ stage: 'stage02', team, techs: [], plan: { ...plan }, score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, usedActions: usedActionIds({ stage: 'stage02', plan }) });
+    openFinalBattle('stage02');
   };
   const badge = (p: S2Part, opt?: boolean) => { const c = chk(p); return <span className={`need-badge inline ${c.ok ? "ok" : opt ? "optional" : "ng"}`} data-testid={`need2-${p}`}><Icon name={c.ok ? 'check' : 'hint'} size={16} />{c.label}{c.ok ? '' : '・足りない'}</span>; };
   return (
@@ -159,10 +157,10 @@ export function Stage2() {
               <Meter label="合計" value={r.cost} max={160} goal={STAGE02.budget} color={r.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE02.budget}`} />
               <div className="muted" style={{ fontSize: 12 }}>事業予算はおさいふとは別。何回でも試せるよ。</div>
             </div>
-            <Btn variant="gold" size="big" disabled={r.overBudget} onClick={() => { setResult(r); setTries((t) => t + 1); toTop(); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run2">実行！</Btn>
+            <Btn variant="gold" size="big" disabled={r.overBudget} onClick={() => { setResult(r); setTries((t) => t + 1); toTop(); sfx(r.success ? 'fanfare' : 'ng'); if (!r.success) editedAfterApproval('stage02'); }} testId="btn-run2">実行！</Btn>
             <BackToBoard stage="stage02" />
             {result && (() => { const b0 = simulate02({ route: 'B' }); const cmp = <CompareMini rows={[['村に届いた水', b0.delivered, result.delivered, result.delivered >= STAGE02.targets.delivered], ['環境指標', 90, result.environment, result.environment >= STAGE02.targets.environment], ['費用', '0ミラ', `${result.cost}ミラ`, !result.overBudget]]} />; return result.success
-              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">安全な水が届いた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }} data-testid="fail-story2">{failStory02(plan, result)}</div><div style={{ margin: 10, flexWrap: "wrap", justifyContent: "center", gap: 8 }} className="row"><MonsterWorkButton plan={{ stage: 'stage02', plan }} /><Btn variant="gold" onClick={finish} testId="btn-finish2">アクアバレーへ</Btn></div></Panel>
+              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon">安全な水が届いた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }} data-testid="fail-story2">{failStory02(plan, result)}</div><div style={{ margin: 10, flexWrap: "wrap", justifyContent: "center", gap: 8 }} className="row"><MonsterWorkButton plan={{ stage: 'stage02', plan }} /><Btn variant="gold" onClick={finish} testId="btn-finish2">作戦の鍵でボスのバリアへ</Btn></div></Panel>
               : <Panel className="pop"><div className="fail-story" data-testid="fail-story2"><Icon name="hint" size={22} />{failStory02(plan, result)}</div>{tries > 1 && <ul style={{ paddingLeft: 20, margin: '6px 0' }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>}{cmp}<Btn variant="gold" onClick={() => { setFocus(weakPart02(plan, result)); setResult(null); }} testId="btn-retry2">作戦ボードで見直す</Btn></Panel>; })()}
             <div className="muted">※架空の学習モデルです。</div>
           </div>

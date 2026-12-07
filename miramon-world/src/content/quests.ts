@@ -1,4 +1,6 @@
 import type { SaveData } from '../core/types';
+import { atLeast } from '../core/v4';
+import { TECHS } from './techs';
 import { STAGE01_BOARD_REQ, STAGE01_EVIDENCE, STAGE01_TESTIMONY } from './clues';
 
 export interface QuestView { chapter: string; title: string; steps: { label: string; done: boolean }[] }
@@ -36,7 +38,8 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: `現地を調査する ${e}/${STAGE01_EVIDENCE.length}（${STAGE01_BOARD_REQ.evidence}か所以上）`, done: e >= STAGE01_BOARD_REQ.evidence },
         { label: '本部で課題解決ボードを完成', done: !!f['s1.board'] },
         { label: `プランのミラモンを仲間にする ${team}/${need.length}`, done: plan.length ? team >= need.length : team >= 2 },
-        { label: '配置計画で90人分以上を届ける', done: !!f['stage01.cleared'] },
+        { label: '作戦を検証して「作戦の鍵」を手に入れる（90人分以上）', done: atLeast(s, 'stage01', 'planApproved') },
+        { label: 'ボス「グラントル」に再挑戦して地域を復旧', done: !!f['stage01.cleared'] },
       ],
     };
   }
@@ -48,7 +51,8 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: '漁師の話を聞く', done: c('w_river') },
         { label: 'わき水を調べる', done: c('w_spring') },
         { label: '本部で課題解決ボードを完成', done: !!f['s2.board'] },
-        { label: '水の計画を実行する', done: !!f['stage02.cleared'] },
+        { label: '作戦を検証して「作戦の鍵」を手に入れる', done: atLeast(s, 'stage02', 'planApproved') },
+        { label: 'ボス「サンドレイン」に再挑戦して地域を復旧', done: !!f['stage02.cleared'] },
       ],
     };
   }
@@ -60,7 +64,8 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: '発電所の技師の話を聞く', done: c('v_plant') },
         { label: '町の子の話を聞く', done: c('v_waste') },
         { label: '本部で課題解決ボードを完成', done: !!f['s3.board'] },
-        { label: '電気の計画を実行する', done: !!f['stage03.cleared'] },
+        { label: '作戦を検証して「作戦の鍵」を手に入れる', done: atLeast(s, 'stage03', 'planApproved') },
+        { label: 'ボス「ボルトレイス」に再挑戦して地域を復旧', done: !!f['stage03.cleared'] },
       ],
     };
   }
@@ -68,7 +73,7 @@ export function currentQuest(s: SaveData): QuestView | null {
     const own = Object.values(s.monsters).filter((m) => m && !m.borrowed).length;
     return { chapter: '体験版クリア！', title: '自由に冒険を楽しもう', steps: [
       { label: `ミラモンを全員仲間にする ${own}/12`, done: own >= 12 },
-      { label: `ミラリンクで技術を見つける ${s.techs.length}/10`, done: s.techs.length >= 10 },
+      { label: `ミラリンクで技術を見つける ${s.techs.length}/${TECHS.length}`, done: s.techs.length >= TECHS.length },
       { label: 'ミラモンを第3形態まで育てる', done: Object.values(s.monsters).some((m) => m?.form === 3) },
       { label: 'メニューの「冒険修了証」を見る', done: !!f['trial.ending'] },
     ] };

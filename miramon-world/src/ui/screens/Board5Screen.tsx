@@ -1,0 +1,226 @@
+// 5-step problem-solving board (2026-12-07): problem → causes → assign (one slot per screen) → impact → verify.
+// One question per screen, related picture only; the numbers come from the existing stage rules (board5.ts).
+// Success = the key for the final boss. The previous boards (cause map / detailed placement) stay available.
+import { useMemo, useState } from 'react';
+import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
+import { Icon } from '../components/Icon';
+import { WriteBox } from '../components/Quiz';
+import { MONSTER_MAP } from '../../content/monsters';
+import { lessonFor, PACK_MON } from '../../content/pack';
+import { closeOverlay, openScreen, toast } from '../../core/engine';
+import { store } from '../../core/store';
+import { sfx } from '../../core/audio';
+import type { MonsterId } from '../../core/types';
+import { B5_SLOTS, b5Options, b5Simulate, usedElsewhere, type B5Plan, type B5Stage } from '../../core/rules/board5';
+import { STAGE01_TECH } from '../../core/rules/stage01';
+import { TECH_MAP } from '../../content/techs';
+import { usedActionIds } from '../../content/actions';
+import { growthOf } from './placementParts';
+import { approve, editedAfterApproval, REGION_NAME } from '../../core/region';
+import { hasKey, logAnswer } from '../../core/v4';
+
+const STEPS = ['問題', '原因', '担当', '影響', '検証'];
+const FLAG = { stage01: 's1', stage02: 's2', stage03: 's3' } as const;
+const img = (p?: string) => (p ? `assets/v4/${p.replace('assets/additions/', '').replace(/^board\//, 'board/').replace(/^icons\/(.*)\.png$/, 'icons/$1.webp')}` : '');
+
+export function Board5Screen() {
+  const g = useGame();
+  const stage = (g.ui.overlayParams.stage as B5Stage) ?? 'stage01';
+  const lesson = lessonFor(stage);
+  const st = (id: string) => lesson.steps.find((x) => x.id === id)!;
+  const prev = g.save.v4?.approved?.[stage];
+  const [step, setStep] = useState<number>(Number(g.ui.overlayParams.step ?? (g.save.flags[`${FLAG[stage]}.board`] ? 2 : 0)));
+  const [plan, setPlan] = useState<B5Plan>(() => (prev?.plan as B5Plan) ?? (stage === 'stage02' ? { route: 'B' } : {}));
+  const [techs, setTechs] = useState<string[]>(prev?.techs ?? []);
+  const [slotIdx, setSlotIdx] = useState(0);
+  const [verified, setVerified] = useState(false);
+  const growth = useMemo(() => growthOf(), []);
+  const res = b5Simulate(stage, plan, techs, growth);
+  const go = (n: number) => { sfx('click'); setStep(n); };
+  const art = (paths?: string[], i = 0) => paths?.length ? <img src={img(paths[Math.min(i, paths.length - 1)])} alt="" data-testid="b5-art" /> : null;
+  const head = (
+    <div className="b5-head">
+      <span className="panel-title"><Icon name="chart" size={28} />課題解決ボード：{REGION_NAME[stage]}</span>
+      <div className="b5-steps" data-testid="b5-steps">{STEPS.map((x, i) => <span key={x} className={i === step ? 'on' : i < step ? 'done' : ''}>{i + 1}.{x}</span>)}</div>
+      <span className="chip">{step + 1}/5</span>
+    </div>
+  );
+  return (
+    <div className="b5" data-testid="board5">
+      {head}
+      <CloseBtn onClick={closeOverlay} />
+      {step === 0 && <ProblemStep stage={stage} s={st('problem')} art={art(st('problem').visualCandidates)} onOk={() => go(1)} />}
+      {step === 1 && <CausesStep stage={stage} s={st('causes')} art={(i) => art(st('causes').visualCandidates, i)} onOk={() => { store.setSave((s) => { s.flags[`${FLAG[stage]}.board`] = true; }); go(2); }} onBack={() => go(0)} />}
+      {step === 2 && (() => {
+        const slots = B5_SLOTS[stage];
+        const sl = slots[slotIdx];
+        const card = st('assign').cards?.[sl.card];
+        const opts = b5Options(stage, sl.key, growth);
+        const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
+        const isMon = (id: string) => id in MONSTER_MAP;
+        const cur = plan[sl.key];
+        return (
+          <>
+            <div className="b5-body">
+              <div className="b5-art">{art(st('assign').visualCandidates, sl.card)}<div className="muted" style={{ fontWeight: 800 }}>{card?.benefit ? `よい点：${card.benefit}` : ''}<br />{card?.tradeoff ? `気をつける点：${card.tradeoff}` : ''}</div></div>
+              <div className="b5-main">
+                <div className="row" style={{ gap: 6 }}>{slots.map((x, i) => <span key={x.key} className={`chip ${i === slotIdx ? '' : 'mini'}`} style={{ background: i === slotIdx ? '#ffd23f' : plan[x.key] ? '#c8f0b8' : '#fff' }}>{x.label}{plan[x.key] ? '✓' : ''}</span>)}</div>
+                <div className="b5-prompt" data-testid="b5-slot">{sl.label}：{sl.kind === 'route' ? 'どのルートで水を運ぶ？' : `${card?.solution ?? ''}。だれに任せる？`}</div>
+                {sl.optional && <div className="muted" style={{ fontWeight: 800 }}>この枠はなくても成功できることがあるよ（費用と効果をくらべよう）。</div>}
+                <div className="b5-slot">
+                  {opts.map((o) => {
+                    const mon = isMon(o.id);
+                    const have = !mon || owned(o.id);
+                    const busy = have && usedElsewhere(stage, plan, sl.key, o.id);
+                    return (
+                      <button key={o.id} type="button" className={`b5-cand ${cur === o.id ? 'sel' : ''} ${!have || busy ? 'locked' : ''}`} disabled={!have || busy}
+                        onClick={() => { sfx('click'); setPlan((p) => ({ ...p, [sl.key]: o.id })); setVerified(false); }} data-testid={`b5-opt-${o.id}`}>
+                        {mon ? <MonImg id={o.id as MonsterId} form={g.save.monsters[o.id as MonsterId]?.form} silhouette={!have} /> : <Icon name={sl.kind === 'route' ? 'map' : 'home'} size={60} />}
+                        <div>{mon ? MONSTER_MAP[o.id as MonsterId].name : o.label}{o.evo ? '（進化）' : ''}</div>
+                        <div style={{ fontSize: 13 }}>{have ? o.effect : 'まだ仲間じゃない'}</div>
+                        <div style={{ fontSize: 13 }}>{o.cost}ミラ</div>
+                        {!have && <div className="where">いる場所：{PACK_MON[o.id as MonsterId]?.recruitment.place ?? '？'}</div>}
+                        {busy && <div className="where">ほかの枠で活やく中</div>}
+                      </button>
+                    );
+                  })}
+                  {sl.optional && <button type="button" className={`b5-cand ${!cur ? 'sel' : ''}`} onClick={() => { setPlan((p) => ({ ...p, [sl.key]: undefined })); setVerified(false); }} data-testid="b5-opt-none"><Icon name="close" size={60} /><div>なし</div><div style={{ fontSize: 13 }}>費用 0</div></button>}
+                </div>
+              </div>
+            </div>
+            <div className="b5-foot">
+              <Btn icon="back" onClick={() => (slotIdx > 0 ? setSlotIdx(slotIdx - 1) : go(1))}>もどる</Btn>
+              <span className="chip">予算 {res.cost}/{res.budget}ミラ（プロジェクト用。おこづかいは減らない）</span>
+              <Btn variant="gold" disabled={!cur && !sl.optional} onClick={() => (slotIdx + 1 < slots.length ? setSlotIdx(slotIdx + 1) : go(3))} testId="b5-next">つぎへ</Btn>
+            </div>
+          </>
+        );
+      })()}
+      {step === 3 && (
+        <>
+          <div className="b5-body">
+            <div className="b5-art">{art(st('impact').visualCandidates, 0)}{art(st('impact').visualCandidates, 1)}</div>
+            <div className="b5-main">
+              <div className="b5-prompt">{st('impact').prompt}</div>
+              <ImpactList stage={stage} res={res} />
+              <WriteBox eventId={`write:${stage}.impact`} stage={stage} prompt={st('impact').reflection ?? 'この計画で、だれにどんな影響がある？'} />
+            </div>
+          </div>
+          <div className="b5-foot"><Btn icon="back" onClick={() => { setSlotIdx(B5_SLOTS[stage].length - 1); go(2); }}>もどる</Btn><span /><Btn variant="gold" onClick={() => go(4)} testId="b5-next">つぎへ</Btn></div>
+        </>
+      )}
+      {step === 4 && (
+        <>
+          <div className="b5-body">
+            <div className="b5-art">{art(st('verify').visualCandidates, verified && res.success ? 2 : 0)}</div>
+            <div className="b5-main">
+              <div className="b5-prompt">{st('verify').prompt}</div>
+              {stage === 'stage01' && STAGE01_TECH.filter((t) => g.save.techs.includes(t.id)).length > 0 && (
+                <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}><b>技術カード：</b>{STAGE01_TECH.filter((t) => g.save.techs.includes(t.id)).map((t) => <Btn key={t.id} size="small" variant={techs.includes(t.id) ? 'blue' : undefined} onClick={() => { setTechs((x) => (x.includes(t.id) ? x.filter((y) => y !== t.id) : [...x, t.id])); setVerified(false); }} testId={`b5-tech-${t.id}`}>{TECH_MAP[t.id].name}（{t.cost}ミラ）</Btn>)}</div>
+              )}
+              {stage !== 'stage01' && g.save.techs.some((t) => ['agri-seed', 'dro-gear', 'link-tech', 'aqua-ener', 'ener-tech'].includes(t)) && <div className="muted" style={{ fontWeight: 800 }}>発見した技術は、今のボードでは効果なし（ボス戦の連携技で活やく）。</div>}
+              {!verified ? (
+                <Btn variant="gold" size="big" disabled={res.overBudget} onClick={() => {
+                  setVerified(true);
+                  sfx(res.success ? 'fanfare' : 'ng');
+                  store.setSave((s) => logAnswer(s, { eventId: `board:${stage}.verify`, stage, kind: 'board', prompt: '作戦の検証', answer: `${res.success ? '成功' : '不足'}：${res.team.join('+')}` }));
+                  if (res.success) approve({ stage, team: res.team, techs, plan: { ...plan }, score: res.score, usedActions: usedActionIds(stage === 'stage01' ? { stage, team: plan, techs } : stage === 'stage02' ? { stage, plan: { ...plan, route: (plan.route as 'A' | 'B') ?? 'B' } } : { stage, plan }) });
+                  else editedAfterApproval(stage);
+                }} testId="b5-verify">{res.overBudget ? `予算オーバー（${res.cost}/${res.budget}）` : 'この作戦で確かめる'}</Btn>
+              ) : (
+                <>
+                  {res.meters.map((m) => (
+                    <div key={m.label} className="b5-meter"><span>{m.label}</span><div className={`bar ${m.ok ? '' : 'ng'}`}><i style={{ width: `${Math.min(100, (m.value / m.max) * 100)}%` }} /><u style={{ left: `${Math.min(100, (m.goal / m.max) * 100)}%` }} /></div><span>{m.value}{m.unit}{m.ok ? ' ✓' : ' ✗'}</span></div>
+                  ))}
+                  {res.success ? (
+                    <div className="b5-key" data-testid="b5-success"><img src="assets/v4/icons/boss_key.webp" alt="" style={{ width: 64, height: 64 }} />作戦成功！ 「作戦の鍵」を手に入れた。この鍵でボスのバリアを開けられる。</div>
+                  ) : (
+                    <Panel style={{ padding: 10 }} data-testid="b5-fail"><b>まだ足りないところ（1つずつ直そう）：</b><div style={{ fontWeight: 800, margin: '4px 0' }}>{res.hints[0] ?? '目標にとどかなかった。'}</div>
+                      {res.weak && <Btn size="small" icon="back" onClick={() => { setSlotIdx(Math.max(0, B5_SLOTS[stage].findIndex((x) => x.key === res.weak))); setVerified(false); go(2); }} testId="b5-fix">「{B5_SLOTS[stage].find((x) => x.key === res.weak)?.label}」を見直す</Btn>}
+                    </Panel>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+          <div className="b5-foot">
+            <Btn icon="back" onClick={() => { setVerified(false); go(3); }}>もどる</Btn>
+            <div className="row" style={{ gap: 6 }}>
+              <Btn size="small" icon="chart" onClick={() => openScreen('placement', { stage, team: stage === 'stage01' ? plan : undefined })} testId="b5-detail">くわしい配置画面</Btn>
+              <Btn size="small" icon="book" onClick={() => openScreen('board', { stage })} testId="b5-oldboard">原因マップ（前のボード）</Btn>
+            </div>
+            {verified && res.success && hasKey(g.save, stage)
+              ? <Btn variant="gold" size="big" onClick={() => openScreen('party', { stage, mode: 'final' })} testId="b5-boss">鍵を持ってボスへ</Btn>
+              : <Btn onClick={() => { if (!res.success && verified) toast('作戦はあとで見直せるよ。プロジェクト本部からもう一度開ける'); closeOverlay(); }}>とじる</Btn>}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function ProblemStep({ stage, s, art, onOk }: { stage: string; s: ReturnType<typeof lessonFor>['steps'][number]; art: React.ReactNode; onOk: () => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const ok = picked === s.answerIndex;
+  return (
+    <>
+      <div className="b5-body">
+        <div className="b5-art">{art}</div>
+        <div className="b5-main">
+          <div className="b5-prompt" data-testid="b5-problem">{s.prompt}</div>
+          {s.options!.map((o, k) => (
+            <button key={k} type="button" className={`quiz-opt ${picked === k ? (ok ? 'ok' : 'ng') : ''}`} data-testid={`b5-p-${k}`} onClick={() => {
+              setPicked(k); sfx(k === s.answerIndex ? 'ok' : 'ng');
+              store.setSave((sv) => logAnswer(sv, { eventId: `board:${stage}.problem`, stage, kind: 'board', prompt: s.prompt, answer: o }));
+            }}>{o}</button>
+          ))}
+          {picked !== null && <div className={`quiz-explain ${ok ? 'ok' : 'ng'}`}><Icon name={ok ? 'check' : 'hint'} size={22} />{ok ? 'そのとおり！ これがいちばん困っていることだね。' : s.wrongHint}</div>}
+        </div>
+      </div>
+      <div className="b5-foot"><span /><span /><Btn variant="gold" disabled={!ok} onClick={onOk} testId="b5-next">つぎへ</Btn></div>
+    </>
+  );
+}
+
+function CausesStep({ stage, s, art, onOk, onBack }: { stage: string; s: ReturnType<typeof lessonFor>['steps'][number]; art: (i: number) => React.ReactNode; onOk: () => void; onBack: () => void }) {
+  const chains = (s.chains ?? []).map((c) => c.split('→'));
+  const effects = useMemo(() => chains.map((c, i) => ({ i, t: c[1] })).sort((a, b) => (a.t.length * 7 + a.i * 3) % 5 - (b.t.length * 7 + b.i * 3) % 5), [s]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [done, setDone] = useState<number[]>([]);
+  const [cause, setCause] = useState<number | null>(null);
+  const [miss, setMiss] = useState<number | null>(null);
+  const pickEffect = (i: number) => {
+    if (cause === null) return;
+    if (i === cause) { sfx('ok'); setDone((d) => [...d, i]); setCause(null); setMiss(null); }
+    else { sfx('ng'); setMiss(i); store.setSave((sv) => logAnswer(sv, { eventId: `board:${stage}.causes`, stage, kind: 'board', prompt: s.prompt, answer: `${chains[cause][0]}→${chains[i][1]}`, hint: true })); }
+  };
+  const all = done.length === chains.length;
+  return (
+    <>
+      <div className="b5-body">
+        <div className="b5-art">{art(cause ?? done[done.length - 1] ?? 0)}</div>
+        <div className="b5-main">
+          <div className="b5-prompt">{s.prompt}</div>
+          <div className="muted" style={{ fontWeight: 800 }}>左の「原因」をえらんでから、右の「その結果」をえらぼう。</div>
+          <div className="b5-chain">
+            <div className="col" style={{ gap: 8 }}>{chains.map((c, i) => <button key={i} type="button" className={`b5-card ${done.includes(i) ? 'ok' : cause === i ? 'sel' : ''}`} disabled={done.includes(i)} onClick={() => { sfx('click'); setCause(i); setMiss(null); }} data-testid={`b5-cause-${i}`}>{c[0]}</button>)}</div>
+            <div style={{ textAlign: 'center', fontSize: 34, fontWeight: 900 }}>→</div>
+            <div className="col" style={{ gap: 8 }}>{effects.map(({ i, t }) => <button key={i} type="button" className={`b5-card ${done.includes(i) ? 'ok' : miss === i ? 'ng' : ''}`} disabled={done.includes(i)} onClick={() => pickEffect(i)} data-testid={`b5-effect-${i}`}>{t}</button>)}</div>
+          </div>
+          {miss !== null && <div className="quiz-explain ng"><Icon name="hint" size={22} />その原因からは、その結果にはつながりにくいよ。もう一度考えてみよう。</div>}
+          <div className="b5-graph" data-testid="b5-graph"><b>キミがつないだ「原因 → 結果」</b>{done.length ? done.map((i) => <div key={i} className="edge">{chains[i][0]}<span className="arrow">→</span>{chains[i][1]}<span className="arrow">→</span>困りごと</div>) : <span className="muted">まだない</span>}</div>
+          {all && <div className="quiz-explain ok"><Icon name="check" size={22} />1つの原因だけではなく、いくつもの原因がつながって困りごとになっていたね。</div>}
+        </div>
+      </div>
+      <div className="b5-foot"><Btn icon="back" onClick={onBack}>もどる</Btn><span /><Btn variant="gold" disabled={!all} onClick={onOk} testId="b5-next">つぎへ</Btn></div>
+    </>
+  );
+}
+
+function ImpactList({ stage, res }: { stage: B5Stage; res: ReturnType<typeof b5Simulate> }) {
+  const rows: [string, string][] = stage === 'stage01'
+    ? [['農家', `つくれる量 → ${res.meters[1].value}人分`], ['市場', `届く食料 → ${res.meters[3].value}人分（目標 ${res.meters[3].goal}）`], ['住民', res.meters[3].ok ? '野菜の値上がりが落ち着き、家計の負担が軽くなりそう' : 'まだ食料が足りない家庭がある'], ['自然', `環境 ${res.meters[4].value}`]]
+    : stage === 'stage02'
+      ? [['住民', `安全な水 → ${res.meters[2].value}（目標 ${res.meters[2].goal}）`], ['農家', res.meters[2].ok ? '畑にも水を回せそう' : '水を節約しないといけない'], ['水道を守る人', `もれ ${res.meters[1].value}%`], ['自然', `環境 ${res.meters[3].value}`]]
+      : [['家庭', `夜の電気 ${res.meters[2].value}/${res.meters[2].goal}`], ['農場・冷蔵庫', `夕方の電気 ${res.meters[1].value}/${res.meters[1].goal}`], ['町', res.meters.slice(0, 3).every((m) => m.ok) ? '停電が起きにくくなる' : 'まだ停電の心配がある'], ['自然', `環境 ${res.meters[3].value}`]];
+  return <div className="col" style={{ gap: 6 }} data-testid="b5-impact">{rows.map(([w, t]) => <div key={w} className="lg-row"><b>{w}：</b>{t}</div>)}</div>;
+}

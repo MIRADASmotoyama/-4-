@@ -30,6 +30,11 @@ import { EndingScreen } from './ui/screens/EndingScreen';
 import { DiscoveryScreen, MissionScreen } from './ui/screens/DiscoveryScreen';
 import { InquiryScreen } from './ui/screens/InquiryScreen';
 import { RequestsScreen } from './ui/screens/RequestsScreen';
+import { BattleScreen, PartyScreen } from './ui/screens/BattleScreen';
+import { Board5Screen } from './ui/screens/Board5Screen';
+import { AfterClearScreen } from './ui/screens/AfterClearScreen';
+import { InvestScreen } from './ui/screens/InvestScreen';
+import { LearningScreen } from './ui/screens/LearningScreen';
 import { boardFor } from './content/boards';
 import { solvedBoard } from './core/rules/board';
 
@@ -106,6 +111,12 @@ function Overlay() {
     case 'mission': return <MissionScreen />;
     case 'inquiry': return <InquiryScreen />;
     case 'requests': return <RequestsScreen />;
+    case 'battle': return <BattleScreen key={JSON.stringify(g.ui.overlayParams)} />;
+    case 'party': return <PartyScreen />;
+    case 'board5': return <Board5Screen key={String(g.ui.overlayParams.stage)} />;
+    case 'afterClear': return <AfterClearScreen />;
+    case 'invest': return <InvestScreen />;
+    case 'learning': return <LearningScreen />;
     default: return null;
   }
 }

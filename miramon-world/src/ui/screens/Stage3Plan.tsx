@@ -12,6 +12,7 @@ import { closeOverlay, runActions, startDialogue } from '../../core/engine';
 import { store } from '../../core/store';
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
+import { approve, editedAfterApproval, openFinalBattle } from '../../core/region';
 import { BackToBoard, CompareMini, Diorama, Meter, boardTeam, giveWorkExp, growthOf, ownedNonBorrowed } from './placementParts';
 
 const GEN_ART: Record<string, string[]> = { ener: ['fac.solar', 'card.sol.solar'], aqua: ['fac.hydro', 'card.sol.hydro'], gear: ['fac.wind', 'card.sol.wind'] };
@@ -50,11 +51,8 @@ export function Stage3() {
     if (finished.current) return;
     finished.current = true;
     const team = [...new Set(Object.values(plan).filter(Boolean) as string[])];
-    store.setSave((sv) => { sv.stageBest.stage03 = { success: true, team, score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, at: Date.now() }; sv.usedActions.stage03 = usedActionIds({ stage: 'stage03', plan }); sv.flags['stage03.cleared'] = true; sv.stages.stage03 = 'cleared'; });
-    giveWorkExp(team);
-    closeOverlay();
-    runActions([{ type: 'fx', kind: 'restore' }, { type: 'save' }]);
-    startDialogue('s3_clear');
+    approve({ stage: 'stage03', team, techs: [], plan: { ...plan }, score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, usedActions: usedActionIds({ stage: 'stage03', plan }) });
+    openFinalBattle('stage03');
   };
   const effOf = (k: S3Key, id: string) => {
     if (k === 'gen1' || k === 'gen2') { const o = STAGE03.gen.find((x) => x.id === id)!; const b = growth03('gen', id, growth); return BLOCKS.map((bl) => `${BLOCK_LABEL[bl]}${o.out[bl] ? o.out[bl] + b : 0}`).join('・'); }
@@ -130,11 +128,11 @@ export function Stage3() {
               <table><tbody>{rows.map((x) => <tr key={x.key}><th>{x.label}{x.who ? `（${MONSTER_MAP[x.who as MonsterId]?.name ?? x.who}）` : ''}</th><td>{x.cost}</td><td className="eff">{x.effect}</td></tr>)}</tbody></table>
               <Meter label="合計" value={r.cost} max={160} goal={STAGE03.budget} color={r.overBudget ? '#ff7a4a' : 'linear-gradient(90deg,#ffe680,#ffb300)'} suffix={` / ${STAGE03.budget}`} />
             </div>
-            <Btn variant="gold" size="big" disabled={r.overBudget || r.duplicate} onClick={() => { setResult(r); setTries((t) => t + 1); toTop(); sfx(r.success ? 'fanfare' : 'ng'); }} testId="btn-run3">1日を実行！</Btn>
+            <Btn variant="gold" size="big" disabled={r.overBudget || r.duplicate} onClick={() => { setResult(r); setTries((t) => t + 1); toTop(); sfx(r.success ? 'fanfare' : 'ng'); if (!r.success) editedAfterApproval('stage03'); }} testId="btn-run3">1日を実行！</Btn>
             {r.duplicate && <div className="muted" style={{ fontWeight: 800 }}>同じミラモンは1か所だけで働けるよ。</div>}
             <BackToBoard stage="stage03" />
             {result && (() => { const b0 = simulate03({}); const cmp = <CompareMini rows={[['電気が足りた割合', `${Math.round(b0.ratio * 100)}%`, `${Math.round(result.ratio * 100)}%`, result.success], ['環境指標', b0.environment, result.environment, result.environment >= 80], ['費用', '0ミラ', `${result.cost}ミラ`, !result.overBudget]]} />; return result.success
-              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon" style={{ fontSize: 22 }}>夜も明かりがついた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }} data-testid="fail-story3">{failStory03(plan, result)}</div><div style={{ margin: 10, flexWrap: "wrap", justifyContent: "center", gap: 8 }} className="row"><MonsterWorkButton plan={{ stage: 'stage03', plan }} /><Btn variant="gold" onClick={finish} testId="btn-finish3">ボルトマウンテンへ</Btn></div></Panel>
+              ? <Panel className="pop" style={{ textAlign: 'center' }}><div className="ribbon" style={{ fontSize: 22 }}>夜も明かりがついた！</div>{cmp}<div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }} data-testid="fail-story3">{failStory03(plan, result)}</div><div style={{ margin: 10, flexWrap: "wrap", justifyContent: "center", gap: 8 }} className="row"><MonsterWorkButton plan={{ stage: 'stage03', plan }} /><Btn variant="gold" onClick={finish} testId="btn-finish3">作戦の鍵でボスのバリアへ</Btn></div></Panel>
               : <Panel className="pop"><div className="fail-story" data-testid="fail-story3"><Icon name="hint" size={22} />{failStory03(plan, result)}</div>{tries > 1 && <ul style={{ paddingLeft: 20, margin: '6px 0' }}>{result.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>}{cmp}<Btn variant="gold" onClick={() => { setFocus(weakPart03(plan, result)); setResult(null); }} testId="btn-retry3">作戦ボードで見直す</Btn></Panel>; })()}
             <div className="muted">家の窓＝その時間に電気が足りているか。昼に余った電気は蓄電で夕方・夜に回せるよ。※架空の学習モデル</div>
           </div>

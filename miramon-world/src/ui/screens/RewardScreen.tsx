@@ -46,7 +46,12 @@ export function RewardScreen() {
           <StageJourney stage={stage} />
           <div className="reward-door" data-testid="reward-door"><Icon name="globe" size={26} /><span>キミのミラモンの仕事は、現実の世界ではだれがしているのかな？</span><Btn size="small" icon="globe" onClick={() => openScreen('discovery', { stage })} testId="btn-discovery">現実世界への扉</Btn></div>
         </>)}
-        <Btn variant="gold" onClick={() => (stage === 'stage03' && !s.flags['trial.ending'] ? openScreen('ending') : closeOverlay())} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
+        <Btn variant="gold" onClick={() => {
+          // 2026-12-07: regions continue with the after-clear sequence (investment update, reason quiz, companies, ...)
+          if (['stage01', 'stage02', 'stage03'].includes(stage) && !(s.v4?.processed ?? []).includes(`after:${stage}`)) openScreen('afterClear', { stage });
+          else if (stage === 'stage03' && !s.flags['trial.ending']) openScreen('ending');
+          else closeOverlay();
+        }} testId="btn-reward-ok" className="reward-ok">つぎへ</Btn>
       </div>
     </div>
   );
