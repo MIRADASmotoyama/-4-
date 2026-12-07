@@ -269,7 +269,16 @@
     ['notice', 'what', 'future', 'reason', 'friend'].forEach(function (k) {
       var w = log['write:ws.' + k]; if (!st.text[k] && w && w.writtenText) { st.text[k] = String(w.writtenText).slice(0, 400); document.getElementById(k).value = st.text[k]; }
     });
-    save(); renderEras(); renderBiz(); say('ゲームの記録を読みこんだよ');
+    // a record made before the numbers changed (v4.1: era 3 れいぞう倉庫 −10%) can need more chips than the money
+    // now gives: keep the eras that still fit, and let the child place the rest again
+    var rows = trip(), bad = -1;
+    for (var k = 0; k < rows.length; k++) if (rows[k].after == null) { if (st.lock[k]) bad = k; break; }
+    var note = '';
+    if (bad >= 0) {
+      for (var j = bad; j < st.alloc.length; j++) { st.alloc[j] = { a: 0, b: 0, s: 0 }; st.lock[j] = false; }
+      note = '。時代 ' + (bad + 1) + ' からは数字が変わったので、もう一度預け方を決めてね';
+    }
+    save(); renderEras(); renderBiz(); say('ゲームの記録を読みこんだよ' + note);
   };
   document.getElementById('btn-clear').onclick = function () {
     if (!confirm('このワークシートに書いた内容をぜんぶ消しますか？（元にもどせません）')) return;

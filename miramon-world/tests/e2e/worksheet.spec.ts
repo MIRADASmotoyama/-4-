@@ -124,6 +124,14 @@ test('ウェブ版ワークシート：預け方を入れると結果が出て�
   await expect(page.locator('#name')).toHaveValue('ゲーム太');
   await expect(page.locator('[data-t="pick-electric"]')).toBeChecked();
   await expect(page.locator('#reason')).toHaveValue('ゲームで書いた理由');
+  // this record was made with the numbers before v4.1 (era 3 れいぞう倉庫 +10%): eras 1–3 still fit and show their result,
+  // era 4 now has 4 chips (not 5), so it is cleared and the child places it again — never a negative 「のこり」
+  await expect(page.locator('#msg')).toContainText('時代 4 からは数字が変わった');
+  await expect(page.locator('[data-t="era-res-2"]')).toContainText('→');
+  await expect(page.locator('[data-t="era-res-3"]')).toContainText('のこり 4 こ');
+  await expect(page.locator('[data-t="era-res-3"]')).not.toContainText('-');
+  for (let n = 0; n < 4; n++) await page.click('[data-t="plus-3-b"]');
+  await page.click('[data-t="go-3"]');
   await expect(page.locator('[data-t="era-res-3"]')).toContainText('→');
   // download a filled copy (stays on this device)
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btn-file')]);

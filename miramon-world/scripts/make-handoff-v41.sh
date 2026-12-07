@@ -89,7 +89,9 @@ EOF
 # ---- 5 test results
 cp $V/TEST_RESULTS_V41.md "$P5/"
 cp artifacts/test-logs/normal_play_*.json "$P5/logs/" 2>/dev/null || true
-cp artifacts/test-logs/v41-*.txt "$P5/logs/" 2>/dev/null || true
+cp artifacts/test-logs/v41-*.txt artifacts/test-logs/nav_check_* "$P5/logs/" 2>/dev/null || true
+cp -r artifacts/test-logs/normal_runs "$P5/logs/" 2>/dev/null || true
+mkdir -p "$P5/logs/normal_play_screens"; cp artifacts/screenshots/normal/*_{ending,last}.png "$P5/logs/normal_play_screens/" 2>/dev/null || true
 cp artifacts/screenshots/v41-20261207/ui_check.json artifacts/screenshots/v41-battle/battle_check.json "$P5/logs/" 2>/dev/null || true
 
 # ---- 6 playable game (student build dist/, split in two; both unpack into MIRAMON_WORLD_game/)

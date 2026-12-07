@@ -80,6 +80,13 @@ test.describe('education redesign', () => {
     await expect(page.locator('[data-testid=work-water]')).toContainText('いなかったら');
     await expect(page.locator('[data-testid=work-water]')).toContainText('目標にとどかない');
     await page.screenshot({ path: `${SHOTS}/r04_monster_work.png` });
+    // v4.1 (Q2): the key needs the board's 問題・原因 first — finishing the placement alone does not approve the plan
+    await page.click('[data-testid=btn-finish]');
+    expect((await save(page)).v4?.approved?.stage01).toBeUndefined();
+    await page.evaluate(() => { const w = (window as any).__MW; w.closeOverlay(); w.store.setSave((s: any) => { s.flags['s1.board'] = true; }); });
+    await mw(page, 'openScreen', 'placement', { stage: 'stage01', team: { water: 'aqua', farm: 'agri', storage: 'friz', delivery: 'logi' } });
+    await page.click('[data-testid=btn-run]');
+    await page.waitForTimeout(6200);
     await page.click('[data-testid=btn-finish]');
     const s = await save(page);
     // 12/07: finishing approves the plan (作戦の鍵); the actions are recorded with the approved snapshot and copied to
