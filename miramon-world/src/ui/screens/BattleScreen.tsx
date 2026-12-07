@@ -1,5 +1,6 @@
 // Boss battle + party select (2026-12-07). Rules: core/rules/battle.ts (pure). Nothing is lost on defeat:
 // the battle never writes to the save until the result (first-trial event / final victory) is confirmed.
+import { TEST_HOOKS } from '../../core/buildFlags';
 import { useEffect, useMemo, useState } from 'react';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -104,7 +105,7 @@ export function BattleScreen() {
   const links = useMemo(() => usableLinks(st, techs), [st, techs]);
   useEffect(() => {
     const w = window as unknown as { __MW?: Record<string, unknown> };
-    if (w.__MW) w.__MW.battle = { state: st, auto: () => setActs(autoActs(st, techs)) };
+    if (TEST_HOOKS && w.__MW) w.__MW.battle = { state: st, auto: () => setActs(autoActs(st, techs)) };
   }, [st, techs]);
   const restart = () => { setSt(startBattle(stage, mode, party)); setActs([]); setEnded(false); setIntro(mode === 'final'); };
   const cancel = (i: number) => { sfx('click'); setActs((prev) => { const next = [...prev]; if (next[i]?.kind === 'link') return next.map((x) => (x?.kind === 'link' ? undefined : x)); next[i] = undefined; return next; }); };

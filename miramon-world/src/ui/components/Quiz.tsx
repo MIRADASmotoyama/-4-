@@ -1,6 +1,7 @@
 // Shared knowledge-quiz runner (join 3, evolution 3, Mira-Link, investment reason, board problem).
 // Wrong answers show the explanation and a retry (no penalty). The first answer of every question is kept in the
 // learning log for the teacher; nothing is sent anywhere.
+import { TEST_HOOKS } from '../../core/buildFlags';
 import { useEffect, useState } from 'react';
 import { Btn, Panel } from './common';
 import { Icon } from './Icon';
@@ -17,7 +18,7 @@ export function QuizRunner({ items, stage, title, onDone, onCancel, art }: {
   const q = items[i];
   useEffect(() => {
     const w = window as unknown as { __MW?: Record<string, unknown> };
-    if (w.__MW && q) w.__MW.quizAnswer = q.answerIndex; // test hook (E2E)
+    if (TEST_HOOKS && w.__MW && q) w.__MW.quizAnswer = q.answerIndex; // test hook (E2E build only)
   }, [q]);
   if (!q) { onDone(); return null; }
   const correct = picked === q.answerIndex;

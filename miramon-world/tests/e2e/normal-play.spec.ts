@@ -19,7 +19,8 @@ class Run {
   events: Ev[] = [];
   recruits: Record<string, string> = {};
   constructor(public starter: string) {}
-  log(step: string, how: string) { this.events.push({ t: Math.round((Date.now() - this.start) / 1000), step, how }); }
+  onLog?: () => void;
+  log(step: string, how: string) { this.events.push({ t: Math.round((Date.now() - this.start) / 1000), step, how }); this.onLog?.(); }
 }
 
 async function click(page: Page, r: Run, sel: string, timeout = 10000) {
@@ -268,6 +269,7 @@ for (const starter of ['agri', 'logi', 'tech', 'ener']) {
     const save = () => writeFileSync(`${LOG_DIR}/normal_play_${starter}.json`, JSON.stringify({
       starter, build: 'student (dist/, no window.__MW)', seconds: Math.round((Date.now() - r.start) / 1000), operations: r.ops, wrongTries: r.wrong, hintsUsed: r.hints, recruits: r.recruits, events: r.events, errors,
     }, null, 1));
+    r.onLog = save; // progress is visible while the run is going
     try {
       await page.goto('/');
       await page.evaluate(() => localStorage.clear()); // fresh device (no save data); nothing is written
