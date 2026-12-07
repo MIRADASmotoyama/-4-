@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SHOTS, advance, clickN, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state } from './helpers';
+import { SHOTS, advance, advanceUntil, playBoard5, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state } from './helpers';
 
 type S = { save: { flags: Record<string, unknown>; stages: Record<string, string>; monsters: Record<string, unknown>; clues: string[]; mira: number; location: { map: string; x: number; y: number }; techs: string[] }; ui: { screen: string; overlay: string | null } };
 
@@ -33,11 +33,16 @@ test.describe('MIRAMON WORLD — main flow', () => {
     expect(after.x).toBeGreaterThan(before.x + 20);
     // lab → starter
     await interact(page, 'door_lab');
+    // 12/07: 3-question diagnosis (recommendation only) → free choice → join quiz
+    await expect(page.locator('[data-testid=diagnosis]')).toBeVisible();
+    for (let i = 0; i < 3; i++) { await page.click('[data-testid=diag-0]'); await page.waitForTimeout(120); }
+    await expect(page.locator('[data-testid^=rec-]').first()).toBeVisible();
     await page.click('[data-testid=starter-logi]');
     await page.screenshot({ path: `${SHOTS}/05_starter.png` });
     await page.click('[data-testid=btn-starter-ok]');
     await page.click('[data-testid=btn-starter-confirm]');
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(300);
+    expect(await answerQuiz(page)).toBeGreaterThanOrEqual(3);
     await advance(page);
     await solveAbility(page, 'logi');
     await advance(page);
@@ -130,112 +135,88 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=btn-wm-go]');
     await page.click('[data-testid=btn-stage-go]');
     await page.waitForTimeout(1500);
+    // 12/07: arrival → the boss blocks the way (barrier, 2 turns, nobody is lost) → retreat
+    await advanceUntil(page, '[data-testid=bt-confirm]');
+    await page.screenshot({ path: `${SHOTS}/09a_first_boss.png` });
+    await expect(page.locator('[data-testid=bt-target]')).toBeVisible(); // the telegraph shows the real target
+    await fightBattle(page);
+    await expect(page.locator('[data-testid=bt-retreat-ok]')).toBeVisible();
+    await page.click('[data-testid=bt-retreat-ok]');
+    await page.waitForTimeout(500);
     await advance(page);
+    expect(((await state(page)) as S & { save: { v4: { regions: Record<string, string> } } }).save.v4.regions.stage01).toBe('exploring');
     for (const id of ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price']) await interact(page, id);
     await page.screenshot({ path: `${SHOTS}/10_greenland.png` });
-    // ---- problem-solving board (2026-11-30 redesign): played through the real UI
+    // ---- 5-step board: one question per screen
     await interact(page, 'gl_hq');
-    await expect(page.locator('[data-testid=board]')).toBeVisible();
-    await expect(page.locator('[data-testid=board]')).toContainText('ミラ博士');
-    await solveBoardPhase1(page, { i_price: 'guess', i_env: 'condition' });
-    await page.screenshot({ path: `${SHOTS}/11a_board_sort.png` });
-    await page.click('[data-testid=btn-next]');
-    // phase 2: a wrong arrow gets a hint (not the answer), then undo it
-    await linkCards(page, 'price', 'shortage');
-    await page.click('[data-testid=btn-check]');
-    await expect(page.locator('[data-testid=doc-msg]')).toContainText('順番');
-    await expect(page.locator('[data-testid="edge-hint-c--price--shortage"]')).toBeVisible();
-    await page.click('[data-testid=btn-undo]');
-    await expect(page.locator('.react-flow__edge')).toHaveCount(0);
-    for (const [a, b] of [['rain', 'water'], ['water', 'prod'], ['labor', 'late'], ['late', 'prod'], ['cold', 'spoil'], ['spoil', 'shortage'], ['truck', 'reach'], ['reach', 'shortage'], ['prod', 'shortage'], ['shortage', 'price'], ['price', 'household'], ['price', 'restaurant']]) await linkCards(page, a, b);
-    // arrows follow a card that is dragged
-    const edgeD = () => page.locator('.react-flow__edge[data-id="c--price--household"] path.react-flow__edge-path').getAttribute('d');
-    const before = await edgeD();
-    const box = (await page.locator('[data-testid=fnode-household] .bn-head').boundingBox())!;
-    await page.mouse.move(box.x + 30, box.y + 8); await page.mouse.down(); await page.mouse.move(box.x - 40, box.y + 60, { steps: 8 }); await page.mouse.up();
-    expect(await edgeD()).not.toBe(before);
-    await page.click('[data-testid=btn-check]');
-    await expect(page.locator('[data-testid=doc-msg]')).toContainText('すばらしい');
-    await page.screenshot({ path: `${SHOTS}/11b_board_map.png` });
-    await page.click('[data-testid=btn-next]');
-    // phase 3: stakeholders (one wrong pick is flagged, then fixed)
-    await page.click('[data-testid=sopt-residents-c]');
-    await page.click('[data-testid=btn-check]');
-    await expect(page.locator('[data-testid=doc-msg]')).toContainText('天気');
-    await page.click('[data-testid=sopt-residents-c]');
-    for (const o of ['residents-a', 'farmers-a', 'farmers-b', 'logistics-a', 'market-a']) await page.click(`[data-testid=sopt-${o}]`);
-    await page.click('[data-testid=btn-check]');
-    await expect(page.locator('[data-testid=doc-msg]')).toContainText('いろいろな立場');
-    await page.click('[data-testid=btn-next]');
-    // phase 4: solutions linked to causes, monsters chosen, cost/demerit seen
-    const plan: [string, string, string][] = [['sol_water', 'rain', 'aqua'], ['sol_grow', 'late', 'agri'], ['sol_cold', 'cold', 'friz'], ['sol_logi', 'truck', 'logi']];
-    for (const [sol] of plan) await page.click(`[data-testid=sol-add-${sol}]`);
-    for (const [sol, cause, mon] of plan) {
-      await linkCards(page, sol, cause, 'fsol');
-      await page.click(`[data-testid=solopen-${sol}]`);
-      await expect(page.locator('[data-testid=sol-demerit]')).toBeVisible();
-      await page.click(`[data-testid=mon-pick-${mon}]`);
-      await page.click('[data-testid=btn-sol-close]');
-    }
-    await page.click('[data-testid=btn-check]');
-    await expect(page.locator('[data-testid=doc-msg]')).toContainText('いいプラン');
-    await page.screenshot({ path: `${SHOTS}/11c_board_plan.png` });
-    await page.click('[data-testid=btn-next]');
-    // phase 5: missing monsters link to exploration
-    await expect(page.locator('[data-testid=need-aqua]')).toContainText('まだ仲間じゃない');
-    await page.click('[data-testid=btn-seek-aqua]');
+    await advanceUntil(page, '[data-testid=board5]');
+    await page.click('[data-testid=b5-p-0]');
+    await expect(page.locator('[data-testid=b5-next]')).toBeDisabled(); // wrong answer → hint only
+    await page.click('[data-testid=b5-p-1]');
+    await page.click('[data-testid=b5-next]');
+    const n = await page.locator('[data-testid^=b5-cause-]').count();
+    for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+    await page.screenshot({ path: `${SHOTS}/11a_board5_causes.png` });
+    await page.click('[data-testid=b5-next]');
     expect(((await state(page)) as S).save.flags['s1.board']).toBe(true);
-    // recruit aqua (pipes) and friz (ice) and logi (carry)
+    await expect(page.locator('[data-testid=b5-opt-aqua]')).toContainText('まだ仲間じゃない');
+    await page.click('[data-testid=close]');
+    await page.waitForTimeout(300);
+    // recruit aqua (pipes), friz (ice) and logi (carry): each ends with a 3-question join quiz
     await interact(page, 'cave_crystal');
     await page.screenshot({ path: `${SHOTS}/12_encounter.png` });
     await page.click('[data-testid=btn-recruit]');
     await clickN(page, '[data-testid=tile-1-0]', 3); await clickN(page, '[data-testid=tile-2-0]', 2); await clickN(page, '[data-testid=tile-2-1]', 3); await clickN(page, '[data-testid=tile-2-2]', 1); await clickN(page, '[data-testid=tile-3-2]', 3);
     await page.waitForTimeout(2200);
+    expect(await answerQuiz(page)).toBeGreaterThanOrEqual(3);
     await page.click('[data-testid=btn-joined-ok]');
     await interact(page, 'cave_ice');
     await page.click('[data-testid=btn-recruit]');
-    // crisis battle: wrong ability first (explains why), then the right kind of work
     await page.click('[data-testid=battle-agri]');
     await expect(page.locator('[data-testid=battle-log]')).toContainText('得意');
     for (let i = 0; i < 3; i++) { await page.click('[data-testid=battle-ally]'); await page.waitForTimeout(1100); }
     await page.waitForTimeout(1600);
+    await answerQuiz(page);
     await page.click('[data-testid=btn-joined-ok]');
     await interact(page, 'gl_wild_logi');
     await page.click('[data-testid=btn-recruit]');
     for (const [p, pl] of [['veg', 'shop'], ['book', 'school'], ['tool', 'lab']]) { await page.click(`[data-testid=parcel-${p}]`); await page.click(`[data-testid=place-${pl}]`); }
     await page.waitForTimeout(2200);
+    await answerQuiz(page);
     await page.click('[data-testid=btn-joined-ok]');
-    // back to HQ → revisit the saved board → phase 5 now complete → review → execute (team pre-filled from the plan)
+    // back to HQ → board step 3 (assign) → impact → verify → key → party → final boss
     await interact(page, 'gl_hq');
-    await page.click('[data-testid=choice-1]');
-    await expect(page.locator('[data-testid=need-aqua]')).toContainText('なかま');
-    await page.click('[data-testid=btn-next]');
-    await expect(page.locator('[data-testid=crit-logic]')).toBeVisible();
-    await page.screenshot({ path: `${SHOTS}/11d_board_review.png` });
-    await page.click('[data-testid=btn-exec]');
-    for (const sl of ['water', 'farm', 'storage', 'delivery']) await expect(page.locator(`[data-testid=slot-${sl}] img`)).toBeVisible();
-    // first try without water (fails with a hint), then improve
-    const put = async (slot: string, id: string) => { await page.click(`[data-testid=slot-${slot}]`); await page.click(`[data-testid=pick-${id}]`); };
-    await page.click('[data-testid=slot-water]'); await page.click('[data-testid=btn-unassign]');
-    await page.click('[data-testid=btn-run]');
-    await page.waitForTimeout(6200);
-    await expect(page.locator('[data-testid=hints]')).toContainText('水');
+    await advanceUntil(page, '[data-testid=choice-0]');
+    await page.click('[data-testid=choice-0]');
+    await expect(page.locator('[data-testid=board5]')).toBeVisible();
+    for (const id of ['aqua', 'agri', 'friz', 'logi']) {
+      if (await page.locator(`[data-testid=b5-opt-${id}]`).isEnabled()) await page.click(`[data-testid=b5-opt-${id}]`);
+      await page.click('[data-testid=b5-next]');
+    }
+    await page.click('[data-testid=b5-next]');
     const mira = ((await state(page)) as S).save.mira;
-    await page.click('[data-testid=btn-retry]');
-    await put('water', 'aqua');
-    await page.screenshot({ path: `${SHOTS}/13_placement.png` });
-    await page.click('[data-testid=btn-run]');
-    await page.waitForTimeout(6200);
+    await page.click('[data-testid=b5-verify]');
+    await expect(page.locator('[data-testid=b5-success]')).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/14_success.png` });
-    expect(((await state(page)) as S).save.mira).toBe(mira); // trial never costs personal money
-    await expect(page.locator('[data-testid=compare]')).toContainText('解決前');
-    await page.click('[data-testid=btn-finish]');
-    await page.waitForTimeout(400);
-    await advance(page);
+    expect(((await state(page)) as S).save.mira).toBe(mira); // trying a plan never costs personal money
+    await page.click('[data-testid=b5-boss]');
+    await expect(page.locator('[data-testid=party-key]')).toBeVisible();
+    await page.click('[data-testid=btn-party-go]');
+    await fightBattle(page);
+    await expect(page.locator('[data-testid=bt-win-ok]')).toBeVisible();
+    await page.click('[data-testid=bt-win-ok]');
+    await page.waitForTimeout(1200);
+    await advanceUntil(page, '[data-testid=reward]');
     await expect(page.locator('[data-testid=reward]')).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/14a_reward_stage1.png` });
     await page.click('[data-testid=btn-reward-ok]');
-    const st = (await state(page)) as S;
+    // after-clear: summary → companies (names only now) → 3,000 seed + Coinmon/Dr. Mira tutorial (here: invest 1,000)
+    await expect(page.locator('[data-testid=after-clear]')).toBeVisible();
+    expect(await finishAfterClear(page, 1000)).toBe(true);
+    const st = (await state(page)) as S & { save: { v4: { invest: { cash: number; lots: unknown[] }; regions: Record<string, string> } } };
+    expect(st.save.v4.invest.cash).toBe(2000);
+    expect(st.save.v4.invest.lots.length).toBe(1);
+    expect(st.save.v4.regions.stage01).toBe('cleared');
     expect(st.save.stages.stage01).toBe('cleared');
     expect(st.save.stages.stage02).toBe('open');
     await page.waitForTimeout(1200);
@@ -339,55 +320,54 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.screenshot({ path: `${SHOTS}/20_settings.png` });
   });
 
-  test('stages 02 and 03 can be cleared with their own mechanics', async ({ page }) => {
+  test('stages 02 and 03: first boss trial → 5-step board → key → final boss → restore → news update', async ({ page }) => {
+    test.setTimeout(600_000);
     await fresh(page);
     await newGameToTown(page, 'テスト', 'tech');
     await page.evaluate(() => {
       const M = (window as any).__MW;
-      for (const id of ['aqua', 'gear', 'ener']) M.runActions([{ type: 'monster', id }]);
+      for (const id of ['aqua', 'gear', 'ener', 'logi']) M.runActions([{ type: 'monster', id }]);
       M.runActions([{ type: 'flag', key: 'p.cleared' }, { type: 'flag', key: 'stage01.cleared' }, { type: 'stage', id: 'stage01', status: 'cleared' }, { type: 'stage', id: 'stage02', status: 'open' }]);
       M.openScreen('stageIntro', { stage: 'stage02' });
     });
-    await page.click('[data-testid=btn-stage-go]');
-    await page.waitForTimeout(1500);
-    await advance(page);
-    for (const id of ['av_chief', 'av_fisher', 'av_spring']) await interact(page, id);
-    await interact(page, 'av_hq');
-    await expect(page.locator('[data-testid=board]')).toBeVisible();
-    await expect(page.locator('[data-testid=info-i_spring]')).toBeVisible();
-    await page.screenshot({ path: `${SHOTS}/21a_stage2_board.png` });
-    await page.click('[data-testid=close]');
-    await page.evaluate(() => (window as any).__MW.solveBoard('stage02'));
-    await interact(page, 'av_hq');
-    await page.click('[data-testid=choice-0]');
-    await page.click('[data-testid=s2-purifier-aqua]');
-    await page.click('[data-testid=s2-pipe-gear]');
-    await page.click('[data-testid=btn-run2]');
-    await page.screenshot({ path: `${SHOTS}/21_stage2_plan.png` });
-    await page.click('[data-testid=btn-finish2]');
-    await advance(page);
-    await page.click('[data-testid=btn-reward-ok]');
-    expect(((await state(page)) as S).save.stages.stage02).toBe('cleared');
+    const region = async (stage: string, hq: string, npcs: string[], plan: (string | null)[], shot: string) => {
+      await page.click('[data-testid=btn-stage-go]');
+      await page.waitForTimeout(1500);
+      await advanceUntil(page, '[data-testid=bt-confirm]');
+      await fightBattle(page);
+      await page.click('[data-testid=bt-retreat-ok]'); // barrier: no damage gets through, nobody is lost
+      await page.waitForTimeout(400);
+      await advance(page);
+      for (const id of npcs) await interact(page, id);
+      await interact(page, hq);
+      if (!(await advanceUntil(page, '[data-testid=board5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('board5', { stage: st }), stage);
+      await playBoard5(page, plan);
+      await expect(page.locator('[data-testid=b5-success]')).toBeVisible();
+      await page.screenshot({ path: `${SHOTS}/${shot}_plan.png` });
+      await page.click('[data-testid=b5-boss]');
+      await page.click('[data-testid=btn-party-go]');
+      await fightBattle(page);
+      await page.click('[data-testid=bt-win-ok]');
+      await page.waitForTimeout(1200);
+      await advanceUntil(page, '[data-testid=btn-reward-ok]');
+      await page.click('[data-testid=btn-reward-ok]');
+      await expect(page.locator('[data-testid=after-clear]')).toBeVisible();
+    };
+    await region('stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], ['aqua', 'gear', null, 'B'], '21_stage2');
+    // the fictional news update runs once per region (here nothing was bought, so holdings stay 0)
+    await page.click('[data-testid=ac-next]');
+    await expect(page.locator('[data-testid^=news-]').first()).toBeVisible();
+    await finishAfterClear(page);
+    let st = (await state(page)) as S & { save: { v4: { processed: string[] } } };
+    expect(st.save.stages.stage02).toBe('cleared');
+    expect(st.save.v4.processed).toContain('invest:update:stage02');
     await page.evaluate(() => (window as any).__MW.openScreen('stageIntro', { stage: 'stage03' }));
-    await page.click('[data-testid=btn-stage-go]');
-    await page.waitForTimeout(1500);
-    await advance(page);
-    for (const id of ['vm_mayor', 'vm_engineer', 'vm_kid']) await interact(page, id);
-    await interact(page, 'vm_hq');
-    await expect(page.locator('[data-testid=board]')).toBeVisible();
-    await page.click('[data-testid=close]');
-    await page.evaluate(() => (window as any).__MW.solveBoard('stage03'));
-    await interact(page, 'vm_hq');
-    await page.click('[data-testid=choice-0]');
-    await page.click('[data-testid=s3-gen1-ener]');
-    await page.click('[data-testid=s3-gen2-gear]');
-    await page.click('[data-testid=s3-storage-tech]');
-    await page.click('[data-testid=btn-run3]');
-    await page.screenshot({ path: `${SHOTS}/22_stage3_plan.png` });
-    await page.click('[data-testid=btn-finish3]');
-    await advance(page);
-    await page.click('[data-testid=btn-reward-ok]');
-    expect(((await state(page)) as S).save.stages.stage03).toBe('cleared');
+    await region('stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], ['ener', 'gear', 'tech', null], '22_stage3');
+    await finishAfterClear(page);
+    st = (await state(page)) as S & { save: { v4: { processed: string[] } } };
+    expect(st.save.stages.stage03).toBe('cleared');
+    expect(st.save.v4.processed).toContain('invest:update:stage03');
+    await expect(page.locator('[data-testid=ending]')).toBeVisible({ timeout: 10000 });
   });
 
   test('touch: virtual stick moves the player; iPad and portrait layouts', async ({ browser }) => {

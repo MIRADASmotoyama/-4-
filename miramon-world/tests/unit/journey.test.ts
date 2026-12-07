@@ -74,6 +74,9 @@ describe('asset intake 2026-12-04', () => {
   });
   it('held images are not adopted (HQ Work 02 logi, board icons on the board, tech diagrams)', () => {
     expect(have.has(fileOf('work.logi.stage01'))).toBe(false);
-    for (const id of ['card.map.sick', 'card.map.waste', 'card.map.dark', 'tech.cure-link', 'tech.cure-logi']) expect(have.has(fileOf(id)), id).toBe(false);
+    for (const id of ['card.map.sick', 'card.map.waste', 'card.map.dark']) expect(have.has(fileOf(id)), id).toBe(false);
+  });
+  it('12/07: tech.cure-link / tech.cure-logi use the new pack tech_scene art (not the held 12/04 diagrams)', () => {
+    for (const id of ['tech.cure-link', 'tech.cure-logi']) expect(have.has(fileOf(id)), id).toBe(true);
   });
 });

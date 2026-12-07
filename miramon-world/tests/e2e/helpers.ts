@@ -85,10 +85,7 @@ export async function newGameToTown(page: Page, name = 'テスト', starter = 'e
   await advance(page);
   await page.waitForTimeout(1500);
   await interact(page, 'door_lab');
-  await page.click(`[data-testid=starter-${starter}]`);
-  await page.click('[data-testid=btn-starter-ok]');
-  await page.click('[data-testid=btn-starter-confirm]');
-  await page.waitForTimeout(400);
+  await pickStarter(page, starter);
   await advance(page);
   await page.waitForTimeout(300);
   await solveAbility(page, starter);
@@ -112,4 +109,84 @@ export async function linkCards(page: Page, a: string, b: string, aKind: 'fnode'
   await page.click(`[data-testid=${aKind}-${a}] .bn-head`);
   await page.click(`[data-testid=fnode-${b}] .bn-head`);
   await page.waitForTimeout(60);
+}
+
+/** Answer every question of an open QuizRunner correctly (uses the __MW.quizAnswer test hook). */
+export async function answerQuiz(page: Page, max = 6, waitMs = 12000) {
+  // the quiz opens after join animations / crisis battles: wait for it before answering
+  await page.waitForSelector('[data-testid=quiz]', { timeout: waitMs }).catch(() => {});
+  for (let i = 0; i < max; i++) {
+    if (!(await page.locator('[data-testid=quiz]').count())) return i;
+    const a = await page.evaluate(() => (window as unknown as { __MW: { quizAnswer: number } }).__MW.quizAnswer);
+    await page.click(`[data-testid=quiz-opt-${a}]`);
+    await page.click('[data-testid=quiz-next]');
+    await page.waitForTimeout(150);
+  }
+  return max;
+}
+
+/** 12/07 starter flow: diagnosis (skipped here) → free choice → confirm → 3-question join quiz. */
+export async function pickStarter(page: Page, starter: string) {
+  await page.locator('[data-testid=diag-skip]').click({ timeout: 5000 }).catch(() => {});
+  await page.click(`[data-testid=starter-${starter}]`);
+  await page.click('[data-testid=btn-starter-ok]');
+  await page.click('[data-testid=btn-starter-confirm]');
+  await page.waitForTimeout(300);
+  await answerQuiz(page);
+  await page.waitForTimeout(300);
+}
+
+/** Click through dialogue until a selector appears. */
+export async function advanceUntil(page: Page, sel: string, max = 60) {
+  for (let i = 0; i < max; i++) {
+    if (await page.locator(sel).count()) return true;
+    const box = page.locator('[data-testid=dialogue] .box');
+    if (await box.count()) await box.click().catch(() => {});
+    await page.waitForTimeout(200);
+  }
+  return !!(await page.locator(sel).count());
+}
+
+/** Fight a boss battle with the "recommended" actions until it ends (win / retreat). */
+export async function fightBattle(page: Page, maxTurns = 40) {
+  await page.waitForSelector('[data-testid=bt-confirm]');
+  for (let t = 0; t < maxTurns; t++) {
+    if (await page.locator('.bt-result').count()) break;
+    await page.click('[data-testid=bt-auto]');
+    await page.click('[data-testid=bt-confirm]');
+    await page.waitForTimeout(150);
+  }
+  await page.waitForTimeout(1300);
+}
+
+/** Walk through the after-clear steps (summary → news → reason quiz → professor → companies → [seed + tutorial] → invest → [dream]). */
+export async function finishAfterClear(page: Page, invest = 0) {
+  let picked = false;
+  for (let i = 0; i < 40; i++) {
+    if (!(await page.locator('[data-testid=after-clear]').count())) return true;
+    if (await page.locator('[data-testid=quiz]').count()) { await answerQuiz(page); continue; }
+    if (!picked && (await page.locator(`[data-testid=tut-amt-${invest}]`).count())) { await page.click(`[data-testid=tut-amt-${invest}]`); picked = true; if (invest) await page.locator('[data-testid^=tut-model-]').first().click(); }
+    if (await page.locator('[data-testid=tut-next]').count()) { await page.click('[data-testid=tut-next]'); await page.waitForTimeout(120); continue; }
+    if (await page.locator('[data-testid=ac-next]').count()) { await page.click('[data-testid=ac-next]'); await page.waitForTimeout(200); continue; }
+    await page.waitForTimeout(200);
+  }
+  return false;
+}
+
+/** 5-step board from step 1: problem (answer 1) → connect every cause → assign (null = なし) → impact → verify. */
+export async function playBoard5(page: Page, plan: (string | null)[]) {
+  await page.waitForSelector('[data-testid=board5]');
+  if (await page.locator('[data-testid=b5-p-1]').count()) {
+    await page.click('[data-testid=b5-p-1]');
+    await page.click('[data-testid=b5-next]');
+    const n = await page.locator('[data-testid^=b5-cause-]').count();
+    for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+    await page.click('[data-testid=b5-next]');
+  }
+  for (const id of plan) {
+    await page.click(id ? `[data-testid=b5-opt-${id}]` : '[data-testid=b5-opt-none]');
+    await page.click('[data-testid=b5-next]');
+  }
+  await page.click('[data-testid=b5-next]');
+  await page.click('[data-testid=b5-verify]');
 }

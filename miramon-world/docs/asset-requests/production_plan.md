@@ -16,7 +16,7 @@
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
 | ミニゲーム素材 | 10（0/10） | public/assets/minigame/ | 512x512 | 部品単体・透過 | part3 の 02_delivery_steps・07_repair |
 | アイテム・報酬 | 7（2/5） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 / 1600x1000 | 256px アイコン・透過 | part2b の items |
-| 技術・企業 | 10（5/5） | public/assets/techs/ public/assets/companies/ | 512x384 / 768x432 | 技術の様子が分かる一枚絵（実在企業はロゴ・人物・商品なし） | part3 の zukan 技術・企業タブ |
+| 技術・企業 | 5（0/5） | public/assets/companies/ | 768x432 | 技術の様子が分かる一枚絵（実在企業はロゴ・人物・商品なし） | part3 の zukan 技術・企業タブ |
 | 技術発見・進化・クリアの演出 | 3（0/3） | public/assets/fx/ | 1024x1024 / 1920x1080 | 透過オーバーレイ | part3 の 17_miralink・18_evolution・03_reward |
 | エンディング画像 | 2（2/0） | public/assets/ending/ | 1920x1080 / 1600x1000 | 一枚絵・修了証の台紙 | part3 の 40_ending_1〜5 |
 | キャラクター追加ポーズ | 1（0/1） | public/assets/chars/ | 768x768 | 透過・既存キャラと同じ画風 | part2b |
@@ -194,15 +194,10 @@
 | 追加 | B | `item.work_gloves` | 作業グローブ（装備アイテム） | `public/assets/items/work_gloves.webp` | 512x512・透過 |
 | 追加 | B | `ui.evo.challenge` | 進化チャレンジの枠（光る問題パネル） | `public/assets/ui/evo_challenge.webp` | 1200x800 |
 
-### 技術・企業（10）
+### 技術・企業（5）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
-| 必須 | A | `tech.cure-link` | 技術図鑑：遠隔医療 | `public/assets/techs/cure-link.webp` | 512x384 |
-| 必須 | A | `tech.cure-logi` | 技術図鑑：医療物資輸送 | `public/assets/techs/cure-logi.webp` | 512x384 |
-| 必須 | A | `tech.agri-seed` | 技術図鑑：品種改良・種苗（12/07追加） | `public/assets/techs/agri-seed.webp` | 512x384 |
-| 必須 | A | `tech.dro-gear` | 技術図鑑：ドローン点検（12/07追加） | `public/assets/techs/dro-gear.webp` | 512x384 |
-| 必須 | A | `tech.coin-tech` | 技術図鑑：キャッシュレス・会計の仕組み（12/07追加） | `public/assets/techs/coin-tech.webp` | 512x384 |
 | 追加 | B | `company.kubota` | 企業図鑑：クボタ（実在） | `public/assets/companies/kubota.webp` | 768x432 |
 | 追加 | B | `company.sakata` | 企業図鑑：サカタのタネ（実在） | `public/assets/companies/sakata.webp` | 768x432 |
 | 追加 | B | `company.nichirei_logi` | 企業図鑑：ニチレイロジグループ（実在） | `public/assets/companies/nichirei_logi.webp` | 768x432 |

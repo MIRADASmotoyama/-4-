@@ -14,7 +14,10 @@ JOBS = [  # (src glob dir, dest dir, max size, keep alpha)
     ('additions/items', 'items', 192),
     ('additions/restoration', 'restore', 960),
     ('additions/icons', 'icons', 128),
+    ('final/miralink/tech_scene', 'link/scene', 960),
+    ('final/miralink/fx', 'link/fx', 512),
 ]
+# also: final/miralink/tech_scene → public/assets/techs/<id>.webp (640px) only for techs without art (cure-link, cure-logi, agri-seed, dro-gear, coin-tech)
 n = 0
 for src, dst, size in JOBS:
     d = os.path.join(SRC, src)

@@ -26,9 +26,12 @@ const save = (page: Page) => page.evaluate(() => (window as any).__MW.store.get(
 test.describe('12/06 additions', () => {
   test('resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped', async ({ page }) => {
     await boot(page, baseSave());
+    // 12/07: repeat-earning jobs are off the main path → the menu no longer has the requests button.
+    // The screen itself is kept (not deleted) and still works when opened directly.
     await mw(page, 'openScreen', 'menu');
-    await expect(page.locator('[data-testid=btn-requests]')).toBeVisible();
-    await page.click('[data-testid=btn-requests]');
+    await expect(page.locator('[data-testid=btn-requests]')).toHaveCount(0);
+    await expect(page.locator('[data-testid=menu-learning]')).toBeVisible();
+    await mw(page, 'openScreen', 'requests');
     await page.click('[data-testid=req-r_town_shelf]');
     await page.click('[data-testid=req-mon-ener]');
     await expect(page.locator('[data-testid=req-miss]')).toContainText('運ぶ力');

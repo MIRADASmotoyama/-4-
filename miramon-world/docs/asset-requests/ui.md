@@ -2,7 +2,7 @@
 
 > 自動生成（`npm run assets:docs`）。一覧は `ASSET_REQUESTS.md`。共通スタイル指示は各指示文の末尾に含まれています。
 
-## B-104　クエストクリア報酬（リボン・メダル・宝箱）
+## B-099　クエストクリア報酬（リボン・メダル・宝箱）
 
 - ID：`reward.badge`　優先度：B
 - 使う画面：報酬画面
@@ -16,7 +16,7 @@
 Set of reward decorations on transparent background: a golden ribbon banner, a medal, an open treasure chest with light, EXP gem, coin pile. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-105　図鑑「社会の攻略本」の本の枠
+## B-100　図鑑「社会の攻略本」の本の枠
 
 - ID：`ui.knowledge.book`　優先度：B
 - 使う画面：図鑑：社会の攻略本
@@ -30,7 +30,7 @@ Set of reward decorations on transparent background: a golden ribbon banner, a m
 an open illustrated guidebook frame with two blank cream pages and colorful tabs on the edge, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-106　住民の依頼の掲示板（木の板・空白の紙）
+## B-101　住民の依頼の掲示板（木の板・空白の紙）
 
 - ID：`ui.request.board`　優先度：B
 - 使う画面：住民の依頼
@@ -44,7 +44,7 @@ an open illustrated guidebook frame with two blank cream pages and colorful tabs
 a wooden town notice board with several blank paper notes pinned on it, small roof on top, flowers at the foot, no text on the papers. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-107　作業グローブ（装備アイテム）
+## B-102　作業グローブ（装備アイテム）
 
 - ID：`item.work_gloves`　優先度：B
 - 使う画面：ミラマート、図鑑
@@ -58,7 +58,7 @@ a wooden town notice board with several blank paper notes pinned on it, small ro
 a pair of sturdy yellow-and-blue work gloves sized for a small monster, game item icon, transparent background, no text. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.
 ```
 
-## B-108　進化チャレンジの枠（光る問題パネル）
+## B-103　進化チャレンジの枠（光る問題パネル）
 
 - ID：`ui.evo.challenge`　優先度：B
 - 使う画面：研究所：進化チャレンジ

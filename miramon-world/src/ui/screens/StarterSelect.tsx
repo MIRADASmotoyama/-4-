@@ -79,7 +79,7 @@ export function StarterSelect() {
       <LabRoom />
       <div className="sheet" style={{ inset: '20px 0' }}>
         <div style={{ textAlign: 'center', marginBottom: 14 }}><span className="ribbon">最初の相棒をえらぼう！</span></div>
-        <div className="muted" style={{ textAlign: 'center', fontSize: 19, marginBottom: 14, color: '#1d2b53' }}>{rec.length ? `しんだんのおすすめは「${rec.map((r) => MONSTER_MAP[r].name).join('」「')}」。でも、見た目や好きな気持ちで選んでもだいじょうぶ！` : '見た目で選んでもだいじょうぶ！'} どの子とでも冒険を進められるよ。残りの3体も、あとで仲間にできるチャンスがあるよ。</div>
+        <div className="muted" data-testid="starter-note" style={{ textAlign: 'center', fontSize: 18, lineHeight: 1.45, margin: '0 auto 14px', maxWidth: 980, padding: '8px 18px', whiteSpace: 'normal', background: 'rgba(255,248,231,0.94)', border: '3px solid #1d2b53', borderRadius: 16, color: '#1d2b53', position: 'relative', zIndex: 2 }}>{rec.length ? `しんだんのおすすめは「${rec.map((r) => MONSTER_MAP[r].name).join('」「')}」。でも、見た目や好きな気持ちで選んでもだいじょうぶ！` : '見た目で選んでもだいじょうぶ！'} どの子とでも冒険を進められるよ。残りの3体も、あとで仲間にできるチャンスがあるよ。</div>
         <div className="starter-grid">
           {STARTER_IDS.map((id) => {
             const m = MONSTER_MAP[id];

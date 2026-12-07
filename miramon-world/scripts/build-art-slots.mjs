@@ -281,14 +281,14 @@ const V4 = {
   bosses: ['boss', 'ボス（初戦・再戦）', ['ボス戦']], battle_bg: ['background', 'ボス戦の背景', ['ボス戦']], fx: ['effect', 'ボス戦・進化・加入の演出', ['ボス戦', '研究所', '加入']],
   board: ['board-card', '5つの問いのボードの絵', ['課題解決ボード（5段階）']], invest: ['invest', '架空の事業モデル', ['投資のれんしゅう', '地域の変化ニュース']],
   company: ['company', '実在企業カードの一般的な技術イメージ（ロゴ・人物・商品なし）', ['ふりかえり：現実の会社', '図鑑：企業']],
-  items: ['item', '装備・アイテム', ['装備・アイテム']], restore: ['region', '地域の解決前・解決後', ['ふりかえり', '地域の復旧']], icons: ['ui', '新UIアイコン', ['ボス戦', '投資', '学習記録']],
+  items: ['item', '装備・アイテム', ['装備・アイテム']], restore: ['region', '地域の解決前・解決後', ['ふりかえり', '地域の復旧']], 'link/scene': ['tech', 'ミラリンク技術の場面', ['図鑑：技術', '研究所：ミラリンク']], 'link/fx': ['effect', 'ミラリンク専用エフェクト', ['ボス戦のミラリンク']], icons: ['ui', '新UIアイコン', ['ボス戦', '投資', '学習記録']],
 };
 const V4DIR = new URL('../public/assets/v4/', import.meta.url);
 for (const [dir, [category, label, screens]] of Object.entries(V4)) {
   if (!existsSync(new URL(dir + '/', V4DIR))) continue;
   for (const f of readdirSync(new URL(dir + '/', V4DIR)).filter((x) => x.endsWith('.webp')).sort()) {
     const id = f.replace(/\.webp$/, '');
-    add({ id: `v4.${dir}.${id}`, name: `${label}：${id}`, category, screens, purpose: '12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）', file: `assets/v4/${dir}/${f}`, size: '-', aspect: '-', priority: 'B', status: 'adopted', source: 'design/incoming/20261207_pack', reference: [], fallback: 'icon:star', prompt: '(ChatGPT made; adopted as is)' });
+    add({ id: `v4.${dir.replace('/', '.')}.${id}`, name: `${label}：${id}`, category, screens, purpose: '12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）', file: `assets/v4/${dir}/${f}`, size: '-', aspect: '-', priority: 'B', status: 'adopted', source: 'design/incoming/20261207_pack', reference: [], fallback: 'icon:star', prompt: '(ChatGPT made; adopted as is)' });
   }
 }
 

@@ -4816,7 +4816,7 @@
   },
   {
    "id": "tech.cure-link",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "技術図鑑・ミラリンク発見",
@@ -4836,12 +4836,12 @@
    "reference": [
     "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Illustration of the real-world technology \"遠隔医療\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "tech.cure-logi",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "技術図鑑・ミラリンク発見",
@@ -4861,7 +4861,7 @@
    "reference": [
     "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Illustration of the real-world technology \"医療物資輸送\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -4916,7 +4916,7 @@
   },
   {
    "id": "tech.agri-seed",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "技術図鑑・ミラリンク発見",
@@ -4936,12 +4936,12 @@
    "reference": [
     "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Illustration of the real-world technology \"品種改良・種苗（12/07追加）\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "tech.dro-gear",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "技術図鑑・ミラリンク発見",
@@ -4961,12 +4961,12 @@
    "reference": [
     "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Illustration of the real-world technology \"ドローン点検（12/07追加）\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "tech.coin-tech",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "技術図鑑・ミラリンク発見",
@@ -4986,7 +4986,7 @@
    "reference": [
     "docs/design/2026-11-30/03_zukan_lab_system.png（技術タブ）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Illustration of the real-world technology \"キャッシュレス・会計の仕組み（12/07追加）\" shown in a friendly game world (no text), e.g. machines and people using it. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -9358,6 +9358,565 @@
    "screens": [
     "ふりかえり",
     "地域の復旧"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.agri-aqua",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：agri-aqua",
+   "file_name": "agri-aqua.webp",
+   "save_path": "public/assets/v4/link/scene/agri-aqua.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.agri-seed",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：agri-seed",
+   "file_name": "agri-seed.webp",
+   "save_path": "public/assets/v4/link/scene/agri-seed.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.agri-tech",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：agri-tech",
+   "file_name": "agri-tech.webp",
+   "save_path": "public/assets/v4/link/scene/agri-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.aqua-ener",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：aqua-ener",
+   "file_name": "aqua-ener.webp",
+   "save_path": "public/assets/v4/link/scene/aqua-ener.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.coin-tech",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：coin-tech",
+   "file_name": "coin-tech.webp",
+   "save_path": "public/assets/v4/link/scene/coin-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.cure-link",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：cure-link",
+   "file_name": "cure-link.webp",
+   "save_path": "public/assets/v4/link/scene/cure-link.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.cure-logi",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：cure-logi",
+   "file_name": "cure-logi.webp",
+   "save_path": "public/assets/v4/link/scene/cure-logi.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.dro-gear",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：dro-gear",
+   "file_name": "dro-gear.webp",
+   "save_path": "public/assets/v4/link/scene/dro-gear.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.ener-friz",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：ener-friz",
+   "file_name": "ener-friz.webp",
+   "save_path": "public/assets/v4/link/scene/ener-friz.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.ener-tech",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：ener-tech",
+   "file_name": "ener-tech.webp",
+   "save_path": "public/assets/v4/link/scene/ener-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.friz-logi",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：friz-logi",
+   "file_name": "friz-logi.webp",
+   "save_path": "public/assets/v4/link/scene/friz-logi.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.gear-tech",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：gear-tech",
+   "file_name": "gear-tech.webp",
+   "save_path": "public/assets/v4/link/scene/gear-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.scene.link-tech",
+   "status": "filled",
+   "need": "required",
+   "priority": "B",
+   "category": "技術図鑑・ミラリンク発見",
+   "name": "ミラリンク技術の場面：link-tech",
+   "file_name": "link-tech.webp",
+   "save_path": "public/assets/v4/link/scene/link-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "図鑑：技術",
+    "研究所：ミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.agri-aqua",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：agri-aqua",
+   "file_name": "agri-aqua.webp",
+   "save_path": "public/assets/v4/link/fx/agri-aqua.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.agri-seed",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：agri-seed",
+   "file_name": "agri-seed.webp",
+   "save_path": "public/assets/v4/link/fx/agri-seed.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.agri-tech",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：agri-tech",
+   "file_name": "agri-tech.webp",
+   "save_path": "public/assets/v4/link/fx/agri-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.aqua-ener",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：aqua-ener",
+   "file_name": "aqua-ener.webp",
+   "save_path": "public/assets/v4/link/fx/aqua-ener.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.coin-tech",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：coin-tech",
+   "file_name": "coin-tech.webp",
+   "save_path": "public/assets/v4/link/fx/coin-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.cure-link",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：cure-link",
+   "file_name": "cure-link.webp",
+   "save_path": "public/assets/v4/link/fx/cure-link.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.cure-logi",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：cure-logi",
+   "file_name": "cure-logi.webp",
+   "save_path": "public/assets/v4/link/fx/cure-logi.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.dro-gear",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：dro-gear",
+   "file_name": "dro-gear.webp",
+   "save_path": "public/assets/v4/link/fx/dro-gear.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.ener-friz",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：ener-friz",
+   "file_name": "ener-friz.webp",
+   "save_path": "public/assets/v4/link/fx/ener-friz.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.ener-tech",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：ener-tech",
+   "file_name": "ener-tech.webp",
+   "save_path": "public/assets/v4/link/fx/ener-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.friz-logi",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：friz-logi",
+   "file_name": "friz-logi.webp",
+   "save_path": "public/assets/v4/link/fx/friz-logi.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.gear-tech",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：gear-tech",
+   "file_name": "gear-tech.webp",
+   "save_path": "public/assets/v4/link/fx/gear-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
+   ],
+   "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
+   "reference": [],
+   "filled_by": "既存",
+   "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "v4.link.fx.link-tech",
+   "status": "filled",
+   "need": "quality",
+   "priority": "B",
+   "category": "演出（技術発見・進化・クリア）",
+   "name": "ミラリンク専用エフェクト：link-tech",
+   "file_name": "link-tech.webp",
+   "save_path": "public/assets/v4/link/fx/link-tech.webp",
+   "size": "-",
+   "aspect": "-",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "ボス戦のミラリンク"
    ],
    "purpose": "12/07パックの採用素材（正式原画の上書きなし・新しいパスに追加）",
    "reference": [],

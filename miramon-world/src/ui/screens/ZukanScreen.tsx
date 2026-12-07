@@ -94,10 +94,13 @@ export function ZukanScreen() {
                 })}
               </div>
               {techSel && (() => { const t = TECHS.find((x) => x.id === techSel)!; const got = s.techs.includes(t.id); return (
-                <div className="panel" style={{ padding: 12 }} data-testid="ztech-detail">
+                <div className="panel row" style={{ padding: 12, alignItems: 'flex-start' }} data-testid="ztech-detail">
+                  {got && <img src={`assets/v4/link/scene/${t.id}.webp`} alt="" style={{ width: 200, borderRadius: 12, border: '3px solid var(--ink)' }} onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
+                  <div style={{ flex: 1 }}>
                   <div className="row"><MonImg id={t.monsters[0]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} /><Icon name="link" size={28} /><MonImg id={t.monsters[1]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} />
                     <div><b style={{ fontSize: 20 }}>{got ? t.name : '？？？'}</b><div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.detail : `ヒント：${t.hint}`}</div>
                       {got && PACK_LINK[t.id] && <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 4 }} data-testid="ztech-x"><span className="chip">ボス戦の技：{(PACK_LINK[t.id] as { battleMove?: string }).battleMove ?? '-'}</span>{t.monsters.map((m) => <button key={m} type="button" className="chip click" onClick={() => { setSel(m); setTab('mon'); }}>ミラモン：{MONSTER_MAP[m]?.name}</button>)}</div>}</div></div>
+                  </div>
                 </div>
               ); })()}
             </div>

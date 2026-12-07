@@ -165,6 +165,7 @@ export function BattleScreen() {
       {anim?.fx && <img key={Math.random()} className="bt-fx" src={`assets/v4/fx/${anim.fx}.webp`} alt="" />}
       {cutLink && (
         <div className="bt-cutin" data-testid="bt-cutin">
+          <img className="bt-cutfx" src={`assets/v4/link/fx/${cutLink.id}.webp`} alt="" />
           {cutLink.monsters.map((m) => <MonImg key={m} id={m as MonsterId} form={g.save.monsters[m as MonsterId]?.form} />)}
           <b>{cutLink.battleMove}</b>
         </div>

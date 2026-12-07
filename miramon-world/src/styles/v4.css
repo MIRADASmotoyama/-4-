@@ -146,3 +146,5 @@
 .zx { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .inv-col > * { flex-shrink: 0; }
 .lg .tabs { padding-right: 150px; flex-wrap: wrap; }
+.bt-cutin .bt-cutfx { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; transform: translate(-50%, -50%); opacity: 0.85; z-index: -1; animation: bt-spin 1.3s ease-out; }
+@keyframes bt-spin { from { transform: translate(-50%, -50%) rotate(-40deg) scale(0.6); } to { transform: translate(-50%, -50%) rotate(0) scale(1); } }

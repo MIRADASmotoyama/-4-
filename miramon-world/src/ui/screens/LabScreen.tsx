@@ -240,7 +240,7 @@ function LinkTab() {
         <div className="overlay-dim" data-testid="ml-explain">
           <Panel className="pop" style={{ width: 760 }}>
             <div className="ribbon">技術のしくみ：{L.technology}</div>
-            <div className="row" style={{ justifyContent: 'center', margin: '8px 0' }}>{L.monsters.map((x) => <MonImg key={x} id={x} form={s.monsters[x]?.form} style={{ height: 110 }} />)}</div>
+            <div className="row" style={{ justifyContent: 'center', margin: '8px 0', gap: 12 }}>{L.monsters.map((x) => <MonImg key={x} id={x} form={s.monsters[x]?.form} style={{ height: 110 }} />)}<img src={`assets/v4/link/scene/${learn.id}.webp`} alt="" style={{ height: 150, borderRadius: 14, border: '3px solid var(--ink)' }} data-testid="ml-scene" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} /></div>
             <div style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.6 }}>{L.explanation}</div>
             <div style={{ fontSize: 17, fontWeight: 700, marginTop: 6 }}>気をつけること：{L.tradeoff}</div>
             <div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}><Btn variant="gold" onClick={() => setLearn({ id: learn.id, step: 'quiz' })} testId="ml-explain-next">理解をたしかめる</Btn></div>
