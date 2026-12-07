@@ -130,7 +130,8 @@ async function predictAll(page) { for (const w of ['residents', 'farmers', 'indu
     await page.click('[data-testid=ztab-tech]'); await page.click('[data-testid=ztech-agri-aqua]'); await page.waitForTimeout(200); await shot('42_zukan_tech');
     await page.click('[data-testid=ztab-company]'); await page.waitForTimeout(300); await shot('43_zukan_company');
     await mw('closeOverlay');
-    await mw('openScreen', 'learning'); await page.waitForTimeout(400); await shot('50_learning_log');
+    await mw('openScreen', 'learning'); await page.waitForTimeout(400); await shot('50_learning_diary');
+    await page.click('[data-testid=lgtab-log]'); await page.waitForTimeout(300); await shot('50b_learning_log');
     for (const t of ['write', 'challenge', 'teacher', 'report']) { await page.click(`[data-testid=lgtab-${t}]`); await page.waitForTimeout(300); await shot(`51_learning_${t}`); }
     await mw('closeOverlay');
     await mw('openScreen', 'lab', { tab: 'link' }); await page.waitForTimeout(500); await shot('60_lab_link');

@@ -14,8 +14,12 @@ import { ADVANCED } from '../../content/pack';
 import { MONSTER_MAP } from '../../content/monsters';
 import { TECH_MAP } from '../../content/techs';
 import econ from '../../data/pack/economy_learning.json';
+import { diaryCards, reportRegions } from '../../content/diary';
 
-type Tab = 'log' | 'write' | 'challenge' | 'teacher' | 'report';
+/** v4.1: the rubric in use is 0–2 (3 levels). The original plan had 0–3 (4 levels); scores are not converted. */
+export const RUBRIC_NOTE = '講師ルーブリックは 0〜2 の3段階（0：まだ、1：一つできる、2：複数を使って説明できる）。元の案の 0〜3（4段階）とは段階の数がちがうため、数値をそのまま比べないでください。';
+
+type Tab = 'diary' | 'log' | 'write' | 'challenge' | 'teacher' | 'report';
 const STAGE_NAME: Record<string, string> = { prologue: 'プロローグ', stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン', evolution: '進化', future: '技術', lesson: '授業' };
 const RUBRIC = econ.learningLog.rubric as { name: string; '0': string; '1': string; '2': string }[];
 
@@ -35,13 +39,13 @@ export function writeSlots(stages: Record<string, string>): { eventId: string; s
 export function LearningScreen() {
   const g = useGame();
   const s = g.save;
-  const [tab, setTab] = useState<Tab>((g.ui.overlayParams.tab as Tab) ?? 'log');
+  const [tab, setTab] = useState<Tab>((g.ui.overlayParams.tab as Tab) ?? 'diary');
   const log = v4r(s).log;
   const quizzes = Object.values(log).filter((e) => e.kind === 'quiz' || e.kind === 'board').sort((a, b) => a.createdAt - b.createdAt);
   const slots = writeSlots(s.stages);
   const extra = Object.values(log).filter((e) => e.writtenText && !slots.some((x) => x.eventId === e.eventId));
   const [ch, setCh] = useState<string | null>(null);
-  const tabs: [Tab, string, string][] = [['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者レポート', 'poster']];
+  const tabs: [Tab, string, string][] = [['diary', '冒険日記', 'book'], ['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者レポート', 'poster']];
   if (!SHOW_TEACHER_PROTO) tabs.splice(tabs.findIndex((t) => t[0] === 'teacher'), 1); // student build: no teacher scoring
   return (
     <div className="lg" data-testid="learning">
@@ -50,6 +54,19 @@ export function LearningScreen() {
       </div>
       <CloseBtn onClick={closeOverlay} />
       <div className="lg-body">
+        {tab === 'diary' && (
+          <div className="diary" data-testid="diary">
+            {diaryCards(s).map((c) => (
+              <div key={c.stage} className="diary-card" data-testid={`diary-${c.stage}`}>
+                <div className="diary-title">{c.title}</div>
+                <div className="diary-sec"><b>学んだこと</b>{c.learned.map((t, i) => <div key={i}>・{t}</div>)}</div>
+                <div className="diary-sec"><b>発見</b>{c.found.map((t, i) => <div key={i}>・{t}</div>)}</div>
+                <div className="diary-sec next" data-testid={`diary-next-${c.stage}`}><b>次の目標</b><div>{c.next}</div></div>
+              </div>
+            ))}
+            {!diaryCards(s).length && <div className="lg-row">冒険を始めると、ここに日記ができるよ。</div>}
+          </div>
+        )}
         {tab === 'log' && (
           <>
             <div className="muted" style={{ fontWeight: 800 }}>まちがえても大丈夫。説明を読んで再挑戦した記録も、学びのあしあとだよ。最初の答えは先生が見るために残しているよ。</div>
@@ -100,7 +117,7 @@ function TeacherProto({ log, slots }: { log: Record<string, LogEntry>; slots: { 
   const setComment = (id: string, t: string) => store.setSave((s) => { const e = s.v4!.log[id]; if (e) e.teacherComment = t.slice(0, 400); });
   return (
     <>
-      <div className="proto-band" data-testid="teacher-proto">講師用の試作です：ログインや本人確認がなく、この端末の中だけに保存されます。本番の評価機能ではありません。点数で能力を自動判定しません。記述の採点待ちで冒険は止まりません。</div>
+      <div className="proto-band" data-testid="teacher-proto">講師用の試作です：ログインや本人確認がなく、この端末の中だけに保存されます。本番の評価機能ではありません。点数で能力を自動判定しません。記述の採点待ちで冒険は止まりません。<br />{RUBRIC_NOTE}</div>
       {entries.map((e) => {
         const st = writeStatus(e);
         return (
@@ -128,18 +145,20 @@ export function reportHtml(): string {
   const v = v4r(s);
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const owned = Object.keys(s.monsters).filter((k) => !s.monsters[k as 'tech']?.borrowed);
-  const quizzes = Object.values(v.log).filter((e) => e.kind === 'quiz');
-  const changed = quizzes.filter((e) => e.attempts > 1);
-  const writes = Object.values(v.log).filter((e) => e.writtenText);
   const sec = (t: string, body: string) => `<h2>${esc(t)}</h2>${body}`;
   const S = econ.learningLog.reportSections;
+  const regions = reportRegions(s, RUBRIC.map((r) => r.name), writeSlots(s.stages));
+  const ul = (xs: string[]) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<!doctype html><html lang="ja"><meta charset="utf-8"><title>MIRAMON WORLD 学習レポート</title><body style="font-family:sans-serif;max-width:800px;margin:auto">`
     + `<h1>MIRAMON WORLD 学習レポート（${esc(s.player.name)}）</h1><p>作成：${new Date().toLocaleDateString('ja-JP')}　※この端末で作成。外部には送信していません。</p>`
     + sec(S[0], `<p>ぼうけんレベル ${playerLevel(v.xp)}／解決した地域：${['stage01', 'stage02', 'stage03'].filter((x) => s.stages[x] === 'cleared').map((x) => STAGE_NAME[x]).join('・') || 'なし'}／仲間 ${owned.length}体</p>`)
     + sec(S[1], `<p>技術：${s.techs.map((t) => esc(TECH_MAP[t]?.name ?? t)).join('、') || 'なし'}</p><p>仲間の専門：${owned.map((k) => esc(MONSTER_MAP[k as 'tech'].name)).join('、')}</p>`)
-    + sec(S[2], `<p>クイズ ${quizzes.length}問・再挑戦して理解したもの ${changed.length}問</p><ul>${changed.slice(0, 20).map((e) => `<li>${esc(e.prompt)}：はじめ「${esc(e.firstAnswer)}」→ さいご「${esc(e.latestAnswer)}」</li>`).join('')}</ul>`)
-    + sec(S[3], writes.length ? `<ul>${writes.map((e) => `<li><b>${esc(e.prompt)}</b><br>${esc(e.writtenText)}</li>`).join('')}</ul>` : '<p>未回答</p>')
-    + sec(S[4], writes.length ? `<ul>${writes.map((e) => `<li>${esc(e.prompt)}：${e.teacherScore ? `${RUBRIC.map((r, k) => `${esc(r.name)} ${e.teacherScore![k]}`).join('／')}${e.teacherComment ? `<br>コメント：${esc(e.teacherComment)}` : ''}` : '未評価'}</li>`).join('')}</ul><p>※講師評価は試作機能（認証なし）で記録したものです。</p>` : '<p>未評価</p>')
+    + regions.map((r) => `<h2>${esc(r.title)}</h2>`
+      + `<h3>探究力（課題解決ボード）</h3>${ul(r.inquiry)}`
+      + `<h3>知識（クイズ）</h3>${ul(r.knowledge)}`
+      + `<h3>投資の判断（練習・任意）</h3>${ul(r.invest)}`
+      + `<h3>記述（本人の原文）と講師所見</h3>${r.writes.length ? `<table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>問い</th><th>状態</th><th>本人の記述</th><th>講師所見</th></tr>${r.writes.map((w) => `<tr><td>${esc(w.prompt)}</td><td>${w.status}</td><td>${esc(w.text) || '（未回答）'}</td><td>${esc(w.teacher)}</td></tr>`).join('')}</table>` : '<p>未回答</p>'}`).join('')
+    + `<p style="font-size:13px">※「未回答」はまだ書いていないもの、「未評価」は書いたが講師がまだ見ていないもの。講師所見は試作機能（認証なし）で記録したものです。${esc(RUBRIC_NOTE)}</p>`
     + sec(S[5], `<p>${esc(v.log['write:dream']?.writtenText || '未回答')}</p>`)
     + `</body></html>`;
 }

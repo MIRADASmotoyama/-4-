@@ -165,7 +165,7 @@ export function ZukanScreen() {
                     <div key={c.id} className={`card zco real ${open ? '' : 'locked'}`} data-testid={`zpc-${c.id}`}>
                       <div className="row"><span className="z-kind real">実在</span><b style={{ fontSize: 19 }}>{open ? c.displayName : '？？？'}</b>{open && <span className="chip mini">{c.field}</span>}</div>
                       <div className="row" style={{ gap: 4 }}>{c.monsterTags.map((m) => <button key={m} type="button" className="zx-mon" onClick={() => { if (s.seen.includes(m as MonsterId)) { setSel(m as MonsterId); setTab('mon'); } }} data-testid={`zpc-mon-${c.id}-${m}`}><MonImg id={m as MonsterId} silhouette={!s.seen.includes(m as MonsterId)} style={{ width: 40, height: 40, objectFit: 'contain' }} /></button>)}</div>
-                      {open ? <><div style={{ fontSize: 14, fontWeight: 700 }}>{c.business}</div><div className="muted" style={{ fontSize: 12 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div></>
+                      {open ? <><div style={{ fontSize: 14, fontWeight: 700 }}>{c.business}</div><div className="muted" style={{ fontSize: 14 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div><div className="muted" style={{ fontSize: 14, fontWeight: 800 }} data-testid={`zpc-notice-${c.id}`}>{c.notice} 投資の練習に出てくる事業はすべて架空で、この会社とは関係ありません。</div></>
                         : <div className="muted" style={{ fontSize: 14 }}>{s.stages[c.stage] !== 'cleared' ? '地域を救うと見られるよ。' : c.extraUnlock?.includes('form') ? 'ヒント：ミラモンの進化' : 'ヒント：技術の発見'}</div>}
                     </div>
                   );
