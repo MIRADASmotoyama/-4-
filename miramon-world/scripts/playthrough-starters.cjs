@@ -13,6 +13,15 @@ const PLANS = {
 };
 const TEAM = { stage01: ['aqua', 'agri', 'friz', 'logi'], stage02: ['aqua', 'gear'], stage03: ['ener', 'gear', 'tech'] };
 
+// v4.1 board: evidence card for each cause→effect link (tries the cards; a wrong one shows a hint)
+async function pickEv(page) {
+  for (let t = 0; t < 8 && (await page.locator('[data-testid=b5-evidence]').count()); t++) {
+    const ids = await page.locator('[data-testid^=b5-ev-]:not([disabled])').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+    for (const id of ids) { await page.click(`[data-testid=${id}]`); if (!(await page.locator('[data-testid=b5-evidence]').count()) || !(await page.locator('.b5-evcard.ng').count())) break; }
+  }
+}
+async function predictAll(page) { for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`); }
+
 (async () => {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
   const b = await chromium.launch(exe ? { executablePath: exe } : {});
@@ -38,7 +47,7 @@ const TEAM = { stage01: ['aqua', 'agri', 'friz', 'logi'], stage02: ['aqua', 'gea
     const sv = () => page.evaluate(() => window.__MW.store.get().save);
     const bst = () => page.evaluate(() => window.__MW.battle?.state ?? null);
     const adv = async (sel, n = 80) => { for (let i = 0; i < n; i++) { if (await page.locator(sel).count()) return true; const box = page.locator('[data-testid=dialogue] .box'); if (await box.count()) await box.click().catch(() => {}); await page.waitForTimeout(150); } return false; };
-    const fight = async () => { let t = 0; await page.waitForSelector('[data-testid=bt-confirm]'); for (; t < 40; t++) { if (await page.locator('.bt-result').count()) break; await page.click('[data-testid=bt-auto]'); await page.click('[data-testid=bt-confirm]'); await page.waitForTimeout(120); } await page.waitForTimeout(1200); return t; };
+    const fight = async () => { let t = 0; await page.waitForSelector('[data-testid=bt-confirm]'); for (; t < 40; t++) { if (await page.locator('.bt-result').count()) break; await page.click('[data-testid=bt-hint]'); await page.click('[data-testid=bt-auto]'); await page.click('[data-testid=bt-confirm]'); await page.waitForTimeout(120); } await page.waitForTimeout(1200); return t; };
     for (const stage of ['stage01', 'stage02', 'stage03']) {
       const row = [starter, stage];
       try {
@@ -54,10 +63,11 @@ const TEAM = { stage01: ['aqua', 'agri', 'friz', 'logi'], stage02: ['aqua', 'gea
         await mw('openScreen', 'board5', { stage }); await page.waitForTimeout(300);
         await page.click('[data-testid=b5-p-1]'); await page.click('[data-testid=b5-next]');
         const n = await page.locator('[data-testid^=b5-cause-]').count();
-        for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+        for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); await pickEv(page); }
+      for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
         await page.click('[data-testid=b5-next]');
         for (const id of PLANS[stage]) { await page.click(id ? `[data-testid=b5-opt-${id}]` : '[data-testid=b5-opt-none]'); await page.click('[data-testid=b5-next]'); }
-        await page.click('[data-testid=b5-next]'); await page.click('[data-testid=b5-verify]'); await page.waitForTimeout(250);
+        await predictAll(page); await page.click('[data-testid=b5-next]'); await page.click('[data-testid=b5-verify]'); await page.waitForTimeout(250);
         const ok = await page.locator('[data-testid=b5-success]').count();
         row.push(ok ? 'success' : 'fail');
         if (!ok) throw new Error('board failed');

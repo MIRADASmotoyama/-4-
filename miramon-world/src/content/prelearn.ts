@@ -5,6 +5,14 @@
 import type { QuizItem } from './pack';
 
 export const PL_START = 3000;
+/** v4.1: shown on every page — this journey is fictional Miraworld history (learning only). */
+export const PL_FICTION = 'これはミラワールドの「架空の歴史」です（学習用）。本当の歴史や、実在の会社とは関係ありません。';
+/** v4.1: profit example (sales − costs). The same sales can give a much smaller profit when costs rise. */
+export const PL_PROFIT = { sales: 100, cost: 80, profit: 20, costUp: 95, profitUp: 5 };
+/** v4.1: "a business that supports daily life" is not a guarantee. */
+export const PL_NOT_SAFE = 'くらしを支える事業でも、時代によってはへることがある。「安定」は「ぜったいへらない」という意味ではないよ。';
+/** v4.1: the savings box is 0% (never more, never less) — it is not a real bank account. */
+export const PL_SAVINGS_NOTE = 'ちょきん箱は 0%（へらないけれど、ふえない）。本物の銀行の預金とはちがうよ（銀行では利息がつくことがある）。';
 export const PL_STEP = 1000;
 
 export interface PlChoice { key: 'a' | 'b' | 's'; tag: string; name: string; monster: string | null; talk: string; pct: number; why: string }
@@ -17,8 +25,8 @@ export const PL_ERAS: PlEra[] = [
     id: 'era1', no: 1, title: 'ミラタウンができたころ', years: 'むかしむかし', scene: '町に家やお店がどんどん建って、人もふえていった。', slot: 'tt.era1', fallback: 'assets/regions/prologue.webp',
     news: ['新しい家が毎月ふえている', '夜も明るい町にしたい人が多い', '食べものを運ぶ量もふえている'],
     choices: [
-      { key: 'a', tag: '挑戦する事業', name: 'エネルモンの「発電所」事業', monster: 'ener', talk: '新しい発電所をどんどん建てるよ！ 町が大きくなれば、電気はもっと必要になるはず！', pct: 50, why: '家やお店がふえて、電気を使う量が一気にふえた。' },
-      { key: 'b', tag: '安定した事業', name: 'ロジモンの「食べもの配送」事業', monster: 'logi', talk: '毎日決まった道で、ていねいに配送を続けるよ。大きくはふえないけど、止まらない仕事さ。', pct: 20, why: '人がふえて、配送の量も少しずつふえた。' },
+      { key: 'a', tag: '設備を一気にふやす事業', name: 'エネルモンの「発電所」事業', monster: 'ener', talk: '新しい発電所をどんどん建てるよ！ 町が大きくなれば、電気はもっと必要になるはず！', pct: 50, why: '家やお店がふえて、電気を使う量が一気にふえた。' },
+      { key: 'b', tag: '毎日のくらしを支える事業', name: 'ロジモンの「食べもの配送」事業', monster: 'logi', talk: '毎日決まった道で、ていねいに配送を続けるよ。大きくはふえないけど、止まらない仕事さ。', pct: 20, why: '人がふえて、配送の量も少しずつふえた。' },
       SAVE('ちょきん箱に入れたお金は、へらないよ。そのかわり、ふえもしないんだ。', 'ちょきん箱はへらないけれど、ふえない。'),
     ],
     quiz: { id: 'prelearn.era1', prompt: 'この時代、「発電所」事業が大きくのびたのはなぜ？', options: ['町が大きくなって電気がたくさん必要になったから', 'くじ引きで決まったから', '貯金をした人が多かったから'], answerIndex: 0, explanation: '社会の変化（町が大きくなる）で、必要とされる仕事がのびた。' },
@@ -27,22 +35,22 @@ export const PL_ERAS: PlEra[] = [
     id: 'era2', no: 2, title: '大かんばつの年', years: 'すこしむかし', scene: '雨がほとんどふらず、畑の水が足りなくなった。', slot: 'tt.era2', fallback: 'assets/v4/restore/aquavalley_before.webp',
     news: ['川の水が半分になった', '畑を広げる計画が話題', '水路を守る人が足りない'],
     choices: [
-      { key: 'a', tag: '挑戦する事業', name: 'アグリモンの「畑を広げる」事業', monster: 'agri', talk: '畑を2倍に広げるぞ！ うまくいけば、作物がたくさんとれる！', pct: -30, why: '水が足りなくて、広げた畑で作物が育たなかった。' },
-      { key: 'b', tag: '安定した事業', name: 'アクアモンの「水とどけ」事業', monster: 'aqua', talk: '水路をていねいに守って、少ない水でも町と畑に届けるよ。', pct: 10, why: '水が足りない時ほど、水を届ける仕事が必要とされた。' },
+      { key: 'a', tag: '畑を一気に広げる事業', name: 'アグリモンの「畑を広げる」事業', monster: 'agri', talk: '畑を2倍に広げるぞ！ うまくいけば、作物がたくさんとれる！', pct: -30, why: '水が足りなくて、広げた畑で作物が育たなかった。' },
+      { key: 'b', tag: '水を守って届ける事業', name: 'アクアモンの「水とどけ」事業', monster: 'aqua', talk: '水路をていねいに守って、少ない水でも町と畑に届けるよ。', pct: 10, why: '水が足りない時ほど、水を届ける仕事が必要とされた。' },
       SAVE('こまった時代でも、ちょきん箱のお金はへらないよ。', 'ちょきん箱はへらなかった。'),
     ],
-    quiz: { id: 'prelearn.era2', prompt: '「畑を広げる」事業が下がったのはなぜ？', options: ['畑の名前が変わったから', '水が足りず作物が育たなかったから', 'お金を出した人が少なかったから'], answerIndex: 1, explanation: '同じ事業でも、社会や自然の変化で結果が変わる。挑戦する事業は、うまくいかない時の下がり方も大きい。' },
+    quiz: { id: 'prelearn.era2', prompt: '「畑を広げる」事業が下がったのはなぜ？', options: ['畑の名前が変わったから', '水が足りず作物が育たなかったから', 'お金を出した人が少なかったから'], answerIndex: 1, explanation: '同じ事業でも、社会や自然の変化で結果が変わる。一気に広げる事業は、うまくいかない時の下がり方も大きい。' },
   },
   {
     id: 'era3', no: 3, title: 'ロボットブーム', years: 'ちょっとむかし', scene: 'みんながロボットをほしがって、ロボットの値段も人気もどんどん上がった。', slot: 'tt.era3', fallback: 'assets/v4/link/scene/gear-tech.webp',
-    news: ['ロボットが毎日売り切れ', '「まだまだ上がる」という声', 'れいぞう倉庫は今まで通り'],
+    news: ['ロボットが毎日売り切れ', '「まだまだ上がる」という声', '電気代と人手の取り合いで、倉庫の費用が上がっている'],
     choices: [
-      { key: 'a', tag: '挑戦する事業', name: 'テックモンの「ロボット工場」事業', monster: 'tech', talk: 'ロボット工場を3つにふやすよ！ みんなほしがっているからね！', pct: 80, why: 'ブームでロボットがたくさん売れた。' },
-      { key: 'b', tag: '安定した事業', name: 'フリズモンの「れいぞう倉庫」事業', monster: 'friz', talk: '食べものを冷やして長持ちさせる仕事は、ブームでもふだんでも同じように必要だよ。', pct: 10, why: 'ふだん通り、少しずつのびた。' },
+      { key: 'a', tag: 'ブームの品を大量につくる事業', name: 'テックモンの「ロボット工場」事業', monster: 'tech', talk: 'ロボット工場を3つにふやすよ！ みんなほしがっているからね！', pct: 80, why: 'ブームでロボットがたくさん売れた。' },
+      { key: 'b', tag: '食べものを冷やして守る事業', name: 'フリズモンの「れいぞう倉庫」事業', monster: 'friz', talk: '食べものを冷やして長持ちさせる仕事は、ブームでもふだんでも必要だよ。でも、電気代が上がっているのが心配……。', pct: -10, why: 'ロボット工場に電気と人手が集まり、倉庫を動かす電気代と人件費が上がった。売上は前と同じでも費用がふえて利益がへり、評価が下がった（くらしを支える事業でも、へる時代がある）。' },
       SAVE('ブームのときも、ちょきん箱はかわらないよ。', 'ちょきん箱はかわらなかった。'),
     ],
     after: 'でも、時代の終わりに合図が…「ロボットの売れ残りがふえはじめた」。人気が急に上がったものは、急に下がることもある。',
-    quiz: { id: 'prelearn.era3', prompt: '時代の終わりの合図から、次に気をつけることは？', options: ['人気が急に上がったものは、急に下がることもある', 'ロボットはずっと売れ続ける', '貯金はかならずへる'], answerIndex: 0, explanation: 'ブームのあとは下がることがある。だから「なぜ上がっているのか」を見ることが大切。' },
+    quiz: { id: 'prelearn.era3', prompt: '時代の終わりの合図から、次に気をつけることは？（れいぞう倉庫も、費用が上がって利益がへったね）', options: ['人気が急に上がったものは、急に下がることもある', 'ロボットはずっと売れ続ける', '貯金はかならずへる'], answerIndex: 0, explanation: 'ブームのあとは下がることがある。だから「なぜ上がっているのか」を見ることが大切。' },
   },
   {
     id: 'era4', no: 4, title: 'つながる時代', years: 'すこし前', scene: 'ロボットブームが終わった。町では、遠くの人と通信でつながる仕事が話題になりはじめた。', slot: 'tt.era4', fallback: 'assets/v4/link/scene/link-tech.webp',

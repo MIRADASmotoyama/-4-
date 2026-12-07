@@ -8,10 +8,12 @@ import { QuizRunner, WriteBox } from '../components/Quiz';
 import { closeOverlay } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
-import { logAnswer, once, recordTrip } from '../../core/v4';
-import { PL_ERAS, PL_LESSON, PL_START, PL_STEP, plSettle, plStrategy, plUnits, type PlAlloc } from '../../content/prelearn';
+import { logAnswer, once, recordTrip, saveTripProgress, v4r } from '../../core/v4';
+import { PL_ERAS, PL_FICTION, PL_LESSON, PL_NOT_SAFE, PL_PROFIT, PL_SAVINGS_NOTE, PL_START, PL_STEP, plSettle, plStrategy, plUnits, type PlAlloc } from '../../content/prelearn';
 
-type Phase = 'intro0' | 'intro1' | 'era' | 'talk' | 'alloc' | 'result' | 'why' | 'lesson' | 'final';
+type Phase = 'resume' | 'intro0' | 'intro1' | 'era' | 'talk' | 'alloc' | 'result' | 'why' | 'lesson' | 'final';
+/** labels for the three places (v4.1: business features instead of 挑戦/安定) */
+export const allocText = (a: number, b: number, s: number) => `1つ目 ${a}・2つ目 ${b}・ちょきん箱 ${s}`;
 const fmt = (n: number) => n.toLocaleString();
 
 const Navi = ({ children }: { children: React.ReactNode }) => (
@@ -22,11 +24,19 @@ const Navi = ({ children }: { children: React.ReactNode }) => (
 );
 
 export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void; stage?: string }) {
-  const [phase, setPhase] = useState<Phase>('intro0');
+  const saved = v4r(store.get().save).worksheet?.prog;
+  const [phase, setPhase] = useState<Phase>(saved && saved.k > 0 && saved.k < PL_ERAS.length ? 'resume' : 'intro0');
   const [k, setK] = useState(0);
   const [money, setMoney] = useState(PL_START);
   const [alloc, setAlloc] = useState<PlAlloc>({ a: 0, b: 0, s: 0 });
   const [history, setHistory] = useState<{ era: string; before: number; after: number; alloc: PlAlloc }[]>([]);
+  const resume = () => {
+    if (!saved) return;
+    setK(saved.k); setMoney(saved.money);
+    setHistory(saved.rows.map((r) => ({ era: r.era, before: r.before, after: r.after, alloc: { a: r.a, b: r.b, s: r.s } })));
+    go('era');
+  };
+  const restart = () => { store.setSave((sv) => saveTripProgress(sv, null)); go('intro0'); };
   const era = PL_ERAS[k];
   const units = plUnits(money);
   const left = units - alloc.a - alloc.b - alloc.s;
@@ -42,6 +52,8 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
     const r = plSettle(era, money, alloc);
     setMoney(r.total);
     setAlloc({ a: 0, b: 0, s: 0 });
+    // v4.1: keep the journey after every era (you can stop here and continue next time)
+    store.setSave((sv) => saveTripProgress(sv, { k: k + 1, money: r.total, rows: history.map((h) => ({ era: h.era, before: h.before, after: h.after, a: h.alloc.a, b: h.alloc.b, s: h.alloc.s })) }));
     if (k + 1 < PL_ERAS.length) { setK(k + 1); go('era'); } else go('lesson');
   };
   const finish = () => {
@@ -49,7 +61,8 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
     store.setSave((s) => {
       once(s, 'prelearn:done');
       recordTrip(s, history.map((h) => ({ era: h.era, before: h.before, after: h.after, a: h.alloc.a, b: h.alloc.b, s: h.alloc.s })));
-      logAnswer(s, { eventId: 'prelearn:result', stage, kind: 'invest', prompt: '事前学習（タイムトラベル）の結果', answer: `${fmt(PL_START)} → ${fmt(last)} ミラ（${history.map((h) => `${h.era}: 挑戦${h.alloc.a}・安定${h.alloc.b}・ちょきん${h.alloc.s}`).join(' / ')}）` });
+      saveTripProgress(s, null);
+      logAnswer(s, { eventId: 'prelearn:result', stage, kind: 'invest', prompt: '事前学習（タイムトラベル）の結果', answer: `${fmt(PL_START)} → ${fmt(last)} ミラ（${history.map((h) => `${h.era}: ${allocText(h.alloc.a, h.alloc.b, h.alloc.s)}`).join(' / ')}）` });
     });
     sfx('ok');
     onDone();
@@ -61,12 +74,27 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
         <span className="ribbon" style={{ fontSize: 20 }}>事前学習：ミラモン投資タイムトラベル</span>
         <span className="chip" data-testid="pl-money">練習用マネー {fmt(phase === 'final' || phase === 'lesson' ? last : money)}</span>
       </div>
+      <div className="pl-fiction" data-testid="pl-fiction">{PL_FICTION}</div>
+      {phase === 'resume' && saved && (
+        <>
+          <Navi>前の旅のつづきがあるよ。時代 {saved.k} まで進んで、練習用マネーは {fmt(saved.money)}。</Navi>
+          <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
+            <Btn onClick={restart} testId="pl-restart">はじめから</Btn>
+            <Btn variant="gold" onClick={resume} testId="pl-resume">時代 {saved.k + 1} からつづける</Btn>
+          </div>
+        </>
+      )}
       {phase === 'intro0' && (
         <>
           <Navi>これから、練習用マネー {fmt(PL_START)} を持って、ミラワールドの「昔」へタイムトラベルするよ。本物の投資用のお金は使わないから、安心して試してね。</Navi>
           <div className="pl-two">
-            <div className="pl-card"><MonImg id="coin" style={{ width: 90, height: 90 }} /><b>貯金（ちょきん箱）</b><div>お金を入れておく。へらないけれど、ふえない。</div></div>
+            <div className="pl-card"><MonImg id="coin" style={{ width: 90, height: 90 }} /><b>貯金（ちょきん箱）</b><div>お金を入れておく。へらないけれど、ふえない。</div><div className="muted" style={{ fontSize: 13 }}>{PL_SAVINGS_NOTE}</div></div>
             <div className="pl-card"><Art slot="v4.invest.farm" size={90} /><b>投資（ミラモンの事業を応援）</b><div>ミラモンの事業にお金を託す。うまくいくとふえる。うまくいかないとへる。</div></div>
+          </div>
+          <div className="pl-profit" data-testid="pl-profit">
+            <b>事業の「利益」って？</b>
+            <div>売上 {PL_PROFIT.sales} − 費用 {PL_PROFIT.cost} ＝ 利益 <b>{PL_PROFIT.profit}</b></div>
+            <div>同じ売上でも、費用が {PL_PROFIT.costUp} にふえると　{PL_PROFIT.sales} − {PL_PROFIT.costUp} ＝ 利益 <b>{PL_PROFIT.profitUp}</b>（利益がへると、事業の評価が下がることがある）</div>
           </div>
           <div className="row" style={{ justifyContent: 'flex-end' }}><Btn variant="gold" onClick={() => go('intro1')} testId="pl-next">つぎへ</Btn></div>
         </>
@@ -102,17 +130,19 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
               </div>
             ))}
           </div>
+          <div className="muted" style={{ fontWeight: 800 }} data-testid="pl-notsafe">{PL_NOT_SAFE}</div>
           <div className="row" style={{ justifyContent: 'flex-end' }}><Btn variant="gold" onClick={() => go('alloc')} testId="pl-next">預け先を決める</Btn></div>
         </>
       )}
       {phase === 'alloc' && (
         <>
           <Navi>{fmt(money)} のうち {units} こ分（{fmt(PL_STEP)}ずつ）を預けよう。{money % PL_STEP ? `はんぱの ${fmt(money % PL_STEP)} はちょきん箱に入るよ。` : ''}全部を1つに入れても、分けてもいいよ。</Navi>
+          <div className="pl-tray" data-testid="pl-tray">のこりのチップ：{Array.from({ length: left }, (_, i) => <span key={i} className="pl-chip">1,000</span>)}{left === 0 && <span className="muted">ぜんぶ置いたよ</span>}{money % PL_STEP ? <span className="muted">（はんぱ {fmt(money % PL_STEP)} → ちょきん箱）</span> : null}</div>
           <div className="pl-alloc">
             {era.choices.map((c) => (
               <div key={c.key} className={`pl-talk ${c.key}`}>
                 {c.monster && <MonImg id={c.monster as never} style={{ width: 64, height: 64 }} />}
-                <div style={{ flex: 1 }}><span className="tag">{c.tag}</span><b style={{ display: 'block' }}>{c.name}</b></div>
+                <div style={{ flex: 1 }}><span className="tag">{c.tag}</span><b style={{ display: 'block' }}>{c.name}</b><div className="pl-chips" data-testid={`pl-chips-${c.key}`}>{Array.from({ length: alloc[c.key] }, (_, i) => <span key={i} className="pl-chip">1,000</span>)}</div></div>
                 <div className="row" style={{ gap: 4 }}>
                   <Btn size="small" disabled={alloc[c.key] <= 0} onClick={() => add(c.key, -1)} testId={`pl-minus-${c.key}`}>−</Btn>
                   <b style={{ minWidth: 70, textAlign: 'center' }} data-testid={`pl-amt-${c.key}`}>{fmt(alloc[c.key] * PL_STEP)}</b>
@@ -137,7 +167,7 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
                 <div key={c.key} className={`pl-talk ${c.key}`}>
                   {c.monster && <MonImg id={c.monster as never} style={{ width: 56, height: 56 }} />}
                   <div style={{ flex: 1 }}><b>{c.name}</b><div style={{ fontSize: 15 }}>{c.why}</div></div>
-                  <div style={{ textAlign: 'right' }}><span className={c.pct > 0 ? 'up' : c.pct < 0 ? 'down' : ''}>{c.pct > 0 ? '▲ +' : c.pct < 0 ? '▼ ' : '± '}{c.pct}%</span><div><b>{fmt(p.put)} → {fmt(p.after)}</b></div></div>
+                  <div className="pl-calc" data-testid={`pl-calc-${c.key}`}><span>預けた {fmt(p.put)}</span><span className={c.pct > 0 ? 'up' : c.pct < 0 ? 'down' : ''}>{c.pct > 0 ? '+' : c.pct < 0 ? '' : '±'}{c.pct}%</span><span>今回 {p.after - p.put >= 0 ? '+' : ''}{fmt(p.after - p.put)}</span><b>→ {fmt(p.after)}</b></div>
                 </div>
               );
             })}
@@ -153,9 +183,9 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
         <>
           <div className="pl-total" data-testid="pl-final">旅の結果：{fmt(PL_START)} → <b className={last >= PL_START ? 'up' : 'down'}>{fmt(last)}</b> 練習用マネー</div>
           <table className="pl-table"><tbody>
-            {history.map((h) => <tr key={h.era}><td>{h.era}</td><td>挑戦 {h.alloc.a}・安定 {h.alloc.b}・ちょきん {h.alloc.s}</td><td>{fmt(h.before)} → {fmt(h.after)}</td></tr>)}
+            {history.map((h) => <tr key={h.era}><td>{h.era}</td><td>{allocText(h.alloc.a, h.alloc.b, h.alloc.s)}</td><td>{fmt(h.before)} → {fmt(h.after)}</td></tr>)}
           </tbody></table>
-          <div className="muted" style={{ fontWeight: 800 }}>くらべてみよう：ぜんぶちょきん箱 {fmt(plStrategy('s'))}／ぜんぶ安定 {fmt(plStrategy('b'))}／ぜんぶ挑戦 {fmt(plStrategy('a'))}／毎回分ける {fmt(plStrategy('split'))}</div>
+          <div className="muted" style={{ fontWeight: 800 }}>くらべてみよう（同じ旅を1つのやり方で続けたら）：ぜんぶちょきん箱 {fmt(plStrategy('s'))}／ぜんぶ2つ目の事業 {fmt(plStrategy('b'))}／ぜんぶ1つ目の事業 {fmt(plStrategy('a'))}／毎回3つに分ける {fmt(plStrategy('split'))}。どのやり方にも、へった時代があったね。</div>
           <Navi>大事なのは金額より「なぜそこを選んだか」。お金×時間、そしてどこに託すかで結果が変わる。次は本物の「投資用のお金」で、ミラモンの事業を応援してみよう。</Navi>
           <WriteBox eventId="write:prelearn.reason" stage={stage} prompt="どうしてその預け方にした？ 旅で気づいたことは？" compact />
           <div className="row" style={{ justifyContent: 'flex-end' }}><Btn variant="gold" onClick={finish} testId="pl-done">事前学習をおわる</Btn></div>

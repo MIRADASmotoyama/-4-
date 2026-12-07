@@ -1,6 +1,7 @@
 // Learning log (2026-12-07): quizzes (first answer kept), written answers (未回答 / 未評価 distinct), deep-dive
 // challenges, a TEACHER PROTOTYPE (no authentication — not a production grading feature) and a parent report that is
 // only shown / printed / downloaded locally. Nothing is sent over the network.
+import { SHOW_TEACHER_PROTO } from '../../core/buildFlags';
 import { useMemo, useState } from 'react';
 import { Btn, CloseBtn, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -41,6 +42,7 @@ export function LearningScreen() {
   const extra = Object.values(log).filter((e) => e.writtenText && !slots.some((x) => x.eventId === e.eventId));
   const [ch, setCh] = useState<string | null>(null);
   const tabs: [Tab, string, string][] = [['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者レポート', 'poster']];
+  if (!SHOW_TEACHER_PROTO) tabs.splice(tabs.findIndex((t) => t[0] === 'teacher'), 1); // student build: no teacher scoring
   return (
     <div className="lg" data-testid="learning">
       <div className="b5-head"><span className="panel-title"><Icon name="poster" size={28} />学習記録</span>
@@ -85,7 +87,7 @@ export function LearningScreen() {
             {ch && (() => { const a = ADVANCED.find((x) => x.id === ch)!; return <QuizRunner items={[{ id: a.id, prompt: a.prompt, options: a.options, answerIndex: a.answerIndex, explanation: a.explanation }]} stage={a.stage} title="発展問題" onCancel={() => setCh(null)} onDone={() => setCh(null)} />; })()}
           </>
         )}
-        {tab === 'teacher' && <TeacherProto log={log} slots={slots} />}
+        {tab === 'teacher' && SHOW_TEACHER_PROTO && <TeacherProto log={log} slots={slots} />}
         {tab === 'report' && <ParentReport />}
       </div>
     </div>

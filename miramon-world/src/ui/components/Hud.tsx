@@ -75,6 +75,7 @@ export function Hud() {
         {btn('quest', 'ノート', 'notebook', 'btn-notebook', !!unseenBoard)}
         {btn('bag', 'もちもの', 'bag', 'btn-bag')}
       </div>
+      <NavMenu />
       <TouchControls hint={g.ui.interactHint?.label ?? null} />
     </div>
   );
@@ -129,6 +130,32 @@ export function Toasts() {
     // over a panel screen the toast moves to the bottom centre so it never covers a heading or a question
     <div className={`toast-wrap${g.ui.overlay ? ' over-panel' : ''}`} data-testid="toasts">
       {items.map((x) => <div key={x.key} className="toast">{x.text}</div>)}
+    </div>
+  );
+}
+
+/** v4.1 行き先ナビ: list of the places on this map; the hero walks there (real movement around obstacles) and talks/checks. */
+function NavMenu() {
+  const g = useGame();
+  const [open, setOpen] = useState(false);
+  const list = g.ui.navList ?? [];
+  if (!list.length) return null;
+  const kindLabel: Record<string, string> = { npc: '人', monster: 'ミラモン', spot: 'しらべる', door: '入口', exit: '出口' };
+  return (
+    <div className="hud-nav">
+      <button type="button" className="icon-btn hud-nav-btn" data-testid="btn-nav" aria-expanded={open} onClick={() => { sfx('open'); setOpen(!open); }}>
+        <Icon name="map" size={30} /><small>{g.ui.navWalking ? '移動中…' : '行き先'}</small>
+      </button>
+      {open && (
+        <div className="hud-nav-list" data-testid="nav-list">
+          <div className="muted" style={{ fontWeight: 800, fontSize: 14 }}>この場所で行けるところ（えらぶと歩いて行くよ。矢印キーやスティックで止まる）</div>
+          {list.map((x) => (
+            <button key={x.id} type="button" className="hud-nav-item" data-testid={`nav-item-${x.id}`} onClick={() => { sfx('click'); setOpen(false); bus.emit('navTo', { id: x.id }); }}>
+              <span className="chip mini">{kindLabel[x.kind] ?? ''}</span>{x.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

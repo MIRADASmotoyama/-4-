@@ -12,7 +12,7 @@ import { hasKey, v4, type RegionId } from '../../core/v4';
 import { REGION_NAME, finalVictory, firstTrialDone } from '../../core/region';
 import {
   BATTLE, PARTY_MAX, GAUGE_MAX, SPECIALS, LINKS, actLabel, actPreview, autoActs, bossForStage, bossMove, resolveTurn,
-  retryHint, startBattle, usableLinks, type Act, type BattleState,
+  retryHint, startBattle, turnAdvice, usableLinks, GAUGE_GAIN, type Act, type BattleState,
 } from '../../core/rules/battle';
 import { storyScene } from '../../content/pack';
 
@@ -91,6 +91,13 @@ export function BattleScreen() {
   const [acts, setActs] = useState<(Act | undefined)[]>([]);
   const [anim, setAnim] = useState<{ fx?: string; cut?: string; hit?: boolean } | null>(null);
   const [ended, setEnded] = useState(false);
+  // v4.1 FX: numbers that pop up (damage / heal), allies that step in, barrier break at the start of the final battle
+  const [pops, setPops] = useState<{ key: number; who: string; text: string; kind: 'dmg' | 'heal' | 'shield' }[]>([]);
+  const [lunge, setLunge] = useState<number[]>([]);
+  const [intro, setIntro] = useState(mode === 'final');
+  const [showHint, setShowHint] = useState(false);
+  const [tipSeen, setTipSeen] = useState(!!g.save.flags['tip.miralink']);
+  useEffect(() => { if (!intro) return; sfx('link'); const t = window.setTimeout(() => setIntro(false), 1200); return () => window.clearTimeout(t); }, [intro]);
   const boss = bossForStage(stage);
   const move = bossMove(st);
   const techs = g.save.techs;
@@ -99,7 +106,10 @@ export function BattleScreen() {
     const w = window as unknown as { __MW?: Record<string, unknown> };
     if (w.__MW) w.__MW.battle = { state: st, auto: () => setActs(autoActs(st, techs)) };
   }, [st, techs]);
-  const restart = () => { setSt(startBattle(stage, mode, party)); setActs([]); setEnded(false); };
+  const restart = () => { setSt(startBattle(stage, mode, party)); setActs([]); setEnded(false); setIntro(mode === 'final'); };
+  const cancel = (i: number) => { sfx('click'); setActs((prev) => { const next = [...prev]; if (next[i]?.kind === 'link') return next.map((x) => (x?.kind === 'link' ? undefined : x)); next[i] = undefined; return next; }); };
+  const nextToPick = st.party.findIndex((f, i) => f.hp > 0 && !acts[i]);
+  const dismissTip = () => { setTipSeen(true); store.setSave((sv) => { sv.flags['tip.miralink'] = true; }); };
   const setAct = (i: number, a: Act) => {
     sfx('click');
     setActs((prev) => {
@@ -130,8 +140,22 @@ export function BattleScreen() {
     sfx(link ? 'fanfare' : 'ok');
     window.setTimeout(() => setAnim(null), link ? 1300 : 700);
     const next = resolveTurn(st, acts);
+    // FX: who steps in, numbers that change
+    const k0 = Date.now();
+    const p: typeof pops = [];
+    if (next.boss.hp < st.boss.hp) p.push({ key: k0, who: 'boss', text: `-${st.boss.hp - next.boss.hp}`, kind: 'dmg' });
+    if (next.boss.hp > st.boss.hp) p.push({ key: k0 + 1, who: 'boss', text: `+${next.boss.hp - st.boss.hp}`, kind: 'heal' });
+    next.party.forEach((f, i) => {
+      const d = f.hp - st.party[i].hp;
+      if (d < 0) p.push({ key: k0 + 10 + i, who: f.id, text: `${d}`, kind: 'dmg' });
+      if (d > 0) p.push({ key: k0 + 20 + i, who: f.id, text: `+${d}`, kind: 'heal' });
+    });
+    setPops(p);
+    setLunge(acts.map((a, i) => (a && (a.kind === 'attack' || a.kind === 'special' || a.kind === 'link' || a.kind === 'interrupt') ? i : -1)).filter((i) => i >= 0));
+    window.setTimeout(() => { setPops([]); setLunge([]); }, 1100);
     setSt(next);
     setActs([]);
+    setShowHint(false);
     if (next.result === 'win') sfx('fanfare');
     if (next.result === 'lose') sfx('ng');
   };
@@ -160,8 +184,27 @@ export function BattleScreen() {
         </div>
         {mode === 'initial' && <Btn size="small" icon="back" onClick={retreat} testId="btn-retreat">てったいする</Btn>}
       </div>
-      {st.boss.barrier && <div className="bt-barrier" />}
-      <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={`assets/v4/bosses/${boss.id}.webp`} alt={boss.name} />
+      <div className="bt-field" data-testid="bt-field">
+        <div className="bt-allies">
+          {st.party.map((f, i) => (
+            <div key={f.id} className={`bt-ally ${f.hp <= 0 ? 'ko' : ''} ${lunge.includes(i) ? 'lunge' : ''} ${st.target === i && move.type === 'single' && !st.result ? 'targeted' : ''} ${i === nextToPick && !st.result ? 'picking' : ''}`} style={{ left: `calc(2% + ${i * 156}px)`, bottom: `${8 + (i % 2) * 22}px` }} data-testid={`bt-ally-${f.id}`}>
+              {st.target === i && move.type === 'single' && !st.result && <div className="bt-aim" data-testid="bt-aim">ねらわれている！</div>}
+              <div className="bt-minihp"><i style={{ width: `${(f.hp / f.max) * 100}%` }} /></div>
+              <div className="bt-shadow" />
+              <MonImg id={f.id} form={g.save.monsters[f.id]?.form} />
+              {f.shield > 0 && <div className="bt-shieldfx" />}
+              {pops.filter((x) => x.who === f.id).map((x) => <span key={x.key} className={`bt-pop ${x.kind}`}>{x.text}</span>)}
+            </div>
+          ))}
+        </div>
+        <div className="bt-foe">
+          <div className="bt-shadow big" />
+          {(st.boss.barrier || intro) && <div className={`bt-barrier ${intro ? 'breaking' : ''}`} data-testid={intro ? 'bt-barrier-break' : 'bt-barrier'} />}
+          <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={`assets/v4/bosses/${boss.id}.webp`} alt={boss.name} />
+          {pops.filter((x) => x.who === 'boss').map((x) => <span key={x.key} className={`bt-pop ${x.kind}`}>{x.text}</span>)}
+          {intro && <div className="bt-introtext">作戦の鍵でバリアをこわした！</div>}
+        </div>
+      </div>
       {anim?.fx && <img key={Math.random()} className="bt-fx" src={`assets/v4/fx/${anim.fx}.webp`} alt="" />}
       {cutLink && (
         <div className="bt-cutin" data-testid="bt-cutin">
@@ -178,7 +221,8 @@ export function BattleScreen() {
           {move.type === 'all' && move.ifChargeInterrupted !== undefined && st.weakened && <div style={{ color: '#1f8a3a' }}>蓄電を止めたので弱くなる！</div>}
         </div>
       )}
-      <div className="bt-gauge"><div className="row" style={{ justifyContent: 'space-between' }}><span>ミラリンク</span><span>{st.gauge}/{GAUGE_MAX}</span></div><div className="bt-hp"><i style={{ width: `${st.gauge}%` }} /></div></div>
+      <div className="bt-gauge" data-testid="bt-gauge"><div className="row" style={{ justifyContent: 'space-between' }}><span>ミラリンク</span><span>{st.gauge}/{GAUGE_MAX}</span></div><div className="bt-hp"><i style={{ width: `${st.gauge}%` }} /></div><div style={{ fontSize: 12 }}>1ターンで +{GAUGE_GAIN}。満タンで連携技</div>
+        {links.length > 0 && !tipSeen && !st.result && <div className="bt-tip" data-testid="bt-link-tip"><b>ミラリンクが使える！</b> 青い連携技ボタンをおすと、2体が力を合わせる。2体ともそのターンの行動を使うよ。<button type="button" onClick={dismissTip} data-testid="bt-link-tip-ok">わかった</button></div>}</div>
       <div className="bt-log" data-testid="bt-log">{(st.log.length ? st.log.slice(-6) : [line ?? `${boss.name}があらわれた！`]).map((l, i) => <div key={i}>{l}</div>)}</div>
       <div className="bt-party">
         {st.party.map((f, i) => {
@@ -206,17 +250,25 @@ export function BattleScreen() {
                   {a?.kind === 'link' && <button type="button" className="bt-act sel">連携技</button>}
                 </div>
               )}
-              <div className="bt-prev">{ko ? 'たおれている（次の戦いでは元気）' : a ? `→ ${actPreview(f.id, a)}` : '行動をえらんでね'}</div>
+              <div className="bt-prev">{ko ? 'たおれている（次の戦いでは元気）' : a ? <>→ {actPreview(f.id, a)} <button type="button" className="bt-cancel" onClick={() => cancel(i)} data-testid={`act-cancel-${f.id}`}>{a.kind === 'link' ? '連携をやめる' : 'とりけす'}</button></> : i === nextToPick ? '▶ つぎにえらぶ仲間' : '行動をえらんでね'}</div>
             </div>
           );
         })}
         <div className="bt-side">
           {links.map((l) => <Btn key={l.id} variant="blue" size="small" icon="link" onClick={() => chooseLink(l.id)} testId={`bt-link-${l.id}`}>{l.battleMove}</Btn>)}
-          <Btn size="small" onClick={() => setActs(autoActs(st, techs))} testId="bt-auto">おすすめを入れる</Btn>
+          <Btn size="small" icon="hint" onClick={() => setShowHint(!showHint)} testId="bt-hint">作戦のヒント</Btn>
           <Btn variant="gold" size="big" disabled={!ready || !!st.result} onClick={confirm} testId="bt-confirm">決定！</Btn>
           <div className="muted" style={{ fontSize: 12, color: '#fff', textShadow: '0 1px 2px #000' }}>順番：ぼうぎょ → じゃま → 回復 → こうげき → ボス</div>
         </div>
       </div>
+      {showHint && !st.result && (
+        <div className="bt-hintpanel" data-testid="bt-hintpanel">
+          <b>ヒント：まず理由を読んで、自分でえらんでみよう</b>
+          <ul>{turnAdvice(st, techs).map((t, i) => <li key={i}>{t}</li>)}</ul>
+          <div className="row" style={{ gap: 6 }}><Btn size="small" onClick={() => setShowHint(false)}>自分でえらぶ</Btn><Btn size="small" onClick={() => { setActs(autoActs(st, techs)); setShowHint(false); }} testId="bt-auto">ヒントどおりに入れる</Btn></div>
+        </div>
+      )}
+      {st.result === 'win' && <div className="bt-winburst" data-testid="bt-winfx" />}
       {st.result && (
         <div className="bt-result">
           <Panel className="pop" style={{ width: 720, textAlign: 'center' }}>

@@ -13,13 +13,20 @@ export const REGION_NAME: Record<RegionId, string> = { stage01: 'グリーンラ
 export const REGION_MAP: Record<RegionId, string> = { stage01: 'greenland', stage02: 'aquavalley', stage03: 'voltmountain' };
 
 /** A successful plan on the board: save the snapshot, give the key (XP once). */
-export function approve(plan: Omit<ApprovedPlan, 'at'>) {
+const BOARD_FLAG: Record<string, string> = { stage01: 's1.board', stage02: 's2.board', stage03: 's3.board' };
+/**
+ * v4.1: every board (the 5-step board, the detailed placement screens, the old cause map) gives the key only after the
+ * problem and the cause→effect links were thought through (flag set by the 5-step board or the cause map).
+ */
+export function approve(plan: Omit<ApprovedPlan, 'at'>): boolean {
+  if (!store.get().save.flags[BOARD_FLAG[plan.stage]]) { toast('先に課題解決ボードで「問題」と「原因」を考えよう。鍵はそのあとで手に入る'); return false; }
   let ups: string[] = [];
   const before = regionState(store.get().save, plan.stage);
   store.setSave((s) => { ups = approvePlan(s, plan); });
   saveNow();
   if (before !== 'planApproved') toast('作戦が完成！ バリアを開く「作戦の鍵」を手に入れた！');
   ups.forEach(toast);
+  return true;
 }
 
 /** The board was changed after approval and the new plan is not a success: the key is no longer valid. */

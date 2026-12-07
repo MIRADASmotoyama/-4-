@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Btn, CloseBtn, Panel, useGame } from '../components/common';
 import { WriteBox } from '../components/Quiz';
 import { BizIcon } from './InvestScreen';
-import { PrelearnSim } from './PrelearnScreen';
+import { PrelearnSim, allocText } from './PrelearnScreen';
 import { closeOverlay } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
@@ -39,7 +39,7 @@ export function worksheetHtml(): string {
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const txt = (k: WsKey) => esc(v.log[`write:ws.${k}`]?.writtenText || '（まだ書いていない）');
   const r = tripResult(w.trip);
-  const rows = w.trip.map((t) => `<tr><td>${esc(t.era)}</td><td>挑戦 ${t.a}・安定 ${t.b}・ちょきん ${t.s}</td><td>${fmt(t.before)} → ${fmt(t.after)}</td></tr>`).join('');
+  const rows = w.trip.map((t) => `<tr><td>${esc(t.era)}</td><td>${allocText(t.a, t.b, t.s)}</td><td>${fmt(t.before)} → ${fmt(t.after)}</td></tr>`).join('');
   return `<!doctype html><html lang="ja"><meta charset="utf-8"><title>授業ワークシート</title><body style="font-family:sans-serif;max-width:800px;margin:auto;line-height:1.6">`
     + `<h1>ミラモン投資タイムトラベル 授業ワークシート</h1><p>なまえ（ニックネーム）：${esc(s.player.name)}　日付：${new Date().toLocaleDateString('ja-JP')}</p>`
     + `<h2>① 旅の記録</h2>${rows ? `<table border="1" cellpadding="6" style="border-collapse:collapse">${rows}</table>` : '<p>（まだ旅をしていない）</p>'}`
@@ -84,7 +84,7 @@ export function WorksheetScreen() {
               <h3>① 旅の記録（事前学習の結果が自動で入るよ）</h3>
               {w.trip.length ? (
                 <table className="pl-table" data-testid="ws-trip"><tbody>
-                  {w.trip.map((t, i) => <tr key={i}><td>{t.era}</td><td>挑戦 {t.a}・安定 {t.b}・ちょきん {t.s}</td><td>{fmt(t.before)} → {fmt(t.after)}</td></tr>)}
+                  {w.trip.map((t, i) => <tr key={i}><td>{t.era}</td><td>{allocText(t.a, t.b, t.s)}</td><td>{fmt(t.before)} → {fmt(t.after)}</td></tr>)}
                 </tbody></table>
               ) : <div className="muted" data-testid="ws-trip-empty" style={{ fontWeight: 800 }}>まだ旅をしていないよ。下のボタンで事前学習をはじめよう。</div>}
               <div className="row">

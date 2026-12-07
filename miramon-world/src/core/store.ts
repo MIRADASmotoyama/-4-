@@ -21,6 +21,10 @@ export interface UiState {
   /** true while any modal UI should block world input */
   busy: boolean;
   interactHint: { id: string; label: string } | null;
+  /** v4.1: places on the current map the player can walk to with the 行き先 button */
+  navList?: { id: string; label: string; kind: string }[];
+  /** v4.1: true while the hero walks with the 行き先 button */
+  navWalking?: boolean;
 }
 
 export interface GameState {

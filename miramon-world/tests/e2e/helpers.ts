@@ -152,6 +152,7 @@ export async function fightBattle(page: Page, maxTurns = 40) {
   await page.waitForSelector('[data-testid=bt-confirm]');
   for (let t = 0; t < maxTurns; t++) {
     if (await page.locator('.bt-result').count()) break;
+    await page.click('[data-testid=bt-hint]');
     await page.click('[data-testid=bt-auto]');
     await page.click('[data-testid=bt-confirm]');
     await page.waitForTimeout(150);
@@ -189,13 +190,26 @@ export async function playBoard5(page: Page, plan: (string | null)[]) {
     await page.click('[data-testid=b5-p-1]');
     await page.click('[data-testid=b5-next]');
     const n = await page.locator('[data-testid^=b5-cause-]').count();
-    for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+    for (let i = 0; i < n; i++) {
+      await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`);
+      await pickEvidence(page);
+    }
+    for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
     await page.click('[data-testid=b5-next]');
   }
   for (const id of plan) {
     await page.click(id ? `[data-testid=b5-opt-${id}]` : '[data-testid=b5-opt-none]');
     await page.click('[data-testid=b5-next]');
   }
+  for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`);
   await page.click('[data-testid=b5-next]');
   await page.click('[data-testid=b5-verify]');
+}
+
+/** v4.1 board: choose the evidence card that supports the link just made (tries the cards; a wrong one shows a hint). */
+export async function pickEvidence(page: Page) {
+  for (let t = 0; t < 8 && (await page.locator('[data-testid=b5-evidence]').count()); t++) {
+    const ids = await page.locator('[data-testid^=b5-ev-]:not([disabled])').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
+    for (const id of ids) { await page.click(`[data-testid=${id}]`); if (!(await page.locator('[data-testid=b5-evidence]').count()) || !(await page.locator('.b5-evcard.ng').count())) break; }
+  }
 }

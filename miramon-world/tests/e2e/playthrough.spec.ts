@@ -4,7 +4,7 @@
 // 省略しているのは第3ステージ用の仲間集めミニゲームのみ（エネルモン/テックモン/リンクモンをデバッグAPIで加入。各ミニゲームは他のテストで検証）。
 // 旧版（6フェーズのボード → 配置画面）は 12/06 までの通しプレイ。旧画面は残っており、redesign/board spec で検証している。
 import { test, expect, type Page } from '@playwright/test';
-import { advance, advanceUntil, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, playBoard5, solveAbility, state } from './helpers';
+import { advance, advanceUntil, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, playBoard5, solveAbility, state, pickEvidence } from './helpers';
 
 const OUT = 'artifacts/screenshots/play';
 type S = { save: Record<string, any>; ui: { overlay: string | null; screen: string } };
@@ -110,7 +110,8 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   await page.click('[data-testid=b5-p-1]');
   await page.click('[data-testid=b5-next]');
   const n = await page.locator('[data-testid^=b5-cause-]').count();
-  for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+  for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); await pickEvidence(page); }
+  for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
   await page.click('[data-testid=b5-next]');
   await page.click('[data-testid=close]');
   await page.waitForTimeout(300);
@@ -137,6 +138,7 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   await page.click('[data-testid=choice-0]');
   await expect(page.locator('[data-testid=board5]')).toBeVisible();
   for (const id of ['aqua', 'agri', 'friz', 'logi']) { await page.click(`[data-testid=b5-opt-${id}]`); await page.click('[data-testid=b5-next]'); }
+  for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`);
   await page.click('[data-testid=b5-next]');
   await page.click('[data-testid=b5-verify]');
   await expect(page.locator('[data-testid=b5-success]')).toBeVisible();

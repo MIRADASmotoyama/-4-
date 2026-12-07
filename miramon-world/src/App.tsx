@@ -1,3 +1,4 @@
+import { TEST_HOOKS } from './core/buildFlags';
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { useGame } from './ui/components/common';
 import { LEVEL_NAME, knowledgeText, newKnowledge } from './core/rules/knowledge';
@@ -155,7 +156,7 @@ export function App() {
       store.setSave((sv) => { sv.boards[stage] = solvedBoard(def); sv.flags[`${flag}.board`] = true; });
       return true;
     };
-    w.__MW = { ...(w.__MW ?? {}), store, runActions, openScreen, closeOverlay, startDialogue, bus, solveBoard };
+    if (TEST_HOOKS) w.__MW = { ...(w.__MW ?? {}), store, runActions, openScreen, closeOverlay, startDialogue, bus, solveBoard };
   }, []);
   // pause the world while a full-screen overlay covers it; resume when it closes or the tab returns
   const overlay = g.ui.overlay;

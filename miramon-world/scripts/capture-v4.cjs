@@ -26,6 +26,15 @@ const PLANS = {
   stage03: ['ener', 'gear', 'tech', null],
 };
 
+// v4.1 board: evidence card for each cause→effect link (tries the cards; a wrong one shows a hint)
+async function pickEv(page) {
+  for (let t = 0; t < 8 && (await page.locator('[data-testid=b5-evidence]').count()); t++) {
+    const ids = await page.locator('[data-testid^=b5-ev-]:not([disabled])').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+    for (const id of ids) { await page.click(`[data-testid=${id}]`); if (!(await page.locator('[data-testid=b5-evidence]').count()) || !(await page.locator('.b5-evcard.ng').count())) break; }
+  }
+}
+async function predictAll(page) { for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`); }
+
 (async () => {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
   const b = await chromium.launch(exe ? { executablePath: exe } : {});
@@ -40,7 +49,7 @@ const PLANS = {
     const mw = (fn, ...a) => page.evaluate(([f, x]) => window.__MW[f](...x), [fn, a]);
     const sv = () => page.evaluate(() => window.__MW.store.get().save);
     const adv = async (sel, n = 80) => { for (let i = 0; i < n; i++) { if (await page.locator(sel).count()) return true; const box = page.locator('[data-testid=dialogue] .box'); if (await box.count()) await box.click().catch(() => {}); await page.waitForTimeout(150); } return false; };
-    const fight = async (cb) => { await page.waitForSelector('[data-testid=bt-confirm]'); for (let t = 0; t < 40; t++) { if (await page.locator('.bt-result').count()) break; await page.click('[data-testid=bt-auto]'); if (cb) await cb(t); await page.click('[data-testid=bt-confirm]'); await page.waitForTimeout(150); } await page.waitForTimeout(1300); };
+    const fight = async (cb) => { await page.waitForSelector('[data-testid=bt-confirm]'); for (let t = 0; t < 40; t++) { if (await page.locator('.bt-result').count()) break; await page.click('[data-testid=bt-hint]'); await page.click('[data-testid=bt-auto]'); if (cb) await cb(t); await page.click('[data-testid=bt-confirm]'); await page.waitForTimeout(150); } await page.waitForTimeout(1300); };
     const quiz = async () => { for (let i = 0; i < 6; i++) { if (!(await page.locator('[data-testid=quiz]').count())) return; const a = await page.evaluate(() => window.__MW.quizAnswer); await page.click(`[data-testid=quiz-opt-${a}]`); await page.click('[data-testid=quiz-next]'); await page.waitForTimeout(120); } };
     const boot = async (s) => { await page.goto(URL); await page.evaluate((x) => { localStorage.clear(); if (x) localStorage.setItem('miramon-world/save/v1', JSON.stringify(x)); }, s); await page.reload(); await page.waitForSelector('[data-testid=title]'); };
 
@@ -83,10 +92,11 @@ const PLANS = {
       await page.click('[data-testid=b5-p-0]'); await page.waitForTimeout(150); await shot(`${k}_13_board_hint`);
       await page.click('[data-testid=b5-p-1]'); await page.click('[data-testid=b5-next]');
       const n = await page.locator('[data-testid^=b5-cause-]').count();
-      for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+      for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); await pickEv(page); }
+      for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
       await shot(`${k}_14_board_causes`); await page.click('[data-testid=b5-next]');
       for (const [i, id] of PLANS[stage].entries()) { await page.click(id ? `[data-testid=b5-opt-${id}]` : '[data-testid=b5-opt-none]'); if (i === 0) await shot(`${k}_15_board_assign`); await page.click('[data-testid=b5-next]'); }
-      await shot(`${k}_16_board_impact`); await page.click('[data-testid=b5-next]');
+      await shot(`${k}_16_board_impact`); await predictAll(page); await shot(`${k}_16b_board_impact_pred`); await page.click("[data-testid=b5-next]");
       await page.click('[data-testid=b5-verify]'); await page.waitForTimeout(400); await shot(`${k}_17_board_verify_key`);
       await page.click('[data-testid=b5-boss]'); await page.waitForTimeout(300); await shot(`${k}_18_party`);
       await page.click('[data-testid=btn-party-go]'); await page.waitForTimeout(500); await shot(`${k}_19_rematch`);

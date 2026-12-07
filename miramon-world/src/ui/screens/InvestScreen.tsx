@@ -7,7 +7,7 @@ import { WriteBox } from '../components/Quiz';
 import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
-import { v4r } from '../../core/v4';
+import { logAnswer, v4r } from '../../core/v4';
 import { MODELS, MODEL_MAP, NOTICE, STEP, buy, extraUnlockLabel, fromWallet, holdingsValue, lotValue, modelUnlocked, sell, toWallet } from '../../core/rules/invest';
 import inv from '../../data/pack/investment.json';
 
@@ -30,6 +30,7 @@ export function InvestScreen() {
   const st = v4r(s).invest;
   const [confirm, setConfirm] = useState<{ kind: 'buy'; model: string; amount: number } | { kind: 'sell'; ids: string[] } | null>(null);
   const [amounts, setAmounts] = useState<Record<string, number>>({});
+  const [guess, setGuess] = useState<string | null>(null);
   const stageNow = (['stage03', 'stage02', 'stage01'] as const).find((x) => s.stages[x] === 'cleared') ?? 'stage01';
   const value = holdingsValue(s);
   const principal = st.lots.reduce((a, l) => a + l.principal, 0);
@@ -39,10 +40,15 @@ export function InvestScreen() {
     if (!confirm) return;
     let msg = '';
     store.setSave((sv) => {
-      if (confirm.kind === 'buy') { const e = buy(sv, confirm.model, confirm.amount, stageNow); msg = e ?? `${MODEL_MAP[confirm.model].name}に ${confirm.amount.toLocaleString()} ミラ投資した`; }
+      if (confirm.kind === 'buy') {
+        const e = buy(sv, confirm.model, confirm.amount, stageNow);
+        msg = e ?? `${MODEL_MAP[confirm.model].name}に ${confirm.amount.toLocaleString()} ミラ投資した`;
+        // v4.1: optional prediction before buying (kept in the learning log; never required)
+        if (!e && guess) logAnswer(sv, { eventId: `invest:predict:${confirm.model}:${stageNow}`, stage: stageNow, kind: 'invest', prompt: `${MODEL_MAP[confirm.model].name}：つぎの地域のあと、評価額はどうなると思う？`, answer: guess });
+      }
       else { const got = sell(sv, confirm.ids); msg = `${confirm.ids.length}口を売って ${got.toLocaleString()} ミラになった（投資用のお金へ）`; }
     });
-    sfx('ok'); toast(msg); setConfirm(null); saveNow();
+    sfx('ok'); toast(msg); setConfirm(null); setGuess(null); saveNow();
   };
   const byModel = MODELS.map((m) => ({ m, lots: st.lots.filter((l) => l.model === m.id) }));
   return (
@@ -62,6 +68,7 @@ export function InvestScreen() {
             <Btn size="small" disabled={st.cash <= 0} onClick={() => { const n = st.cash; store.setSave((sv) => { toWallet(sv, n); }); sfx('ok'); }} testId="inv-to-wallet-all">現金を全部おさいふへ</Btn>
             <Btn size="small" disabled={s.mira < STEP} onClick={() => { store.setSave((sv) => { fromWallet(sv, STEP); }); sfx('ok'); }} testId="inv-from-wallet">おさいふ → 投資用へ {STEP.toLocaleString()}</Btn>
           </div>
+          <div className="muted" style={{ fontSize: 13, fontWeight: 800 }} data-testid="inv-wallet-rule">きまり：投資用のお金（現金）は、元本も利益も いつでも おさいふへ移せる（移すと冒険の買い物に使える）。事業を売ったお金は、まず投資用のお金に入る。</div>
           <Panel style={{ padding: 10 }}>
             <b>持っている口（ロット）</b>{st.lots.length > 0 && <Btn size="small" variant="red" onClick={() => setConfirm({ kind: 'sell', ids: st.lots.map((l) => l.id) })} testId="inv-sell-all">全部売る</Btn>}
             <div className="col" style={{ gap: 6, marginTop: 6 }}>
@@ -86,7 +93,7 @@ export function InvestScreen() {
             const a = amounts[m.id] ?? STEP;
             return (
               <div key={m.id} className={`inv-model ${open ? '' : 'locked'}`} data-testid={`model-${m.id}`}>
-                <BizIcon id={m.id} />
+                <BizIcon id={m.id} size={84} />
                 <div><b>{m.name}</b>{lots.length > 0 && <span className="chip mini" style={{ marginLeft: 6 }}>{lots.length}口</span>}<div style={{ fontSize: 14, fontWeight: 700 }}>{open ? m.description : s.stages[m.unlockStage] !== 'cleared' ? `${STAGE_NAME[m.unlockStage]}を救うと選べる` : extraUnlockLabel(m)}</div></div>
                 {open ? (
                   <div className="row" style={{ gap: 4 }}>
@@ -107,8 +114,13 @@ export function InvestScreen() {
             <div style={{ fontSize: 22, fontWeight: 900, marginBottom: 10 }}>
               {confirm.kind === 'buy' ? `${MODEL_MAP[confirm.model].name}に ${confirm.amount.toLocaleString()} ミラ投資する？` : `${confirm.ids.length}口を今の評価額（${confirm.ids.reduce((a, id) => a + lotValue(st.lots.find((l) => l.id === id)!), 0).toLocaleString()} ミラ）で売る？`}
             </div>
+            {confirm.kind === 'buy' && (
+              <div className="inv-guess" data-testid="inv-guess"><b>（えらばなくてもOK）つぎの地域のあと、どうなると思う？</b>
+                <div className="row" style={{ gap: 6, justifyContent: 'center' }}>{['上がりそう', 'あまり変わらなそう', '下がりそう'].map((x) => <Btn key={x} size="small" variant={guess === x ? 'blue' : undefined} onClick={() => setGuess(guess === x ? null : x)} testId={`inv-guess-${x}`}>{x}</Btn>)}</div>
+              </div>
+            )}
             <div className="muted" style={{ marginBottom: 12 }}>{confirm.kind === 'buy' ? '評価額は上がることも下がることもあるよ。' : '売ったお金は「投資用のお金」に入る。冒険に使うなら、おさいふへ移そう。'}</div>
-            <div className="row" style={{ justifyContent: 'center' }}><Btn onClick={() => setConfirm(null)}>やめる</Btn><Btn variant="gold" onClick={doConfirm} testId="inv-confirm-ok">はい</Btn></div>
+            <div className="row" style={{ justifyContent: 'center' }}><Btn onClick={() => { setConfirm(null); setGuess(null); }}>やめる</Btn><Btn variant="gold" onClick={doConfirm} testId="inv-confirm-ok">はい</Btn></div>
           </Panel>
         </div>
       )}

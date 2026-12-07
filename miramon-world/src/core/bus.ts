@@ -14,6 +14,8 @@ export interface BusEvents {
   worldFx: { kind: 'sparkle' | 'restore' | 'water' | 'truck'; x?: number; y?: number; id?: string };
   /** world should refresh conditional objects after progress changed */
   refreshWorld: Record<string, never>;
+  /** v4.1 行き先ナビ: walk (real movement, A* around obstacles) to an interactable on this map and talk/check */
+  navTo: { id: string };
 }
 
 type Handler<T> = (payload: T) => void;

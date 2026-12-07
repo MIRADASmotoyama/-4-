@@ -206,7 +206,9 @@
   "effectSource": "miralinks.json: battleEffects per recipe",
   "cost": 100,
   "participants": "both active, alive, discovered; both actions consumed; one link per turn",
-  "resolution": "interrupt then shield/heal then damage; consume only once; gain after resolved turn; clamp HP"
+  "resolution": "interrupt then shield/heal then damage; consume only once; gain after resolved turn; clamp HP",
+  "finalStart": 50,
+  "finalStartNote": "v4.1: 最終戦は「作戦の鍵」でゲージが半分たまった状態から始まる（最初の連携技を体験できるように）"
  },
  "targetRule": "boss single-target telegraph shows actual target before choice; if KO retarget active party",
  "retryHintRules": [

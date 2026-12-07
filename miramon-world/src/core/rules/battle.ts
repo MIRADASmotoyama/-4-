@@ -4,6 +4,8 @@
 import battle from '../../data/pack/battle.json';
 import links from '../../data/pack/miralinks.json';
 import type { MonsterId } from '../types';
+import monstersJson from '../../data/monsters.json';
+const MONSTER_NAME: Record<string, string> = Object.fromEntries((monstersJson as { monsters: { id: string; name: string }[] }).monsters.map((m) => [m.id, m.name]));
 
 export const BATTLE = battle;
 export type BossId = 'grantor' | 'sandrain' | 'voltreis';
@@ -21,6 +23,8 @@ const B = battle.baseStats;
 export const PARTY_MAX = battle.partyMax;
 export const GAUGE_MAX = battle.linkGauge.max;
 export const GAUGE_GAIN = battle.linkGauge.perResolvedTurn;
+/** v4.1: the final battle starts with the gauge half full (the plan key), so the first link can be used on turn 3. */
+export const GAUGE_FINAL_START: number = (battle.linkGauge as { finalStart?: number }).finalStart ?? 0;
 
 export type ActKind = 'attack' | 'special' | 'guard' | 'interrupt' | 'firstAid' | 'link';
 export interface Act { kind: ActKind; /** link: the recipe id (both members' actions are used) */ link?: string }
@@ -68,7 +72,7 @@ export function startBattle(stage: string, mode: 'initial' | 'final', party: Mon
     stage, mode,
     boss: { id: def.id, name: def.name, hp: def.hp, max: def.hp, barrier: mode === 'initial' },
     party: party.slice(0, PARTY_MAX).map((id) => ({ id, hp: B.hp, max: B.hp, shield: 0, guard: false })),
-    turn: 0, moveIndex: 0, target: null, gauge: 0, firstAidLeft: B.firstAid.maxUsesPerBattle, weakened: false,
+    turn: 0, moveIndex: 0, target: null, gauge: mode === 'final' ? GAUGE_FINAL_START : 0, firstAidLeft: B.firstAid.maxUsesPerBattle, weakened: false,
     log: [], result: null, missedInterrupt: 0, unguardedAoE: 0,
   };
   s.target = pickTarget(s);
@@ -257,4 +261,27 @@ export function autoActs(s: BattleState, techs: string[] = []): Act[] {
   if (move.type === 'single' && s.target !== null && acts[s.target].kind === 'attack' && s.party[s.target].hp <= (move.damage ?? 0) + 5) acts[s.target] = { kind: 'guard' };
   for (const [f, i] of free()) if (SPECIALS[f.id]?.effect === 'damage') acts[i] = { kind: 'special' };
   return acts;
+}
+
+/**
+ * v4.1 hint: reasons first (what the boss will do and why each choice helps). The player decides;
+ * the hint panel can fill the moves only when the player presses 「ヒントどおりに入れる」.
+ */
+export function turnAdvice(s: BattleState, techs: string[] = []): string[] {
+  const move = bossMove(s);
+  const out: string[] = [];
+  const living = alive(s);
+  if (move.type === 'heal' || move.type === 'charge') out.push(`ボスは次に「${move.label}」。${move.type === 'heal' ? '回復' : '力をためる'}のを止めるには、だれか1体が「じゃまする」（または止める専門技）を使うといいよ。`);
+  if (move.type === 'all') out.push(`ボスは次に全体こうげき（${move.damage ?? '?'}）。HPが少ない仲間は「ぼうぎょ」。全員にバリアを張れる専門技があれば、それがいちばん。`);
+  if (move.type === 'single' && s.target !== null) {
+    const t = s.party[s.target];
+    out.push(`ボスのねらいは ${MONSTER_NAME[t.id] ?? t.id}（${move.damage ?? '?'} ダメージ）。${t.hp <= (move.damage ?? 0) + 5 ? 'このままだとたおれるので「ぼうぎょ」させよう。' : 'まだHPに余裕があるので、こうげきに回してもだいじょうぶ。'}`);
+  }
+  const low = living.filter(([f]) => f.hp <= 45);
+  if (low.length) out.push(`HPが少ない仲間がいる（${low.map(([f]) => MONSTER_NAME[f.id] ?? f.id).join('・')}）。回復の専門技か「応急手当て」（のこり ${s.firstAidLeft} 回）。`);
+  const links = usableLinks(s, techs);
+  if (links.length) out.push(`ミラリンクのゲージが満タン！ 連携技「${links[0].battleMove}」が使える（2体の行動を使う）。`);
+  else if (s.gauge < GAUGE_MAX) out.push(`ミラリンクのゲージ ${s.gauge}/${GAUGE_MAX}（1ターンで +${GAUGE_GAIN}）。満タンで、研究所で発見した技術の連携技が使える。`);
+  out.push('のこりの仲間は「こうげき」や、ダメージの専門技でボスのHPをへらそう。');
+  return out;
 }

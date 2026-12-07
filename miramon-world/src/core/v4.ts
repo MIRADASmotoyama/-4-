@@ -1,6 +1,7 @@
 // 2026-12-07 rebuild (pack "MIRAMON_ONE_SHOT"): player level, unique specialty achievements, learning log,
 // region state machine and the investment ledger. Everything lives in SaveData.v4 (optional; older saves are migrated
 // by sanitizeV4). Pure functions only: the UI calls these inside store.setSave so one save write = one transaction.
+import { sanitizeProgress, type BoardProgress } from './rules/inquiry';
 import econ from '../data/pack/economy_learning.json';
 import type { MonsterId, SaveData } from './types';
 
@@ -79,10 +80,14 @@ export interface V4State {
   party: MonsterId[];
   /** 12/07 授業ワークシート: last practice journey (filled automatically) + the business the child wants to support */
   worksheet?: WorksheetState;
+  /** v4.1: 5-step board mid-way save (question position, plan, links, predictions) */
+  boardProg?: Partial<Record<RegionId, BoardProgress>>;
 }
 
 export interface TripRow { era: string; before: number; after: number; a: number; b: number; s: number }
-export interface WorksheetState { trip: TripRow[]; pick: string; at: number }
+export interface WorksheetState { trip: TripRow[]; pick: string; at: number; prog?: TripProgress }
+/** v4.1: the practice journey can stop after any era and resume later (only the practice money; nothing real). */
+export interface TripProgress { k: number; money: number; rows: TripRow[] }
 
 export function emptyInvest(): InvestState {
   return { cash: 0, lots: [], seeded: false, tutorialDone: false, realized: 0, trades: [], nextLot: 1 };
@@ -185,6 +190,20 @@ export function recordTrip(save: SaveData, rows: TripRow[]) {
   const w = s.worksheet ?? { trip: [], pick: '', at: 0 };
   w.trip = rows.slice(0, 8).map((r) => ({ ...r }));
   w.at = Date.now();
+  s.worksheet = w;
+}
+/** v4.1: save the journey after each era (k = next era index). null clears it. */
+/** v4.1: keep / clear the board's mid-way state for one region. */
+export function saveBoardProgress(save: SaveData, stage: RegionId, prog: BoardProgress | null) {
+  const s = v4(save);
+  if (prog) (s.boardProg ??= {})[stage] = { ...prog, plan: { ...prog.plan }, techs: [...prog.techs], links: [...prog.links], evidence: { ...prog.evidence }, preds: { ...prog.preds } };
+  else if (s.boardProg) delete s.boardProg[stage];
+}
+export function saveTripProgress(save: SaveData, prog: TripProgress | null) {
+  const s = v4(save);
+  const w = s.worksheet ?? { trip: [], pick: '', at: 0 };
+  if (prog) w.prog = { k: Math.max(0, Math.min(8, prog.k)), money: Math.max(0, prog.money), rows: prog.rows.slice(0, 8).map((r) => ({ ...r })) };
+  else delete w.prog;
   s.worksheet = w;
 }
 /** The business (investment model id) the child wants to support; '' clears it. */
@@ -314,7 +333,10 @@ export function sanitizeV4(raw: unknown, save: SaveData): V4State {
         trip: Array.isArray(w.trip) ? w.trip.filter(isObj).slice(0, 8).map((r) => ({ era: typeof r.era === 'string' ? r.era.slice(0, 40) : '', before: Math.max(0, num(r.before)), after: Math.max(0, num(r.after)), a: Math.max(0, num(r.a)), b: Math.max(0, num(r.b)), s: Math.max(0, num(r.s)) })) : [],
         pick: typeof w.pick === 'string' ? w.pick.slice(0, 20) : '', at: num(w.at),
       };
+      const pg = w.prog;
+      if (isObj(pg) && Array.isArray(pg.rows)) out.worksheet.prog = { k: Math.max(0, Math.min(8, Math.floor(num(pg.k)))), money: Math.max(0, num(pg.money)), rows: pg.rows.filter(isObj).slice(0, 8).map((r) => ({ era: typeof r.era === 'string' ? r.era.slice(0, 40) : '', before: Math.max(0, num(r.before)), after: Math.max(0, num(r.after)), a: Math.max(0, num(r.a)), b: Math.max(0, num(r.b)), s: Math.max(0, num(r.s)) })) };
     }
+    if (isObj(raw.boardProg)) for (const r of REGIONS) { const p = sanitizeProgress(raw.boardProg[r]); if (p) (out.boardProg ??= {})[r] = p; }
     return out;
   }
   // ---- migration from an older save

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SHOTS, advance, advanceUntil, playBoard5, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state } from './helpers';
+import { SHOTS, advance, advanceUntil, playBoard5, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state, pickEvidence } from './helpers';
 
 type S = { save: { flags: Record<string, unknown>; stages: Record<string, string>; monsters: Record<string, unknown>; clues: string[]; mira: number; location: { map: string; x: number; y: number }; techs: string[] }; ui: { screen: string; overlay: string | null } };
 
@@ -155,7 +155,8 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=b5-p-1]');
     await page.click('[data-testid=b5-next]');
     const n = await page.locator('[data-testid^=b5-cause-]').count();
-    for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); }
+    for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); await pickEvidence(page); }
+  for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
     await page.screenshot({ path: `${SHOTS}/11a_board5_causes.png` });
     await page.click('[data-testid=b5-next]');
     expect(((await state(page)) as S).save.flags['s1.board']).toBe(true);
@@ -193,6 +194,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
       if (await page.locator(`[data-testid=b5-opt-${id}]`).isEnabled()) await page.click(`[data-testid=b5-opt-${id}]`);
       await page.click('[data-testid=b5-next]');
     }
+    for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`);
     await page.click('[data-testid=b5-next]');
     const mira = ((await state(page)) as S).save.mira;
     await page.click('[data-testid=b5-verify]');

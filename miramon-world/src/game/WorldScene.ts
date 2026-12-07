@@ -1,4 +1,5 @@
 // Exploration scene: renders a MapDef, moves the player with collisions, NPCs, follower and interactions.
+import { TEST_HOOKS } from '../core/buildFlags';
 import Phaser from 'phaser';
 import { store, check } from '../core/store';
 import { bus } from '../core/bus';
@@ -79,6 +80,11 @@ export class WorldScene extends Phaser.Scene {
   cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   stick = { x: 0, y: 0 };
   target: { x: number; y: number; interactId?: string } | null = null;
+  /** v4.1 行き先ナビ: waypoints of a planned walk (same speed and collisions as manual walking) */
+  path: { x: number; y: number }[] | null = null;
+  pathId: string | null = null;
+  /** 行き先ナビ stuck detection: best distance to the current waypoint and time without progress */
+  pathBest = Infinity; pathStuck = 0; pathReplans = 0;
   facing: 'front' | 'back' | 'side' = 'front';
   flipX = false;
   walkT = 0;
@@ -141,6 +147,7 @@ export class WorldScene extends Phaser.Scene {
     this.unsubs.push(bus.on('gotoMap', ({ map, x, y }) => this.changeMap(map, x, y)));
     this.unsubs.push(bus.on('stick', (v) => { this.stick = v; if (v.x || v.y) this.target = null; }));
     this.unsubs.push(bus.on('actionButton', () => this.tryInteract()));
+    this.unsubs.push(bus.on('navTo', ({ id }) => this.navTo(id)));
     this.unsubs.push(bus.on('refreshWorld', () => this.refresh()));
     this.events.on('resume', () => { if (this.map) playBgm(this.map.bgm); });
     this.unsubs.push(bus.on('worldFx', (fx) => this.playFx(fx)));
@@ -197,6 +204,8 @@ export class WorldScene extends Phaser.Scene {
     this.paintGround();
     for (const o of m.objects) this.addObject(o);
     this.buildInteractables();
+    this.path = null; this.pathId = null;
+    store.setUi({ navList: this.interactables.map((i) => ({ id: i.def.id, label: i.def.label, kind: i.def.kind })), navWalking: false });
     // borders
     this.colliders.push({ x: -50, y: -50, w: m.width + 100, h: 60 }, { x: -50, y: m.height - 10, w: m.width + 100, h: 60 }, { x: -50, y: -50, w: 60, h: m.height + 100 }, { x: m.width - 10, y: -50, w: 60, h: m.height + 100 });
     // player
@@ -393,8 +402,24 @@ export class WorldScene extends Phaser.Scene {
       if (c.right.isDown || k.D.isDown) vx += 1;
       if (c.up.isDown || k.W.isDown) vy -= 1;
       if (c.down.isDown || k.S.isDown) vy += 1;
-      if (vx || vy) this.target = null;
-      if (!vx && !vy && (this.stick.x || this.stick.y)) { vx = this.stick.x; vy = this.stick.y; }
+      if (vx || vy) { this.target = null; this.stopPath(); }
+      if (!vx && !vy && (this.stick.x || this.stick.y)) { vx = this.stick.x; vy = this.stick.y; this.stopPath(); }
+      if (!vx && !vy && this.path) {
+        const wp = this.path[0];
+        const dx = wp.x - this.player.x, dy = wp.y - this.player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 8) { this.path.shift(); this.pathBest = Infinity; this.pathStuck = 0; if (!this.path.length) { const id = this.pathId; this.stopPath(); if (id) this.interactWith(id); } }
+        else {
+          vx = dx / dist; vy = dy / dist;
+          // no progress toward the waypoint for 0.6 s (pushed against a wall or a person) → plan again from here
+          if (dist < this.pathBest - 1) { this.pathBest = dist; this.pathStuck = 0; } else this.pathStuck += dt;
+          if (this.pathStuck > 0.6) {
+            const id = this.pathId!;
+            if (this.pathReplans++ < 4) { this.navTo(id, true); }
+            else { this.stopPath(); this.target = { x: this.interactables.find((i) => i.def.id === id)?.def.x ?? this.player.x, y: (this.interactables.find((i) => i.def.id === id)?.def.y ?? this.player.y) + 30, interactId: id }; }
+          }
+        }
+      }
       if (!vx && !vy && this.target) {
         const dx = this.target.x - this.player.x, dy = this.target.y - this.player.y;
         const dist = Math.hypot(dx, dy);
@@ -408,6 +433,7 @@ export class WorldScene extends Phaser.Scene {
       if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.ENTER) || Phaser.Input.Keyboard.JustDown(k.Z) || Phaser.Input.Keyboard.JustDown(k.E)) this.tryInteract();
     } else {
       this.target = null;
+      if (this.path) this.stopPath();
     }
     const len = Math.hypot(vx, vy);
     const moving = len > 0.1;
@@ -450,6 +476,68 @@ export class WorldScene extends Phaser.Scene {
       this.follower.setDepth(this.follower.y);
     }
     this.updatePrompt(busy);
+  }
+
+  stopPath() {
+    if (!this.path && !this.pathId) return;
+    this.path = null; this.pathId = null;
+    store.setUi({ navWalking: false });
+  }
+
+  /** 行き先ナビ: A* on a 20px grid using the same collision test as walking. Ends next to the target and interacts. */
+  navTo(id: string, replan = false) {
+    if (store.get().ui.busy) return;
+    if (!replan) this.pathReplans = 0;
+    this.pathBest = Infinity; this.pathStuck = 0;
+    const it = this.interactables.find((i) => i.def.id === id);
+    if (!it) return;
+    const d = it.def;
+    const G = 20, W = Math.ceil(this.map.width / G), H = Math.ceil(this.map.height / G);
+    const free = new Map<number, boolean>();
+    const ok = (cx: number, cy: number) => {
+      if (cx < 0 || cy < 0 || cx >= W || cy >= H) return false;
+      const k = cy * W + cx;
+      let v = free.get(k);
+      if (v === undefined) { v = !this.collides(cx * G + G / 2, cy * G + G / 2); free.set(k, v); }
+      return v;
+    };
+    let sx = Math.floor(this.player.x / G), sy = Math.floor(this.player.y / G);
+    if (!ok(sx, sy)) { // standing on a cell whose center collides: start from the closest free neighbour
+      let best: [number, number] | null = null, bd = Infinity;
+      for (let oy = -2; oy <= 2; oy++) for (let ox = -2; ox <= 2; ox++) if (ok(sx + ox, sy + oy)) { const dd = Math.hypot((sx + ox) * G + G / 2 - this.player.x, (sy + oy) * G + G / 2 - this.player.y); if (dd < bd) { bd = dd; best = [sx + ox, sy + oy]; } }
+      if (best) [sx, sy] = best;
+    }
+    const reach = Math.max(40, Math.min(90, (d.r ?? 70)));
+    const isGoal = (cx: number, cy: number) => Math.hypot(cx * G + G / 2 - d.x, cy * G + G / 2 - d.y) < reach;
+    // A* (8 directions, no corner cutting)
+    const h = (cx: number, cy: number) => Math.hypot(cx * G - d.x, cy * G - d.y) / G;
+    // binary heap of [cell, f]
+    const open: [number, number][] = [];
+    const push = (e: [number, number]) => { open.push(e); let i = open.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (open[p][1] <= open[i][1]) break; [open[p], open[i]] = [open[i], open[p]]; i = p; } };
+    const pop = () => { const top = open[0]; const last = open.pop()!; if (open.length) { open[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < open.length && open[l][1] < open[m][1]) m = l; if (r < open.length && open[r][1] < open[m][1]) m = r; if (m === i) break; [open[m], open[i]] = [open[i], open[m]]; i = m; } } return top; };
+    push([sy * W + sx, h(sx, sy)]);
+    const gs = new Map<number, number>([[sy * W + sx, 0]]);
+    const from = new Map<number, number>();
+    let end = -1, guard = 0;
+    while (open.length && guard++ < 60000) {
+      const [k] = pop();
+      const cx = k % W, cy = (k - cx) / W;
+      if (isGoal(cx, cy)) { end = k; break; }
+      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const nx = cx + ox, ny = cy + oy;
+        if (!ok(nx, ny) || (ox && oy && (!ok(cx + ox, cy) || !ok(cx, cy + oy)))) continue;
+        const nk = ny * W + nx, ng = gs.get(k)! + (ox && oy ? 1.414 : 1);
+        if (ng < (gs.get(nk) ?? Infinity)) { gs.set(nk, ng); from.set(nk, k); push([nk, ng + h(nx, ny)]); }
+      }
+    }
+    if (end < 0) { this.target = { x: d.x, y: d.y + 30, interactId: d.id }; return; } // fall back to the straight walk
+    const pts: { x: number; y: number }[] = [];
+    for (let k: number | undefined = end; k !== undefined && k !== sy * W + sx; k = from.get(k)) { const cx = k % W; pts.unshift({ x: cx * G + G / 2, y: (k - cx) / W * G + G / 2 }); }
+    pts.unshift({ x: sx * G + G / 2, y: sy * G + G / 2 }); // first step onto the grid
+    this.target = null;
+    this.path = pts.length ? pts : [{ x: this.player.x, y: this.player.y }];
+    this.pathId = id;
+    store.setUi({ navWalking: true });
   }
 
   findNearest(): Interactable | null {
@@ -520,6 +608,7 @@ export class WorldScene extends Phaser.Scene {
 
 function exposeDebug(scene: WorldScene) {
   setPositionProvider(() => (scene.player && scene.map ? { map: scene.map.id, x: Math.round(scene.player.x), y: Math.round(scene.player.y) } : null));
+  if (!TEST_HOOKS) return; // student build: no test hooks
   const w = window as unknown as { __MW?: Record<string, unknown> };
   w.__MW = w.__MW ?? {};
   Object.assign(w.__MW, {

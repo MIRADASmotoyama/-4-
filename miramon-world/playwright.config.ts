@@ -19,18 +19,28 @@ export default defineConfig({
     trace: 'off',
   },
   projects: [
-    { name: 'pc', use: { viewport: { width: 1280, height: 720 } } },
+    // screen/feature specs: test build (dist-e2e, has the window.__MW test hooks)
+    { name: 'pc', testIgnore: /normal-play\.spec/, use: { viewport: { width: 1280, height: 720 } } },
+    // v4.1 normal play: the STUDENT build (dist, no test hooks) — only clicks and keys, no state injection
+    { name: 'student', testMatch: /normal-play\.spec/, use: { baseURL: 'http://127.0.0.1:4175', viewport: { width: 1280, height: 720 } } },
   ],
   webServer: [
     {
-      command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort',
+      command: 'npx vite preview --outDir dist-e2e --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
       url: 'http://127.0.0.1:4173',
       reuseExistingServer: true,
       timeout: 60_000,
     },
     {
+      // student build (what children get): used by the normal-play spec
+      command: 'npx vite preview --host 127.0.0.1 --port 4175 --strictPort --bypass-lock',
+      url: 'http://127.0.0.1:4175',
+      reuseExistingServer: true,
+      timeout: 60_000,
+    },
+    {
       // teacher review prototype: separate build (dist-teacher/), never part of the student build
-      command: 'npx vite preview --config vite.teacher.config.ts --host 127.0.0.1 --port 4174 --strictPort',
+      command: 'npx vite preview --config vite.teacher.config.ts --host 127.0.0.1 --port 4174 --strictPort --bypass-lock',
       url: 'http://127.0.0.1:4174/teacher.html',
       reuseExistingServer: true,
       timeout: 60_000,

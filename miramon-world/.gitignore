@@ -5,6 +5,7 @@ playwright-report/
 *.log
 .DS_Store
 dist-teacher/
+dist-e2e/
 
 # ChatGPT handoff ZIPs (extracted copies are kept under design/incoming/<pack>/)
 design/incoming/_original_zips/**/*.zip

@@ -44,7 +44,7 @@ test('授業ワークシート：事前学習の結果が自動で入り、事�
     await stepPrelearn(page);
   }
   await expect(page.locator('[data-testid=ws-trip] tr')).toHaveCount(4);
-  await expect(page.locator('[data-testid=ws-result]')).toContainText('4,400');
+  await expect(page.locator('[data-testid=ws-result]')).toContainText('4,200');
   await expect(page.locator('[data-testid=ws-result]')).toContainText('ふえた');
 
   // ④ choose a Miramon business, ⑤ write the reason
@@ -95,19 +95,19 @@ test('ウェブ版ワークシート：預け方を入れると結果が出て�
     await page.click(`[data-t="go-${i}"]`);
     await expect(page.locator(`[data-t="era-res-${i}"]`)).toContainText('この時代の結果');
   }
-  await expect(page.locator('#result')).toContainText('4,400'); // same as the game (plStrategy('split'))
+  await expect(page.locator('#result')).toContainText('4,200'); // same as the game (plStrategy('split'))
   await expect(page.locator('#result')).toContainText('ふえた');
   // redo era 4 → its result is hidden again, then decide again
   await page.click('[data-t="redo-3"]');
-  await expect(page.locator('#result')).not.toContainText('4,400');
+  await expect(page.locator('#result')).not.toContainText('4,200');
   await page.click('[data-t="go-3"]');
-  await expect(page.locator('#result')).toContainText('4,400');
+  await expect(page.locator('#result')).toContainText('4,200');
   await page.fill('[data-t="why-1"]', '水が足りないから安定も入れた');
   await page.check('[data-t="pick-water"]');
   await page.fill('#reason', '水が必要な未来がくるから');
   await page.reload();
   await expect(page.locator('#name')).toHaveValue('ミラ子');
-  await expect(page.locator('#result')).toContainText('4,400');
+  await expect(page.locator('#result')).toContainText('4,200');
   await expect(page.locator('[data-t="why-1"]')).toHaveValue('水が足りないから安定も入れた');
   await expect(page.locator('[data-t="pick-water"]')).toBeChecked();
   await expect(page.locator('#reason')).toHaveValue('水が必要な未来がくるから');
