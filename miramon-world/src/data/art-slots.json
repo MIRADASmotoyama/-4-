@@ -3443,7 +3443,7 @@
     "ミラマート"
    ],
    "purpose": "画面背景（UIはこの上に重ねる）",
-   "file": "assets/bg/shop.jpg",
+   "file": "assets/bg/shop_inside.jpg",
    "size": "1920x1080",
    "aspect": "16:9",
    "reference": [

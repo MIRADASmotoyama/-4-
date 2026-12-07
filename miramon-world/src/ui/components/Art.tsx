@@ -26,6 +26,11 @@ export function hasOfficialArt(slot: string) {
   const s = SLOTS[slot];
   return !!s && HAVE.has(s.file);
 }
+/** CSS background for a screen: the official background art when delivered, else the given fallback (v4.1). */
+export function bgFor(slot: string, fallback: string, veil = 0.25): string {
+  const s = SLOTS[slot];
+  return s && HAVE.has(s.file) ? `linear-gradient(rgba(255,255,255,${veil}),rgba(255,255,255,${veil})), url(${s.file}) center / cover no-repeat` : fallback;
+}
 export function artSlot(slot: string): ArtSlot | undefined {
   return SLOTS[slot];
 }

@@ -1,5 +1,6 @@
 // New recruit methods (2026-12-04 redesign): a short quiz and an ability "crisis battle".
 // Never a dead end: wrong answers explain why, and a working choice is always available.
+import { bgFor } from '../components/Art';
 import { useState } from 'react';
 import { Frame, type MiniProps } from './Frame';
 import { Btn, MonImg, useGame } from '../components/common';
@@ -102,7 +103,7 @@ export function AbilityBattle({ id, onSuccess, onExit }: MiniProps & { id: strin
   return (
     <Frame title={def.title} help={def.help} theme={def.theme} onExit={onExit} done={done} doneText={def.doneText} onDone={onSuccess} testId="mg-battle">
       <div className="battle" data-testid={`battle-${id}`}>
-        <div className="battle-stage">
+        <div className="battle-stage" style={id === 'battle_spoil' ? { background: bgFor('bg.recruit.ice_storage', '', 0.2) || undefined } : undefined}>
           <div className="battle-crisis">
             <Icon name={ph.icon} size={64} />
             <div>

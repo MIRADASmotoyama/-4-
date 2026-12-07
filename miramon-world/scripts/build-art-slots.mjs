@@ -148,7 +148,7 @@ const bgs = [
   ['bg.home', '主人公の自宅（室内・朝）', ['自宅の朝', '手紙'], 'assets/bg/home.jpg', 'cozy kid bedroom in the morning, big window with a green valley town, wooden shelves, bed, desk with a sealed letter, warm sunlight', 'A'],
   ['bg.lab', 'ミラモン研究所（室内）', ['研究所での相棒選び', 'マイ研究所'], 'assets/bg/lab.jpg', 'bright monster research lab interior under a glass dome, holographic monitors, capsule tubes, plants, blue-white palette', 'A'],
   ['bg.miralink', 'ミラリンク装置の部屋', ['ミラリンク'], 'assets/bg/miralink.jpg', 'a futuristic lab room with two glowing capsule pods facing each other and a central link core, empty of characters', 'A'],
-  ['bg.shop', 'ミラマート店内', ['ミラマート'], 'assets/bg/shop.jpg', 'inside a cheerful general store with shelves of tools, snacks and decorations, warm lights', 'B'],
+  ['bg.shop', 'ミラマート店内', ['ミラマート'], 'assets/bg/shop_inside.jpg', 'inside a cheerful general store with shelves of tools, snacks and decorations, warm lights', 'B'],
   ['bg.worldmap', 'ワールドマップ（イラスト地図）', ['ワールドマップ'], 'assets/bg/worldmap.jpg', 'illustrated fantasy adventure map of one big island: a starting town, green farmland, a water valley with waterfall, a volcanic power mountain, a harbor, a tech city, a life island, a recovery town, a central future city, a golden city; no labels', 'A'],
   ['bg.greenland.before', 'グリーンランド（解決前）', ['ステージ出発', '結果画面'], 'assets/bg/greenland_before.jpg', 'farmland region with dry cracked fields, a dried channel, an almost empty market', 'A'],
   ['bg.greenland.after', 'グリーンランド（解決後）', ['結果画面', '住民のお礼'], 'assets/bg/greenland_after.jpg', 'the same farmland revived: green fields, flowing channels with a water wheel, trucks, a busy market', 'A'],

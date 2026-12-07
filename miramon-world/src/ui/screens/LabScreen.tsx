@@ -17,7 +17,7 @@ import { evolutionChecks, evolve, miraLink } from '../../core/rules/progression'
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
 import { LabRoom } from './StoryScreen';
-import { Art } from '../components/Art';
+import { Art, bgFor } from '../components/Art';
 
 type Tab = 'party' | 'evo' | 'link' | 'decor';
 
@@ -252,7 +252,7 @@ function LinkTab() {
       )}
       <Panel title="ミラリンク装置" icon="link" style={{ flex: 1 }}>
         <div className="muted">2体のミラモンの力をつないで、新しい技術を発見しよう。ミラモンがいなくなることはないよ。</div>
-        <div className={`ml-device ${anim ? 'on' : ''}`} data-testid="ml-device">
+        <div className={`ml-device ${anim ? 'on' : ''}`} data-testid="ml-device" style={{ background: bgFor('bg.miralink', '', 0.15) || undefined }}>
           <div className={`ml-pod ${a ? 'filled' : ''}`} onClick={() => setA(null)} data-testid="link-a">
             <div className="glass">{a ? <MonImg id={a} form={s.monsters[a]?.form} /> : <Icon name="monster" size={56} />}</div>
             <div className="base">{a ? MONSTER_MAP[a].name : 'カプセルA'}</div>

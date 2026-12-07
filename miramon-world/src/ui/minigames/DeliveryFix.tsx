@@ -1,6 +1,6 @@
 // Prologue main challenge (2026-12-04 redesign): find the cause with clue cards, then solve it with ONLY the
 // starter partner — each starter has its own way. Residents help with what the partner cannot do. No borrowing.
-import { Art, hasOfficialArt } from '../components/Art';
+import { Art, bgFor, hasOfficialArt } from '../components/Art';
 import { useState } from 'react';
 import { Btn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -65,7 +65,7 @@ export function DeliveryFix({ onSuccess, onExit }: { onSuccess: () => void; onEx
   }
 
   return (
-    <div className="mg" style={{ background: 'linear-gradient(180deg,#bfe8ff 0%,#e8f7ff 45%,#d6dbe8 45.5%,#b8bfd1 100%)' }} data-testid="mg-delivery">
+    <div className="mg" style={{ background: bgFor('bg.delivery.inside', 'linear-gradient(180deg,#bfe8ff 0%,#e8f7ff 45%,#d6dbe8 45.5%,#b8bfd1 100%)', 0.35) }} data-testid="mg-delivery">
       <div className="mg-head">
         <span className="panel-title"><Icon name="truck" size={28} />配送センターの問題を解決しよう</span>
         <div className="spacer" />

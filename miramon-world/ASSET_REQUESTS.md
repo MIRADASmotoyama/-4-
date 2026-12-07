@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-07　／　登録スロット **447件**：取得済み **283件**・未作成 **164件**（優先度A 45・B 72・C 47）
+> 最終更新：2026-12-07　／　登録スロット **447件**：取得済み **288件**・未作成 **159件**（優先度A 41・B 71・C 47）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -18,7 +18,7 @@
 
 | フォルダ | 枚数 |
 |---|---|
-| `public/assets/bg/` | 1枚 |
+| `public/assets/bg/` | 6枚 |
 | `public/assets/buildings/` | 6枚 |
 | `public/assets/cards/` | 77枚 |
 | `public/assets/chars/` | 20枚 |
@@ -45,13 +45,13 @@
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 45 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 41 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（164件：必須 48・追加 116）
+## 2. 不足している素材（159件：必須 43・追加 116）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -66,7 +66,7 @@
 | 探索用スプライト（歩き・ちびキャラ） | 26（1/13/12） | `docs/asset-requests/sprite.md` |
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
 | キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
-| 背景（室内・地域・ビフォーアフター） | 16（14/2/0） | `docs/asset-requests/background.md` |
+| 背景（室内・地域・ビフォーアフター） | 11（10/1/0） | `docs/asset-requests/background.md` |
 | 施設イラスト（配置・実行画面） | 3（3/0/0） | `docs/asset-requests/facility.md` |
 | アイテム・商品 | 2（0/2/0） | `docs/asset-requests/item.md` |
 | 報酬演出 | 5（0/5/0） | `docs/asset-requests/ui.md` |
@@ -85,9 +85,7 @@
 | `card.sol.forest` | 解決カード：森を畑にする（よくない案） | `public/assets/cards/sol_forest.webp` | 512x384 |
 | `card.sol.routeA` | 解決カード：森をぬける近道（よくない案） | `public/assets/cards/sol_routeA.webp` | 512x384 |
 | `sprite.npc.chibi` | NPC 探索用ちびキャラ（12人・正面） | `public/assets/sprites/npc_<id>_chibi.webp` | 各 360px高・透過 |
-| `bg.home` | 主人公の自宅（室内・朝） | `public/assets/bg/home.jpg` | 1920x1080 |
 | `bg.lab` | ミラモン研究所（室内） | `public/assets/bg/lab.jpg` | 1920x1080 |
-| `bg.miralink` | ミラリンク装置の部屋 | `public/assets/bg/miralink.jpg` | 1920x1080 |
 | `bg.worldmap` | ワールドマップ（イラスト地図） | `public/assets/bg/worldmap.jpg` | 1920x1080 |
 | `bg.greenland.before` | グリーンランド（解決前） | `public/assets/bg/greenland_before.jpg` | 1920x1080 |
 | `bg.greenland.after` | グリーンランド（解決後） | `public/assets/bg/greenland_after.jpg` | 1920x1080 |
@@ -95,7 +93,6 @@
 | `bg.aquavalley.after` | アクアバレー（解決後） | `public/assets/bg/aquavalley_after.jpg` | 1920x1080 |
 | `bg.voltmountain.before` | ボルトマウンテン（解決前） | `public/assets/bg/voltmountain_before.jpg` | 1920x1080 |
 | `bg.voltmountain.after` | ボルトマウンテン（解決後） | `public/assets/bg/voltmountain_after.jpg` | 1920x1080 |
-| `bg.delivery.inside` | 配送センター内部（故障中） | `public/assets/bg/delivery_inside.jpg` | 1920x1080 |
 | `fac.powerplant` | 施設：発電所 | `public/assets/facilities/powerplant.webp` | 768x768・透過 |
 | `fac.hydro` | 施設：水力発電所 | `public/assets/facilities/hydro.webp` | 768x768・透過 |
 | `fac.town` | 施設：ボルトマウンテンの町（夜） | `public/assets/facilities/town.webp` | 768x768・透過 |
@@ -119,7 +116,6 @@
 | `icon.local.farm` | 村の人の協力：農家さんの手作業を増やす | `public/assets/cards/local_farm.webp` | 512x512 |
 | `icon.local.storage` | 村の人の協力：日かげの倉庫に入れかえる | `public/assets/cards/local_storage.webp` | 512x512 |
 | `icon.local.delivery` | 村の人の協力：農家の軽トラックを借りる | `public/assets/cards/local_delivery.webp` | 512x512 |
-| `bg.recruit.ice_storage` | 課題解決バトル：氷の洞窟の食料庫 | `public/assets/bg/recruit_ice_storage.jpg` | 1920x1080 |
 | `tt.navigator` | 事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン） | `public/assets/tt/navigator.webp` | 512x512・透過 |
 | `tt.era1` | 事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ） | `public/assets/tt/era1.webp` | 1280x720 |
 | `tt.era2` | 事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑） | `public/assets/tt/era2.webp` | 1280x720 |

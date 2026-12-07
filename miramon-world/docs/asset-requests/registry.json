@@ -3626,7 +3626,7 @@
   },
   {
    "id": "bg.home",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
@@ -3646,7 +3646,7 @@
     "docs/design/2026-11-30/",
     "assets/bg/title.jpg（色調）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Background illustration, no characters, no text: cozy kid bedroom in the morning, big window with a green valley town, wooden shelves, bed, desk with a sealed letter, warm sunlight. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -3676,7 +3676,7 @@
   },
   {
    "id": "bg.miralink",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
@@ -3695,18 +3695,18 @@
     "docs/design/2026-11-30/",
     "assets/bg/title.jpg（色調）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Background illustration, no characters, no text: a futuristic lab room with two glowing capsule pods facing each other and a central link core, empty of characters. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
    "id": "bg.shop",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "B",
    "category": "背景（室内・地域・ビフォーアフター）",
    "name": "ミラマート店内",
-   "file_name": "shop.jpg",
-   "save_path": "public/assets/bg/shop.jpg",
+   "file_name": "shop_inside.jpg",
+   "save_path": "public/assets/bg/shop_inside.jpg",
    "size": "1920x1080",
    "aspect": "16:9",
    "transparent": false,
@@ -3719,7 +3719,7 @@
     "docs/design/2026-11-30/",
     "assets/bg/title.jpg（色調）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Background illustration, no characters, no text: inside a cheerful general store with shelves of tools, snacks and decorations, warm lights. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -3894,7 +3894,7 @@
   },
   {
    "id": "bg.delivery.inside",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
@@ -3913,7 +3913,7 @@
     "docs/design/2026-11-30/",
     "assets/bg/title.jpg（色調）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "Background illustration, no characters, no text: inside a logistics center with a stopped conveyor belt, red error lamp, piles of boxes. Leave calm areas for UI panels. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {
@@ -7581,7 +7581,7 @@
   },
   {
    "id": "bg.recruit.ice_storage",
-   "status": "missing",
+   "status": "filled",
    "need": "required",
    "priority": "A",
    "category": "背景（室内・地域・ビフォーアフター）",
@@ -7599,7 +7599,7 @@
    "reference": [
     "assets/bg/title.jpg（色調）"
    ],
-   "filled_by": "",
+   "filled_by": "既存",
    "prompt": "inside an ice cave used as a food storehouse: shelves of vegetables, a stopped cooling machine, warm air haze, no characters. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   },
   {

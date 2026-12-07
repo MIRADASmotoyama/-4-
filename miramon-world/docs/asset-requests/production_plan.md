@@ -9,9 +9,9 @@
 | 第2・3ステージのジオラマ背景 | 2（2/0） | public/assets/bg/ | 2400x420 | 横長パノラマ・下部に施設を並べる平地 | part3 の 21_s2_result / 31_s3_result |
 | 各ステージの施設・設備 | 3（3/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
 | 課題解決ボードの不足イラスト | 12（12/0） | public/assets/cards/ | 512x384 / 512x512 / 256x256 | カード用アイコン・読みやすい単純な構図 | docs/design/2026-11-30/01_problem_board.png と取り込み済みカード |
-| 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 4（4/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
+| 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 1（1/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
 | ワールドマップ・地域イラスト | 7（1/6） | public/assets/bg/ public/assets/regions/ | 1920x1080 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
-| 解決前後の世界（背景） | 7（7/0） | public/assets/bg/ | 1920x1080 | 1920×1080・解決前と後で同じ構図 | part3 の 13_s1_restored など |
+| 解決前後の世界（背景） | 6（6/0） | public/assets/bg/ | 1920x1080 | 1920×1080・解決前と後で同じ構図 | part3 の 13_s1_restored など |
 | 主人公・NPC・ミラモンの歩行スプライト | 26（0/26） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 512x512 | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
 | ミニゲーム素材 | 10（0/10） | public/assets/minigame/ | 512x512 | 部品単体・透過 | part3 の 02_delivery_steps・07_repair |
@@ -73,14 +73,11 @@
 | 必須 | B | `stake.clinic` | 関係者：診療所 | `public/assets/cards/stake_clinic.webp` | 384x384・透過 |
 | 必須 | B | `stake.plant` | 関係者：発電所 | `public/assets/cards/stake_plant.webp` | 384x384・透過 |
 
-### 室内背景（自宅・研究所・ミラリンク装置・ショップ）（4）
+### 室内背景（自宅・研究所・ミラリンク装置・ショップ）（1）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
-| 必須 | A | `bg.home` | 主人公の自宅（室内・朝） | `public/assets/bg/home.jpg` | 1920x1080 |
 | 必須 | A | `bg.lab` | ミラモン研究所（室内） | `public/assets/bg/lab.jpg` | 1920x1080 |
-| 必須 | A | `bg.miralink` | ミラリンク装置の部屋 | `public/assets/bg/miralink.jpg` | 1920x1080 |
-| 必須 | B | `bg.shop` | ミラマート店内 | `public/assets/bg/shop.jpg` | 1920x1080 |
 
 ### ワールドマップ・地域イラスト（7）
 
@@ -94,7 +91,7 @@
 | 追加 | C | `region.stage08` | 地域イラスト：ミラセントラル | `public/assets/regions/stage08.webp` | 768x432 |
 | 追加 | C | `region.bonus` | 地域イラスト：ゴールドシティ | `public/assets/regions/bonus.webp` | 768x432 |
 
-### 解決前後の世界（背景）（7）
+### 解決前後の世界（背景）（6）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
@@ -104,7 +101,6 @@
 | 必須 | A | `bg.aquavalley.after` | アクアバレー（解決後） | `public/assets/bg/aquavalley_after.jpg` | 1920x1080 |
 | 必須 | A | `bg.voltmountain.before` | ボルトマウンテン（解決前） | `public/assets/bg/voltmountain_before.jpg` | 1920x1080 |
 | 必須 | A | `bg.voltmountain.after` | ボルトマウンテン（解決後） | `public/assets/bg/voltmountain_after.jpg` | 1920x1080 |
-| 必須 | A | `bg.delivery.inside` | 配送センター内部（故障中） | `public/assets/bg/delivery_inside.jpg` | 1920x1080 |
 
 ### 主人公・NPC・ミラモンの歩行スプライト（26）
 

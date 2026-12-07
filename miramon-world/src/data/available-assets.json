@@ -1,5 +1,10 @@
 [
  "assets/asset-manifest.json",
+ "assets/bg/delivery_inside.jpg",
+ "assets/bg/home.jpg",
+ "assets/bg/miralink.jpg",
+ "assets/bg/recruit_ice_storage.jpg",
+ "assets/bg/shop_inside.jpg",
  "assets/bg/title.jpg",
  "assets/buildings/delivery.webp",
  "assets/buildings/farm.webp",

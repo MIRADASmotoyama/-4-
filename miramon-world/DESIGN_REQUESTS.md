@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-07（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（164件）を参照。
+> 最終更新：2026-12-07（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（159件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -27,9 +27,9 @@
 | 結果「ミラモンのはたらき」 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
 | 現実世界への扉 p2 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
 | 図鑑「社会の攻略本」 | `work.aqua.stage01` `work.seed.stage01` `work.tech.stage01` `work.dro.stage01` `work.friz.stage01` `work.ener.stage01` ほか | 21 |
-| ミラリンク | `bg.miralink` `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` ほか | 15 |
 | 図鑑 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
 | 育成・進化 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
+| ミラリンク | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 14 |
 | 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 結果「ミラモンのはたらき」（施設の上に重ねる） | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
 | 計画画面のジオラマ | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
@@ -46,8 +46,8 @@
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
 | 配送センターの解決（相棒ごとの解き方カード） | `scene.prologue.tech` `scene.prologue.ener` `scene.prologue.logi` `scene.prologue.agri` | 4 |
 | 作戦ボード（第1ステージ） | `icon.local.water` `icon.local.farm` `icon.local.storage` `icon.local.delivery` | 4 |
-| ミラマート | `bg.shop` `item.berry` `item.pebble` `item.work_gloves` | 4 |
 | 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
+| 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 
@@ -55,9 +55,7 @@
 - **解決カード：森を畑にする（よくない案）** → `public/assets/cards/sol_forest.webp`（512x384）
 - **解決カード：森をぬける近道（よくない案）** → `public/assets/cards/sol_routeA.webp`（512x384）
 - **NPC 探索用ちびキャラ（12人・正面）** → `public/assets/sprites/npc_<id>_chibi.webp`（各 360px高・透過）
-- **主人公の自宅（室内・朝）** → `public/assets/bg/home.jpg`（1920x1080）
 - **ミラモン研究所（室内）** → `public/assets/bg/lab.jpg`（1920x1080）
-- **ミラリンク装置の部屋** → `public/assets/bg/miralink.jpg`（1920x1080）
 - **ワールドマップ（イラスト地図）** → `public/assets/bg/worldmap.jpg`（1920x1080）
 - **グリーンランド（解決前）** → `public/assets/bg/greenland_before.jpg`（1920x1080）
 - **グリーンランド（解決後）** → `public/assets/bg/greenland_after.jpg`（1920x1080）
@@ -65,7 +63,6 @@
 - **アクアバレー（解決後）** → `public/assets/bg/aquavalley_after.jpg`（1920x1080）
 - **ボルトマウンテン（解決前）** → `public/assets/bg/voltmountain_before.jpg`（1920x1080）
 - **ボルトマウンテン（解決後）** → `public/assets/bg/voltmountain_after.jpg`（1920x1080）
-- **配送センター内部（故障中）** → `public/assets/bg/delivery_inside.jpg`（1920x1080）
 - **施設：発電所** → `public/assets/facilities/powerplant.webp`（768x768・透過）
 - **施設：水力発電所** → `public/assets/facilities/hydro.webp`（768x768・透過）
 - **施設：ボルトマウンテンの町（夜）** → `public/assets/facilities/town.webp`（768x768・透過）
@@ -89,7 +86,6 @@
 - **村の人の協力：農家さんの手作業を増やす** → `public/assets/cards/local_farm.webp`（512x512）
 - **村の人の協力：日かげの倉庫に入れかえる** → `public/assets/cards/local_storage.webp`（512x512）
 - **村の人の協力：農家の軽トラックを借りる** → `public/assets/cards/local_delivery.webp`（512x512）
-- **課題解決バトル：氷の洞窟の食料庫** → `public/assets/bg/recruit_ice_storage.jpg`（1920x1080）
 - **事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン）** → `public/assets/tt/navigator.webp`（512x512・透過）
 - **事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ）** → `public/assets/tt/era1.webp`（1280x720）
 - **事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑）** → `public/assets/tt/era2.webp`（1280x720）
