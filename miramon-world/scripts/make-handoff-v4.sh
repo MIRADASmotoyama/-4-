@@ -11,8 +11,8 @@ BASE=${BASE:-88b13c6}
 OUT=artifacts/release/v4-$D; mkdir -p "$OUT"; rm -f "$OUT"/*.zip
 T=$(mktemp -d)
 N="MIRAMON_v4"
-P1="$T/${N}_Part1_spec_report_tests_$D"; P2="$T/${N}_Part2_screens_assets_$D"
-mkdir -p "$P1"/diff "$P2"/{pc,ipad,adopted_assets}
+P1="$T/${N}_Part1_spec_report_tests_$D"; P2="$T/${N}_Part2_screens_pc_assets_$D"; P2B="$T/${N}_Part2b_screens_ipad_$D"
+mkdir -p "$P1"/diff "$P2"/{pc,adopted_assets} "$P2B"/ipad
 
 # ---- Part1: documents + diffs
 cp design/v4-20261207/* "$P1/"
@@ -27,14 +27,15 @@ echo "push: not pushed (local commits only). origin branch: $(git rev-parse --ab
 git log --oneline "origin/$(git rev-parse --abbrev-ref HEAD)"..HEAD 2>/dev/null | sed 's/^/unpushed: /' >> "$P1/diff/HEAD.txt" || true
 
 # ---- Part2: screens (palette PNG to keep the ZIP small) + contact sheets of adopted assets
-python3 -I - "$P2" <<'PY'
+python3 -I - "$P2" "$P2B" <<'PY'
 import sys, glob, os
 from PIL import Image
 out = sys.argv[1]
+outs = {'pc': sys.argv[1], 'ipad': sys.argv[2]}
 for dev in ('pc', 'ipad'):
     for f in sorted(glob.glob(f'artifacts/screenshots/v4-20261207/{dev}/*.png')):
         im = Image.open(f).convert('RGB').quantize(256, method=Image.Quantize.MEDIANCUT)
-        im.save(os.path.join(out, dev, os.path.basename(f)), optimize=True)
+        im.save(os.path.join(outs[dev], dev, os.path.basename(f)), optimize=True)
 groups = {}
 for f in sorted(glob.glob('public/assets/v4/**/*.webp', recursive=True)):
     groups.setdefault(os.path.relpath(os.path.dirname(f), 'public/assets/v4').replace('/', '_'), []).append(f)
@@ -54,10 +55,11 @@ for g, files in groups.items():
 PY
 cat > "$P2/README.md" <<EOF
 # Part2 ゲーム画面・採用素材（$D）
-- pc/ … 1280x720、ipad/ … 1024x768（ブラウザでの表示。**実機 iPad では未確認**）。256色PNGに減色して容量を抑えています。
+- pc/ … 1280x720（このZIP）、ipad/ … 1024x768（Part2b のZIP）（ブラウザでの表示。**実機 iPad では未確認**）。256色PNGに減色して容量を抑えています。
 - 番号：01 タイトル、02-05 相棒診断・おすすめ・加入クイズ、s1/s2/s3_10-24 各地域（初戦・撤退・ボード5段階・鍵・仲間選び・再戦・勝利・復旧・報酬・ふりかえり）、30-31 投資、40 メニュー、41-43 図鑑、50-51 学習記録、60 研究所ミラリンク。
 - adopted_assets/ … public/assets/v4/ に採用した素材の一覧シート（フォルダごと）。決定理由は Part1 の ASSET_ADOPTION.csv。
 EOF
+cp "$P2/README.md" "$P2B/README.md"
 
 # ---- Part3 + Part4: the playable game (built dist/, split in two so each ZIP < 30MB; both unpack into MIRAMON_WORLD_game/)
 if [ "${PLAY:-1}" = 1 ]; then
@@ -69,11 +71,12 @@ if [ "${PLAY:-1}" = 1 ]; then
   cp dist/index.html "$G3/game/"; mkdir -p "$G3/game/assets"
   for e in dist/assets/*; do b=$(basename "$e"); case " $BIG " in *" $b "*) cp -r "$e" "$G4/game/assets/";; *) cp -r "$e" "$G3/game/assets/";; esac; done
   cp scripts/play/start_mac.command scripts/play/start_windows.bat scripts/play/serve.ps1 scripts/play/README_PLAY.md "$G3/"
-  cp scripts/play/README_PLAY.md "$P3/README_PLAY.md"; cp scripts/play/README_PLAY.md "$P4/README_PLAY.md"
+  printf '%s\n' 'MIRAMON WORLD の絵の残り（Part4）。Part3 と同じ場所に展開すると、同じ MIRAMON_WORLD_game フォルダにまとまります。遊び方は README_PLAY.md（Part3）。' > "$G4/README_Part4.txt"
   git log -1 --format='build from commit %H (%s)' > "$G3/BUILD.txt"
 fi
 
-(cd "$T" && for p in */; do zip -qr "${p%/}.zip" "$p"; done)
+# Part1/2/2b unpack into their own folder; Part3/Part4 both unpack straight into MIRAMON_WORLD_game/ (so they merge)
+(cd "$T" && for p in */; do p=${p%/}; case "$p" in *_Part3_*|*_Part4_*) (cd "$p" && zip -qr "../$p.zip" MIRAMON_WORLD_game);; *) zip -qr "$p.zip" "$p";; esac; done)
 mv "$T"/*.zip "$OUT/"
 rm -rf "$T"
 ls -la "$OUT"

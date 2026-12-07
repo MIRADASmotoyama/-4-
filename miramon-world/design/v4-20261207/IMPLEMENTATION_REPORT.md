@@ -66,5 +66,9 @@
 9. 事前学習の時代・数値・セリフは Claude の案（学習用の架空の値）。教材として ChatGPT・講師の確認が必要。
 10. `CLAUDE_MADE_ASSETS` の作り直しは未着手（ChatGPT 待ち）。差しかえ時に `public/assets/` を上書きするのはユーザーの許可を得てから。
 
-## 4. コミット
-（TEST_RESULTS.md の末尾と、最終報告に記載）
+## 4. コミット（ローカルのみ・push・デプロイなし）
+`e762dc6` → `d9ac655` → `3f1e5a0` → `edafd54` → `3d083a1` → `a23a193`（12/07 追加指示分）→ ZIP 作成用の修正（`diff/HEAD.txt`）。
+
+## 5. 遊べるゲーム
+- `MIRAMON_v4_Part3_play_game` と `Part4_play_images` を **同じ場所に展開** → `MIRAMON_WORLD_game/start_windows.bat`（Windows）／`start_mac.command`（Mac）。このパソコンの中だけで動き、送信なし。
+- iPad で遊ぶにはネット上に置く必要がある（GitHub Pages など）。**公開はユーザーの許可待ち**。
