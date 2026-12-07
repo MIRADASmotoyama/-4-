@@ -59,7 +59,11 @@ async function go(page: Page, r: Run, id: string, why: string) {
   for (let i = 0; i < 400; i++) {
     await page.waitForTimeout(200);
     if (await has(page, '[data-testid=dialogue] .box, .overlay, [data-testid=encounter], [data-testid=worldmap], [data-testid=board5], [data-testid=quiz]')) break;
-    if (i > 5 && !(await page.locator('[data-testid=btn-nav]').textContent())?.includes('移動中')) { await page.waitForTimeout(300); break; }
+    if (i > 5) {
+      // the HUD button disappears when a screen opens between two checks (encounter): never wait on it without a limit
+      const t = await page.locator('[data-testid=btn-nav]').textContent({ timeout: 1000 }).catch(() => null);
+      if (t === null || !t.includes('移動中')) { await page.waitForTimeout(300); break; }
+    }
   }
   r.log(`行き先：${id}`, why);
 }
@@ -111,7 +115,7 @@ async function fight(page: Page, r: Run, maxTurns = 40) {
   let turns = 0;
   for (; turns < maxTurns; turns++) {
     if (await has(page, '.bt-result')) break;
-    const tele = (await page.locator('[data-testid=bt-telegraph]').textContent().catch(() => '')) ?? '';
+    const tele = (await page.locator('[data-testid=bt-telegraph]').textContent({ timeout: 1000 }).catch(() => '')) ?? '';
     let usedLink = false;
     if (await has(page, '[data-testid^=bt-link-]:not([disabled])')) { await click(page, r, '[data-testid^=bt-link-]:not([disabled])'); usedLink = true; r.log('連携技', 'ゲージがたまったので連携技を使った'); }
     const mons = page.locator('[data-testid^=bt-mon-]');
@@ -120,7 +124,7 @@ async function fight(page: Page, r: Run, maxTurns = 40) {
       const m = mons.nth(i);
       if ((await m.locator('.bt-act').count()) === 0) continue; // knocked out
       if (await m.locator('.bt-act.sel').count()) continue; // already in the link
-      const hpText = (await m.locator('.bt-hp b').first().textContent()) ?? '1/1';
+      const hpText = (await m.locator('.bt-hp b').first().textContent({ timeout: 2000 }).catch(() => null)) ?? '1/1';
       const [hp, max] = hpText.split('/').map((x) => parseInt(x, 10));
       const id = ((await m.getAttribute('data-testid')) ?? '').replace('bt-mon-', '');
       const can = async (k: string) => (await m.locator(`[data-testid=act-${id}-${k}]:not([disabled])`).count()) > 0;
