@@ -7,7 +7,18 @@
 - 技術：Phaser 4.2.1 / React 19.3 / TypeScript 7 / Vite 8.4 / Vitest 5 / Playwright 1.65（ロックファイル `package-lock.json`）
 - 起動：`cd miramon-world && npm install && npm run dev` → http://localhost:5173
 
-## 2026-12-07 一括改修（パック MIRAMON_ONE_SHOT・プロローグ〜第3ステージ）— 最新
+## 2026-12-07 v4.1 改修（パック MIRAMON_v4_review）— 最新
+
+ローカルコミットのみ（b49e0f3 → a65c00c → 0840322 → 55dc5ba → 84a83cb → 51cc1e3 → 以降）。**push・デプロイ・外部公開はしていない。**
+資料一式：`design/v41-20261207/`（SPEC_V41.md／IMPLEMENTATION_REPORT_V41.md／AUDIT_55_RESPONSE.csv／TEST_RESULTS_V41.md／UNFINISHED_V41.md／IPAD_LAN_TEST.md／calc/／ledger/）。ZIP は `bash scripts/make-handoff-v41.sh`。
+- A 生徒用ビルドから debug API・講師の編集を除去、行き先ナビ（歩いて移動）、通常プレイ E2E（4相棒・状態注入なし）。
+- B ボス戦の配置・演出・ヒント・取り消し・連携チュートリアル・最終戦ゲージ50開始。
+- C ボード：事実・証拠・仮説比較・候補比較・影響の予想・別案・検証表・途中保存、鍵は原因を考えてから。
+- D ミラリンクの第2/3ボード効果（前後の計算ログ）。E 事前学習の改修（ラベル・−10%・利益・チップ・時代ごとの再開）。
+- F 企業カード（理念は未確認で非表示）、冒険日記、地域別レポート、背景5点を新規追加、読みやすさ（14px／44px）。
+- 未完成・未検証：`design/v41-20261207/UNFINISHED_V41.md`（実機 iPad・児童テストは未検証、講師機能は試作）。
+
+## 2026-12-07 一括改修（パック MIRAMON_ONE_SHOT・プロローグ〜第3ステージ）
 
 ローカルコミットのみ（e762dc6 → d9ac655 → 3f1e5a0 → edafd54 → 以降）。**push・デプロイ・外部公開はしていない。**
 資料一式：`design/v4-20261207/`（SPEC_20261207.md／IMPLEMENTATION_REPORT.md／TEST_RESULTS.md／ASSET_ADOPTION.csv／CONTENT_REVIEW.md／CLAUDE_MADE_ASSETS.md）。
