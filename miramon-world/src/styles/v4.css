@@ -174,8 +174,6 @@
 .pl-total { font-size: 22px; font-weight: 900; text-align: center; }
 .pl-table { border-collapse: collapse; width: 100%; font-weight: 700; }
 .pl-table td { border-bottom: 2px solid #d8dcea; padding: 4px 8px; }
-.inv-pre { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff3b0; border: 3px solid var(--ink); border-radius: 14px; padding: 6px 10px; }
-.tt-banner { display: flex; gap: 12px; align-items: center; background: linear-gradient(90deg, #e9e4ff, #fff8e7); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; }
 /* 12/07: quizzes inside the practice time-travel sit in the page (not a clipped overlay) */
 .pl .quiz-wrap { position: static; inset: auto; background: none; display: block; }
 .pl .quiz-panel { width: 100%; max-width: 100%; max-height: none; overflow: visible; box-shadow: none; }

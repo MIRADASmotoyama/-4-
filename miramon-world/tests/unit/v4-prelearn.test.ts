@@ -34,10 +34,9 @@ describe('prelearn time-travel simulation', () => {
     expect(new Set([a, b, split, PL_START]).size).toBe(4);
     expect(plStrategy('a')).toBe(plStrategy('a')); // deterministic
   });
-  it('comes before the first real investment in the stage 1 after-clear, once', () => {
-    expect(stepsFor('stage01', false, false)).toEqual(['summary', 'company', 'seed', 'prelearn', 'tutorial', 'invest']);
-    expect(stepsFor('stage01', false, true)).not.toContain('prelearn');
-    expect(stepsFor('stage02', false, false)).not.toContain('prelearn');
+  it('is not part of the investment flow (12/07 user request: time-traveler removed from investing)', () => {
+    expect(stepsFor('stage01', false)).toEqual(['summary', 'company', 'seed', 'tutorial', 'invest']);
+    for (const st of ['stage02', 'stage03'] as const) expect(stepsFor(st, true)).not.toContain('prelearn' as never);
   });
   it('the real investment targets are the same kind of Miramon businesses', () => {
     for (const m of MODELS) expect(m.name).toMatch(/モンの「/);

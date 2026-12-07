@@ -6,25 +6,22 @@ import { useEffect, useState } from 'react';
 import { Btn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { BizIcon } from './InvestScreen';
-import { Art } from '../components/Art';
 import { QuizRunner, WriteBox } from '../components/Quiz';
 import { closeOverlay, openScreen } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
 import { markCleared, REGION_NAME } from '../../core/region';
-import { done, once, v4r, type RegionId } from '../../core/v4';
-import { PrelearnSim } from './PrelearnScreen';
+import { once, v4r, type RegionId } from '../../core/v4';
 import { MODEL_MAP, NOTICE, SEED, STEP, buy, modelUnlocked, roundHalfUp, seedOnce, updatesFor, MODELS } from '../../core/rules/invest';
 import { COMPANY_CARDS, companyUnlocked, storyScene } from '../../content/pack';
 import { MONSTER_MAP } from '../../content/monsters';
 import tutorial from '../../data/pack/finance_tutorial.json';
 import econ from '../../data/pack/economy_learning.json';
 
-type Step = 'summary' | 'update' | 'reason' | 'professor' | 'company' | 'seed' | 'prelearn' | 'tutorial' | 'invest' | 'dream';
+type Step = 'summary' | 'update' | 'reason' | 'professor' | 'company' | 'seed' | 'tutorial' | 'invest' | 'dream';
 
-export function stepsFor(stage: RegionId, heldUpdated: boolean, prelearnDone = false): Step[] {
-  // 12/07: the practice time-travel (事前学習) comes before the first real investment, once
-  if (stage === 'stage01') return prelearnDone ? ['summary', 'company', 'seed', 'tutorial', 'invest'] : ['summary', 'company', 'seed', 'prelearn', 'tutorial', 'invest'];
+export function stepsFor(stage: RegionId, heldUpdated: boolean): Step[] {
+  if (stage === 'stage01') return ['summary', 'company', 'seed', 'tutorial', 'invest'];
   const s: Step[] = ['summary', 'update'];
   if (heldUpdated) s.push('reason');
   s.push('professor', 'company', 'invest');
@@ -45,8 +42,7 @@ export function AfterClearScreen() {
   const updates = updatesFor(stage);
   const lots = v4r(g.save).invest.lots;
   const held = updates.filter((u) => lots.some((l) => l.model === u.model && l.history.some((h) => h.stage === stage)));
-  const [prelearnAtStart] = useState(() => done(g.save, 'prelearn:done'));
-  const steps = stepsFor(stage, held.length > 0, prelearnAtStart);
+  const steps = stepsFor(stage, held.length > 0);
   const [i, setI] = useState(0);
   const step = steps[i];
   useEffect(() => { markCleared(stage); }, [stage]);
@@ -110,7 +106,6 @@ export function AfterClearScreen() {
         )}
         {step === 'company' && <CompanyStep stage={stage} />}
         {step === 'seed' && <SeedStep />}
-        {step === 'prelearn' && <PrelearnSim onDone={next} />}
         {step === 'tutorial' && <TutorialStep onDone={next} />}
         {step === 'invest' && (
           <>
@@ -125,7 +120,7 @@ export function AfterClearScreen() {
             <WriteBox eventId="write:dream" stage={stage} prompt={econ.learningLog.writePrompts[5]} />
           </>
         )}
-        {step !== 'reason' && step !== 'tutorial' && step !== 'prelearn' && (
+        {step !== 'reason' && step !== 'tutorial' && (
           <div className="row" style={{ justifyContent: 'flex-end' }}>
             <Btn variant="gold" onClick={next} testId="ac-next">{i + 1 < steps.length ? 'つぎへ' : stage === 'stage03' ? 'エンディングへ' : 'マップへもどる'}</Btn>
           </div>
@@ -142,15 +137,11 @@ function CompanyStep({ stage }: { stage: RegionId }) {
   return (
     <>
       <Panel style={{ padding: 10 }}><b>現実の世界にも、同じような技術で社会を支える会社があるよ。</b><div className="muted" style={{ fontSize: 14 }}>実在企業の事業紹介です（公式サイトで確認）。協賛・推奨ではなく、投資の対象でもありません。ゲームの架空ニュースとは関係ありません。</div></Panel>
-      <div className="tt-banner" data-testid="ac-timetravel">
-        <Art slot="tt.company" size={undefined} fit="cover" style={{ width: 200, height: 112, borderRadius: 12, border: '3px solid #1d2b53' }} />
-        <div><b>タイムトラベラーになって、現実の世界をのぞいてみよう</b><div style={{ fontSize: 15, fontWeight: 700 }}>ミラモンの事業と同じような仕事を、現実の会社は昔から続けて、今も新しい技術で進めているよ。（紹介だけで、投資の対象ではありません）</div></div>
-      </div>
       <div className="col" style={{ gap: 8 }} data-testid="ac-companies">
         {cards.map((c) => unlocked(c) ? (
           <div key={c.id} className="inv-model" data-testid={`co-${c.id}`}>
             <img src={`assets/v4/company/${c.id}.webp`} alt="" />
-            <div><b style={{ fontSize: 18 }}>{c.displayName}</b>　<span className="chip mini">{c.field}</span><div style={{ fontWeight: 700 }}>{c.business}</div><div className="row" style={{ gap: 4, fontSize: 14, fontWeight: 800 }} data-testid={`co-mon-${c.id}`}>ミラモンでいうと：{c.monsterTags.map((m) => <span key={m} className="chip mini"><MonImg id={m as never} style={{ width: 22, height: 22, verticalAlign: 'middle' }} />{MONSTER_MAP[m as keyof typeof MONSTER_MAP]?.name}</span>)}の仕事に近い分野</div><div style={{ fontSize: 13 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div></div>
+            <div><b style={{ fontSize: 18 }}>{c.displayName}</b>　<span className="chip mini">{c.field}</span><div style={{ fontWeight: 700 }}>{c.business}</div><div style={{ fontSize: 13 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div></div>
             <span />
           </div>
         ) : (

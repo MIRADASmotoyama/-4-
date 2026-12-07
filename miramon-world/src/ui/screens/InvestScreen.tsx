@@ -7,7 +7,7 @@ import { WriteBox } from '../components/Quiz';
 import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
-import { done, v4r } from '../../core/v4';
+import { v4r } from '../../core/v4';
 import { MODELS, MODEL_MAP, NOTICE, STEP, buy, extraUnlockLabel, fromWallet, holdingsValue, lotValue, modelUnlocked, sell, toWallet } from '../../core/rules/invest';
 import inv from '../../data/pack/investment.json';
 
@@ -45,8 +45,6 @@ export function InvestScreen() {
     sfx('ok'); toast(msg); setConfirm(null); saveNow();
   };
   const byModel = MODELS.map((m) => ({ m, lots: st.lots.filter((l) => l.model === m.id) }));
-  // 12/07: the practice time-travel (事前学習) comes before the first real purchase; it can be replayed any time
-  const pre = done(s, 'prelearn:done');
   return (
     <div className="inv" data-testid="invest">
       <div className="b5-head"><span className="panel-title"><Icon name="chart" size={28} />投資のれんしゅう</span><div className="inv-notice" data-testid="inv-notice">{NOTICE}</div></div>
@@ -57,10 +55,6 @@ export function InvestScreen() {
             <div data-testid="inv-cash"><span>投資用のお金（現金）</span><b>{st.cash.toLocaleString()} ミラ</b></div>
             <div data-testid="inv-value"><span>持っている事業の評価額</span><b>{value.toLocaleString()} ミラ</b><span className={value - principal >= 0 ? 'up' : 'down'} style={{ fontSize: 14 }}>（元本 {principal.toLocaleString()}／{value - principal >= 0 ? '+' : ''}{(value - principal).toLocaleString()}・売るまで確定しない）</span></div>
             <div data-testid="inv-wallet"><span>冒険のおさいふ</span><b>{s.mira.toLocaleString()} ミラ</b></div>
-          </div>
-          <div className="inv-pre" data-testid="inv-pre">
-            <b>{pre ? '事前学習：ミラモン投資タイムトラベル（クリア）' : 'まずは事前学習！ 練習用マネーで4つの時代を旅しよう'}</b>
-            <Btn size="small" variant={pre ? undefined : 'gold'} icon="play" onClick={() => openScreen('prelearn')} testId="inv-prelearn">{pre ? 'もう一度練習する' : '事前学習をはじめる'}</Btn>
           </div>
           <div className="coin-say"><MonImg id="coin" /><div><b>コインモン</b><div>使うお金・残すお金・投資するお金を分けて考えよう。全部を投資しなくてもいいよ。利息や手数料はないし、ランキングもないよ。</div></div></div>
           <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
@@ -99,7 +93,7 @@ export function InvestScreen() {
                     <Btn size="small" disabled={a <= STEP} onClick={() => setAmounts((x) => ({ ...x, [m.id]: a - STEP }))}>−</Btn>
                     <b style={{ minWidth: 60, textAlign: 'center' }}>{a.toLocaleString()}</b>
                     <Btn size="small" disabled={a + STEP > st.cash} onClick={() => setAmounts((x) => ({ ...x, [m.id]: a + STEP }))}>＋</Btn>
-                    <Btn size="small" variant="gold" disabled={st.cash < a || !pre} onClick={() => setConfirm({ kind: 'buy', model: m.id, amount: a })} testId={`buy-${m.id}`}>買う</Btn>
+                    <Btn size="small" variant="gold" disabled={st.cash < a} onClick={() => setConfirm({ kind: 'buy', model: m.id, amount: a })} testId={`buy-${m.id}`}>買う</Btn>
                   </div>
                 ) : <Icon name="lock" size={34} />}
               </div>

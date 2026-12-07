@@ -34,7 +34,6 @@ import { BattleScreen, PartyScreen } from './ui/screens/BattleScreen';
 import { Board5Screen } from './ui/screens/Board5Screen';
 import { AfterClearScreen } from './ui/screens/AfterClearScreen';
 import { InvestScreen } from './ui/screens/InvestScreen';
-import { PrelearnScreen } from './ui/screens/PrelearnScreen';
 import { WorksheetScreen } from './ui/screens/WorksheetScreen';
 import { LearningScreen } from './ui/screens/LearningScreen';
 import { boardFor } from './content/boards';
@@ -118,7 +117,6 @@ function Overlay() {
     case 'board5': return <Board5Screen key={String(g.ui.overlayParams.stage)} />;
     case 'afterClear': return <AfterClearScreen />;
     case 'invest': return <InvestScreen />;
-    case 'prelearn': return <PrelearnScreen />;
     case 'learning': return <LearningScreen />;
     case 'worksheet': return <WorksheetScreen />;
     default: return null;
