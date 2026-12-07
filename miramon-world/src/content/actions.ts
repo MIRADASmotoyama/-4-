@@ -8,6 +8,7 @@ import type { BoardDef } from './boards/types';
 import { simulate, isLocal, type Team, type Slot, SLOTS } from '../core/rules/stage01';
 import { simulate02, type S2Plan } from '../core/rules/stage02';
 import { simulate03, type S3Plan, BLOCKS, BLOCK_LABEL } from '../core/rules/stage03';
+import { resolveTechs } from '../core/rules/miralinkBoard';
 
 export interface RoleDef { monsterId: MonsterId; role: string; short: string; capabilities: string[] }
 export interface CapabilityDef { id: string; label: string; monsterId: MonsterId }
@@ -72,8 +73,8 @@ export function actionsForMonster(id: string): ActionDef[] {
 // ------------------------------------------------------------------ plans → used actions
 export type StagePlan =
   | { stage: 'stage01'; team: Team; techs: string[] }
-  | { stage: 'stage02'; plan: S2Plan }
-  | { stage: 'stage03'; plan: S3Plan };
+  | { stage: 'stage02'; plan: S2Plan; techs?: string[] }
+  | { stage: 'stage03'; plan: S3Plan; techs?: string[] };
 
 const S3_SLOT: Record<keyof S3Plan, string> = { gen1: 'gen', gen2: 'gen', storage: 'storage', saving: 'saving' };
 
@@ -88,7 +89,9 @@ export function usedActionIds(p: StagePlan): string[] {
   // support actions count when their partner direct action was used (e.g. ener powers friz's cold storage)
   const sols = new Set(placements(p).map((x) => x.action?.solutionId));
   const support = ACTIONS.filter((a) => a.stageId === p.stage && a.roleType === 'support' && sols.has(a.solutionId) && (p.stage !== 'stage01' || a.boostTechnologyIds.some((t) => p.techs.includes(t))));
-  return [...new Set([...ids, ...support.map((a) => a.actionId)])];
+  // v4.1: Mira-Link cards that really worked on the stage 2/3 board are recorded as `link:<techId>`
+  const links = p.stage === 'stage01' ? [] : resolveTechs(p.stage, p.plan as unknown as Record<string, unknown>, p.techs ?? []).applied.map((t) => `link:${t.id}`);
+  return [...new Set([...ids, ...support.map((a) => a.actionId), ...links])];
 }
 
 // ------------------------------------------------------------------ contribution (real calculation)
@@ -116,13 +119,13 @@ export function contributions(p: StagePlan): Contribution[] {
       return { key, monsterId, action, metric: { label: metric.label, unit: metric.unit, without: metric.a, with: metric.b }, outcome: { label: '届いた食料', unit: '人分', without: w.delivered, with: withR.delivered }, successWithout: w.success };
     }
     if (p.stage === 'stage02') {
-      const withR = simulate02(p.plan);
-      const w = simulate02({ ...p.plan, [key]: undefined });
+      const withR = simulate02(p.plan, undefined, p.techs);
+      const w = simulate02({ ...p.plan, [key]: undefined }, undefined, p.techs);
       const metric = key === 'purifier' ? { label: 'きれいにした川の水', unit: '', a: w.purified, b: withR.purified } : { label: '水道管からのもれ', unit: '%', a: Math.round(w.leak * 100), b: Math.round(withR.leak * 100) };
       return { key, monsterId, action, metric: { label: metric.label, unit: metric.unit, without: metric.a, with: metric.b }, outcome: { label: '安全な水が届いた人', unit: '人', without: w.delivered, with: withR.delivered }, successWithout: w.success };
     }
-    const withR = simulate03(p.plan);
-    const w = simulate03({ ...p.plan, [key]: undefined });
+    const withR = simulate03(p.plan, undefined, p.techs);
+    const w = simulate03({ ...p.plan, [key]: undefined }, undefined, p.techs);
     const short = (r: ReturnType<typeof simulate03>) => BLOCKS.reduce((a, b) => a + Math.max(0, r.demand[b] - r.final[b]), 0);
     const worst = BLOCKS.reduce((a, b) => (w.demand[b] - w.final[b] > w.demand[a] - w.final[a] ? b : a), BLOCKS[0]);
     const metric = key === 'storage' ? { label: '昼にためて夜に使えた電気', unit: '', a: w.charge, b: withR.charge }

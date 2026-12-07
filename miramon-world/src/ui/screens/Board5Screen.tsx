@@ -18,6 +18,7 @@ import { usedActionIds } from '../../content/actions';
 import { growthOf } from './placementParts';
 import { approve, editedAfterApproval, REGION_NAME } from '../../core/region';
 import { hasKey, logAnswer } from '../../core/v4';
+import { boardTechsFor, NOT_ON_BOARD, SKIP_TEXT, toggleTech, type BoardTechStage } from '../../core/rules/miralinkBoard';
 
 const STEPS = ['問題', '原因', '担当', '影響', '検証'];
 const FLAG = { stage01: 's1', stage02: 's2', stage03: 's3' } as const;
@@ -35,7 +36,7 @@ export function Board5Screen() {
   const [slotIdx, setSlotIdx] = useState(0);
   const [verified, setVerified] = useState(false);
   const growth = useMemo(() => growthOf(), []);
-  const res = b5Simulate(stage, plan, techs, growth);
+  const res = b5Simulate(stage, plan, techs, growth, g.save.techs);
   const go = (n: number) => { sfx('click'); setStep(n); };
   const art = (paths?: string[], i = 0) => paths?.length ? <img src={img(paths[Math.min(i, paths.length - 1)])} alt="" data-testid="b5-art" /> : null;
   const head = (
@@ -118,13 +119,14 @@ export function Board5Screen() {
               {stage === 'stage01' && STAGE01_TECH.filter((t) => g.save.techs.includes(t.id)).length > 0 && (
                 <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}><b>技術カード：</b>{STAGE01_TECH.filter((t) => g.save.techs.includes(t.id)).map((t) => <Btn key={t.id} size="small" variant={techs.includes(t.id) ? 'blue' : undefined} onClick={() => { setTechs((x) => (x.includes(t.id) ? x.filter((y) => y !== t.id) : [...x, t.id])); setVerified(false); }} testId={`b5-tech-${t.id}`}>{TECH_MAP[t.id].name}（{t.cost}ミラ）</Btn>)}</div>
               )}
-              {stage !== 'stage01' && g.save.techs.some((t) => ['agri-seed', 'dro-gear', 'link-tech', 'aqua-ener', 'ener-tech'].includes(t)) && <div className="muted" style={{ fontWeight: 800 }}>発見した技術は、今のボードでは効果なし（ボス戦の連携技で活やく）。</div>}
+              {stage !== 'stage01' && <BoardTechCards stage={stage} plan={plan} techs={techs} growth={growth} onToggle={(id) => { sfx('click'); setTechs((x) => toggleTech(x, id)); setVerified(false); }} />}
               {!verified ? (
                 <Btn variant="gold" size="big" disabled={res.overBudget} onClick={() => {
                   setVerified(true);
                   sfx(res.success ? 'fanfare' : 'ng');
-                  store.setSave((s) => logAnswer(s, { eventId: `board:${stage}.verify`, stage, kind: 'board', prompt: '作戦の検証', answer: `${res.success ? '成功' : '不足'}：${res.team.join('+')}` }));
-                  if (res.success) approve({ stage, team: res.team, techs, plan: { ...plan }, score: res.score, usedActions: usedActionIds(stage === 'stage01' ? { stage, team: plan, techs } : stage === 'stage02' ? { stage, plan: { ...plan, route: (plan.route as 'A' | 'B') ?? 'B' } } : { stage, plan }) });
+                  store.setSave((s) => logAnswer(s, { eventId: `board:${stage}.verify`, stage, kind: 'board', prompt: '作戦の検証', answer: `${res.success ? '成功' : '不足'}：${res.team.join('+')}${(stage === 'stage01' ? techs : res.techApplied ?? []).length ? `／技術：${(stage === 'stage01' ? techs : res.techApplied ?? []).map((t) => TECH_MAP[t]?.name ?? t).join('・')}` : ''}` }));
+                  const used = stage === 'stage01' ? techs : (res.techApplied ?? []);
+                  if (res.success) approve({ stage, team: res.team, techs: used, plan: { ...plan }, score: res.score, usedActions: usedActionIds(stage === 'stage01' ? { stage, team: plan, techs } : stage === 'stage02' ? { stage, plan: { ...plan, route: (plan.route as 'A' | 'B') ?? 'B' }, techs: used } : { stage, plan, techs: used }) });
                   else editedAfterApproval(stage);
                 }} testId="b5-verify">{res.overBudget ? `予算オーバー（${res.cost}/${res.budget}）` : 'この作戦で確かめる'}</Btn>
               ) : (
@@ -223,4 +225,35 @@ function ImpactList({ stage, res }: { stage: B5Stage; res: ReturnType<typeof b5S
       ? [['住民', `安全な水 → ${res.meters[2].value}（目標 ${res.meters[2].goal}）`], ['農家', res.meters[2].ok ? '畑にも水を回せそう' : '水を節約しないといけない'], ['水道を守る人', `もれ ${res.meters[1].value}%`], ['自然', `環境 ${res.meters[3].value}`]]
       : [['家庭', `夜の電気 ${res.meters[2].value}/${res.meters[2].goal}`], ['農場・冷蔵庫', `夕方の電気 ${res.meters[1].value}/${res.meters[1].goal}`], ['町', res.meters.slice(0, 3).every((m) => m.ok) ? '停電が起きにくくなる' : 'まだ停電の心配がある'], ['自然', `環境 ${res.meters[3].value}`]];
   return <div className="col" style={{ gap: 6 }} data-testid="b5-impact">{rows.map(([w, t]) => <div key={w} className="lg-row"><b>{w}：</b>{t}</div>)}</div>;
+}
+
+/** v4.1 Mira-Link tech cards for the stage 2/3 board: cost, precondition, effect and the difference it makes. */
+function BoardTechCards({ stage, plan, techs, growth, onToggle }: { stage: BoardTechStage; plan: B5Plan; techs: string[]; growth: ReturnType<typeof growthOf>; onToggle: (id: string) => void }) {
+  const g = useGame();
+  const cards = boardTechsFor(stage, g.save.techs);
+  const off = NOT_ON_BOARD[stage].filter((x) => g.save.techs.includes(x.id));
+  if (!cards.length && !off.length) return <div className="muted" style={{ fontWeight: 800 }} data-testid="b5-tech-none">研究所のミラリンクで技術を発見すると、ここで使える技術カードがあるよ（なくても成功できる）。</div>;
+  const metric = (r: ReturnType<typeof b5Simulate>) => (stage === 'stage02' ? `もれ ${r.meters[1].value}%・届いた水 ${r.meters[2].value}` : r.meters.slice(0, 3).map((m) => `${m.label}${m.value}/${m.goal}`).join(' '));
+  return (
+    <div className="b5-techs" data-testid="b5-techs">
+      <b>技術カード（えらばなくても成功できる。もう一度おすと外せる）</b>
+      <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+        {cards.map((t) => {
+          const on = techs.includes(t.id);
+          const without = b5Simulate(stage, plan, techs.filter((x) => x !== t.id), growth, g.save.techs);
+          const withT = b5Simulate(stage, plan, toggleTech(techs.filter((x) => x !== t.id), t.id), growth, g.save.techs);
+          const skip = withT.techSkipped?.find((x) => x.id === t.id);
+          return (
+            <button key={t.id} type="button" className={`b5-tcard ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => onToggle(t.id)} data-testid={`b5-tech-${t.id}`}>
+              <div className="row" style={{ gap: 6 }}><Icon name="link" size={22} /><b>{t.label}</b><span className="chip mini">{t.cost}ミラ</span>{on && <span className="chip mini" style={{ background: '#c8f0b8' }}>えらんだ</span>}</div>
+              <div>効果：{t.effect}</div>
+              <div className="muted">前提：{t.requires}</div>
+              <div className="b5-tdiff" data-testid={`b5-tdiff-${t.id}`}>{skip ? `この計画では効果なし（${SKIP_TEXT[skip.reason as keyof typeof SKIP_TEXT]}）` : `なし：${metric(without)} → あり：${metric(withT)}`}</div>
+            </button>
+          );
+        })}
+      </div>
+      {off.map((x) => <div key={x.id} className="muted" style={{ fontWeight: 700, fontSize: 14 }} data-testid={`b5-tech-off-${x.id}`}>{TECH_MAP[x.id]?.name}：{x.reason}</div>)}
+    </div>
+  );
 }

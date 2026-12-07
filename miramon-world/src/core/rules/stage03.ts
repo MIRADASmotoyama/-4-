@@ -2,6 +2,7 @@
 // Thinking step up from stage 2: the same amount is not enough — WHEN electricity is made and used matters.
 import type { Growth } from './stage01';
 import { evoOptions } from './evojobs';
+import { resolveTechs } from './miralinkBoard';
 
 export type Block = 'day' | 'evening' | 'night';
 export const BLOCKS: Block[] = ['day', 'evening', 'night'];
@@ -22,7 +23,7 @@ export const STAGE03 = {
     { id: 'link', label: '地域バッテリー', cost: 20, ecoDelta: 0, cap: 30 },
   ],
   saving: [
-    { id: 'tech', label: 'スマートグリッド（全体-15%）', cost: 20, ecoDelta: 2, cut: 0.15, shift: 0 },
+    { id: 'tech', label: '使う量の見える化（全体-15%）', cost: 20, ecoDelta: 2, cut: 0.15, shift: 0 },
     { id: 'link', label: '時間をずらす（夕方→昼へ15）', cost: 15, ecoDelta: 1, cut: 0, shift: 15 },
     { id: 'coin', label: '省エネ計画（全体-10%）', cost: 10, ecoDelta: 1, cut: 0.1, shift: 0 },
   ],
@@ -52,7 +53,9 @@ type St = (typeof STAGE03.storage)[number]; type Sv = (typeof STAGE03.saving)[nu
 export const storageOptions = (): (St & { evo?: boolean })[] => [...STAGE03.storage, ...evoOptions<St & { evo: boolean }>('stage03', 'storage')];
 export const savingOptions = (): (Sv & { evo?: boolean })[] => [...STAGE03.saving, ...evoOptions<Sv & { evo: boolean }>('stage03', 'saving')];
 
-export function simulate03(plan: S3Plan, growth?: Growth) {
+/** techs = selected Mira-Link cards (v4.1). With [] the result is exactly the v4 result. */
+export function simulate03(plan: S3Plan, growth?: Growth, techs: string[] = [], discovered?: string[]) {
+  const tr = resolveTechs('stage03', plan as unknown as Record<string, unknown>, techs, discovered);
   const used = [plan.gen1, plan.gen2, plan.storage, plan.saving].filter(Boolean) as string[];
   const duplicate = new Set(used).size !== used.length;
   const g1 = STAGE03.gen.find((x) => x.id === plan.gen1);
@@ -60,7 +63,7 @@ export function simulate03(plan: S3Plan, growth?: Growth) {
   const st = storageOptions().find((x) => x.id === plan.storage);
   const sv = savingOptions().find((x) => x.id === plan.saving);
   const parts = [g1, g2, st, sv].filter(Boolean) as { cost: number; ecoDelta: number }[];
-  const cost = parts.reduce((a, p) => a + p.cost, 0);
+  const cost = parts.reduce((a, p) => a + p.cost, 0) + tr.cost;
   const environment = Math.max(0, Math.min(100, 90 + parts.reduce((a, p) => a + p.ecoDelta, 0)));
   const demand = { ...STAGE03.demand };
   if (sv) {
@@ -70,8 +73,14 @@ export function simulate03(plan: S3Plan, growth?: Growth) {
     demand.evening -= shift;
     demand.day += shift;
   }
+  // smart grid (Mira-Link ener-tech): move evening use to daytime + cut standby waste in the evening / at night
+  for (const t of tr.applied) {
+    if (t.shift) { const m = Math.min(t.shift, demand.evening); demand.evening -= m; demand.day += m; }
+    if (t.wasteCut) { demand.evening = Math.max(0, demand.evening - t.wasteCut); demand.night = Math.max(0, demand.night - t.wasteCut); }
+  }
+  const hydroPlus = tr.applied.reduce((a, t) => a + (t.hydroPlus ?? 0), 0);
   const supply = {} as Record<Block, number>;
-  for (const b of BLOCKS) supply[b] = STAGE03.base[b] + genOut(g1, b, growth) + genOut(g2, b, growth);
+  for (const b of BLOCKS) supply[b] = STAGE03.base[b] + genOut(g1, b, growth) + genOut(g2, b, growth) + (hydroPlus && (g1?.id === 'aqua' || g2?.id === 'aqua') ? hydroPlus : 0);
   const cap = st ? st.cap + growth03('storage', st.id, growth) : 0;
   const charge = Math.min(cap, Math.max(0, supply.day - demand.day));
   let stored = charge;
@@ -91,7 +100,7 @@ export function simulate03(plan: S3Plan, growth?: Growth) {
   if (overBudget) hints.push(`予算を ${cost - STAGE03.budget} ミラ オーバー。`);
   BLOCKS.forEach((b, i) => { if (!covered[i]) hints.push(`${BLOCK_LABEL[b]}の電気が ${demand[b] - final[b]} 足りない。${b === 'day' ? '発電を増やそう。' : '昼に余った電気をためる・夕方の使い方を変える工夫は？'}`); });
   if (environment < STAGE03.targets.environment) hints.push(`環境指標 ${environment}。自然への負担を減らそう。`);
-  return { cost, environment, demand, supply, final, charge, cap, covered, ratio, overBudget, duplicate, success, hints };
+  return { cost, environment, demand, supply, final, charge, cap, covered, ratio, overBudget, duplicate, success, hints, techApplied: tr.applied.map((t) => t.id), techSkipped: tr.skipped, techCost: tr.cost };
 }
 export type Result03 = ReturnType<typeof simulate03>;
 

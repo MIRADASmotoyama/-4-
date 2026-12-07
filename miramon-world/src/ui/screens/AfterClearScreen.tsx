@@ -2,6 +2,7 @@
 // Dr. Mira's explanation → real-company discovery (names only now, official sources) → [stage01] 3,000 seed money +
 // Coinmon/Dr. Mira tutorial → optional investing → [stage03] mid-ending + dream writing.
 // The update itself was already applied once, in the restore transaction (core/region.ts).
+import { TECH_MAP } from '../../content/techs';
 import { useEffect, useState } from 'react';
 import { Btn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -73,6 +74,7 @@ export function AfterClearScreen() {
             </div>
             <div style={{ fontSize: 19, fontWeight: 800 }}>{storyScene(stage, 'restore')?.line}</div>
             <div style={{ fontSize: 17, fontWeight: 700 }} data-testid="ac-team">作戦で活やくした仲間：{(g.save.stageBest[stage]?.team ?? []).map((id) => MONSTER_MAP[id as keyof typeof MONSTER_MAP]?.name ?? id).join('・') || '-'}　／　結果：{Object.entries(g.save.stageBest[stage]?.score ?? {}).map(([k, v]) => `${k} ${v}`).join('、')}</div>
+            {(g.save.v4?.approved?.[stage]?.techs ?? []).length > 0 && <div style={{ fontSize: 16, fontWeight: 700 }} data-testid="ac-techs">作戦で使った技術：{(g.save.v4?.approved?.[stage]?.techs ?? []).map((t) => TECH_MAP[t]?.name ?? t).join('・')}</div>}
             <WriteBox eventId={`write:${stage}.method`} stage={stage} prompt={econ.learningLog.writePrompts[1]} compact />
           </>
         )}

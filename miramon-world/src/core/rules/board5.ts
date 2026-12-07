@@ -55,9 +55,10 @@ export function b5Options(stage: B5Stage, slot: string, g?: Growth): B5Option[] 
 }
 
 export interface B5Meter { label: string; value: number; goal: number; max: number; unit: string; ok: boolean }
-export interface B5Result { success: boolean; cost: number; budget: number; overBudget: boolean; meters: B5Meter[]; hints: string[]; weak: string | null; score: Record<string, number>; team: string[] }
+export interface B5Result { techApplied?: string[]; techSkipped?: { id: string; reason: string }[]; success: boolean; cost: number; budget: number; overBudget: boolean; meters: B5Meter[]; hints: string[]; weak: string | null; score: Record<string, number>; team: string[] }
 
-export function b5Simulate(stage: B5Stage, plan: B5Plan, techs: string[], g?: Growth): B5Result {
+/** discovered = save.techs: a selected card that is not discovered never works (v4.1). */
+export function b5Simulate(stage: B5Stage, plan: B5Plan, techs: string[], g?: Growth, discovered?: string[]): B5Result {
   if (stage === 'stage01') {
     const team = plan as Team;
     const r = simulate(team, techs.filter((t) => STAGE01_TECH.some((c) => c.id === t)), g);
@@ -74,7 +75,7 @@ export function b5Simulate(stage: B5Stage, plan: B5Plan, techs: string[], g?: Gr
   }
   if (stage === 'stage02') {
     const p: S2Plan = { purifier: plan.purifier, pipe: plan.pipe, monitor: plan.monitor, route: (plan.route as 'A' | 'B') ?? 'B' };
-    const r = simulate02(p, g);
+    const r = simulate02(p, g, techs, discovered);
     const meters: B5Meter[] = [
       { label: 'きれいな水', value: r.total, goal: STAGE02.targets.delivered, max: 180, unit: '', ok: r.total >= STAGE02.targets.delivered },
       { label: 'もれ', value: Math.round(r.leak * 100), goal: 10, max: 60, unit: '%', ok: r.leak <= 0.1 },
@@ -82,14 +83,14 @@ export function b5Simulate(stage: B5Stage, plan: B5Plan, techs: string[], g?: Gr
       { label: '環境', value: r.environment, goal: STAGE02.targets.environment, max: 100, unit: '', ok: r.environment >= STAGE02.targets.environment },
     ];
     const weak = !p.purifier || r.purified < 100 ? 'purifier' : r.leak > 0.1 ? (p.pipe ? 'monitor' : 'pipe') : r.environment < STAGE02.targets.environment ? 'route' : null;
-    return { success: r.success, cost: r.cost, budget: STAGE02.budget, overBudget: r.overBudget, meters, hints: r.hints, weak, score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, team: [p.purifier, p.pipe, p.monitor].filter((x): x is string => !!x) };
+    return { techApplied: r.techApplied, techSkipped: r.techSkipped, success: r.success, cost: r.cost, budget: STAGE02.budget, overBudget: r.overBudget, meters, hints: r.hints, weak, score: { 届いた水: r.delivered, 環境: r.environment, 費用: r.cost }, team: [p.purifier, p.pipe, p.monitor].filter((x): x is string => !!x) };
   }
   const p: S3Plan = { gen1: plan.gen1, gen2: plan.gen2, storage: plan.storage, saving: plan.saving };
-  const r = simulate03(p, g);
+  const r = simulate03(p, g, techs, discovered);
   const meters: B5Meter[] = BLOCKS.map((b) => ({ label: BLOCK_LABEL[b], value: r.final[b], goal: r.demand[b], max: 200, unit: '', ok: r.final[b] >= r.demand[b] }));
   meters.push({ label: '環境', value: r.environment, goal: STAGE03.targets.environment, max: 100, unit: '', ok: r.environment >= STAGE03.targets.environment });
   const weak = !r.covered[0] ? (p.gen1 ? 'gen2' : 'gen1') : !r.covered[1] || !r.covered[2] ? (!p.storage ? 'storage' : !p.saving ? 'saving' : 'gen2') : null;
-  return { success: r.success, cost: r.cost, budget: STAGE03.budget, overBudget: r.overBudget, meters, hints: r.hints, weak, score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, team: [...new Set([p.gen1, p.gen2, p.storage, p.saving].filter((x): x is string => !!x))] };
+  return { techApplied: r.techApplied, techSkipped: r.techSkipped, success: r.success, cost: r.cost, budget: STAGE03.budget, overBudget: r.overBudget, meters, hints: r.hints, weak, score: { 電気: Math.round(r.ratio * 100), 環境: r.environment, 費用: r.cost }, team: [...new Set([p.gen1, p.gen2, p.storage, p.saving].filter((x): x is string => !!x))] };
 }
 
 /** Same Miramon can only work in one place (stage 3 rule; stage 1/2 options never overlap in practice). */

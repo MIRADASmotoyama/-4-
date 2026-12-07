@@ -2,6 +2,7 @@
 // Thinking step up from stage 1: water has a QUALITY problem (muddy river) and an AMOUNT problem (old leaking pipes).
 import type { Growth } from './stage01';
 import { evoOptions } from './evojobs';
+import { resolveTechs } from './miralinkBoard';
 
 export const STAGE02 = {
   population: 100,
@@ -56,12 +57,14 @@ export function options02<K extends S2Slot>(slot: K): (Opt02[K] & { evo?: boolea
   return [...(STAGE02.slots[slot] as Opt02[K][]), ...evoOptions<Opt02[K] & { evo: boolean }>('stage02', slot)];
 }
 
-export function simulate02(plan: S2Plan, growth?: Growth) {
+/** techs = selected Mira-Link cards (v4.1). With [] the result is exactly the v4 result. */
+export function simulate02(plan: S2Plan, growth?: Growth, techs: string[] = [], discovered?: string[]) {
+  const tr = resolveTechs('stage02', plan as unknown as Record<string, unknown>, techs, discovered);
   const p = options02('purifier').find((x) => x.id === plan.purifier);
   const pi = options02('pipe').find((x) => x.id === plan.pipe);
   const mo = options02('monitor').find((x) => x.id === plan.monitor);
   const route = STAGE02.routes[plan.route];
-  const cost = route.cost + (p?.cost ?? 0) + (pi?.cost ?? 0) + (mo?.cost ?? 0);
+  const cost = route.cost + (p?.cost ?? 0) + (pi?.cost ?? 0) + (mo?.cost ?? 0) + tr.cost;
   const environment = Math.max(0, Math.min(100, 90 + route.ecoDelta + (p?.ecoDelta ?? 0) + (pi?.ecoDelta ?? 0) + (mo?.ecoDelta ?? 0)));
   const capacity = p ? p.capacity + growth02('purifier', p.id, growth) : 0;
   const purified = p ? Math.min(STAGE02.riverDirty, capacity) : 0;
@@ -69,7 +72,9 @@ export function simulate02(plan: S2Plan, growth?: Growth) {
   const total = STAGE02.springClean + purified;
   const pipeLeak = pi ? Math.max(0.01, pi.leak - growth02('pipe', pi.id, growth)) : STAGE02.baseLeak;
   const cut = mo ? mo.leakCut + growth02('monitor', mo.id, growth) : 0;
-  const leak = Math.round(Math.max(0, pipeLeak - cut) * 1000) / 1000;
+  const leakBeforeTech = Math.round(Math.max(0, pipeLeak - cut) * 1000) / 1000;
+  const techCut = tr.applied.reduce((a, t) => a + (t.leakCut ?? 0), 0);
+  const leak = Math.round(Math.max(0, leakBeforeTech - techCut) * 1000) / 1000;
   const delivered = Math.min(STAGE02.population, Math.floor(total * (1 - leak) + 1e-9));
   const overBudget = cost > STAGE02.budget;
   const success = !overBudget && delivered >= STAGE02.targets.delivered && environment >= STAGE02.targets.environment;
@@ -79,7 +84,7 @@ export function simulate02(plan: S2Plan, growth?: Growth) {
   else if (purified < 100) hints.push(`浄化できるのは ${purified} だけ。もっとたくさん きれいにできる子は？`);
   if (leak > 0.12) hints.push(`水道管から ${Math.round(leak * 100)}% もれている。管を直す・見張る力を使おう。`);
   if (environment < STAGE02.targets.environment) hints.push(`環境指標 ${environment}。森をけずる近道は自然への負担が大きいよ。`);
-  return { cost, environment, purified, unsafe, total, leak, delivered, overBudget, success, hints };
+  return { cost, environment, purified, unsafe, total, leak, leakBeforeTech, delivered, overBudget, success, hints, techApplied: tr.applied.map((t) => t.id), techSkipped: tr.skipped, techCost: tr.cost };
 }
 export type Result02 = ReturnType<typeof simulate02>;
 

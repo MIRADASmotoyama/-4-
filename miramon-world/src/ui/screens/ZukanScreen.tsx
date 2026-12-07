@@ -1,3 +1,4 @@
+import { techScope } from '../../core/rules/miralinkBoard';
 import { CURRICULUM, LEVEL_NAME, knowledgeLevel } from '../../core/rules/knowledge';
 import { roleCardSlot, scenesFor } from '../../content/workScenes';
 const MISSION_OF: Record<string, string> = { mission: 'm_medicine_village' };
@@ -99,7 +100,8 @@ export function ZukanScreen() {
                   <div style={{ flex: 1 }}>
                   <div className="row"><MonImg id={t.monsters[0]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} /><Icon name="link" size={28} /><MonImg id={t.monsters[1]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} />
                     <div><b style={{ fontSize: 20 }}>{got ? t.name : '？？？'}</b><div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.detail : `ヒント：${t.hint}`}</div>
-                      {got && PACK_LINK[t.id] && <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 4 }} data-testid="ztech-x"><span className="chip">ボス戦の技：{(PACK_LINK[t.id] as { battleMove?: string }).battleMove ?? '-'}</span>{t.monsters.map((m) => <button key={m} type="button" className="chip click" onClick={() => { setSel(m); setTab('mon'); }}>ミラモン：{MONSTER_MAP[m]?.name}</button>)}</div>}</div></div>
+                      {got && PACK_LINK[t.id] && <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 4 }} data-testid="ztech-x"><span className="chip">ボス戦の技：{(PACK_LINK[t.id] as { battleMove?: string }).battleMove ?? '-'}</span>{t.monsters.map((m) => <button key={m} type="button" className="chip click" onClick={() => { setSel(m); setTab('mon'); }}>ミラモン：{MONSTER_MAP[m]?.name}</button>)}</div>}
+                      {got && <div style={{ fontSize: 14, fontWeight: 800, marginTop: 4 }} data-testid="ztech-scope">{techScope(t.id)}</div>}</div></div>
                   </div>
                 </div>
               ); })()}
