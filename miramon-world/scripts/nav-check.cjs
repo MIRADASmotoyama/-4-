@@ -44,12 +44,15 @@ const save = {
       const free = await page.evaluate(([x, y]) => !window.__MW.scene.collides(x, y), [x, y]);
       if (!free) continue;
       tries++;
-      const r = await page.evaluate(async ([x, y, id]) => {
+      const walk = () => page.evaluate(async ([x, y, id]) => {
         const s = window.__MW.scene;
         const calm = () => { window.__MW.closeOverlay?.(); window.__MW.store.setUi({ dialogue: null, dialogueQueue: [], busy: false }); };
         s.stopPath?.(); s.target = null; calm();
         await new Promise((f) => setTimeout(f, 300)); // a talk started by the previous arrival opens a moment later
         s.stopPath?.(); s.target = null; calm();
+        await new Promise((f) => setTimeout(f, 100));
+        const paused = s.scene.isPaused(); // the world pauses under a full-screen overlay (lab, shop) and resumes when it closes
+        if (paused) return { ok: false, why: 'paused-after-close', overlay: window.__MW.store.get().ui.overlay };
         s.teleport(x, y);
         await new Promise((f) => setTimeout(f, 50));
         s.navTo(id);
@@ -63,6 +66,10 @@ const save = {
         }
         return { ok: false, why: 'timeout', at: [Math.round(s.player.x), Math.round(s.player.y)] };
       }, [x, y, t.id]);
+      let r = await walk();
+      // the previous arrival opened a screen that the script cannot close the way a child would (world map, battle):
+      // reload the save on this map and walk again (counted in `reloads`)
+      if (r.why === 'paused-after-close') { reloads++; await load(); r = await walk(); }
       if (!r.ok) fails.push({ target: t.id, from: [x, y], ...r });
       await page.evaluate(() => { window.__MW.closeOverlay?.(); window.__MW.store.setUi?.({ busy: false }); });
     }
