@@ -11,7 +11,7 @@ import { recolorCanvas } from './recolor';
 import { CHARACTERS } from '../content/npcs';
 import type { MonsterId } from '../core/types';
 import { playBgm, sfx } from '../core/audio';
-import { setPositionProvider } from '../core/engine';
+import { setPositionProvider, toast } from '../core/engine';
 
 interface Rect { x: number; y: number; w: number; h: number }
 
@@ -372,9 +372,10 @@ export class WorldScene extends Phaser.Scene {
     this.target = { x: wx, y: wy };
   }
 
-  collides(x: number, y: number) {
-    const fw = 30, fh = 16;
-    const bx = x - fw / 2, by = y - fh;
+  /** pad: extra clearance around the body (used by 行き先ナビ planning so a route never hugs a tree trunk) */
+  collides(x: number, y: number, pad = 0) {
+    const fw = 30 + 2 * pad, fh = 16 + 2 * pad;
+    const bx = x - fw / 2, by = y - 16 - pad;
     for (const r of this.colliders) {
       if (bx < r.x + r.w && bx + fw > r.x && by < r.y + r.h && by + fh > r.y) return true;
     }
@@ -415,8 +416,8 @@ export class WorldScene extends Phaser.Scene {
           if (dist < this.pathBest - 1) { this.pathBest = dist; this.pathStuck = 0; } else this.pathStuck += dt;
           if (this.pathStuck > 0.6) {
             const id = this.pathId!;
-            if (this.pathReplans++ < 4) { this.navTo(id, true); }
-            else { this.stopPath(); this.target = { x: this.interactables.find((i) => i.def.id === id)?.def.x ?? this.player.x, y: (this.interactables.find((i) => i.def.id === id)?.def.y ?? this.player.y) + 30, interactId: id }; }
+            if (this.pathReplans++ < 8) { this.navTo(id, true); }
+            else { this.stopPath(); toast('うまく進めなかった。少し動いてから、もう一度「行き先」をえらんでね'); } // never push against a wall forever
           }
         }
       }
@@ -493,12 +494,14 @@ export class WorldScene extends Phaser.Scene {
     if (!it) return;
     const d = it.def;
     const G = 20, W = Math.ceil(this.map.width / G), H = Math.ceil(this.map.height / G);
+    // clearance: 6px on the first plan, less on later replans (a narrow gap is still found if it is the only way)
+    const pad = this.pathReplans < 3 ? 6 : this.pathReplans < 6 ? 3 : 0;
     const free = new Map<number, boolean>();
     const ok = (cx: number, cy: number) => {
       if (cx < 0 || cy < 0 || cx >= W || cy >= H) return false;
       const k = cy * W + cx;
       let v = free.get(k);
-      if (v === undefined) { v = !this.collides(cx * G + G / 2, cy * G + G / 2); free.set(k, v); }
+      if (v === undefined) { v = !this.collides(cx * G + G / 2, cy * G + G / 2, pad); free.set(k, v); }
       return v;
     };
     let sx = Math.floor(this.player.x / G), sy = Math.floor(this.player.y / G);
