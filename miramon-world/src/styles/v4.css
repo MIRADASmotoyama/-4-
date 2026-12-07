@@ -307,3 +307,8 @@ button.b5-goto { min-height: 44px; }
 .bt-cancel { min-height: 44px; }
 .zx-links .chip, [data-testid^=zx-], .zcard-links .chip.click, .chip.click { min-height: 44px; }
 [data-testid^=zpc-mon-] { min-width: 44px; min-height: 44px; }
+.sj-step { font-size: 14px; }
+.sj-step small { font-size: 14px; }
+.sj-step .no { width: 24px; height: 24px; }
+.zcard .zbadge { font-size: 14px; }
+.art-badge { font-size: 14px !important; }

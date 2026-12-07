@@ -270,6 +270,8 @@ for (const starter of ['agri', 'logi', 'tech', 'ener']) {
       starter, build: 'student (dist/, no window.__MW)', seconds: Math.round((Date.now() - r.start) / 1000), operations: r.ops, wrongTries: r.wrong, hintsUsed: r.hints, recruits: r.recruits, events: r.events, errors,
     }, null, 1));
     r.onLog = save; // progress is visible while the run is going
+    // a picture of the screen every minute, so a stall can be seen while the run is going
+    const watch = setInterval(() => { page.screenshot({ path: `${SHOT_DIR}/${starter}_now.png` }).catch(() => {}); }, 60_000);
     try {
       await page.goto('/');
       await page.evaluate(() => localStorage.clear()); // fresh device (no save data); nothing is written
@@ -351,6 +353,7 @@ for (const starter of ['agri', 'logi', 'tech', 'ener']) {
       await expect(page.locator('[data-testid=btn-menu]')).toBeVisible();
       expect(errors).toEqual([]);
     } finally {
+      clearInterval(watch);
       save();
       await page.screenshot({ path: `${SHOT_DIR}/${starter}_last.png` }).catch(() => {});
     }
