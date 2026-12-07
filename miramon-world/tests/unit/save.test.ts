@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { MemoryStorage, loadSave, writeSave, newSave, sanitize, SAVE_KEY, BACKUP_KEY, deleteSave, hasSave } from '../../src/core/save';
 import { evolutionChecks, evolve, miraLink } from '../../src/core/rules/progression';
+import { addAchievement } from '../../src/core/v4';
 import { addMonster } from '../../src/core/engine';
 
 describe('save system', () => {
@@ -63,22 +64,28 @@ describe('save system', () => {
 });
 
 describe('evolution & mira-link', () => {
-  it('evolution requires level + condition; item consumed only for form 3', () => {
+  it('evolution requires level + unique specialty achievements (no jobs, items or flags); forms follow the pack', () => {
     const s = newSave();
     addMonster(s, 'tech');
     expect(evolutionChecks(s, 'tech').ok).toBe(false);
     s.monsters.tech!.level = 5;
-    expect(evolutionChecks(s, 'tech').ok).toBe(false); // stage01 not cleared
-    s.flags['stage01.cleared'] = true;
+    expect(evolutionChecks(s, 'tech').ok).toBe(false); // 0 achievements
+    addAchievement(s, 'tech', 'join');
+    addAchievement(s, 'tech', 'join'); // same event twice counts once
+    expect(evolutionChecks(s, 'tech').ok).toBe(false);
+    addAchievement(s, 'tech', 'mg:repair');
+    expect(evolutionChecks(s, 'tech').quizGroup).toBe('tech.evo2');
     expect(evolve(s, 'tech')).toBe(true);
     expect(s.monsters.tech!.form).toBe(2);
-    s.monsters.tech!.level = 10;
-    s.flags['stage02.cleared'] = true;
-    expect(evolutionChecks(s, 'tech').ok).toBe(false); // no crystal
-    s.items.mira_crystal = 1;
+    s.monsters.tech!.level = 9;
+    expect(evolutionChecks(s, 'tech').ok).toBe(false); // form 3 needs 3 events
+    addAchievement(s, 'tech', 'plan:stage01');
     expect(evolve(s, 'tech')).toBe(true);
     expect(s.monsters.tech!.form).toBe(3);
-    expect(s.items.mira_crystal).toBeUndefined();
+    expect(evolutionChecks(s, 'tech').next).toBeNull();
+    // monsters without more official art stay at their form (future slot)
+    addMonster(s, 'dro'); s.monsters.dro!.level = 10;
+    expect(evolutionChecks(s, 'dro').next).toBeNull();
   });
   it('mira-link discovers a recipe once, keeps monsters, gives hints otherwise', () => {
     const s = newSave();

@@ -1,4 +1,5 @@
 import { useGame } from '../components/common';
+import { addAchievement, awardXp } from '../../core/v4';
 import { RepairGame, GrowGame, CarryGame } from './AbilityGames';
 import { RotateGridGame } from './RotateGrid';
 import { SeedGame, PartsGame, IceGame, HerbGame, GearGame, AntennaGame, BudgetGame } from './RecruitGames';
@@ -74,7 +75,9 @@ export function MinigameHost() {
   if (params.game === 'ability' && partner) {
     const gid = ABILITY_GAME[partner];
     return renderGame(gid, partner, once(() => {
-      store.setSave((s) => { gainExp(s, 20, partner); });
+      let ups: string[] = [];
+      store.setSave((s) => { gainExp(s, 20, partner); addAchievement(s, partner, `mg:${gid}`); ups = awardXp(s, 'firstMiniGame', `mg:${gid}`); });
+      ups.forEach(toast);
       sfx('levelup');
       openScreen('story', { kind: 'lab' });
       startDialogue('lab_after_ability');
@@ -87,6 +90,7 @@ export function MinigameHost() {
   if (params.game === 'deliveryFix') {
     return renderGame('deliveryFix', null, once(() => {
       store.setSave((s) => {
+        if (s.partner) addAchievement(s, s.partner, 'prologue:delivery');
         // borrowed helpers go back to their owners, but you can recruit them later
         for (const id of Object.keys(s.monsters) as MonsterId[]) {
           if (s.monsters[id]?.borrowed) {
@@ -103,8 +107,15 @@ export function MinigameHost() {
   return null;
 }
 
-export function recruit(id: MonsterId) {
-  store.setSave((s) => addMonster(s, id));
+export function recruit(id: MonsterId, game?: string) {
+  let ups: string[] = [];
+  store.setSave((s) => {
+    addMonster(s, id);
+    addAchievement(s, id, 'join');
+    if (game) addAchievement(s, id, `mg:${game}`);
+    ups = [...awardXp(s, 'firstRecruit', `recruit:${id}`), ...(game ? awardXp(s, 'firstMiniGame', `mg:${game}`) : [])];
+  });
   sfx('fanfare');
   toast(`${MONSTER_MAP[id].name}が 仲間になった！ 図鑑に登録された！`);
+  ups.forEach(toast);
 }

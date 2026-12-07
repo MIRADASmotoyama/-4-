@@ -1,0 +1,62 @@
+{
+ "speakerRoles": {
+  "dr_mira": "初回説明・理由解説",
+  "coin": "選択や資金管理の案内"
+ },
+ "firstTutorial": [
+  {
+   "id": "f01",
+   "speaker": "dr_mira",
+   "line": "投資は、会社の活動を応援するためにお金を出す方法の一つじゃ。このゲームでは実在企業ではなく、架空の事業モデルを使うよ。",
+   "art": "assets/additions/icons/invest.png"
+  },
+  {
+   "id": "f02",
+   "speaker": "coin",
+   "line": "今すぐ使うお金、あとで使うため残すお金、投資するお金を考えよう。全部を投資しなくてもいいよ。",
+   "art": "assets/additions/icons/saving_jar.png"
+  },
+  {
+   "id": "f03",
+   "speaker": "dr_mira",
+   "line": "投資すると増えることも減ることもある。たとえば1,000ミラが20%上がると1,200ミラ、20%下がると800ミラじゃ。",
+   "examples": [
+    {
+     "principal": 1000,
+     "pct": 20,
+     "value": 1200
+    },
+    {
+     "principal": 1000,
+     "pct": -20,
+     "value": 800
+    }
+   ],
+   "art": "assets/additions/icons/price_down.png"
+  },
+  {
+   "id": "f04",
+   "speaker": "coin",
+   "line": "3,000ミラのうち、いくら投資する？ 1,000ミラずつ選べるよ。",
+   "choices": [
+    0,
+    1000,
+    2000,
+    3000
+   ],
+   "art": "assets/additions/icons/wallet.png"
+  },
+  {
+   "id": "f05",
+   "speaker": "dr_mira",
+   "line": "次の地域を救うと社会の変化に合わせて評価額が動く。ニュースを見て理由を考えよう。売るまで利益や損失は確定しないぞ。",
+   "art": "assets/additions/icons/news.png"
+  }
+ ],
+ "reflection": [
+  "どんな事業に興味がある？",
+  "投資する／しない理由は？",
+  "前回の考えと何が変わった？"
+ ],
+ "noPenaltyForSkipping": true
+}

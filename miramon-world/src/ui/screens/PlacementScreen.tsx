@@ -246,7 +246,7 @@ function Stage1() {
                     <div style={{ fontSize: 14, fontWeight: 800 }}>{have ? `${eff}・${o.cost}ミラ・環境${o.ecoDelta >= 0 ? '+' : ''}${o.ecoDelta}` : locked ? `${eff}（第${job!.form}形態から）` : `まだ仲間じゃない`}</div>
                     {have && !local && bonus > 0 && <div className="lv-bonus" data-testid={`bonus-${o.id}`}>Lv・進化のボーナス込み</div>}
                     {local && <div className="muted" style={{ fontSize: 13 }}>ミラモンなしで住民が協力（効果は小さめ）</div>}
-                    {job && <div className="evo-job" data-testid={`evojob-${o.id}`}><Icon name="up" size={16} />{locked ? `進化すると覚える仕事：${job.name}` : `進化で覚えた仕事：${job.name}`}</div>}
+                    {job && <div className="evo-job" data-testid={`evojob-${o.id}`}><Icon name="up" size={16} />{locked ? `進化すると使える専門能力：${job.name}` : `進化で使える専門能力：${job.name}`}</div>}
                     {!have && !locked && rec && <div className="muted" style={{ fontSize: 13 }} data-testid={`howto-${o.id}`}>出会える場所：{rec.place}（{METHOD_LABEL[rec.method]}）</div>}
                     {usedElsewhere && <div className="muted" style={{ fontSize: 13 }}>ほかの場所に配置中</div>}
                   </div>

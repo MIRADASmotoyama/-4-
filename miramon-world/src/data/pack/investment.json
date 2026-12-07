@@ -1,0 +1,301 @@
+{
+ "notice": "架空の学習用モデル。実在企業の株価・成績・予測とは無関係。",
+ "seedMoney": 3000,
+ "purchaseStep": 1000,
+ "rounding": "keep rational/integer fixed-point internally; round half-up per sold lot, display consistent total",
+ "models": [
+  {
+   "id": "farm",
+   "name": "食料生産技術モデル",
+   "unlockStage": "stage01",
+   "extraUnlock": null,
+   "description": "食料生産技術を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "cold",
+   "name": "食品保存・輸送モデル",
+   "unlockStage": "stage01",
+   "extraUnlock": null,
+   "description": "食品保存・輸送を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "food",
+   "name": "食品流通モデル",
+   "unlockStage": "stage01",
+   "extraUnlock": null,
+   "description": "食品流通を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "smart",
+   "name": "自動化技術モデル",
+   "unlockStage": "stage01",
+   "extraUnlock": "agri-tech",
+   "description": "自動化技術を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "water",
+   "name": "水供給設備モデル",
+   "unlockStage": "stage02",
+   "extraUnlock": null,
+   "description": "水供給設備を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "purify",
+   "name": "水処理技術モデル",
+   "unlockStage": "stage02",
+   "extraUnlock": null,
+   "description": "水処理技術を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "monitor",
+   "name": "設備点検モデル",
+   "unlockStage": "stage02",
+   "extraUnlock": "aqua:form2",
+   "description": "設備点検を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "electric",
+   "name": "電力供給モデル",
+   "unlockStage": "stage03",
+   "extraUnlock": null,
+   "description": "電力供給を支える架空の事業を学ぶ投資モデル"
+  },
+  {
+   "id": "storage",
+   "name": "蓄電技術モデル",
+   "unlockStage": "stage03",
+   "extraUnlock": "ener:form2",
+   "description": "蓄電技術を支える架空の事業を学ぶ投資モデル"
+  }
+ ],
+ "updates": [
+  {
+   "stage": "stage02",
+   "model": "farm",
+   "pct": 20,
+   "fictionalNews": "水の供給が安定して、作物の生産を支える設備への注文が増えた。",
+   "quiz": {
+    "id": "stage02.farm",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "設備の需要が増えた",
+     "水を使う仕事がなくなった",
+     "株価は必ず上がる決まりだから"
+    ],
+    "answerIndex": 0,
+    "explanation": "設備への需要増加がモデルの成長期待につながった。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage02",
+   "model": "cold",
+   "pct": -10,
+   "fictionalNews": "ゲーム世界の冷却設備の運転費が増え、利益の見通しが下がった。",
+   "quiz": {
+    "id": "stage02.cold",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "投資をした人が少し休んだから",
+     "運転費が増えた",
+     "冷却設備が全て不要になった"
+    ],
+    "answerIndex": 1,
+    "explanation": "費用増加は利益を圧迫する場合がある。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage02",
+   "model": "food",
+   "pct": 5,
+   "fictionalNews": "水が安定して食料の取引が活発になった。",
+   "quiz": {
+    "id": "stage02.food",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "利益が保証されている",
+     "食料の取引が増えた",
+     "食品が運べなくなった"
+    ],
+    "answerIndex": 1,
+    "explanation": "取引の増加が期待につながった。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage02",
+   "model": "smart",
+   "pct": 10,
+   "fictionalNews": "水の使い方を測る機器の注文が増えた。",
+   "quiz": {
+    "id": "stage02.smart",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "機器への需要が増えた",
+     "水が必要なくなった",
+     "機器の名前が変わった"
+    ],
+    "answerIndex": 0,
+    "explanation": "技術の需要が成長への期待につながる。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "farm",
+   "pct": -10,
+   "fictionalNews": "ゲーム世界で農業設備の材料費が上がり、費用が増えた。",
+   "quiz": {
+    "id": "stage03.farm",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "作物の名前が変わった",
+     "水がすべてなくなった",
+     "材料費が上がった"
+    ],
+    "answerIndex": 2,
+    "explanation": "材料費の増加で利益の見通しが下がることがある。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "cold",
+   "pct": 25,
+   "fictionalNews": "電力が安定し、保存と輸送のサービスを利用する地域が増えた。",
+   "quiz": {
+    "id": "stage03.cold",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "サービスの需要が増えた",
+     "食料を保存しなくなった",
+     "株価が毎回上がる"
+    ],
+    "answerIndex": 0,
+    "explanation": "需要増加が期待につながる。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "food",
+   "pct": -5,
+   "fictionalNews": "ゲーム世界で配送費が増えた。",
+   "quiz": {
+    "id": "stage03.food",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "配送にかかる費用が増えた",
+     "食料が必要なくなった",
+     "必ず値下がりする決まり"
+    ],
+    "answerIndex": 0,
+    "explanation": "費用増加で利益の見通しが下がる場合がある。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "smart",
+   "pct": 15,
+   "fictionalNews": "設備を効率よく動かす技術の注文が増えた。",
+   "quiz": {
+    "id": "stage03.smart",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "設備が全て止まった",
+     "数字が大きいと必ず得する",
+     "技術の需要が増えた"
+    ],
+    "answerIndex": 2,
+    "explanation": "注文増加が将来の成長期待になる。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "water",
+   "pct": 15,
+   "fictionalNews": "電動ポンプが安定して使えるようになり、設備への注文が増えた。",
+   "quiz": {
+    "id": "stage03.water",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "設備の利用が広がった",
+     "水が不要になった",
+     "すべての投資が得になる"
+    ],
+    "answerIndex": 0,
+    "explanation": "利用拡大が期待につながる。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "purify",
+   "pct": -10,
+   "fictionalNews": "ゲーム世界で処理設備の運転に必要な材料費が増えた。",
+   "quiz": {
+    "id": "stage03.purify",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "水処理の知識がなくなった",
+     "他のモデルの価格が同じだから",
+     "材料費が増えた"
+    ],
+    "answerIndex": 2,
+    "explanation": "費用の変化は企業の利益に影響する。",
+    "retry": true
+   }
+  },
+  {
+   "stage": "stage03",
+   "model": "monitor",
+   "pct": 5,
+   "fictionalNews": "設備の異常を早く見つける技術の注文が増えた。",
+   "quiz": {
+    "id": "stage03.monitor",
+    "prompt": "このモデルの評価額が変わった理由は？",
+    "options": [
+     "点検が禁止された",
+     "株価が固定されている",
+     "点検技術の利用が増えた"
+    ],
+    "answerIndex": 2,
+    "explanation": "需要が増えると期待が高まることがある。",
+    "retry": true
+   }
+  }
+ ],
+ "updateOnce": "stage clear event; before unlock; no replay; apply to lots existing before event",
+ "tutorial": [
+  "投資は会社の持分にお金を出すこと。ここでは実在企業ではなく架空の学習用モデルを使う。",
+  "1,000ミラずつ選んで購入できる。投資しないでお金を残してもいい。",
+  "評価額は上がることも下がることもある。＋20%なら1,000→1,200ミラ。",
+  "次の−10%は1,200を基準にする。1,080ミラになる。",
+  "売却して初めて現金になる。冒険に使うか、残すか、再投資するか自分で決めよう。"
+ ],
+ "recordPrompts": [
+  "どんな事業に興味を持った？",
+  "このモデルに投資する／しない理由は？",
+  "結果が変わった理由を説明しよう。次はどう考える？"
+ ],
+ "lastStage": "stage03; no updates until future stages",
+ "clarifications": {
+  "initialLotPrice": 1000,
+  "purchaseUnit": "各購入は1000ミラの倍数の投資額。購入時のモデル指数を記録。後から買ったロットに過去の変動を適用しない。",
+  "eventOrder": [
+   "勝利→復旧",
+   "既存保有ロットを初回クリア時に一度だけ更新",
+   "結果→理由クイズ→ミラ博士の解説",
+   "企業発見とモデル解放",
+   "任意の新規売買"
+  ],
+  "afterStage03": "第3で新規に解放されたモデルは今回の範囲内で次回変動なしと明示する。購入を強制しない。",
+  "coinRole": "未加入でも案内役として登場可能（パーティ・図鑑加入フラグは変えない）",
+  "saving": "残したお金。利息なし、自由に使える。現金と保有評価額を分離。",
+  "profit": "売却で確定した利益だけ任意で冒険資金に移す。元本の再投資も可能。",
+  "noRealStock": "実在銘柄の値動きではない。企業名・銘柄コード・ロゴ・企業写真を使わない。"
+ }
+}

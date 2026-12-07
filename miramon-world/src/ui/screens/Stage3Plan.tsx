@@ -111,8 +111,8 @@ export function Stage3() {
                           <MonImg id={o.id as MonsterId} form={s.monsters[o.id as MonsterId]?.form} silhouette={!have} />
                           <div className="opt-txt">
                             <b>{o.label.replace(/（.*）/, '')}{have || locked ? `・${MONSTER_MAP[o.id as MonsterId].name}` : ''}</b>
-                            {have && job && <span className="evo-job">進化で覚えた仕事</span>}
-                            {have ? <span>{effOf(k, o.id)}・{o.cost}ミラ</span> : locked ? <span className="evo-job" data-testid={`evojob3-${o.id}`}>進化すると覚える仕事（第{job!.form}形態）</span> : <span className="muted">{rec ? `${rec.place}（${METHOD_LABEL[rec.method]}）` : 'まだ仲間じゃない'}</span>}
+                            {have && job && <span className="evo-job">進化で使える専門能力</span>}
+                            {have ? <span>{effOf(k, o.id)}・{o.cost}ミラ</span> : locked ? <span className="evo-job" data-testid={`evojob3-${o.id}`}>進化すると使える専門能力（第{job!.form}形態）</span> : <span className="muted">{rec ? `${rec.place}（${METHOD_LABEL[rec.method]}）` : 'まだ仲間じゃない'}</span>}
                             {have && bonus > 0 && <span className="lv-bonus" data-testid={`bonus3-${o.id}`}>Lv・進化で強化</span>}
                             {usedElsewhere && <span className="muted">ほかで働いている</span>}
                           </div>

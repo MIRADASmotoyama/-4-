@@ -1,33 +1,34 @@
 // Evolution & Mira-Link rules (pure, unit tested).
 import type { MonsterId, SaveData } from '../types';
-import { EVO_RULES } from '../../content/monsters';
+import { nextForm } from '../../content/pack';
+import { achievements } from '../v4';
 import { findRecipe, TECHS } from '../../content/techs';
-import { ITEM_MAP } from '../../content/items';
 
 export interface Check { label: string; ok: boolean }
 
-export function evolutionChecks(save: SaveData, id: MonsterId): { next: 2 | 3 | null; checks: Check[]; ok: boolean } {
+/**
+ * Evolution (2026-12-07 pack rule): level + unique specialty achievements (main-story events: joining, ability games,
+ * plan success, boss battles, Mira-Link discoveries). The 3-question knowledge quiz is run by the UI before evolve().
+ * Only forms with official art exist in the pack data; other forms stay locked as future slots. Forms already
+ * reached are never taken back. No jobs, items or stage flags are required any more.
+ */
+export function evolutionChecks(save: SaveData, id: MonsterId): { next: 2 | 3 | null; checks: Check[]; ok: boolean; quizGroup?: string } {
   const m = save.monsters[id];
   if (!m || m.borrowed) return { next: null, checks: [], ok: false };
-  if (m.form >= 3) return { next: null, checks: [], ok: false };
-  const next = (m.form + 1) as 2 | 3;
-  const r = EVO_RULES[next];
-  const checks: Check[] = [{ label: `レベル ${r.level} 以上（今 Lv.${m.level}）`, ok: m.level >= r.level }];
-  if (r.flag) checks.push({ label: r.flagLabel ?? r.flag, ok: !!save.flags[r.flag] });
-  if (r.item) checks.push({ label: `「${ITEM_MAP[r.item]?.name ?? r.item}」を1つ持っている`, ok: (save.items[r.item] ?? 0) > 0 });
-  return { next, checks, ok: checks.every((c) => c.ok) };
+  const f = nextForm(id, m.form);
+  if (!f) return { next: null, checks: [], ok: false };
+  const got = achievements(save, id).length;
+  const checks: Check[] = [
+    { label: `レベル ${f.minLevel} 以上（今 Lv.${m.level}）`, ok: m.level >= f.minLevel },
+    { label: `専門の活やく ${f.uniqueSpecialtyEvents} 種類（今 ${Math.min(got, f.uniqueSpecialtyEvents)}）`, ok: got >= f.uniqueSpecialtyEvents },
+  ];
+  return { next: f.form as 2 | 3, checks, ok: checks.every((c) => c.ok), quizGroup: f.quizGroup };
 }
 
 export function evolve(save: SaveData, id: MonsterId): boolean {
   const c = evolutionChecks(save, id);
   if (!c.ok || !c.next) return false;
-  const m = save.monsters[id]!;
-  const r = EVO_RULES[c.next];
-  if (r.item) {
-    save.items[r.item] = (save.items[r.item] ?? 0) - 1;
-    if (save.items[r.item] <= 0) delete save.items[r.item];
-  }
-  m.form = c.next;
+  save.monsters[id]!.form = c.next;
   return true;
 }
 

@@ -90,6 +90,36 @@
       ],
       "name": "工場の自動化",
       "description": "機械と制御技術で作業を効率化する"
+    },
+    {
+      "id": "agri-seed",
+      "monsters": [
+        "agri",
+        "seed"
+      ],
+      "name": "品種改良を活かした農業",
+      "description": "環境に合う作物を選んで育てる",
+      "addedIn": "2026-12-07 pack (new recipe)"
+    },
+    {
+      "id": "dro-gear",
+      "monsters": [
+        "dro",
+        "gear"
+      ],
+      "name": "設備点検",
+      "description": "空から設備の異常を見つけて直す",
+      "addedIn": "2026-12-07 pack (new recipe)"
+    },
+    {
+      "id": "coin-tech",
+      "monsters": [
+        "coin",
+        "tech"
+      ],
+      "name": "フィンテック",
+      "description": "お金の管理をデジタル技術で便利にする",
+      "addedIn": "2026-12-07 pack (new recipe)"
     }
   ]
 }

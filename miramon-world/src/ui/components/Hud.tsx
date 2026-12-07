@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { playerLevel, v4r } from '../../core/v4';
 import { useGame, Coin, HeroImg, MonImg } from './common';
 import { Icon } from './Icon';
 import { getMap } from '../../content/maps';
@@ -17,7 +18,6 @@ export function Hud() {
   const [questOpen, setQuestOpen] = useState(true);
   const comp = s.companion as MonsterId | null;
   const party = (Object.keys(s.monsters) as MonsterId[]).filter((id) => id !== comp).slice(0, 3);
-  const totalLv = Object.values(s.monsters).reduce((a, m) => a + (m?.level ?? 0), 0);
   const btn = (icon: string, label: string, screen: Parameters<typeof openScreen>[0], testId: string, badge?: boolean) => (
     <button className="icon-btn" data-testid={testId} onClick={() => { sfx('open'); openScreen(screen); }}>
       <Icon name={icon} size={40} />
@@ -33,7 +33,7 @@ export function Hud() {
           <div className="hud-avatar"><HeroImg p={s.player} kind="front" /></div>
           <div>
             <div className="hud-name">{s.player.name}</div>
-            <div className="hud-sub">ぼうけんレベル {Math.max(1, Math.floor(totalLv / 2) + 1)}</div>
+            <div className="hud-sub">ぼうけんレベル {playerLevel(v4r(s).xp)}</div>
           </div>
         </div>
       </div>

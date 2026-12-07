@@ -17,8 +17,8 @@ export function AbilityProfile({ id, save }: { id: MonsterId; save: SaveData }) 
       </div>
       <div className="ab-sec"><b><Icon name="up" size={18} />レベルが上がると</b><div>Lvが1上がるごとに {levels.join('・')}（Lv10まで）{own ? <span className="chip mini">いま Lv.{own.level}</span> : null}</div></div>
       <div className="ab-sec" data-testid="z-ability-evo"><b><Icon name="spark" size={18} />進化すると</b>
-        {p.evo.length ? p.evo.map((e) => <div key={e.name}>第{e.form}形態で新しい仕事「<b>{e.name}</b>」（{open(e.stage) ? `${STAGE_SHORT[e.stage]}・${e.place}` : '？？？'}）{own && own.form >= e.form ? <span className="chip mini ok">覚えた！</span> : null}<div className="muted">{e.work}</div></div>)
-          : <div className="muted">数値が少し上がる。新しい仕事は準備中。</div>}
+        {p.evo.length ? p.evo.map((e) => <div key={e.name}>第{e.form}形態で新しい専門能力「<b>{e.name}</b>」（{open(e.stage) ? `${STAGE_SHORT[e.stage]}・${e.place}` : '？？？'}）{own && own.form >= e.form ? <span className="chip mini ok">覚えた！</span> : null}<div className="muted">{e.work}</div></div>)
+          : <div className="muted">数値が少し上がる。新しい専門能力は準備中。</div>}
       </div>
       <div className="ab-sec"><b><Icon name="link" size={18} />組み合わせると（ミラリンク）</b>
         <ul>{p.combos.map((c) => <li key={c.name}>{save.seen.includes(c.partner as MonsterId) ? MONSTER_MAP[c.partner as MonsterId].name : '？？？'} と「{save.techs.includes(c.id) ? c.name : '？？？'}」：{c.effect.replace(/（.*）/, '')}</li>)}</ul>

@@ -7,6 +7,8 @@ import { renderGame, recruit, type GameId } from '../minigames/MinigameHost';
 import type { MonsterId } from '../../core/types';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
+import { QuizRunner } from '../components/Quiz';
+import { joinQuiz, PACK_MON } from '../../content/pack';
 
 const BG: Record<string, string> = {
   town: 'url(assets/bg/title.jpg)',
@@ -35,7 +37,7 @@ export function EncounterScreen() {
   const params = g.ui.overlayParams as { monster: MonsterId; game: GameId };
   const id = params.monster;
   const m = MONSTER_MAP[id];
-  const [phase, setPhase] = useState<'meet' | 'detail' | 'play' | 'joined'>('meet');
+  const [phase, setPhase] = useState<'meet' | 'detail' | 'play' | 'quiz' | 'joined'>('meet');
   if (!m) return null;
   const st = ATTR_STYLE[m.attribute];
   const mapId = g.save.location.map;
@@ -43,10 +45,21 @@ export function EncounterScreen() {
   if (phase === 'play') {
     return renderGame(params.game, id, () => {
       if (store.get().save.monsters[id] && !store.get().save.monsters[id]!.borrowed) { setPhase('joined'); return; }
-      recruit(id);
-      runActions([{ type: 'exp', amount: 15 }]);
-      setPhase('joined');
+      setPhase('quiz'); // 2026-12-07: 3-question join quiz (explanation + retry; first answers are logged)
     }, () => setPhase('meet'));
+  }
+  if (phase === 'quiz') {
+    const stage = PACK_MON[id]?.recruitment.stage ?? 'stage01';
+    return (
+      <div className="screen" data-testid="encounter">
+        <div className="encounter-bg" style={{ backgroundImage: bg, background: bg.startsWith('url') ? undefined : bg }} />
+        <QuizRunner items={joinQuiz(id)} stage={stage} title={`${m.name}の得意分野クイズ`} art={<MonImg id={id} style={{ height: 120, display: 'block', margin: '0 auto' }} />} onDone={() => {
+          recruit(id, params.game);
+          runActions([{ type: 'exp', amount: 15 }]);
+          setPhase('joined');
+        }} />
+      </div>
+    );
   }
   const alreadySeen = g.save.seen.includes(id);
   return (

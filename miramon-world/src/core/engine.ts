@@ -8,6 +8,7 @@ import { DIALOGUES } from '../content/dialogues';
 import { CLUE_MAP, clueToast, STAGE01_BOARD_REQ, STAGE01_EVIDENCE, STAGE01_TESTIMONY } from '../content/clues';
 import { ITEM_MAP } from '../content/items';
 import { sfx } from './audio';
+import { awardXp } from './v4';
 
 export function toast(text: string) {
   store.setUi({ toast: { text, key: Date.now() + Math.random() } });
@@ -150,9 +151,12 @@ export function runAction(a: Action) {
     case 'clue': {
       const s = store.get().save;
       if (!s.clues.includes(a.id)) {
+        let ups: string[] = [];
         store.setSave((sv) => {
           sv.clues.push(a.id);
+          ups = awardXp(sv, 'firstClue', `clue:${a.id}`);
         });
+        ups.forEach((u) => toast(u));
         const c = CLUE_MAP[a.id];
         toast(clueToast(c, a.id));
         sfx('clue');

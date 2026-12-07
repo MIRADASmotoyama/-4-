@@ -7,6 +7,9 @@ import { addMonster, openScreen, startDialogue } from '../../core/engine';
 import { STARTER_IDS, type MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
 import { LabRoom } from './StoryScreen';
+import { DIAGNOSIS, diagnose, joinQuiz } from '../../content/pack';
+import { QuizRunner } from '../components/Quiz';
+import { addAchievement, v4 } from '../../core/v4';
 
 const BLURB: Record<string, string> = {
   tech: 'こわれた機械を直したり、データを分析したりするのが得意。好奇心いっぱいのロボット。',
@@ -19,6 +22,19 @@ export function StarterSelect() {
   const g = useGame();
   const [sel, setSel] = useState<MonsterId | null>(null);
   const [confirm, setConfirm] = useState(false);
+  // 2026-12-07: 3-question interest diagnosis (recommendation only) → free choice → 3-question join quiz
+  const [answers, setAnswers] = useState<number[]>([]);
+  const [phase, setPhase] = useState<'diag' | 'select' | 'quiz'>('diag');
+  const rec = phase === 'diag' ? [] : diagnose(answers);
+  const answer = (k: number) => {
+    sfx('click');
+    const next = [...answers, k];
+    setAnswers(next);
+    if (next.length >= DIAGNOSIS.questions.length) {
+      store.setSave((s) => { v4(s).diagnosis = { answers: next, recommended: diagnose(next) }; });
+      setPhase('select');
+    }
+  };
   const choose = () => {
     if (!sel) return;
     sfx('fanfare');
@@ -26,22 +42,51 @@ export function StarterSelect() {
       addMonster(s, sel);
       s.partner = sel;
       s.companion = sel;
+      addAchievement(s, sel, 'join');
     });
     openScreen('story', { kind: 'lab' });
     startDialogue('lab_after_choose');
   };
+  if (phase === 'diag') {
+    const q = DIAGNOSIS.questions[answers.length];
+    return (
+      <div className="screen" data-testid="starter">
+        <LabRoom />
+        <div className="sheet" style={{ inset: '40px 0' }}>
+          <div className="diag-wrap" data-testid="diagnosis">
+            <span className="ribbon">相棒しんだん（{answers.length + 1} / {DIAGNOSIS.questions.length}）</span>
+            <div className="muted" style={{ fontSize: 18, color: '#1d2b53', fontWeight: 800 }}>正解はないよ。気になるものを1つえらんでね。結果は「おすすめ」だけで、最後は自由に選べるよ。</div>
+            <div className="diag-q">{q.prompt}</div>
+            <div className="diag-opts">
+              {q.options.map((o, k) => <Btn key={k} className="diag-opt" onClick={() => answer(k)} testId={`diag-${k}`}>{o.label}</Btn>)}
+            </div>
+            <Btn size="small" onClick={() => setPhase('select')} testId="diag-skip">しんだんしないで選ぶ</Btn>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (phase === 'quiz' && sel) {
+    return (
+      <div className="screen" data-testid="starter">
+        <LabRoom />
+        <QuizRunner items={joinQuiz(sel)} stage="prologue" title={`${MONSTER_MAP[sel].name}のことを知ろう`} art={<MonImg id={sel} style={{ height: 120, display: 'block', margin: '0 auto' }} />} onDone={choose} />
+      </div>
+    );
+  }
   return (
     <div className="screen" data-testid="starter">
       <LabRoom />
       <div className="sheet" style={{ inset: '20px 0' }}>
         <div style={{ textAlign: 'center', marginBottom: 14 }}><span className="ribbon">最初の相棒をえらぼう！</span></div>
-        <div className="muted" style={{ textAlign: 'center', fontSize: 19, marginBottom: 14, color: '#1d2b53' }}>見た目で選んでもだいじょうぶ！ どの子とでも冒険を進められるよ。残りの3体も、あとで仲間にできるチャンスがあるよ。</div>
+        <div className="muted" style={{ textAlign: 'center', fontSize: 19, marginBottom: 14, color: '#1d2b53' }}>{rec.length ? `しんだんのおすすめは「${rec.map((r) => MONSTER_MAP[r].name).join('」「')}」。でも、見た目や好きな気持ちで選んでもだいじょうぶ！` : '見た目で選んでもだいじょうぶ！'} どの子とでも冒険を進められるよ。残りの3体も、あとで仲間にできるチャンスがあるよ。</div>
         <div className="starter-grid">
           {STARTER_IDS.map((id) => {
             const m = MONSTER_MAP[id];
             const st = ATTR_STYLE[m.attribute];
             return (
               <div key={id} className={`starter-card ${sel === id ? 'sel' : ''}`} onClick={() => { sfx('click'); setSel(id); }} data-testid={`starter-${id}`}>
+                {rec.includes(id) && <span className="rec-badge" data-testid={`rec-${id}`}>おすすめ</span>}
                 <MonImg id={id} />
                 <div className="nm">{m.name}</div>
                 <div style={{ margin: '6px 0' }}><span className="attr-pill" style={{ background: st.color }}><Icon name={st.icon} size={20} />{m.attribute}</span></div>
@@ -62,7 +107,7 @@ export function StarterSelect() {
             <div style={{ fontSize: 26, fontWeight: 900, margin: '8px 0 16px' }}>{MONSTER_MAP[sel].name}を相棒にする？</div>
             <div className="row" style={{ justifyContent: 'center' }}>
               <Btn onClick={() => setConfirm(false)}>もう少し考える</Btn>
-              <Btn variant="gold" onClick={choose} testId="btn-starter-confirm">相棒にする！</Btn>
+              <Btn variant="gold" onClick={() => { setConfirm(false); setPhase('quiz'); }} testId="btn-starter-confirm">相棒にする！</Btn>
             </div>
           </Panel>
         </div>

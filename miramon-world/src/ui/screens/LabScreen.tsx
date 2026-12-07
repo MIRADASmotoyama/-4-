@@ -1,4 +1,8 @@
-import { FIELD_MAP, LEVEL_NAME, evolutionQuiz } from '../../core/rules/knowledge';
+import { FIELD_MAP, LEVEL_NAME } from '../../core/rules/knowledge';
+import { QuizRunner } from '../components/Quiz';
+import { quizGroup, PACK_LINK } from '../../content/pack';
+import { achievementLabel, achievements, addAchievement, awardXp } from '../../core/v4';
+import { TECHS, findRecipe } from '../../content/techs';
 import { useState } from 'react';
 import { Btn, CloseBtn, HeroImg, MonImg, Panel, useGame } from '../components/common';
 import { evoJobsOf } from '../../core/rules/evojobs';
@@ -88,24 +92,20 @@ function EvoTab() {
   const [sel, setSel] = useState<MonsterId | null>(want && ids.includes(want) ? want : ids[0] ?? null);
   const [flash, setFlash] = useState(false);
   const [learned, setLearned] = useState<string | null>(null);
-  const [quiz, setQuiz] = useState<{ form: 2 | 3; msg: string | null } | null>(null);
+  const [quiz, setQuiz] = useState(false);
   if (!sel) return <Panel>まだ仲間がいないよ。</Panel>;
   const m = s.monsters[sel]!;
   const def = MONSTER_MAP[sel];
   const c = evolutionChecks(s, sel);
   // evolution challenge: one short question about the field, then the evolution and its new knowledge page
   const field = FIELD_MAP[sel];
+  // 2026-12-07: evolution = level + unique specialty achievements + a 3-question quiz (explanation and retry)
   const startEvolve = () => {
     if (!c.ok || !c.next) return;
-    if (evolutionQuiz(sel, c.next)) setQuiz({ form: c.next, msg: null });
+    if (c.quizGroup && quizGroup(c.quizGroup).length) setQuiz(true);
     else doEvolve();
   };
-  const answer = (k: number) => {
-    if (!quiz) return;
-    const qz = evolutionQuiz(sel, quiz.form)!;
-    if (k === qz.answer) { sfx('ok'); setQuiz(null); doEvolve(); }
-    else { sfx('ng'); setQuiz({ ...quiz, msg: `ヒント：${field.levels[quiz.form - 2]}` }); }
-  };
+  const got = achievements(s, sel);
   const doEvolve = () => {
     let ok = false;
     store.setSave((sv) => { ok = evolve(sv, sel); });
@@ -114,9 +114,9 @@ function EvoTab() {
       sfx('evolve');
       setTimeout(() => setFlash(false), 1800);
       const f = store.get().save.monsters[sel]!.form;
-      toast(`${def.name}は ${def.evolutions[f - 1].name} に進化した！ 新しい仕事「${def.evolutions[f - 1].skill}」ができるようになった`);
+      toast(`${def.name}は ${def.evolutions[f - 1].name} に進化した！ 新しい専門能力「${def.evolutions[f - 1].skill}」ができるようになった`);
       const job = evoJobsOf(sel).find((j) => j.form === f);
-      if (field) setLearned(field.levels[f] + (job ? `　→ この知識で新しい仕事「${job.name}」（${STAGE_SHORT[job.stage]}）が作戦ボードで使えるようになった！` : ''));
+      if (field) setLearned(field.levels[f] + (job ? `　→ この知識で新しい専門能力「${job.name}」（${STAGE_SHORT[job.stage]}）が作戦ボードで使えるようになった！` : ''));
     }
   };
   const train = () => {
@@ -134,7 +134,7 @@ function EvoTab() {
       <div className="scroll" style={{ width: 240 }}>
         <div className="col">
           {ids.map((id) => (
-            <div key={id} className={`mini-mon ${sel === id ? 'sel' : ''}`} onClick={() => { setSel(id); setLearned(null); setQuiz(null); }} style={{ width: 210, justifyContent: 'flex-start', gap: 8, padding: 4 }} data-testid={`evo-${id}`}>
+            <div key={id} className={`mini-mon ${sel === id ? 'sel' : ''}`} onClick={() => { setSel(id); setLearned(null); setQuiz(false); }} style={{ width: 210, justifyContent: 'flex-start', gap: 8, padding: 4 }} data-testid={`evo-${id}`}>
               <MonImg id={id} form={s.monsters[id]?.form} style={{ width: 80, height: 80 }} /><b>{MONSTER_MAP[id].evolutions[(s.monsters[id]?.form ?? 1) - 1].name}</b>
             </div>
           ))}
@@ -163,27 +163,22 @@ function EvoTab() {
           <Panel style={{ flex: 1 }}>
             <div style={{ fontWeight: 900, fontSize: 20, marginBottom: 6 }}>{c.next ? `第${c.next}形態への進化条件` : 'さいごの姿まで進化したよ！'}</div>
             {c.checks.map((ch, i) => <div key={i} className="row" style={{ fontSize: 17, fontWeight: 800, margin: '4px 0' }}><span className="check">{ch.ok ? '✓' : ''}</span>{ch.label}</div>)}
-            <div className="muted" style={{ fontSize: 14, marginTop: 6 }}>経験値は、新しい発見・調査・修理・課題解決・技術開発で手に入るよ。進化すると新しい力が使えるようになる（くり返し作業や課金は必要ありません）。</div>
+            {c.next && <div className="row" style={{ fontSize: 17, fontWeight: 800, margin: '4px 0' }}><span className="check" />{'専門クイズ 3問（まちがえても説明を読んで再挑戦できる）'}</div>}
+            {!c.next && m.form < 3 && <div className="muted" style={{ fontSize: 15, fontWeight: 800 }} data-testid="evo-future">この先の姿は、まだ見つかっていない（将来の進化わく）。</div>}
+            <div style={{ fontSize: 14, fontWeight: 800, marginTop: 6 }} data-testid="evo-achv">専門の活やく：{got.length ? got.map(achievementLabel).join('／') : 'まだない'}</div>
+            <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>活やくは、仲間入り・能力ゲーム・作戦・ボス戦・ミラリンクなど本編の出来事で1回ずつ増えるよ（同じことのくり返しでは増えない。仕事や課金は必要ありません）。</div>
           </Panel>
           <div className="col" style={{ width: 280 }}>
             <Btn variant="gold" size="big" disabled={!c.ok} onClick={startEvolve} testId="btn-evolve">進化チャレンジ！</Btn>
             <Btn icon="cookie" onClick={train} testId="btn-feed">おやつをあげる</Btn>
           </div>
         </div>
-        {c.next && (() => { const job = evoJobsOf(sel).find((j) => j.form === c.next); return job ? <div className="evo-newjob" data-testid="evo-newjob"><Icon name="spark" size={20} />進化すると新しい仕事「<b>{job.name}</b>」：{job.work}（{STAGE_SHORT[job.stage]}の作戦ボードで使える）</div> : null; })()}
+        {c.next && (() => { const job = evoJobsOf(sel).find((j) => j.form === c.next); return job ? <div className="evo-newjob" data-testid="evo-newjob"><Icon name="spark" size={20} />進化すると新しい専門能力「<b>{job.name}</b>」：{job.work}（{STAGE_SHORT[job.stage]}の作戦ボードで使える）</div> : null; })()}
         {field && c.next && <div className="muted" style={{ fontSize: 14, marginTop: 6 }} data-testid="evo-know-next">進化すると「{field.field}」の知識「{LEVEL_NAME[c.next]}」が図鑑に増えるよ。進化はしなくてもステージはクリアできます。</div>}
       </Panel>
-      {quiz && (() => { const qz = evolutionQuiz(sel, quiz.form)!; return (
-        <div className="overlay-dim" data-testid="evo-quiz">
-          <Panel className="pop" style={{ width: 720 }}>
-            <div className="row"><MonImg id={sel} form={m.form} style={{ height: 90 }} /><div style={{ fontSize: 22, fontWeight: 900 }}>進化チャレンジ：{field.field}の問題</div></div>
-            <div className="quiz-q" style={{ margin: '10px 0' }}>{qz.q}</div>
-            <div className="quiz-ch">{qz.choices.map((ch, k) => <button key={ch} type="button" className="quiz-btn" onClick={() => answer(k)} data-testid={`evo-choice-${k}`}>{ch}</button>)}</div>
-            {quiz.msg && <div className="quiz-msg ng" data-testid="evo-hint"><Icon name="hint" size={24} /><span>{quiz.msg}</span></div>}
-            <div className="row" style={{ marginTop: 10 }}><div className="spacer" /><Btn size="small" onClick={() => setQuiz(null)} testId="evo-quiz-close">あとで</Btn></div>
-          </Panel>
-        </div>
-      ); })()}
+      {quiz && c.quizGroup && (
+        <div data-testid="evo-quiz"><QuizRunner items={quizGroup(c.quizGroup)} stage="evolution" title={`進化チャレンジ：${field?.field ?? def.name}`} art={<MonImg id={sel} form={m.form} style={{ height: 100, display: 'block', margin: '0 auto' }} />} onCancel={() => setQuiz(false)} onDone={() => { setQuiz(false); doEvolve(); }} /></div>
+      )}
     </>
   );
 }
@@ -197,6 +192,7 @@ function LinkTab() {
   const [res, setRes] = useState<string | null>(null);
   const [anim, setAnim] = useState(false);
   const [found, setFound] = useState<string | null>(null);
+  const [learn, setLearn] = useState<{ id: string; step: 'explain' | 'quiz' } | null>(null);
   const pick = (id: MonsterId) => {
     setRes(null);
     if (a === id) { setA(null); return; }
@@ -210,6 +206,9 @@ function LinkTab() {
     sfx('link');
     setTimeout(() => {
       setAnim(false);
+      // 2026-12-07: a new combination is explained and checked with one question before it is registered
+      const rec = findRecipe(a, b);
+      if (rec && !store.get().save.techs.includes(rec.id) && PACK_LINK[rec.id] && !s.monsters[a]?.borrowed && !s.monsters[b]?.borrowed) { setLearn({ id: rec.id, step: 'explain' }); return; }
       const box: { r: ReturnType<typeof miraLink> } = { r: { kind: 'invalid', reason: '' } };
       store.setSave((sv) => {
         box.r = miraLink(sv, a, b);
@@ -222,8 +221,35 @@ function LinkTab() {
       else setRes(r.reason);
     }, 1400);
   };
+  const register = (id: string) => {
+    let ups: string[] = [];
+    store.setSave((sv) => {
+      const [x, y] = TECH_MAP[id].monsters;
+      if (miraLink(sv, x, y).kind === 'new') { gainExp(sv, 25, x); gainExp(sv, 25, y); addAchievement(sv, x, `link:${id}`); addAchievement(sv, y, `link:${id}`); ups = awardXp(sv, 'firstTechDiscovery', `tech:${id}`); }
+    });
+    ups.forEach(toast);
+    sfx('fanfare');
+    setLearn(null);
+    setRes(`新技術「${TECH_MAP[id].name}」を発見した！ ${TECH_MAP[id].description}。`);
+    setFound(id);
+  };
+  const L = learn ? PACK_LINK[learn.id] : null;
   return (
     <>
+      {learn && L && learn.step === 'explain' && (
+        <div className="overlay-dim" data-testid="ml-explain">
+          <Panel className="pop" style={{ width: 760 }}>
+            <div className="ribbon">技術のしくみ：{L.technology}</div>
+            <div className="row" style={{ justifyContent: 'center', margin: '8px 0' }}>{L.monsters.map((x) => <MonImg key={x} id={x} form={s.monsters[x]?.form} style={{ height: 110 }} />)}</div>
+            <div style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.6 }}>{L.explanation}</div>
+            <div style={{ fontSize: 17, fontWeight: 700, marginTop: 6 }}>気をつけること：{L.tradeoff}</div>
+            <div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}><Btn variant="gold" onClick={() => setLearn({ id: learn.id, step: 'quiz' })} testId="ml-explain-next">理解をたしかめる</Btn></div>
+          </Panel>
+        </div>
+      )}
+      {learn && L && learn.step === 'quiz' && (
+        <QuizRunner items={[{ id: L.quiz.id, prompt: L.quiz.prompt, options: L.quiz.options, answerIndex: L.quiz.answerIndex, explanation: L.quiz.feedback }]} stage={L.stage} title="技術の理解チェック" onCancel={() => setLearn(null)} onDone={() => register(learn.id)} />
+      )}
       <Panel title="ミラリンク装置" icon="link" style={{ flex: 1 }}>
         <div className="muted">2体のミラモンの力をつないで、新しい技術を発見しよう。ミラモンがいなくなることはないよ。</div>
         <div className={`ml-device ${anim ? 'on' : ''}`} data-testid="ml-device">
@@ -252,12 +278,13 @@ function LinkTab() {
             <div className="ribbon">新しい技術を発見！</div>
             <Art slot={`tech.${found}`} size={240} badge style={{ margin: '14px auto 6px', border: '4px solid #1d2b53', borderRadius: 18, background: 'radial-gradient(circle,#fff,#bff0ff)' }} />
             <div style={{ fontSize: 30, fontWeight: 900 }}>{TECH_MAP[found].name}</div>
-            <div style={{ fontSize: 17, fontWeight: 800, margin: '4px 0 10px' }}>{TECH_MAP[found].detail}</div>
+            <div style={{ fontSize: 17, fontWeight: 800, margin: '4px 0 6px' }}>{TECH_MAP[found].detail}</div>
+            {PACK_LINK[found] && <div style={{ fontSize: 16, fontWeight: 800, margin: '0 0 10px' }} data-testid="ml-found-move">ボス戦の連携技「{PACK_LINK[found].battleMove}」が使えるようになった！<br /><span className="muted">{boardEffectText(found)}</span></div>}
             <Btn variant="gold" onClick={() => setFound(null)} testId="btn-ml-found-ok">ずかんに登録した！</Btn>
           </div>
         </div>
       )}
-      <Panel title={`発見した技術 ${s.techs.length}/10`} icon="spark" style={{ width: 360 }}>
+      <Panel title={`発見した技術 ${s.techs.length}/${TECHS.length}`} icon="spark" style={{ width: 360 }}>
         <div className="scroll col" style={{ maxHeight: 480 }}>
           {s.techs.length === 0 && <div className="muted">まだ発見していないよ。いろいろな組み合わせを試そう！</div>}
           {s.techs.map((t) => (
@@ -310,6 +337,16 @@ function DecorTab() {
       </Panel>
     </>
   );
+}
+
+/** What the tech does on the current boards (legacy values only; proposed values are not connected yet). */
+export function boardEffectText(id: string): string {
+  const L = PACK_LINK[id];
+  if (!L) return '';
+  const legacy = L.boardRules.filter((r) => r.status === 'legacy');
+  if (legacy.length) return `課題解決ボード：${legacy.map((r) => ({ stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン' } as Record<string, string>)[r.stage] ?? r.stage).join('・')}の作戦で技術カードとして使える`;
+  if (L.stage === 'future') return '今回のステージでは図鑑とボス戦の連携技だけ（未来のステージで使う技術）';
+  return '今のボードでは効果なし（ボス戦の連携技と図鑑で活やく）';
 }
 
 export { ATTR_STYLE };

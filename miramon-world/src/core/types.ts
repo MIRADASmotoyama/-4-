@@ -1,6 +1,7 @@
 // Core type definitions shared by rules, content, UI and Phaser.
 import monstersJson from '../data/monsters.json';
 import type { BoardState } from './rules/board';
+import type { V4State } from './v4';
 
 export type MonsterId =
   | 'tech' | 'agri' | 'ener' | 'logi' | 'aqua' | 'seed'
@@ -84,6 +85,8 @@ export interface SaveData {
   inquiry: InquiryState;
   /** added 2026-12-04: industry-knowledge ids already announced ("agri:2"); older saves get what they had already reached */
   knowledge: string[];
+  /** added 2026-12-07 (pack rebuild): player level, achievements, regions, learning log, investment. Older saves are migrated. */
+  v4?: V4State;
 }
 
 export type SubmissionStatus = 'draft' | 'pending' | 'needsRevision' | 'approved';
@@ -185,7 +188,8 @@ export type Action =
 export type ScreenId =
   | 'title' | 'avatar' | 'story' | 'explore' | 'starter' | 'minigame'
   | 'encounter' | 'board' | 'placement' | 'worldmap' | 'lab' | 'zukan'
-  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending' | 'discovery' | 'mission' | 'inquiry' | 'requests';
+  | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending' | 'discovery' | 'mission' | 'inquiry' | 'requests'
+  | 'battle' | 'party' | 'board5' | 'afterClear' | 'invest' | 'learning' | 'quiz' | 'companions';
 
 export interface DialogueLine {
   /** speaker id (npc id, 'player', 'partner', monster id) or null for narration */
