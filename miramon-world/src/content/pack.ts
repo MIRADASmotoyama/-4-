@@ -37,6 +37,14 @@ export const lessonFor = (stage: string) => LESSONS.find((l) => l.stage === stag
 
 export interface CompanyCard { id: string; displayName: string; stage: string; monsterTags: string[]; field: string; business: string; socialContribution: string; sourceUrl: string; sourceChecked: string; extraUnlock: string | null; notice: string; philosophySummary?: string; philosophySourceUrl?: string; corporatePhilosophyVerified?: boolean; genericContextArt?: string }
 export const COMPANY_CARDS = companiesJson as CompanyCard[];
+/** A real-company card is shown only after its region is cleared, plus an optional extra condition (tech found / evolved form). */
+export function companyUnlocked(save: { stages: Record<string, string>; techs: string[]; monsters: Record<string, { form: number } | undefined> }, c: CompanyCard): boolean {
+  if (save.stages[c.stage] !== 'cleared') return false;
+  if (!c.extraUnlock) return true;
+  const [a, b] = c.extraUnlock.split(':');
+  if (b?.startsWith('form')) return (save.monsters[a]?.form ?? 0) >= Number(b.slice(4));
+  return save.techs.includes(c.extraUnlock);
+}
 
 export interface AdvChallenge { stage: string; id: string; prompt: string; options: string[]; answerIndex: number; explanation: string; art?: string; writePrompt: string }
 export const ADVANCED = advJson as AdvChallenge[];

@@ -12,7 +12,7 @@ import { sfx } from '../../core/audio';
 import { markCleared, REGION_NAME } from '../../core/region';
 import { once, v4r, type RegionId } from '../../core/v4';
 import { MODEL_MAP, NOTICE, SEED, STEP, buy, modelUnlocked, roundHalfUp, seedOnce, updatesFor, MODELS } from '../../core/rules/invest';
-import { COMPANY_CARDS, storyScene } from '../../content/pack';
+import { COMPANY_CARDS, companyUnlocked, storyScene } from '../../content/pack';
 import { MONSTER_MAP } from '../../content/monsters';
 import tutorial from '../../data/pack/finance_tutorial.json';
 import econ from '../../data/pack/economy_learning.json';
@@ -132,12 +132,7 @@ export function AfterClearScreen() {
 function CompanyStep({ stage }: { stage: RegionId }) {
   const g = useGame();
   const cards = COMPANY_CARDS.filter((c) => c.stage === stage);
-  const unlocked = (c: (typeof cards)[number]) => {
-    if (!c.extraUnlock) return true;
-    const [a, b] = c.extraUnlock.split(':');
-    if (b?.startsWith('form')) return (g.save.monsters[a as 'aqua']?.form ?? 0) >= Number(b.slice(4));
-    return g.save.techs.includes(c.extraUnlock);
-  };
+  const unlocked = (c: (typeof cards)[number]) => companyUnlocked(g.save as never, c);
   return (
     <>
       <Panel style={{ padding: 10 }}><b>現実の世界にも、同じような技術で社会を支える会社があるよ。</b><div className="muted" style={{ fontSize: 14 }}>実在企業の事業紹介です（公式サイトで確認）。協賛・推奨ではなく、投資の対象でもありません。ゲームの架空ニュースとは関係ありません。</div></Panel>

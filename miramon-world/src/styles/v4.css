@@ -141,3 +141,6 @@
 }
 .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .news-grid .news { padding: 8px 12px; font-size: 15px; }
+.zx-mon { background: none; border: 0; padding: 0; cursor: pointer; }
+.chip.click { cursor: pointer; border: 2px solid var(--ink); }
+.zx { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }

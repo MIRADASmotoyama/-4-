@@ -10,6 +10,9 @@ import { ATTR_STYLE, MONSTERS, MONSTER_MAP, hasFormArt } from '../../content/mon
 import { TECHS, ISSUES, GAME_COMPANIES } from '../../content/techs';
 import { actionsForMonster, capabilityLabel, roleOf, ACTIONS } from '../../content/actions';
 import { caseListForZukan } from './DiscoveryScreen';
+import { COMPANY_CARDS, companyUnlocked, PACK_LINK } from '../../content/pack';
+import { CASES } from '../../content/discovery';
+const CASE_IDS = new Set(CASES.map((c) => c.companyId));
 import { Art, hasOfficialArt } from '../components/Art';
 import { store } from '../../core/store';
 import { openScreen } from '../../core/engine';
@@ -71,7 +74,7 @@ export function ZukanScreen() {
                   {list.length === 0 && <div className="muted" style={{ gridColumn: '1 / -1', padding: 20 }}>{filter === 'fav' ? 'お気に入りはまだないよ。右の☆ボタンで登録できる。' : 'この属性のミラモンはまだいないよ。'}</div>}
                 </div>
               </div>
-              <MonsterDetail id={sel} />
+              <MonsterDetail id={sel} onJump={(t, x) => { setTab(t); if (t === 'tech') setTechSel(x); }} />
             </>
           )}
           {tab === 'tech' && (
@@ -93,7 +96,8 @@ export function ZukanScreen() {
               {techSel && (() => { const t = TECHS.find((x) => x.id === techSel)!; const got = s.techs.includes(t.id); return (
                 <div className="panel" style={{ padding: 12 }} data-testid="ztech-detail">
                   <div className="row"><MonImg id={t.monsters[0]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} /><Icon name="link" size={28} /><MonImg id={t.monsters[1]} silhouette={!got} style={{ width: 56, height: 56, objectFit: 'contain' }} />
-                    <div><b style={{ fontSize: 20 }}>{got ? t.name : '？？？'}</b><div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.detail : `ヒント：${t.hint}`}</div></div></div>
+                    <div><b style={{ fontSize: 20 }}>{got ? t.name : '？？？'}</b><div style={{ fontSize: 15, fontWeight: 700 }}>{got ? t.detail : `ヒント：${t.hint}`}</div>
+                      {got && PACK_LINK[t.id] && <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 4 }} data-testid="ztech-x"><span className="chip">ボス戦の技：{(PACK_LINK[t.id] as { battleMove?: string }).battleMove ?? '-'}</span>{t.monsters.map((m) => <button key={m} type="button" className="chip click" onClick={() => { setSel(m); setTab('mon'); }}>ミラモン：{MONSTER_MAP[m]?.name}</button>)}</div>}</div></div>
                 </div>
               ); })()}
             </div>
@@ -148,6 +152,20 @@ export function ZukanScreen() {
                   );
                 })}
               </div>
+              <div className="z-sec"><span className="z-kind real">地域を救って出会った会社</span><span className="muted">地域を救ったあとに名前が出るよ。事業の紹介だけで、協賛・おすすめ・投資の対象ではありません。</span></div>
+              <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }} data-testid="zco-pack">
+                {COMPANY_CARDS.filter((c) => !CASE_IDS.has(c.id)).map((c) => {
+                  const open = companyUnlocked(s as never, c);
+                  return (
+                    <div key={c.id} className={`card zco real ${open ? '' : 'locked'}`} data-testid={`zpc-${c.id}`}>
+                      <div className="row"><span className="z-kind real">実在</span><b style={{ fontSize: 19 }}>{open ? c.displayName : '？？？'}</b>{open && <span className="chip mini">{c.field}</span>}</div>
+                      <div className="row" style={{ gap: 4 }}>{c.monsterTags.map((m) => <button key={m} type="button" className="zx-mon" onClick={() => { if (s.seen.includes(m as MonsterId)) { setSel(m as MonsterId); setTab('mon'); } }} data-testid={`zpc-mon-${c.id}-${m}`}><MonImg id={m as MonsterId} silhouette={!s.seen.includes(m as MonsterId)} style={{ width: 40, height: 40, objectFit: 'contain' }} /></button>)}</div>
+                      {open ? <><div style={{ fontSize: 14, fontWeight: 700 }}>{c.business}</div><div className="muted" style={{ fontSize: 12 }}>出典：{c.sourceUrl}（確認日 {c.sourceChecked}）</div></>
+                        : <div className="muted" style={{ fontSize: 14 }}>{s.stages[c.stage] !== 'cleared' ? '地域を救うと見られるよ。' : c.extraUnlock?.includes('form') ? 'ヒント：ミラモンの進化' : 'ヒント：技術の発見'}</div>}
+                    </div>
+                  );
+                })}
+              </div>
               <div className="z-sec"><span className="z-kind real">現実の会社・仕事</span><span className="muted">ステージをクリアして「現実世界への扉」で見つけると名前が出るよ。会社は公式サイトで確認した内容だけ（広告・投資のすすめではありません）。</span></div>
               <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>{(['stage01', 'stage02', 'stage03'] as const).filter((st) => s.stages[st] === 'cleared').map((st) => <Btn key={st} size="small" icon="globe" onClick={() => openScreen('discovery', { stage: st })} testId={`zdoor-${st}`}>現実世界への扉（{st === 'stage01' ? 'グリーンランド' : st === 'stage02' ? 'アクアバレー' : 'ボルトマウンテン'}）</Btn>)}</div>
               <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
@@ -190,7 +208,7 @@ export function ZukanScreen() {
   );
 }
 
-function MonsterDetail({ id }: { id: MonsterId }) {
+function MonsterDetail({ id, onJump }: { id: MonsterId; onJump: (tab: Tab, id: string) => void }) {
   const g = useGame();
   const s = g.save;
   const m = MONSTER_MAP[id];
@@ -237,7 +255,11 @@ function MonsterDetail({ id }: { id: MonsterId }) {
         <div style={{ fontSize: 17, fontWeight: 700 }}>{m.design}。せいかくは「{m.personality}」。</div>
         <div className="row"><span className="chip" style={{ background: '#e9f6ff', fontSize: 15 }} data-testid="zrole"><b>専門の役割：</b>{roleOf(id)?.role}</span><Btn size="small" icon="book" variant={guide ? 'gold' : undefined} onClick={() => setGuide((v) => !v)} testId="btn-guide">{guide ? 'プロフィール' : '社会の攻略本'}</Btn></div>
         {guide ? <SocietyGuide id={id} /> : <>
-        <div className="card" style={{ padding: '6px 10px' }}><b>冒険スキル：</b>{m.fieldSkill}　<b>すんでいる所：</b>{m.location}<span style={{ display: 'none' }}>{techs.length}</span></div>
+        <div className="card" style={{ padding: '6px 10px' }}><b>冒険スキル：</b>{m.fieldSkill}　<b>すんでいる所：</b>{m.location}</div>
+        <div className="card zx" style={{ padding: '6px 10px' }} data-testid="zx-links"><b>つながり：</b>
+          {techs.map((t) => <button key={t.id} type="button" className="chip click" onClick={() => onJump('tech', t.id)} data-testid={`zx-tech-${t.id}`}>ミラリンク：{s.techs.includes(t.id) ? t.name : '？？？'}</button>)}
+          {COMPANY_CARDS.filter((c) => c.monsterTags.includes(id) && companyUnlocked(s as never, c)).map((c) => <button key={c.id} type="button" className="chip click" onClick={() => onJump('company', c.id)} data-testid={`zx-co-${c.id}`}>会社：{c.displayName}</button>)}
+        </div>
         <AbilityProfile id={id} save={s} />
         </>}
         {!own && <div className="muted">まだ仲間ではない。{m.location}で会えるかも。</div>}

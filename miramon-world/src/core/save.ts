@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, MONSTER_IDS } from './types';
 import { emptyInquiry, sanitizeInquiry } from './inquiry';
 import { reachedKnowledge } from './rules/knowledge';
 import { emptyV4, sanitizeV4 } from './v4';
+import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
 export const BACKUP_KEY = 'miramon-world/save/v1.bak';
@@ -117,7 +118,8 @@ export function sanitize(raw: unknown): SaveData | null {
   if (out.partner && !out.monsters[out.partner]) out.partner = null;
   if (out.companion && !out.monsters[out.companion]) out.companion = out.partner;
   out.seen = isStrArr(raw.seen) ? (raw.seen.filter(validId) as MonsterId[]) : [];
-  out.techs = isStrArr(raw.techs) ? [...new Set(raw.techs)] : [];
+  // 2026-12-07: old Mira-Link ids (logi-friz, seed-agri, tech-link) map to the canonical registry ids
+  out.techs = isStrArr(raw.techs) ? [...new Set(raw.techs.map((t) => LINK_ALIASES[t] ?? t))] : [];
   out.clues = isStrArr(raw.clues) ? [...new Set(raw.clues)] : [];
   out.opened = isStrArr(raw.opened) ? [...new Set(raw.opened)] : [];
   out.labDecor = isStrArr(raw.labDecor) ? raw.labDecor.slice(0, 6) : [];
