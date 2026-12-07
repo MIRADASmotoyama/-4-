@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミラモン投資タイムトラベル 授業ワークシート（ウェブ版）</title>
+<!-- 2026-12-07 MIRAMON WORLD 授業ワークシート（ウェブ版）
+     ・書いた内容は、このブラウザの中（localStorage）にだけ保存します。インターネットへは送信しません（外部の読みこみもなし）。
+     ・印刷（PDF 保存）や、「ファイルに保存」で先生に渡します。
+     ・ゲームと同じ場所（例 起動用ファイルで開いた localhost:8765 の worksheet.html）で開くと、ゲームの「事前学習」の記録を読みこめます。
+     ・数字（時代ごとの増減）はゲームの src/content/prelearn.ts と同じ。tests/unit/v4-worksheet.test.ts で一致を確認しています。 -->
+<style>
+  :root { --ink: #1d2b53; --cream: #fff8e7; --sky: #dff2ff; --gold: #ffd23f; --text: #3a4566; --up: #1e6b34; --down: #a3271f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(#bfe6ff, #fff8e7 320px); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; font-size: 17px; line-height: 1.6; }
+  main { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { font-size: 26px; margin: 0; }
+  .head { background: var(--gold); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; }
+  .head label { font-weight: 800; }
+  .head input { font: inherit; border: 3px solid var(--ink); border-radius: 10px; padding: 4px 10px; width: 12em; }
+  section { background: #fff; border: 4px solid var(--ink); border-radius: 18px; padding: 12px 18px 16px; margin-top: 14px; }
+  section h2 { font-size: 20px; margin: 0 0 6px; }
+  .note { color: var(--text); font-size: 15px; font-weight: 700; }
+  .era { border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; margin-top: 10px; background: var(--cream); }
+  .era-t { font-weight: 900; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .opt { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 8px; }
+  .opt .tag { font-size: 13px; font-weight: 900; }
+  .opt .nm { font-size: 14px; font-weight: 800; min-height: 2.6em; }
+  .opt .cnt { display: flex; align-items: center; gap: 6px; font-weight: 900; }
+  .opt button { font: inherit; font-weight: 900; width: 40px; height: 40px; border: 3px solid var(--ink); border-radius: 10px; background: var(--cream); cursor: pointer; }
+  .opt .pct { font-size: 14px; font-weight: 900; }
+  .res { margin-top: 6px; font-weight: 900; }
+  .era-btn { font: inherit; font-weight: 900; margin-top: 6px; border: 3px solid var(--ink); border-radius: 999px; padding: 6px 16px; background: var(--gold); cursor: pointer; min-height: 44px; }
+  .era-btn:disabled { background: #eee; color: #888; cursor: default; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .hidden { display: none !important; }
+  textarea, input.why { width: 100%; font: inherit; border: 3px solid #b9c3dc; border-radius: 10px; padding: 6px 10px; }
+  textarea { min-height: 84px; resize: vertical; }
+  textarea:focus, input:focus { outline: 3px solid var(--gold); border-color: var(--ink); }
+  .big { font-size: 24px; font-weight: 900; text-align: center; }
+  .biz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .biz label { display: flex; align-items: center; gap: 8px; border: 3px solid var(--ink); border-radius: 12px; padding: 4px 8px; cursor: pointer; font-weight: 800; font-size: 15px; min-height: 60px; background: #fff; }
+  .biz input { width: 22px; height: 22px; accent-color: var(--ink); }
+  .biz label.on { background: var(--gold); }
+  .biz img { width: 48px; height: 48px; object-fit: contain; }
+  .star { background: #fff6d6; }
+  .q { font-weight: 900; margin: 8px 0 4px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+  .bar button { font: inherit; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 8px 18px; background: var(--cream); cursor: pointer; min-height: 48px; }
+  .bar button.gold { background: var(--gold); }
+  #msg { font-weight: 900; }
+  .paper { font-weight: 900; color: var(--ink); }
+  footer { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--text); }
+  @media (max-width: 760px) { .opts, .biz { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    main { max-width: none; padding: 0; }
+    .bar, .noprint, .opt button, .era-btn { display: none !important; }
+    section, .era, .head { break-inside: avoid; border-width: 2px; }
+    .head { background: #fff; }
+    .biz label:not(.on) { opacity: 0.55; }
+    textarea { border: 1px solid #555; min-height: 70px; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1>ミラモン投資タイムトラベル 授業ワークシート</h1>
+    <div><label>なまえ（ニックネーム） <input id="name" maxlength="20" autocomplete="off"></label>
+    <label>日付 <input id="date" maxlength="20" autocomplete="off" style="width:8em"></label></div>
+  </div>
+
+  <section id="s1">
+    <h2>① 旅の記録</h2>
+    <div class="note">練習用マネー 3,000 を持って、4つの時代を旅しよう。1,000 ずつ、どこに預けたかを入れると、結果が出るよ。
+      <span class="noprint">ゲームで旅をした人は「ゲームの記録を読みこむ」でも入るよ。</span></div>
+    <div id="eras"></div>
+  </section>
+
+  <section>
+    <h2>② 旅の結果</h2>
+    <div class="big" id="result">はじめ 3,000 → おわり ？</div>
+  </section>
+
+  <section>
+    <h2>③ 気づいたこと</h2>
+    <div class="q">同じ時代でも、事業によって結果がちがったのはなぜ？</div>
+    <textarea id="notice" maxlength="400" placeholder="社会のできごと → 暮らしの変化 → 事業の結果"></textarea>
+  </section>
+
+  <section>
+    <h2>④ 応援したいミラモンの事業（1つに○）</h2>
+    <div class="note">ミラモンたちの架空の事業（学習用）です。実在企業の株価・成績・予測とは関係ありません。</div>
+    <div class="biz" id="biz"></div>
+    <div class="q">何をしている事業？</div>
+    <textarea id="what" maxlength="400"></textarea>
+    <div class="q">どんな未来をつくる？</div>
+    <textarea id="future" maxlength="400"></textarea>
+  </section>
+
+  <section class="star">
+    <h2>⑤ ★理由（いちばん大切！ 正解はないよ）</h2>
+    <div class="q">「〜な未来がくるから、この事業が〜だと思ったから」</div>
+    <textarea id="reason" maxlength="400"></textarea>
+  </section>
+
+  <section>
+    <h2>⑥ 友だちの考えで「なるほど」と思ったこと</h2>
+    <textarea id="friend" maxlength="400"></textarea>
+  </section>
+
+  <div class="bar">
+    <button type="button" class="gold" id="btn-print">印刷する（PDF にも保存できる）</button>
+    <button type="button" id="btn-file">ファイルに保存（HTML）</button>
+    <button type="button" id="btn-game">ゲームの記録を読みこむ</button>
+    <button type="button" id="btn-clear">ぜんぶ消す</button>
+    <a class="paper" href="worksheet_print.html" target="_blank" rel="noopener">紙のワークシート（手書き用・印刷）</a>
+    <span id="msg" role="status"></span>
+  </div>
+  <footer>本物のお金は使いません。結果に正解はありません。書いた内容はこの端末のブラウザの中にだけ保存され、インターネットには送信されません。</footer>
+</main>
+
+<script type="application/json" id="ws-data">{"eras":[{"title":"ミラタウンができたころ","scene":"町に家やお店がどんどん建って、人もふえていった。","choices":[{"key":"a","tag":"挑戦する事業","name":"エネルモンの「発電所」事業","pct":50},{"key":"b","tag":"安定した事業","name":"ロジモンの「食べもの配送」事業","pct":20},{"key":"s","tag":"ちょきん箱","name":"コインモンのちょきん箱","pct":0}]},{"title":"大かんばつの年","scene":"雨がほとんどふらず、畑の水が足りなくなった。","choices":[{"key":"a","tag":"挑戦する事業","name":"アグリモンの「畑を広げる」事業","pct":-30},{"key":"b","tag":"安定した事業","name":"アクアモンの「水とどけ」事業","pct":10},{"key":"s","tag":"ちょきん箱","name":"コインモンのちょきん箱","pct":0}]},{"title":"ロボットブーム","scene":"みんながロボットをほしがって、ロボットの値段も人気もどんどん上がった。","choices":[{"key":"a","tag":"挑戦する事業","name":"テックモンの「ロボット工場」事業","pct":80},{"key":"b","tag":"安定した事業","name":"フリズモンの「れいぞう倉庫」事業","pct":10},{"key":"s","tag":"ちょきん箱","name":"コインモンのちょきん箱","pct":0}]},{"title":"つながる時代","scene":"ロボットブームが終わった。町では、遠くの人と通信でつながる仕事が話題になりはじめた。","choices":[{"key":"a","tag":"前の時代の人気事業","name":"テックモンの「ロボット工場」事業","pct":-40},{"key":"b","tag":"新しく生まれた事業","name":"リンクモンの「通信ネットワーク」事業","pct":40},{"key":"s","tag":"ちょきん箱","name":"コインモンのちょきん箱","pct":0}]}],"models":[{"id":"farm","name":"アグリモンの「スマート農場」事業","monster":"agri","description":"アグリモンが、水と土のデータを見ながら畑で作物を育てる事業（架空）"},{"id":"cold","name":"フリズモンの「れいぞう倉庫」事業","monster":"friz","description":"フリズモンが、とれた野菜や魚を冷やして長持ちさせる事業（架空）"},{"id":"food","name":"ロジモンの「食べもの配送」事業","monster":"logi","description":"ロジモンが、畑や倉庫からお店や家へ食べものを運ぶ事業（架空）"},{"id":"smart","name":"テックモンの「農業ロボット」事業","monster":"tech","description":"テックモンが、畑仕事を手伝う機械やロボットをつくる事業（架空）"},{"id":"water","name":"アクアモンの「水とどけ」事業","monster":"aqua","description":"アクアモンが、水路やパイプで町や畑に水を届ける事業（架空）"},{"id":"purify","name":"キュアモンの「きれいな水」事業","monster":"cure","description":"キュアモンが、水をきれいにして安心して使えるようにする事業（架空）"},{"id":"monitor","name":"ドロモンの「空から点検」事業","monster":"dro","description":"ドロモンが、空から水道管や設備を点検してもれを見つける事業（架空）"},{"id":"electric","name":"エネルモンの「発電所」事業","monster":"ener","description":"エネルモンが、電気をつくって町に送る事業（架空）"},{"id":"storage","name":"リンクモンの「電気ためる」事業","monster":"link","description":"リンクモンが、昼にあまった電気をためて夜に回す事業（架空）"}]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('ws-data').textContent);
+  var KEY = 'miramon-world/worksheet-web/v1';
+  var GAME = 'miramon-world/save/v1';
+  var START = 3000, STEP = 1000;
+  var TEXT = ['name', 'date', 'notice', 'what', 'future', 'reason', 'friend'];
+  var st = load();
+  function blank() { return { alloc: D.eras.map(function () { return { a: 0, b: 0, s: 0 }; }), lock: D.eras.map(function () { return false; }), why: D.eras.map(function () { return ''; }), pick: '', text: {} }; }
+  function load() {
+    try {
+      var x = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (x && Array.isArray(x.alloc) && x.alloc.length === D.eras.length) { x.why = Array.isArray(x.why) ? x.why : D.eras.map(function () { return ''; }); x.lock = Array.isArray(x.lock) ? x.lock : D.eras.map(function () { return false; }); x.text = x.text || {}; return x; }
+    } catch (e) { /* broken data: start fresh */ }
+    return blank();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { say('このブラウザでは保存できません。印刷かファイル保存を使ってね'); } }
+  function say(t) { var m = document.getElementById('msg'); m.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { m.textContent = ''; }, 4000); }
+  function fmt(n) { return n.toLocaleString('ja-JP'); }
+  function half(x) { return Math.floor(x + 0.5 + 1e-9); }
+  /** same rule as the game (plSettle): 1,000 units, the remainder stays in the savings box, half-up per part */
+  function trip() {
+    var m = START, rows = [];
+    for (var i = 0; i < D.eras.length; i++) {
+      var units = Math.floor(m / STEP), al = st.alloc[i];
+      var used = al.a + al.b + al.s;
+      if (used !== units || !st.lock[i]) { rows.push({ before: m, units: units, left: units - used, after: null }); break; }
+      var loose = m - units * STEP, total = 0;
+      D.eras[i].choices.forEach(function (c) { var put = al[c.key] * STEP + (c.key === 's' ? loose : 0); total += half(put * (1 + c.pct / 100)); });
+      rows.push({ before: m, units: units, left: 0, after: total });
+      m = total;
+    }
+    return rows;
+  }
+  function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function renderEras() {
+    var box = document.getElementById('eras'); box.innerHTML = '';
+    var rows = trip();
+    D.eras.forEach(function (era, i) {
+      var r = rows[i];
+      var d = el('div', 'era'); d.id = 'era-' + i;
+      d.appendChild(el('div', 'era-t', '時代 ' + (i + 1) + '：' + era.title));
+      d.appendChild(el('div', 'note', era.scene));
+      if (!r) { d.appendChild(el('div', 'note', '前の時代を決めると、ここに進めるよ。')); box.appendChild(d); return; }
+      var opts = el('div', 'opts');
+      era.choices.forEach(function (c) {
+        var o = el('div', 'opt');
+        o.appendChild(el('div', 'tag', c.tag));
+        o.appendChild(el('div', 'nm', c.name));
+        var cnt = el('div', 'cnt');
+        var minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', c.name + 'を1つへらす'); minus.dataset.t = 'minus-' + i + '-' + c.key;
+        var plus = el('button', null, '＋'); plus.type = 'button'; plus.setAttribute('aria-label', c.name + 'に1つふやす'); plus.dataset.t = 'plus-' + i + '-' + c.key;
+        var v = el('span', null, fmt(st.alloc[i][c.key] * STEP)); v.dataset.t = 'amt-' + i + '-' + c.key;
+        minus.disabled = st.lock[i] || st.alloc[i][c.key] <= 0; plus.disabled = st.lock[i] || r.left <= 0;
+        minus.onclick = function () { st.alloc[i][c.key]--; save(); renderEras(); };
+        plus.onclick = function () { st.alloc[i][c.key]++; save(); renderEras(); };
+        cnt.appendChild(minus); cnt.appendChild(v); cnt.appendChild(plus);
+        o.appendChild(cnt);
+        if (r.after != null) { var p = el('div', 'pct ' + (c.pct > 0 ? 'up' : c.pct < 0 ? 'down' : ''), c.pct > 0 ? '▲ +' + c.pct + '%' : c.pct < 0 ? '▼ ' + c.pct + '%' : '± 0%'); o.appendChild(p); }
+        opts.appendChild(o);
+      });
+      d.appendChild(opts);
+      var res = el('div', 'res');
+      res.dataset.t = 'era-res-' + i;
+      if (r.after == null) res.textContent = fmt(r.before) + ' のうち ' + r.units + ' こ分を預けよう（のこり ' + r.left + ' こ）' + (r.before % STEP ? '。はんぱの ' + fmt(r.before % STEP) + ' はちょきん箱に入るよ' : '');
+      else { res.textContent = 'この時代の結果：' + fmt(r.before) + ' → ' + fmt(r.after); res.className = 'res ' + (r.after >= r.before ? 'up' : 'down'); }
+      d.appendChild(res);
+      var act = el('button', 'era-btn noprint', st.lock[i] ? '預け方をやりなおす' : 'この預け方で決める（結果を見る）');
+      act.type = 'button'; act.dataset.t = (st.lock[i] ? 'redo-' : 'go-') + i;
+      act.disabled = !st.lock[i] && r.left !== 0;
+      act.onclick = function () {
+        if (st.lock[i]) { st.lock[i] = false; resetAfter(i); } else st.lock[i] = true;
+        save(); renderEras();
+      };
+      d.appendChild(act);
+      if (r.after != null) {
+        var why = el('input', 'why'); why.maxLength = 120; why.placeholder = 'なぜ？ひとこと（どうしてその預け方にした？）'; why.value = st.why[i] || ''; why.dataset.t = 'why-' + i;
+        why.oninput = function () { st.why[i] = why.value; save(); };
+        d.appendChild(why);
+      }
+      box.appendChild(d);
+    });
+    var last = rows[rows.length - 1];
+    var out = document.getElementById('result');
+    if (rows.length === D.eras.length && last.after != null) {
+      var lab = last.after > START ? 'ふえた' : last.after < START ? 'へった' : 'かわらない';
+      out.innerHTML = '';
+      out.appendChild(document.createTextNode('はじめ ' + fmt(START) + ' → おわり '));
+      out.appendChild(el('span', last.after >= START ? 'up' : 'down', fmt(last.after)));
+      out.appendChild(document.createTextNode('（' + lab + '）'));
+    } else out.textContent = 'はじめ ' + fmt(START) + ' → おわり ？';
+  }
+  /** changing an earlier era changes the money of later eras: clear those choices */
+  function resetAfter(i) { for (var k = i + 1; k < D.eras.length; k++) { st.alloc[k] = { a: 0, b: 0, s: 0 }; st.lock[k] = false; } }
+  function renderBiz() {
+    var box = document.getElementById('biz'); box.innerHTML = '';
+    D.models.forEach(function (m) {
+      var l = el('label', st.pick === m.id ? 'on' : '');
+      var r = el('input'); r.type = 'radio'; r.name = 'biz'; r.value = m.id; r.checked = st.pick === m.id; r.dataset.t = 'pick-' + m.id;
+      r.onchange = function () { st.pick = m.id; save(); renderBiz(); };
+      var img = el('img'); img.alt = ''; img.src = 'assets/monsters/' + m.monster + '.webp'; img.onerror = function () { img.remove(); };
+      l.appendChild(r); l.appendChild(img); l.appendChild(el('span', null, m.name));
+      l.title = m.description;
+      box.appendChild(l);
+    });
+  }
+  TEXT.forEach(function (k) {
+    var e = document.getElementById(k);
+    e.value = st.text[k] || (k === 'date' ? new Date().toLocaleDateString('ja-JP') : '');
+    e.oninput = function () { st.text[k] = e.value; save(); };
+  });
+  if (!st.text.date) { st.text.date = document.getElementById('date').value; }
+  document.getElementById('btn-print').onclick = function () { window.print(); };
+  document.getElementById('btn-file').onclick = function () {
+    var copy = document.documentElement.cloneNode(true);
+    copy.querySelectorAll('script, .bar, .noprint, .opt button').forEach(function (n) { n.remove(); });
+    copy.querySelectorAll('textarea').forEach(function (t) { var id = t.id; t.textContent = (document.getElementById(id) || {}).value || ''; t.setAttribute('readonly', ''); });
+    copy.querySelectorAll('input').forEach(function (t) {
+      var src = t.id ? document.getElementById(t.id) : (t.dataset.t ? document.querySelector('[data-t="' + t.dataset.t + '"]') : null);
+      if (t.type === 'radio') { if (st.pick === t.value) t.setAttribute('checked', ''); else t.removeAttribute('checked'); t.setAttribute('disabled', ''); }
+      else { t.setAttribute('value', src ? src.value : ''); t.setAttribute('readonly', ''); }
+    });
+    var blob = new Blob(['<!doctype html>\n' + copy.outerHTML], { type: 'text/html' });
+    var a = document.createElement('a');
+    var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    // ASCII file name (some browsers drop non-ASCII names); the nickname is inside the file
+    a.href = URL.createObjectURL(blob); a.download = 'miramon_worksheet_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    say('ファイルに保存したよ（この端末の「ダウンロード」）');
+  };
+  document.getElementById('btn-game').onclick = function () {
+    var g = null;
+    try { g = JSON.parse(localStorage.getItem(GAME) || 'null'); } catch (e) { g = null; }
+    var t = g && g.v4 && g.v4.worksheet && g.v4.worksheet.trip;
+    if (!t || !t.length) { say('ゲームの旅の記録が見つからないよ（同じ端末・同じアドレスでゲームを開いて、事前学習を終えてね）'); return; }
+    st.alloc = D.eras.map(function (e, i) { var r = t[i]; return r ? { a: r.a | 0, b: r.b | 0, s: r.s | 0 } : { a: 0, b: 0, s: 0 }; });
+    st.lock = D.eras.map(function (e, i) { return !!t[i]; });
+    if (!st.text.name && g.player && g.player.name) { st.text.name = String(g.player.name).slice(0, 20); document.getElementById('name').value = st.text.name; }
+    var gp = g.v4.worksheet.pick;
+    if (!st.pick && gp && D.models.some(function (m) { return m.id === gp; })) st.pick = gp;
+    var log = g.v4.log || {};
+    ['notice', 'what', 'future', 'reason', 'friend'].forEach(function (k) {
+      var w = log['write:ws.' + k]; if (!st.text[k] && w && w.writtenText) { st.text[k] = String(w.writtenText).slice(0, 400); document.getElementById(k).value = st.text[k]; }
+    });
+    save(); renderEras(); renderBiz(); say('ゲームの記録を読みこんだよ');
+  };
+  document.getElementById('btn-clear').onclick = function () {
+    if (!confirm('このワークシートに書いた内容をぜんぶ消しますか？（元にもどせません）')) return;
+    st = blank(); try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    TEXT.forEach(function (k) { document.getElementById(k).value = k === 'date' ? new Date().toLocaleDateString('ja-JP') : ''; });
+    renderEras(); renderBiz(); say('消したよ');
+  };
+  renderEras(); renderBiz();
+})();
+</script>
+</body>
+</html>

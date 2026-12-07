@@ -15,7 +15,7 @@ P1="$T/${N}_Part1_spec_report_tests_$D"; P2="$T/${N}_Part2_screens_pc_assets_$D"
 mkdir -p "$P1"/diff "$P2"/{pc,adopted_assets} "$P2B"/ipad
 
 # ---- Part1: documents + diffs
-cp design/v4-20261207/* "$P1/"
+cp -r design/v4-20261207/* "$P1/"
 cp IMPLEMENTATION_STATUS.md CLAUDE.md ASSET_REQUESTS.md DESIGN_REQUESTS.md "$P1/"
 cp artifacts/test-logs/*20261207* "$P1/" 2>/dev/null || true
 git log --oneline "$BASE"..HEAD > "$P1/diff/COMMITS.txt"
@@ -68,7 +68,7 @@ if [ "${PLAY:-1}" = 1 ]; then
   G3="$P3/MIRAMON_WORLD_game"; G4="$P4/MIRAMON_WORLD_game"
   mkdir -p "$G3/game" "$G4/game/assets"
   BIG="v4 cards facilities jobs roles work"
-  cp dist/index.html "$G3/game/"; mkdir -p "$G3/game/assets"
+  for f in dist/*; do [ -f "$f" ] && cp "$f" "$G3/game/"; done; mkdir -p "$G3/game/assets"  # index.html, worksheet.html, worksheet_print.html
   for e in dist/assets/*; do b=$(basename "$e"); case " $BIG " in *" $b "*) cp -r "$e" "$G4/game/assets/";; *) cp -r "$e" "$G3/game/assets/";; esac; done
   cp scripts/play/start_mac.command scripts/play/start_windows.bat scripts/play/serve.ps1 scripts/play/README_PLAY.md "$G3/"
   printf '%s\n' 'MIRAMON WORLD の絵の残り（Part4）。Part3 と同じ場所に展開すると、同じ MIRAMON_WORLD_game フォルダにまとまります。遊び方は README_PLAY.md（Part3）。' > "$G4/README_Part4.txt"

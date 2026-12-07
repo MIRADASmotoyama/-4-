@@ -15,7 +15,7 @@ import { TECH_MAP } from '../../content/techs';
 import econ from '../../data/pack/economy_learning.json';
 
 type Tab = 'log' | 'write' | 'challenge' | 'teacher' | 'report';
-const STAGE_NAME: Record<string, string> = { prologue: 'プロローグ', stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン', evolution: '進化', future: '技術' };
+const STAGE_NAME: Record<string, string> = { prologue: 'プロローグ', stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン', evolution: '進化', future: '技術', lesson: '授業' };
 const RUBRIC = econ.learningLog.rubric as { name: string; '0': string; '1': string; '2': string }[];
 
 /** Written prompts that always appear (so 未回答 is visible), by stage. */

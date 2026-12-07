@@ -23,7 +23,7 @@ export function MenuScreen() {
             <b>{s.player.name}</b>
             <span data-testid="menu-plv">ぼうけんレベル {playerLevel(v4r(s).xp)}</span><span>プレイ時間 {min}分</span><span>なかま {Object.keys(s.monsters).filter((k) => !s.monsters[k as keyof typeof s.monsters]?.borrowed).length}体</span><span>技術 {s.techs.length}個</span>
           </div>
-          {/* 2026-12-07 menu: 冒険ノート / 仲間・進化 / ミラリンク / 図鑑 / 装備・アイテム / ショップ / 投資 / 学習記録 / 設定 (no jobs) */}
+          {/* 2026-12-07 menu: 冒険ノート / 仲間・進化 / ミラリンク / 図鑑 / 装備・アイテム / ショップ / 投資 / 学習記録 / 授業ワークシート / 設定 (no jobs) */}
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
             <Btn icon="quest" onClick={() => openScreen('notebook')} testId="menu-notebook">冒険ノート</Btn>
             <Btn icon="monster" onClick={() => openScreen('lab', { tab: 'evo' })} testId="menu-companions">仲間・進化</Btn>
@@ -33,6 +33,7 @@ export function MenuScreen() {
             <Btn icon="shop" onClick={() => openScreen('shop')} testId="menu-shop">ショップ</Btn>
             <Btn icon="chart" onClick={() => { if (v4r(s).invest.seeded) openScreen('invest'); else toast('グリーンランドを救うと、投資の練習ができるようになるよ'); }} testId="menu-invest">投資</Btn>
             <Btn icon="poster" onClick={() => openScreen('learning')} testId="menu-learning">学習記録</Btn>
+            <Btn icon="quest" onClick={() => openScreen('worksheet')} testId="menu-worksheet">授業ワークシート</Btn>
             <Btn icon="settings" onClick={() => setSub('settings')} testId="btn-open-settings">設定</Btn>
             <Btn icon="map" onClick={() => { if (s.flags['p.cleared']) openScreen('worldmap'); else toast('ワールドゲートはまだ開いていないよ'); }}>ワールドマップ</Btn>
             <Btn icon="save" variant="blue" onClick={() => saveNow(false)} testId="btn-save">セーブする</Btn>

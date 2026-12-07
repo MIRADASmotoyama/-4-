@@ -77,7 +77,12 @@ export interface V4State {
   processed: string[];
   /** last boss-battle party */
   party: MonsterId[];
+  /** 12/07 授業ワークシート: last practice journey (filled automatically) + the business the child wants to support */
+  worksheet?: WorksheetState;
 }
+
+export interface TripRow { era: string; before: number; after: number; a: number; b: number; s: number }
+export interface WorksheetState { trip: TripRow[]; pick: string; at: number }
 
 export function emptyInvest(): InvestState {
   return { cash: 0, lots: [], seeded: false, tutorialDone: false, realized: 0, trades: [], nextLot: 1 };
@@ -171,6 +176,24 @@ export function achievementLabel(eventId: string): string {
     case 'prologue': return '配送センターの問題を解決';
     default: return eventId;
   }
+}
+
+// ------------------------------------------------------------------ 授業ワークシート (12/07)
+/** Keep the latest practice journey (a replay overwrites it: the worksheet shows the most recent trip). */
+export function recordTrip(save: SaveData, rows: TripRow[]) {
+  const s = v4(save);
+  const w = s.worksheet ?? { trip: [], pick: '', at: 0 };
+  w.trip = rows.slice(0, 8).map((r) => ({ ...r }));
+  w.at = Date.now();
+  s.worksheet = w;
+}
+/** The business (investment model id) the child wants to support; '' clears it. */
+export function pickBusiness(save: SaveData, id: string) {
+  const s = v4(save);
+  const w = s.worksheet ?? { trip: [], pick: '', at: 0 };
+  w.pick = id.slice(0, 20);
+  w.at = Date.now();
+  s.worksheet = w;
 }
 
 // ------------------------------------------------------------------ learning log
@@ -285,6 +308,13 @@ export function sanitizeV4(raw: unknown, save: SaveData): V4State {
     }
     out.processed = isStrArr(raw.processed) ? [...new Set(raw.processed)].slice(0, 2000) : [];
     out.party = isStrArr(raw.party) ? (raw.party.slice(0, 3) as MonsterId[]) : [];
+    if (isObj(raw.worksheet)) {
+      const w = raw.worksheet;
+      out.worksheet = {
+        trip: Array.isArray(w.trip) ? w.trip.filter(isObj).slice(0, 8).map((r) => ({ era: typeof r.era === 'string' ? r.era.slice(0, 40) : '', before: Math.max(0, num(r.before)), after: Math.max(0, num(r.after)), a: Math.max(0, num(r.a)), b: Math.max(0, num(r.b)), s: Math.max(0, num(r.s)) })) : [],
+        pick: typeof w.pick === 'string' ? w.pick.slice(0, 20) : '', at: num(w.at),
+      };
+    }
     return out;
   }
   // ---- migration from an older save

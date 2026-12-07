@@ -8,7 +8,7 @@ import { QuizRunner, WriteBox } from '../components/Quiz';
 import { closeOverlay } from '../../core/engine';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
-import { logAnswer, once } from '../../core/v4';
+import { logAnswer, once, recordTrip } from '../../core/v4';
 import { PL_ERAS, PL_LESSON, PL_START, PL_STEP, plSettle, plStrategy, plUnits, type PlAlloc } from '../../content/prelearn';
 
 type Phase = 'intro0' | 'intro1' | 'era' | 'talk' | 'alloc' | 'result' | 'why' | 'lesson' | 'final';
@@ -48,6 +48,7 @@ export function PrelearnSim({ onDone, stage = 'stage01' }: { onDone: () => void;
     const last = history[history.length - 1]?.after ?? PL_START;
     store.setSave((s) => {
       once(s, 'prelearn:done');
+      recordTrip(s, history.map((h) => ({ era: h.era, before: h.before, after: h.after, a: h.alloc.a, b: h.alloc.b, s: h.alloc.s })));
       logAnswer(s, { eventId: 'prelearn:result', stage, kind: 'invest', prompt: '事前学習（タイムトラベル）の結果', answer: `${fmt(PL_START)} → ${fmt(last)} ミラ（${history.map((h) => `${h.era}: 挑戦${h.alloc.a}・安定${h.alloc.b}・ちょきん${h.alloc.s}`).join(' / ')}）` });
     });
     sfx('ok');
