@@ -1,0 +1,9 @@
+{
+ "map": "voltmountain",
+ "target": "all",
+ "step": 1200,
+ "tries": 16,
+ "fails": 0,
+ "reloads": 0,
+ "sample": []
+}

@@ -1,0 +1,5 @@
+pc regions {"stage01":"cleared","stage02":"cleared","stage03":"cleared"} cash 1000 lots 2 xp 605
+ipad regions {"stage01":"cleared","stage02":"cleared","stage03":"cleared"} cash 1000 lots 2 xp 605
+page errors 0 []
+ui check 168 pages; small targets 0 small text 0
+exit 0

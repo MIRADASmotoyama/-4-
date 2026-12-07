@@ -1,0 +1,6 @@
+
+Running 4 tests using 2 workers
+
+  ✓  2 [student] › tests/e2e/normal-play.spec.ts:262:3 › 通常プレイ：相棒 agri でタイトルから第3ステージのエンディングまで（デバッグAPIなし） (15.8m)
+  ✘  1 [student] › tests/e2e/normal-play.spec.ts:262:3 › 通常プレイ：相棒 logi でタイトルから第3ステージのエンディングまで（デバッグAPIなし） (40.0m)
+  ✘  3 [student] › tests/e2e/normal-play.spec.ts:262:3 › 通常プレイ：相棒 tech でタイトルから第3ステージのエンディングまで（デバッグAPIなし） (40.0m)

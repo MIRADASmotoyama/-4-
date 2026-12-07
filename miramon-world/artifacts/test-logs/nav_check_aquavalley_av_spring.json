@@ -1,0 +1,9 @@
+{
+ "map": "aquavalley",
+ "target": "av_spring",
+ "step": 300,
+ "tries": 41,
+ "fails": 0,
+ "reloads": 0,
+ "sample": []
+}

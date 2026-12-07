@@ -1,0 +1,9 @@
+{
+ "map": "greenland",
+ "target": "all",
+ "step": 1200,
+ "tries": 80,
+ "fails": 0,
+ "reloads": 0,
+ "sample": []
+}

@@ -1,0 +1,9 @@
+{
+ "map": "greenland",
+ "target": "cave_ice",
+ "step": 300,
+ "tries": 44,
+ "fails": 0,
+ "reloads": 0,
+ "sample": []
+}

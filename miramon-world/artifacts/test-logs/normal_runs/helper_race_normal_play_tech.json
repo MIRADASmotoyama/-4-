@@ -1,0 +1,11 @@
+{
+ "starter": "tech",
+ "build": "student (dist/, no window.__MW)",
+ "seconds": 2400,
+ "operations": 31,
+ "wrongTries": 0,
+ "hintsUsed": 0,
+ "recruits": {},
+ "events": [],
+ "errors": []
+}

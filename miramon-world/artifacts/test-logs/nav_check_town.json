@@ -1,0 +1,9 @@
+{
+ "map": "town",
+ "target": "all",
+ "step": 1200,
+ "tries": 28,
+ "fails": 0,
+ "reloads": 0,
+ "sample": []
+}

@@ -1,0 +1,7 @@
+town 28 0 0 {} 
+forest 12 0 0 {} 
+greenland 80 0 0 {} 
+aquavalley 16 0 0 {} 
+voltmountain 16 0 0 {} 
+
+[exited with code 0]
