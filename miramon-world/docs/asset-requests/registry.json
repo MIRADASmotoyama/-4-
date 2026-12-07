@@ -10382,6 +10382,156 @@
    "reference": [],
    "filled_by": "既存",
    "prompt": "(ChatGPT made; adopted as is)"
+  },
+  {
+   "id": "tt.navigator",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "invest",
+   "name": "事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン）",
+   "file_name": "navigator.webp",
+   "save_path": "public/assets/tt/navigator.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "transparent": true,
+   "pose": "",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "filled_by": "",
+   "prompt": "Coinmon (official reference) riding a small round time machine with clock gears and a glowing screen, waving, transparent background. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "tt.era1",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "invest",
+   "name": "事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ）",
+   "file_name": "era1.webp",
+   "save_path": "public/assets/tt/era1.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "filled_by": "",
+   "prompt": "an old-fashioned small fantasy town being built: scaffolds, new houses and shops, new power poles, people and small monsters working happily, sepia-tinted warm light. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "tt.era2",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "invest",
+   "name": "事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑）",
+   "file_name": "era2.webp",
+   "save_path": "public/assets/tt/era2.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "filled_by": "",
+   "prompt": "a drought year in a fantasy farm valley: cracked fields, a half-empty river, farmers looking at the sky, a water channel being guarded. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "tt.era3",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "invest",
+   "name": "事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列）",
+   "file_name": "era3.webp",
+   "save_path": "public/assets/tt/era3.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "filled_by": "",
+   "prompt": "a robot boom in a fantasy town: a crowded shop with a long queue for small helper robots, sold-out signs as icons only, a big factory with smoke, festive mood. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "tt.era4",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "invest",
+   "name": "事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる）",
+   "file_name": "era4.webp",
+   "save_path": "public/assets/tt/era4.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "filled_by": "",
+   "prompt": "towns connected by glowing communication lines and antennas, a clinic and a school using video screens, calm modern fantasy town. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
+  },
+  {
+   "id": "tt.company",
+   "status": "missing",
+   "need": "quality",
+   "priority": "A",
+   "category": "invest",
+   "name": "事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし）",
+   "file_name": "company.webp",
+   "save_path": "public/assets/tt/company.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "transparent": false,
+   "pose": "",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "filled_by": "",
+   "prompt": "a time traveler character and children looking through a big round time window: on the left an old factory/farm, on the right a modern one with sensors and robots, no logos, no real people. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos."
   }
  ]
 }

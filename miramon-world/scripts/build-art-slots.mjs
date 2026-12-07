@@ -292,6 +292,23 @@ for (const [dir, [category, label, screens]] of Object.entries(V4)) {
   }
 }
 
+// ---------------------------------------------------------------- 2026-12-07 事前学習「ミラモン投資タイムトラベル」・企業紹介（タイムトラベラー）
+// MIRADAS「タイムトラベラー投資家！」の絵を差し込む枠。元の絵は Claude の作業環境から取得できなかった（公開サイトはネットワーク制限、
+// Drive にはPDF・写真のみ）。ファイルを置けば自動で切り替わる。それまでは既存の正式素材を表示する。
+const TT = [
+  ['navigator', 'タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン）', 'img:assets/monsters/coin.webp', '512x512', 'Coinmon (official reference) riding a small round time machine with clock gears and a glowing screen, waving, transparent background'],
+  ['era1', '時代1：ミラタウンができたころ（家や店がどんどん建つ）', 'img:assets/regions/prologue.webp', '1280x720', 'an old-fashioned small fantasy town being built: scaffolds, new houses and shops, new power poles, people and small monsters working happily, sepia-tinted warm light'],
+  ['era2', '時代2：大かんばつの年（川の水が半分・ひび割れた畑）', 'img:assets/v4/restore/aquavalley_before.webp', '1280x720', 'a drought year in a fantasy farm valley: cracked fields, a half-empty river, farmers looking at the sky, a water channel being guarded'],
+  ['era3', '時代3：ロボットブーム（ロボットが売り切れ・行列）', 'img:assets/v4/link/scene/gear-tech.webp', '1280x720', 'a robot boom in a fantasy town: a crowded shop with a long queue for small helper robots, sold-out signs as icons only, a big factory with smoke, festive mood'],
+  ['era4', '時代4：つながる時代（通信で町と町がつながる）', 'img:assets/v4/link/scene/link-tech.webp', '1280x720', 'towns connected by glowing communication lines and antennas, a clinic and a school using video screens, calm modern fantasy town'],
+  ['company', '企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし）', 'icon:company', '1280x720', 'a time traveler character and children looking through a big round time window: on the left an old factory/farm, on the right a modern one with sensors and robots, no logos, no real people'],
+];
+for (const [id, name, fb, size, desc] of TT) add({
+  id: `tt.${id}`, name: `事前学習・企業紹介：${name}`, category: 'invest', screens: ['事前学習（タイムトラベル）', '投資のれんしゅう', 'ふりかえり：現実の会社'],
+  purpose: 'MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成', file: `assets/tt/${id}.webp`, size, aspect: size === '512x512' ? '1:1' : '16:9', transparent: size === '512x512',
+  reference: ['Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）'], priority: 'A', fallback: fb, prompt: `${desc}. No text, no logos. ${STYLE}`,
+});
+
 // required for the main flow (screens every player sees) vs. quality-up extras
 const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);
 for (const x of slots) x.need = REQUIRED.has(x.category) && x.priority !== 'C' ? 'required' : 'quality';

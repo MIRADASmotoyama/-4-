@@ -9707,6 +9707,144 @@
    "fallback": "icon:star",
    "prompt": "(ChatGPT made; adopted as is)",
    "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "tt.navigator",
+   "name": "事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン）",
+   "category": "invest",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "file": "assets/tt/navigator.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "fallback": "img:assets/monsters/coin.webp",
+   "prompt": "Coinmon (official reference) riding a small round time machine with clock gears and a glowing screen, waving, transparent background. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tt.era1",
+   "name": "事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ）",
+   "category": "invest",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "file": "assets/tt/era1.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "fallback": "img:assets/regions/prologue.webp",
+   "prompt": "an old-fashioned small fantasy town being built: scaffolds, new houses and shops, new power poles, people and small monsters working happily, sepia-tinted warm light. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tt.era2",
+   "name": "事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑）",
+   "category": "invest",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "file": "assets/tt/era2.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "fallback": "img:assets/v4/restore/aquavalley_before.webp",
+   "prompt": "a drought year in a fantasy farm valley: cracked fields, a half-empty river, farmers looking at the sky, a water channel being guarded. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tt.era3",
+   "name": "事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列）",
+   "category": "invest",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "file": "assets/tt/era3.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "fallback": "img:assets/v4/link/scene/gear-tech.webp",
+   "prompt": "a robot boom in a fantasy town: a crowded shop with a long queue for small helper robots, sold-out signs as icons only, a big factory with smoke, festive mood. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tt.era4",
+   "name": "事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる）",
+   "category": "invest",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "file": "assets/tt/era4.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "fallback": "img:assets/v4/link/scene/link-tech.webp",
+   "prompt": "towns connected by glowing communication lines and antennas, a clinic and a school using video screens, calm modern fantasy town. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "tt.company",
+   "name": "事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし）",
+   "category": "invest",
+   "screens": [
+    "事前学習（タイムトラベル）",
+    "投資のれんしゅう",
+    "ふりかえり：現実の会社"
+   ],
+   "purpose": "MIRADAS「タイムトラベラー投資家！」の絵（ユーザー所有）を優先して差し込む。無ければ ChatGPT で新規作成",
+   "file": "assets/tt/company.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）"
+   ],
+   "fallback": "icon:company",
+   "prompt": "a time traveler character and children looking through a big round time window: on the left an old factory/farm, on the right a modern one with sensors and robots, no logos, no real people. No text, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
   }
  ]
 }

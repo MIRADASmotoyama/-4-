@@ -148,3 +148,35 @@
 .lg .tabs { padding-right: 150px; flex-wrap: wrap; }
 .bt-cutin .bt-cutfx { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; transform: translate(-50%, -50%); opacity: 0.85; z-index: -1; animation: bt-spin 1.3s ease-out; }
 @keyframes bt-spin { from { transform: translate(-50%, -50%) rotate(-40deg) scale(0.6); } to { transform: translate(-50%, -50%) rotate(0) scale(1); } }
+/* 12/07 review: toasts no longer cover panel headings; the diagnosis gets its own cream panel */
+.toast-wrap.over-panel { top: auto; bottom: 14px; }
+.toast-wrap.over-panel .toast { font-size: 16px; padding: 6px 20px; }
+.diag-wrap { width: 900px; max-width: 94%; margin: 20px auto 0; padding: 22px 26px 24px; background: #fffaf0; border: 4px solid #1d2b53; border-radius: 22px; box-shadow: 0 8px 0 rgba(29,43,83,0.25); position: relative; z-index: 2; }
+.diag-wrap .diag-q { color: #1d2b53; text-align: center; }
+/* 12/07: investment targets are Miramon businesses — monster art with the business icon as a badge */
+.biz-icon { position: relative; display: inline-block; flex-shrink: 0; }
+.biz-icon .biz-badge { position: absolute; right: -4px; bottom: -4px; width: 45%; height: 45%; object-fit: contain; background: #fff; border: 2px solid var(--ink); border-radius: 50%; padding: 1px; }
+.inv-model .biz-icon img.biz-badge { width: 45%; height: 45%; }
+/* 12/07 事前学習「ミラモン投資タイムトラベル」 */
+.pl-panel { position: absolute; inset: 20px 30px; overflow: auto; }
+.pl { display: flex; flex-direction: column; gap: 12px; }
+.pl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pl-card { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 12px; text-align: center; font-weight: 700; }
+.pl-card b { font-size: 20px; }
+.pl-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0; list-style: none; counter-reset: s; margin: 0; }
+.pl-steps li { counter-increment: s; background: #fff3b0; border: 3px solid var(--ink); border-radius: 14px; padding: 12px; font-weight: 900; text-align: center; }
+.pl-steps li::before { content: counter(s) ' '; color: #e0533d; }
+.pl-era { display: flex; gap: 16px; align-items: flex-start; }
+.pl-news { margin: 8px 0 0; padding-left: 20px; font-weight: 700; }
+.pl-talks, .pl-alloc { display: flex; flex-direction: column; gap: 8px; }
+.pl-talk { display: flex; gap: 10px; align-items: center; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 6px 12px; font-weight: 700; }
+.pl-talk.a { background: #fff1ec; } .pl-talk.b { background: #eef7ff; } .pl-talk.s { background: #fffbe6; }
+.pl-total { font-size: 22px; font-weight: 900; text-align: center; }
+.pl-table { border-collapse: collapse; width: 100%; font-weight: 700; }
+.pl-table td { border-bottom: 2px solid #d8dcea; padding: 4px 8px; }
+.inv-pre { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff3b0; border: 3px solid var(--ink); border-radius: 14px; padding: 6px 10px; }
+.tt-banner { display: flex; gap: 12px; align-items: center; background: linear-gradient(90deg, #e9e4ff, #fff8e7); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; }
+/* 12/07: quizzes inside the practice time-travel sit in the page (not a clipped overlay) */
+.pl .quiz-wrap { position: static; inset: auto; background: none; display: block; }
+.pl .quiz-panel { width: 100%; max-width: 100%; max-height: none; overflow: visible; box-shadow: none; }
+.pl-panel .pl > .row:first-child { padding-right: 150px; }

@@ -78,9 +78,11 @@ const TEAM = { stage01: ['aqua', 'agri', 'friz', 'logi'], stage02: ['aqua', 'gea
         await page.click('[data-testid=bt-win-ok]'); await page.waitForTimeout(1300);
         await adv('[data-testid=btn-reward-ok]');
         await page.click('[data-testid=btn-reward-ok]'); await page.waitForTimeout(300);
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 80; i++) {
           if (!(await page.locator('[data-testid=after-clear]').count())) break;
           if (await page.locator('[data-testid=quiz]').count()) { const a = await page.evaluate(() => window.__MW.quizAnswer); await page.click(`[data-testid=quiz-opt-${a}]`); await page.click('[data-testid=quiz-next]'); continue; }
+          if (await page.locator('[data-testid=prelearn]').count()) { if (await page.locator('[data-testid=pl-split]').count()) { await page.click('[data-testid=pl-split]'); await page.click('[data-testid=pl-go]'); } else if (await page.locator('[data-testid=pl-done]').count()) await page.click('[data-testid=pl-done]'); else if (await page.locator('[data-testid=pl-next]').count()) await page.click('[data-testid=pl-next]'); await page.waitForTimeout(150); continue; }
+          if (await page.locator('[data-testid=tut-amt-0]').count()) await page.click('[data-testid=tut-amt-0]'); // this run invests nothing
           if (await page.locator('[data-testid=tut-next]').count()) { await page.click('[data-testid=tut-next]'); continue; }
           if (await page.locator('[data-testid=ac-next]').count()) { await page.click('[data-testid=ac-next]'); await page.waitForTimeout(150); continue; }
           break;
@@ -88,7 +90,7 @@ const TEAM = { stage01: ['aqua', 'agri', 'friz', 'logi'], stage02: ['aqua', 'gea
         row.push((await sv()).v4.regions[stage]);
       } catch (e) {
         while (row.length < 11) row.push('');
-        row[10] = `ERROR: ${String(e.message || e).slice(0, 80)}`;
+        row[10] = `ERROR: ${String(e.message || e).split('\n').slice(0, 3).join(' ').replace(/,/g, ' ').slice(0, 200)}`;
       }
       row.push(errs.length);
       rows.push(row);

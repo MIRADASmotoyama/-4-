@@ -155,6 +155,7 @@ export function ZukanScreen() {
                   );
                 })}
               </div>
+              <div className="tt-banner" data-testid="zco-timetravel"><Art slot="tt.company" size={undefined} fit="cover" style={{ width: 150, height: 84, borderRadius: 10, border: '3px solid #1d2b53' }} /><div><b>タイムトラベラーの目で「昔と今」をくらべよう</b><div style={{ fontSize: 14, fontWeight: 700 }}>ミラモンの事業と同じような仕事を、現実の会社がどう続けてきたか見てみよう。</div></div></div>
               <div className="z-sec"><span className="z-kind real">地域を救って出会った会社</span><span className="muted">地域を救ったあとに名前が出るよ。事業の紹介だけで、協賛・おすすめ・投資の対象ではありません。</span></div>
               <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }} data-testid="zco-pack">
                 {COMPANY_CARDS.filter((c) => !CASE_IDS.has(c.id)).map((c) => {

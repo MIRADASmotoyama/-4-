@@ -11,7 +11,7 @@ export const INVEST = inv;
 export const NOTICE = inv.notice;
 export const STEP = inv.purchaseStep;
 export const SEED = inv.seedMoney;
-export interface Model { id: string; name: string; unlockStage: string; extraUnlock: string | null; description: string }
+export interface Model { id: string; name: string; monster: string; unlockStage: string; extraUnlock: string | null; description: string }
 export const MODELS = inv.models as Model[];
 export const MODEL_MAP = Object.fromEntries(MODELS.map((m) => [m.id, m])) as Record<string, Model>;
 export interface Update { stage: string; model: string; pct: number; fictionalNews: string; quiz: { id: string; prompt: string; options: string[]; answerIndex: number; explanation: string; retry: boolean } }
@@ -55,8 +55,8 @@ export function holdingsValue(save: SaveData) {
 /** Buy `amount` (a multiple of 1,000) of a model from investment cash. Returns an error text or null. */
 export function buy(save: SaveData, modelId: string, amount: number, stage: string): string | null {
   const m = MODEL_MAP[modelId];
-  if (!m) return 'モデルが見つからない';
-  if (!modelUnlocked(save, m)) return 'まだ選べないモデルだよ';
+  if (!m) return '事業が見つからない';
+  if (!modelUnlocked(save, m)) return 'まだ選べない事業だよ';
   if (amount <= 0 || amount % STEP !== 0) return `${STEP.toLocaleString()}ミラ単位で選んでね`;
   const s = v4(save).invest;
   if (s.cash < amount) return '投資用のお金が足りないよ';

@@ -1,3 +1,4 @@
+import { MONSTER_MAP } from '../../src/content/monsters';
 // 2026-12-07: fictional investment model rules (pack investment.json).
 import { describe, it, expect } from 'vitest';
 import { newSave } from '../../src/core/save';
@@ -67,6 +68,7 @@ describe('investment', () => {
   it('rounds half up and keeps no real company ids in the models', () => {
     expect(roundHalfUp(1012.5)).toBe(1013);
     expect(MODELS.length).toBe(9);
-    for (const m of MODELS) expect(m.name).toMatch(/モデル$/);
+    // 12/07: every investment target is a fictional business run by a Miramon (〇〇モンの「…」事業)
+    for (const m of MODELS) { expect(m.name).toMatch(/^.+モンの「.+」事業$/); expect(m.monster).toBeTruthy(); expect(m.name.startsWith(MONSTER_MAP[m.monster as 'agri'].name)).toBe(true); }
   });
 });

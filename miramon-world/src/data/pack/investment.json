@@ -1,71 +1,80 @@
 {
- "notice": "架空の学習用モデル。実在企業の株価・成績・予測とは無関係。",
+ "notice": "ミラモンたちの架空の事業（学習用）。実在企業の株価・成績・予測とは無関係。",
  "seedMoney": 3000,
  "purchaseStep": 1000,
  "rounding": "keep rational/integer fixed-point internally; round half-up per sold lot, display consistent total",
  "models": [
   {
    "id": "farm",
-   "name": "食料生産技術モデル",
+   "name": "アグリモンの「スマート農場」事業",
    "unlockStage": "stage01",
    "extraUnlock": null,
-   "description": "食料生産技術を支える架空の事業を学ぶ投資モデル"
+   "description": "アグリモンが、水と土のデータを見ながら畑で作物を育てる事業（架空）",
+   "monster": "agri"
   },
   {
    "id": "cold",
-   "name": "食品保存・輸送モデル",
+   "name": "フリズモンの「れいぞう倉庫」事業",
    "unlockStage": "stage01",
    "extraUnlock": null,
-   "description": "食品保存・輸送を支える架空の事業を学ぶ投資モデル"
+   "description": "フリズモンが、とれた野菜や魚を冷やして長持ちさせる事業（架空）",
+   "monster": "friz"
   },
   {
    "id": "food",
-   "name": "食品流通モデル",
+   "name": "ロジモンの「食べもの配送」事業",
    "unlockStage": "stage01",
    "extraUnlock": null,
-   "description": "食品流通を支える架空の事業を学ぶ投資モデル"
+   "description": "ロジモンが、畑や倉庫からお店や家へ食べものを運ぶ事業（架空）",
+   "monster": "logi"
   },
   {
    "id": "smart",
-   "name": "自動化技術モデル",
+   "name": "テックモンの「農業ロボット」事業",
    "unlockStage": "stage01",
    "extraUnlock": "agri-tech",
-   "description": "自動化技術を支える架空の事業を学ぶ投資モデル"
+   "description": "テックモンが、畑仕事を手伝う機械やロボットをつくる事業（架空）",
+   "monster": "tech"
   },
   {
    "id": "water",
-   "name": "水供給設備モデル",
+   "name": "アクアモンの「水とどけ」事業",
    "unlockStage": "stage02",
    "extraUnlock": null,
-   "description": "水供給設備を支える架空の事業を学ぶ投資モデル"
+   "description": "アクアモンが、水路やパイプで町や畑に水を届ける事業（架空）",
+   "monster": "aqua"
   },
   {
    "id": "purify",
-   "name": "水処理技術モデル",
+   "name": "キュアモンの「きれいな水」事業",
    "unlockStage": "stage02",
    "extraUnlock": null,
-   "description": "水処理技術を支える架空の事業を学ぶ投資モデル"
+   "description": "キュアモンが、水をきれいにして安心して使えるようにする事業（架空）",
+   "monster": "cure"
   },
   {
    "id": "monitor",
-   "name": "設備点検モデル",
+   "name": "ドロモンの「空から点検」事業",
    "unlockStage": "stage02",
    "extraUnlock": "aqua:form2",
-   "description": "設備点検を支える架空の事業を学ぶ投資モデル"
+   "description": "ドロモンが、空から水道管や設備を点検してもれを見つける事業（架空）",
+   "monster": "dro"
   },
   {
    "id": "electric",
-   "name": "電力供給モデル",
+   "name": "エネルモンの「発電所」事業",
    "unlockStage": "stage03",
    "extraUnlock": null,
-   "description": "電力供給を支える架空の事業を学ぶ投資モデル"
+   "description": "エネルモンが、電気をつくって町に送る事業（架空）",
+   "monster": "ener"
   },
   {
    "id": "storage",
-   "name": "蓄電技術モデル",
+   "name": "リンクモンの「電気ためる」事業",
    "unlockStage": "stage03",
    "extraUnlock": "ener:form2",
-   "description": "蓄電技術を支える架空の事業を学ぶ投資モデル"
+   "description": "リンクモンが、昼にあまった電気をためて夜に回す事業（架空）",
+   "monster": "link"
   }
  ],
  "updates": [
@@ -76,14 +85,14 @@
    "fictionalNews": "水の供給が安定して、作物の生産を支える設備への注文が増えた。",
    "quiz": {
     "id": "stage02.farm",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "設備の需要が増えた",
      "水を使う仕事がなくなった",
      "株価は必ず上がる決まりだから"
     ],
     "answerIndex": 0,
-    "explanation": "設備への需要増加がモデルの成長期待につながった。",
+    "explanation": "設備への需要増加が事業の成長期待につながった。",
     "retry": true
    }
   },
@@ -94,7 +103,7 @@
    "fictionalNews": "ゲーム世界の冷却設備の運転費が増え、利益の見通しが下がった。",
    "quiz": {
     "id": "stage02.cold",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "投資をした人が少し休んだから",
      "運転費が増えた",
@@ -112,7 +121,7 @@
    "fictionalNews": "水が安定して食料の取引が活発になった。",
    "quiz": {
     "id": "stage02.food",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "利益が保証されている",
      "食料の取引が増えた",
@@ -130,7 +139,7 @@
    "fictionalNews": "水の使い方を測る機器の注文が増えた。",
    "quiz": {
     "id": "stage02.smart",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "機器への需要が増えた",
      "水が必要なくなった",
@@ -148,7 +157,7 @@
    "fictionalNews": "ゲーム世界で農業設備の材料費が上がり、費用が増えた。",
    "quiz": {
     "id": "stage03.farm",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "作物の名前が変わった",
      "水がすべてなくなった",
@@ -166,7 +175,7 @@
    "fictionalNews": "電力が安定し、保存と輸送のサービスを利用する地域が増えた。",
    "quiz": {
     "id": "stage03.cold",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "サービスの需要が増えた",
      "食料を保存しなくなった",
@@ -184,7 +193,7 @@
    "fictionalNews": "ゲーム世界で配送費が増えた。",
    "quiz": {
     "id": "stage03.food",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "配送にかかる費用が増えた",
      "食料が必要なくなった",
@@ -202,7 +211,7 @@
    "fictionalNews": "設備を効率よく動かす技術の注文が増えた。",
    "quiz": {
     "id": "stage03.smart",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "設備が全て止まった",
      "数字が大きいと必ず得する",
@@ -220,7 +229,7 @@
    "fictionalNews": "電動ポンプが安定して使えるようになり、設備への注文が増えた。",
    "quiz": {
     "id": "stage03.water",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "設備の利用が広がった",
      "水が不要になった",
@@ -238,10 +247,10 @@
    "fictionalNews": "ゲーム世界で処理設備の運転に必要な材料費が増えた。",
    "quiz": {
     "id": "stage03.purify",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "水処理の知識がなくなった",
-     "他のモデルの価格が同じだから",
+     "他の事業の価格が同じだから",
      "材料費が増えた"
     ],
     "answerIndex": 2,
@@ -256,7 +265,7 @@
    "fictionalNews": "設備の異常を早く見つける技術の注文が増えた。",
    "quiz": {
     "id": "stage03.monitor",
-    "prompt": "このモデルの評価額が変わった理由は？",
+    "prompt": "この事業の評価額が変わった理由は？",
     "options": [
      "点検が禁止された",
      "株価が固定されている",
@@ -270,7 +279,7 @@
  ],
  "updateOnce": "stage clear event; before unlock; no replay; apply to lots existing before event",
  "tutorial": [
-  "投資は会社の持分にお金を出すこと。ここでは実在企業ではなく架空の学習用モデルを使う。",
+  "投資は会社の持分にお金を出すこと。ここでは実在企業ではなく、ミラモンたちの架空の事業を使う。",
   "1,000ミラずつ選んで購入できる。投資しないでお金を残してもいい。",
   "評価額は上がることも下がることもある。＋20%なら1,000→1,200ミラ。",
   "次の−10%は1,200を基準にする。1,080ミラになる。",
@@ -278,7 +287,7 @@
  ],
  "recordPrompts": [
   "どんな事業に興味を持った？",
-  "このモデルに投資する／しない理由は？",
+  "この事業に投資する／しない理由は？",
   "結果が変わった理由を説明しよう。次はどう考える？"
  ],
  "lastStage": "stage03; no updates until future stages",

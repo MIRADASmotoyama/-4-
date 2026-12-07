@@ -82,7 +82,10 @@ test.describe('education redesign', () => {
     await page.screenshot({ path: `${SHOTS}/r04_monster_work.png` });
     await page.click('[data-testid=btn-finish]');
     const s = await save(page);
-    expect(s.usedActions.stage01).toEqual(expect.arrayContaining(['a_01_water_aqua', 'a_01_grow_agri', 'a_01_cold_friz', 'a_01_logi_logi']));
+    // 12/07: finishing approves the plan (作戦の鍵); the actions are recorded with the approved snapshot and copied to
+    // usedActions only when the final boss is beaten (the region is restored from that snapshot)
+    expect(s.v4.approved.stage01.usedActions).toEqual(expect.arrayContaining(['a_01_water_aqua', 'a_01_grow_agri', 'a_01_cold_friz', 'a_01_logi_logi']));
+    expect(s.v4.regions.stage01).toBe('planApproved');
   });
 
   test('real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found', async ({ page }) => {

@@ -2,6 +2,7 @@
 # 2026-12-07 hand-off ZIPs for the ChatGPT review (each < 30MB):
 #   Part1 仕様・実装報告・テスト結果・素材採用・内容確認・差分（テキスト）
 #   Part2 ゲーム画面（PC 1280x720 / iPad 1024x768）＋採用素材の一覧シート
+#   Part3+Part4 遊べるゲーム（dist/ を2つに分けたもの。同じ場所に展開 → start_windows.bat / start_mac.command）
 # Usage: bash scripts/make-handoff-v4.sh [YYYYMMDD]
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -57,6 +58,20 @@ cat > "$P2/README.md" <<EOF
 - 番号：01 タイトル、02-05 相棒診断・おすすめ・加入クイズ、s1/s2/s3_10-24 各地域（初戦・撤退・ボード5段階・鍵・仲間選び・再戦・勝利・復旧・報酬・ふりかえり）、30-31 投資、40 メニュー、41-43 図鑑、50-51 学習記録、60 研究所ミラリンク。
 - adopted_assets/ … public/assets/v4/ に採用した素材の一覧シート（フォルダごと）。決定理由は Part1 の ASSET_ADOPTION.csv。
 EOF
+
+# ---- Part3 + Part4: the playable game (built dist/, split in two so each ZIP < 30MB; both unpack into MIRAMON_WORLD_game/)
+if [ "${PLAY:-1}" = 1 ]; then
+  [ -f dist/index.html ] || { echo "dist/ missing: run npm run build first"; exit 1; }
+  P3="$T/${N}_Part3_play_game_$D"; P4="$T/${N}_Part4_play_images_$D"
+  G3="$P3/MIRAMON_WORLD_game"; G4="$P4/MIRAMON_WORLD_game"
+  mkdir -p "$G3/game" "$G4/game/assets"
+  BIG="v4 cards facilities jobs roles work"
+  cp dist/index.html "$G3/game/"; mkdir -p "$G3/game/assets"
+  for e in dist/assets/*; do b=$(basename "$e"); case " $BIG " in *" $b "*) cp -r "$e" "$G4/game/assets/";; *) cp -r "$e" "$G3/game/assets/";; esac; done
+  cp scripts/play/start_mac.command scripts/play/start_windows.bat scripts/play/serve.ps1 scripts/play/README_PLAY.md "$G3/"
+  cp scripts/play/README_PLAY.md "$P3/README_PLAY.md"; cp scripts/play/README_PLAY.md "$P4/README_PLAY.md"
+  git log -1 --format='build from commit %H (%s)' > "$G3/BUILD.txt"
+fi
 
 (cd "$T" && for p in */; do zip -qr "${p%/}.zip" "$p"; done)
 mv "$T"/*.zip "$OUT/"

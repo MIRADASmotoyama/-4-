@@ -162,15 +162,24 @@ export async function fightBattle(page: Page, maxTurns = 40) {
 /** Walk through the after-clear steps (summary → news → reason quiz → professor → companies → [seed + tutorial] → invest → [dream]). */
 export async function finishAfterClear(page: Page, invest = 0) {
   let picked = false;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 100; i++) {
     if (!(await page.locator('[data-testid=after-clear]').count())) return true;
-    if (await page.locator('[data-testid=quiz]').count()) { await answerQuiz(page); continue; }
+    if (await page.locator('[data-testid=quiz]').count()) { await answerQuiz(page, 6, 0); continue; }
+    if (await page.locator('[data-testid=prelearn]').count()) { await stepPrelearn(page); continue; }
     if (!picked && (await page.locator(`[data-testid=tut-amt-${invest}]`).count())) { await page.click(`[data-testid=tut-amt-${invest}]`); picked = true; if (invest) await page.locator('[data-testid^=tut-model-]').first().click(); }
     if (await page.locator('[data-testid=tut-next]').count()) { await page.click('[data-testid=tut-next]'); await page.waitForTimeout(120); continue; }
     if (await page.locator('[data-testid=ac-next]').count()) { await page.click('[data-testid=ac-next]'); await page.waitForTimeout(200); continue; }
     await page.waitForTimeout(200);
   }
   return false;
+}
+
+/** One click of the 事前学習 (practice time-travel): split evenly when choosing, otherwise go on / finish. */
+export async function stepPrelearn(page: Page) {
+  if (await page.locator('[data-testid=pl-split]').count()) { await page.click('[data-testid=pl-split]'); await page.click('[data-testid=pl-go]'); }
+  else if (await page.locator('[data-testid=pl-done]').count()) await page.click('[data-testid=pl-done]');
+  else if (await page.locator('[data-testid=pl-next]').count()) await page.click('[data-testid=pl-next]');
+  await page.waitForTimeout(120);
 }
 
 /** 5-step board from step 1: problem (answer 1) → connect every cause → assign (null = なし) → impact → verify. */

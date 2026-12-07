@@ -285,6 +285,10 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=linkmon-agri]');
     await page.click('[data-testid=linkmon-aqua]');
     await page.click('[data-testid=btn-link]');
+    // 12/07: a new link is explained (scene art) and checked with one question before it is registered
+    await expect(page.locator('[data-testid=ml-explain]')).toBeVisible();
+    await page.click('[data-testid=ml-explain-next]');
+    await answerQuiz(page);
     // discovery effect (design 03) appears and is dismissed by the player
     await expect(page.locator('[data-testid=ml-found]')).toContainText('新しい技術を発見');
     await page.screenshot({ path: `${SHOTS}/17_miralink.png` });
@@ -292,12 +296,17 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=btn-ml-found-ok]');
     await page.click('[data-testid=labtab-evo]');
     await page.click('[data-testid=evo-agri]');
+    // 12/07: evolution = level + 2 kinds of specialty achievements + a 3-question quiz (no items or flags).
+    // (agri already has its starter event and the Mira-Link above → 2 kinds)
+    await expect(page.locator('[data-testid=evo-achv]')).not.toContainText('まだない');
     await page.click('[data-testid=btn-evolve]');
-    // evolution challenge: one question; a wrong answer shows the knowledge page as a hint
-    await expect(page.locator('[data-testid=evo-quiz]')).toBeVisible();
-    await page.click('[data-testid=evo-choice-1]');
-    await expect(page.locator('[data-testid=evo-hint]')).toContainText('ヒント');
-    await page.click('[data-testid=evo-choice-0]');
+    await expect(page.locator('[data-testid=evo-quiz] [data-testid=quiz]')).toBeVisible();
+    // a wrong answer shows the explanation and lets the player try again
+    const a0 = await page.evaluate(() => (window as any).__MW.quizAnswer);
+    await page.click(`[data-testid=quiz-opt-${a0 === 0 ? 1 : 0}]`);
+    await expect(page.locator('[data-testid=quiz-explain]')).toContainText('もう一度');
+    await page.click('[data-testid=quiz-next]');
+    await answerQuiz(page);
     await expect(page.locator('[data-testid=evo-learned]')).toContainText('産業');
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${SHOTS}/18_evolution.png` });

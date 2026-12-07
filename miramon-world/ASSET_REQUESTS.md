@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-07　／　登録スロット **441件**：取得済み **283件**・未作成 **158件**（優先度A 39・B 72・C 47）
+> 最終更新：2026-12-07　／　登録スロット **447件**：取得済み **283件**・未作成 **164件**（優先度A 45・B 72・C 47）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -45,13 +45,13 @@
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 39 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 45 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（158件：必須 48・追加 110）
+## 2. 不足している素材（164件：必須 48・追加 116）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -120,6 +120,12 @@
 | `icon.local.storage` | 村の人の協力：日かげの倉庫に入れかえる | `public/assets/cards/local_storage.webp` | 512x512 |
 | `icon.local.delivery` | 村の人の協力：農家の軽トラックを借りる | `public/assets/cards/local_delivery.webp` | 512x512 |
 | `bg.recruit.ice_storage` | 課題解決バトル：氷の洞窟の食料庫 | `public/assets/bg/recruit_ice_storage.jpg` | 1920x1080 |
+| `tt.navigator` | 事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン） | `public/assets/tt/navigator.webp` | 512x512・透過 |
+| `tt.era1` | 事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ） | `public/assets/tt/era1.webp` | 1280x720 |
+| `tt.era2` | 事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑） | `public/assets/tt/era2.webp` | 1280x720 |
+| `tt.era3` | 事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列） | `public/assets/tt/era3.webp` | 1280x720 |
+| `tt.era4` | 事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる） | `public/assets/tt/era4.webp` | 1280x720 |
+| `tt.company` | 事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし） | `public/assets/tt/company.webp` | 1280x720 |
 
 ---
 

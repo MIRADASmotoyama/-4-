@@ -96,11 +96,12 @@ const PLANS = {
       await page.click('[data-testid=bt-win-ok]'); await page.waitForTimeout(1600); await shot(`${k}_21_restore`);
       await adv('[data-testid=btn-reward-ok]'); await shot(`${k}_22_reward`);
       await page.click('[data-testid=btn-reward-ok]'); await page.waitForTimeout(400);
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 70; i++) {
         if (!(await page.locator('[data-testid=after-clear]').count())) break;
         await shot(`${k}_23_after_${String(i).padStart(2, '0')}`);
         if (await page.locator('[data-testid=quiz]').count()) { await quiz(); continue; }
-        if (await page.locator('[data-testid=tut-amt-2000]').count()) { await page.click('[data-testid=tut-amt-2000]'); await page.locator('[data-testid^=tut-model-]').first().click(); }
+        if (await page.locator('[data-testid=prelearn]').count()) { if (await page.locator('[data-testid=pl-split]').count()) { await page.click('[data-testid=pl-split]'); await page.waitForTimeout(150); await shot(`${k}_23_after_${String(i).padStart(2, '0')}b_alloc`); await page.click('[data-testid=pl-go]'); } else if (await page.locator('[data-testid=pl-done]').count()) await page.click('[data-testid=pl-done]'); else if (await page.locator('[data-testid=pl-next]').count()) await page.click('[data-testid=pl-next]'); await page.waitForTimeout(150); continue; }
+                if (await page.locator('[data-testid=tut-amt-2000]').count()) { await page.click('[data-testid=tut-amt-2000]'); await page.locator('[data-testid^=tut-model-]').first().click(); }
         if (await page.locator('[data-testid=tut-next]').count()) { await page.click('[data-testid=tut-next]'); await page.waitForTimeout(150); continue; }
         if (await page.locator('[data-testid=ac-next]').count()) { await page.click('[data-testid=ac-next]'); await page.waitForTimeout(250); continue; }
         break;

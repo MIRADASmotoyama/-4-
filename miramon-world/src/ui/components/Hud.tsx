@@ -126,7 +126,8 @@ export function Toasts() {
     setTimeout(() => setItems((xs) => xs.filter((x) => x.key !== t.key)), 3200);
   }
   return (
-    <div className="toast-wrap" data-testid="toasts">
+    // over a panel screen the toast moves to the bottom centre so it never covers a heading or a question
+    <div className={`toast-wrap${g.ui.overlay ? ' over-panel' : ''}`} data-testid="toasts">
       {items.map((x) => <div key={x.key} className="toast">{x.text}</div>)}
     </div>
   );

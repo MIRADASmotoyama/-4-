@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-07（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（158件）を参照。
+> 最終更新：2026-12-07（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（164件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -38,6 +38,9 @@
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
 | ステージ出発 | `bg.greenland.before` `bg.aquavalley.before` `bg.voltmountain.before` `region.stage04` `region.stage05` `region.stage06` ほか | 9 |
+| 事前学習（タイムトラベル） | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
+| 投資のれんしゅう | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
+| ふりかえり：現実の会社 | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
 | ワールドマップ（地域パネル） | `region.stage04` `region.stage05` `region.stage06` `region.stage07` `region.stage08` `region.bonus` | 6 |
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
@@ -45,9 +48,6 @@
 | 作戦ボード（第1ステージ） | `icon.local.water` `icon.local.farm` `icon.local.storage` `icon.local.delivery` | 4 |
 | ミラマート | `bg.shop` `item.berry` `item.pebble` `item.work_gloves` | 4 |
 | 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
-| 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
-| 課題解決プロジェクト（配置・実行・結果） | `fac.powerplant` `fac.hydro` `fac.town` | 3 |
-| 課題解決ボード（フェーズ2〜4） | `card.map.sick` `card.map.waste` `card.map.dark` | 3 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 
@@ -90,6 +90,12 @@
 - **村の人の協力：日かげの倉庫に入れかえる** → `public/assets/cards/local_storage.webp`（512x512）
 - **村の人の協力：農家の軽トラックを借りる** → `public/assets/cards/local_delivery.webp`（512x512）
 - **課題解決バトル：氷の洞窟の食料庫** → `public/assets/bg/recruit_ice_storage.jpg`（1920x1080）
+- **事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン）** → `public/assets/tt/navigator.webp`（512x512・透過）
+- **事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ）** → `public/assets/tt/era1.webp`（1280x720）
+- **事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑）** → `public/assets/tt/era2.webp`（1280x720）
+- **事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列）** → `public/assets/tt/era3.webp`（1280x720）
+- **事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる）** → `public/assets/tt/era4.webp`（1280x720）
+- **事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし）** → `public/assets/tt/company.webp`（1280x720）
 
 ## 4. 守ってほしいこと
 - 既存キャラクター（主人公・ミラ博士・NPC・ミラモン12体）の顔・配色・特徴を変えない。参考：`design/source-art/`
