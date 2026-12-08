@@ -189,7 +189,11 @@ add(
     { label: 'くわしい配置画面', actions: [open('placement', { stage: 'stage01' })] },
     { label: '原因マップ（前のボード）を見る', actions: [open('board', { stage: 'stage01' })] },
   ]),
-  d('s1_hq_after', [['dr_mira', '（通信）グリーンランドは見ちがえるようだね。プロジェクトの記録は図鑑の「世界の課題」で見返せるよ。']]),
+  d('s1_hq_after', [['dr_mira', '（通信）グリーンランドは見ちがえるようだね。でも……人がふえて、雨がへる年が来たら？ 新しい問題に挑んでみるかい？']], undefined, [
+    { label: '新しい問題に挑む（発展・任意）', actions: [open('quest5', { stage: 'stage01', adv: true })] },
+    { label: '探究の記録を見る', actions: [open('learning', { tab: 'think' })] },
+    { label: 'あとで', actions: [] },
+  ]),
   d('s1_board_done', [
     ['dr_mira', '（通信）すばらしい整理だ！ 食料不足は、1つの原因だけで起きていたわけじゃないんだね。'],
     ['dr_mira', '水を確保する力、作物を育てる力、冷やして保存する力、運ぶ力……。'],
@@ -277,7 +281,11 @@ add(
     { label: '原因マップ（前のボード）を見る', actions: [open('board', { stage: 'stage02' })] },
   ]),
   d('s2_hq_need', [['dr_mira', '（通信）村長さん・漁師さんの話と、わき水の調査がそろったら計画を立てよう。']]),
-  d('s2_hq_after', [['dr_mira', '（通信）アクアバレーの水は安全になった。量と質、両方を考えたキミの計画のおかげだ。']]),
+  d('s2_hq_after', [['dr_mira', '（通信）アクアバレーの水は安全になった。でも、村の人がふえたら？ 雨が降らない週が来たら？']], undefined, [
+    { label: '新しい問題に挑む（発展・任意）', actions: [open('quest5', { stage: 'stage02', adv: true })] },
+    { label: '探究の記録を見る', actions: [open('learning', { tab: 'think' })] },
+    { label: 'あとで', actions: [] },
+  ]),
   d('s2_clear', [
     ['mother', '村じゅうに、安全な水が届いたわ！'],
     ['dr_mira', 'すばらしい！ 水は「ある」だけではなく、「きれいで」「届く」ことが大切なんだね。'],
@@ -307,7 +315,11 @@ add(
     { label: '原因マップ（前のボード）を見る', actions: [open('board', { stage: 'stage03' })] },
   ]),
   d('s3_hq_need', [['dr_mira', '（通信）町の人たちの話を聞いてから、時間ごとの電気の計画を立てよう。']]),
-  d('s3_hq_after', [['dr_mira', '（通信）ボルトマウンテンの夜が明るくなったね。']]),
+  d('s3_hq_after', [['dr_mira', '（通信）ボルトマウンテンの夜が明るくなったね。'], ['dr_mira', '天気が変わる日にも、町の電気を守れるかな？']], undefined, [
+    { label: '新しい問題に挑む（発展・任意）', actions: [open('quest5', { stage: 'stage03', adv: true })] },
+    { label: '探究の記録を見る', actions: [open('learning', { tab: 'think' })] },
+    { label: 'あとで', actions: [] },
+  ]),
   d('s3_clear', [
     ['clerk', '町に明かりがともった！ ありがとう！'],
     ['dr_mira', '電気は「つくる」だけでなく、「ためる」「上手に使う」ことでも足りるようになるんだ。'],

@@ -1,5 +1,8 @@
 // v5 shared UI: Dr. Mira's staged hints, number stepper, reason/evidence cards, change reasons, 6-axis panel, voices, order list.
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { linksOpen } from '../../core/v5/regionlinks';
+import { REGION_NAME } from '../../core/region';
+import type { RegionId } from '../../core/v4';
 import { Icon } from '../components/Icon';
 import { useGame } from '../components/common';
 import { store } from '../../core/store';
@@ -139,4 +142,21 @@ export function OrderList({ items, order, onChange, testId = 'ord' }: { items: {
 
 export function Msg({ kind, children, testId }: { kind: 'ok' | 'ng' | 'info'; children: ReactNode; testId?: string }) {
   return <div className={`q5-msg ${kind}`} data-testid={testId}>{children}</div>;
+}
+
+/** v5 (§6): cross-region cause → effect cards that have opened (cleared regions change other regions). */
+export function RegionLinkCards({ stage }: { stage: RegionId }) {
+  const g = useGame();
+  const list = linksOpen(g.save).filter((l) => l.from === stage || l.to === stage);
+  useEffect(() => {
+    const ids = list.map((l) => l.id).filter((id) => !(g.save.v5?.links ?? []).includes(id));
+    if (ids.length) store.setSave((s) => { const v = v5(s); for (const id of ids) if (!v.links.includes(id)) v.links.push(id); });
+  }, [list.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!list.length) return null;
+  return (
+    <div className="q5-card" data-testid="region-links">
+      <h3>地域のつながり</h3>
+      {list.map((l) => <div key={l.id} style={{ fontWeight: 800, marginBottom: 4 }} data-testid={`rl-${l.id}`}>{REGION_NAME[l.from]}：{l.cause} → {REGION_NAME[l.to]}：{l.effect}<br /><span className="q5-muted">考えてみよう：{l.question}</span></div>)}
+    </div>
+  );
 }

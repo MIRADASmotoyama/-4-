@@ -1,6 +1,7 @@
 // v5 第1ステージ「消えた食料のなぞ」— detective + logistics. Phases: mystery → interviews → conflicting testimony →
 // free causal map → budget plan (predict + evidence) → run and compare (6 axes). Several plans pass.
 import { useMemo, useState } from 'react';
+import { WriteBox } from '../components/Quiz';
 import { Btn } from '../components/common';
 import { Icon } from '../components/Icon';
 import { sfx } from '../../core/audio';
@@ -10,14 +11,15 @@ import { MONSTER_MAP } from '../../content/monsters';
 import type { MonsterId } from '../../core/types';
 import {
   S1_BASE, S1_CARDS, S1_CONFLICTS, S1_DATA, S1_GOAL, S1_MAP_CARDS, S1_NODE_LABEL, S1_ROOTS, S1_SITES, S1_TESTIMONY, S1_TRUE_ARROWS,
-  checkMap, judgeArrow, s1Evaluate, s1Simulate, s1Stakeholders, s1Valid, type S1Flow, type S1Node,
+  S1_FUTURE, checkMap, judgeArrow, s1Evaluate, s1Simulate, s1Stakeholders, s1Valid, type S1Flow, type S1Node,
 } from '../../core/v5/s1';
 import { predGap, runBlock } from '../../core/v5/state';
 import { strengths } from '../../core/v5/eval';
-import { ChangePicker, EvalPanel, Hint5, Msg, ReasonPicker, Stepper, Voices } from './common5';
+import { ChangePicker, EvalPanel, Hint5, Msg, ReasonPicker, RegionLinkCards, Stepper, Voices } from './common5';
+import { AFTER_PROBLEMS, S1_FUTURE_GOAL } from '../../core/v5/regionlinks';
 import { doRun, giveKey, QuestShell, useQuest, usePlanInputs } from './questKit';
 
-const LABELS = ['なぞ', '聞きこみ', 'くいちがい', '因果マップ', '作戦', '結果'];
+const LABELS = ['なぞ', '聞きこみ', 'くいちがい', '因果マップ', '作戦', '結果', '発展（任意）'];
 const HYPOS = [
   { id: 'farm', label: '畑でつくる量が少ない' },
   { id: 'store', label: '倉庫で傷んでいる' },
@@ -28,7 +30,9 @@ const HYPOS = [
 
 export function S1Quest() {
   const { g, q, set, reach } = useQuest('stage01');
-  const [cur, setCur] = useState(Math.min(q.phase, 5));
+  const hasKey = g.save.v4?.regions?.stage01 === 'planApproved' || !!g.save.v4?.approved?.stage01;
+  // opened from HQ after clearing ("new problem"): start at the advanced phase
+  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 6 : Math.min(q.phase, 5));
   const go = (n: number) => { sfx('click'); reach(n); setCur(n); };
   const found = q.found;
   const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
@@ -40,7 +44,8 @@ export function S1Quest() {
       {cur === 3 && <CauseMap found={found} arrows={q.arrows} hypo={q.hypo} hypoAfter={q.hypoAfter} onArrows={(a) => set((x) => { x.arrows = a; })} onHypoAfter={(h) => set((x) => { x.hypoAfter = h; })}
         onNext={() => { set((x) => { if (!x.discoveries.includes('food:many-causes')) x.discoveries.push('food:many-causes'); }); store.setSave((sv) => { sv.flags['s1.board'] = true; }); go(4); }} />}
       {cur === 4 && <Plan owned={owned} links={g.save.techs} found={found} plan={q.plan} runs={q.runs.length} onPlan={(p) => set((x) => { x.plan = p; })} onRan={() => go(5)} />}
-      {cur === 5 && <Result plan={q.plan} lastRun={q.runs[q.runs.length - 1]} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(4)} passed={q.passed} hasKey={g.save.v4?.regions?.stage01 === 'planApproved' || !!g.save.v4?.approved?.stage01} />}
+      {cur === 5 && <Result plan={q.plan} lastRun={q.runs[q.runs.length - 1]} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(4)} passed={q.passed} hasKey={hasKey} onAdvanced={() => go(6)} />}
+      {cur === 6 && <Future1 plan={q.plan} cleared={q.advanced.includes('future')} onClear={() => set((x) => { if (!x.advanced.includes('future')) x.advanced.push('future'); })} onEdit={() => setCur(4)} />}
     </QuestShell>
   );
 }
@@ -269,7 +274,7 @@ function Plan({ owned, links, found, plan, runs, onPlan, onRan }: { owned: (id: 
   );
 }
 
-function Result({ plan, lastRun, priority, onPriority, onRetry, passed, hasKey }: { plan: string[]; lastRun?: { pred: { value: number; weak?: string }; result: { value: number; pass: boolean; weak: string } }; priority?: string; onPriority: (a: string) => void; onRetry: () => void; passed: boolean; hasKey: boolean }) {
+function Result({ plan, lastRun, priority, onPriority, onRetry, passed, hasKey, onAdvanced }: { plan: string[]; lastRun?: { pred: { value: number; weak?: string }; result: { value: number; pass: boolean; weak: string } }; priority?: string; onPriority: (a: string) => void; onRetry: () => void; passed: boolean; hasKey: boolean; onAdvanced: () => void }) {
   const ev = s1Evaluate(plan);
   const [keyed, setKeyed] = useState(hasKey);
   if (!lastRun) return <Msg kind="info">まだ実行していないよ。</Msg>;
@@ -284,12 +289,41 @@ function Result({ plan, lastRun, priority, onPriority, onRetry, passed, hasKey }
       </div>
       <div className="q5-card"><h3>立場ごとの声</h3><Voices list={s1Stakeholders(ev.flow, plan)} /></div>
       <EvalPanel ev={ev} priority={priority} onPriority={onPriority} />
+      <WriteBox eventId="write:stage01.choose" stage="stage01" prompt="作戦をくらべて、なぜこの作戦にした？ 次に同じ問題が起きたら、どうする？" compact />
       {priority && <Msg kind="info">★が多かったのは：{strengths(ev).map((a) => ({ solve: '解決度', cost: '費用', people: '住民への影響', future: '将来への備え', env: '環境', sustain: '続けやすさ' })[a]).join('・')}。大切にしたことと、結果はそろっていたかな？</Msg>}
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <Btn icon="back" onClick={onRetry} testId="s1-retry">作戦を見直す</Btn>
         {(ev.pass || passed) && !keyed && <Btn variant="gold" disabled={!ev.pass} onClick={() => { if (giveKey('stage01', plan, { 食べられる量: ev.flow.eaten, 費用: ev.flow.cost })) setKeyed(true); }} testId="s1-key">この作戦で鍵を受けとる</Btn>}
         {keyed && <Msg kind="ok" testId="s1-keyed">作戦の鍵を持っている。本部から「作戦の鍵でボスに挑む」へ。ほかの作戦もためして くらべてもいいよ。</Msg>}
+        {keyed && <Btn variant="blue" onClick={onAdvanced} testId="s1-adv">発展：未来の年をためす（任意）</Btn>}
       </div>
+    </>
+  );
+}
+
+/** Post-clear / advanced problem: the same plan in a harder year (more people, less rain). Optional. */
+function Future1({ plan, cleared, onClear, onEdit }: { plan: string[]; cleared: boolean; onClear: () => void; onEdit: () => void }) {
+  const p = AFTER_PROBLEMS.find((x) => x.id === 'ap_s1_future')!;
+  const [ran, setRan] = useState(false);
+  const f = s1Simulate(plan, S1_FUTURE);
+  const ok = f.eaten >= S1_FUTURE_GOAL;
+  return (
+    <>
+      <div className="q5-prompt">{p.title}：{p.text}</div>
+      {!ran ? (
+        <div className="row" style={{ gap: 8 }}>
+          <Btn variant="gold" onClick={() => { setRan(true); if (ok) { sfx('fanfare'); onClear(); } else sfx('ng'); }} testId="s1-fut-run">今の作戦でためす</Btn>
+          <Btn icon="back" onClick={onEdit} testId="s1-fut-edit">作戦を見直す</Btn>
+        </div>
+      ) : (
+        <>
+          <FlowS1 f={f} title="未来の年の流れ" />
+          <Msg kind={ok ? 'ok' : 'ng'} testId="s1-fut-res">{ok ? `${f.eaten}人分 食べられた！ 水や品種、保存の工夫が、条件が悪い年のそなえになった。` : `${f.eaten}人分（目標 ${S1_FUTURE_GOAL}）。いちばん弱いのは「${S1_NODE_LABEL[f.bottleneck]}」。雨がへると、どこが先に足りなくなる？`}</Msg>
+          <div className="row" style={{ gap: 8 }}><Btn onClick={() => setRan(false)} testId="s1-fut-again">もう一度</Btn><Btn icon="back" onClick={onEdit}>作戦を見直す</Btn></div>
+        </>
+      )}
+      {cleared && <Msg kind="info" testId="s1-fut-cleared">発展ミッション クリアずみ</Msg>}
+      <RegionLinkCards stage="stage01" />
     </>
   );
 }

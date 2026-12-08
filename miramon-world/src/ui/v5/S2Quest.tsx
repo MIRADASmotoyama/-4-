@@ -1,6 +1,7 @@
 // v5 第2ステージ「水の道をつくれ」— experiment + infrastructure design + allocation, then advanced missions
 // (population growth / a week without rain). Different play from stage 1: test water, order purification, design the network.
 import { useState } from 'react';
+import { WriteBox } from '../components/Quiz';
 import { Btn } from '../components/common';
 import { sfx } from '../../core/audio';
 import { toast } from '../../core/engine';
@@ -9,7 +10,7 @@ import { MONSTER_MAP } from '../../content/monsters';
 import type { MonsterId } from '../../core/types';
 import { S2_BASE, S2_CARDS, S2_PART_LABEL, S2_SAMPLES, S2_SCENARIO, S2_STEPS, purifyOrder, s2Evaluate, s2Simulate, s2Solved, s2Stakeholders, s2Valid, type S2Flow, type S2Order, type S2Part, type S2Scenario } from '../../core/v5/s2';
 import { predGap, runBlock } from '../../core/v5/state';
-import { ChangePicker, EvalPanel, Hint5, Msg, OrderList, ReasonPicker, Stepper, Voices } from './common5';
+import { ChangePicker, EvalPanel, Hint5, Msg, OrderList, RegionLinkCards, ReasonPicker, Stepper, Voices } from './common5';
 import { doRun, giveKey, QuestShell, useQuest, usePlanInputs } from './questKit';
 
 const LABELS = ['問題', '水の実験', '使う人', '水の道の設計', '結果', '発展ミッション'];
@@ -32,7 +33,7 @@ const PARTS: S2Part[] = ['source', 'clean', 'pipe', 'tank', 'reuse', 'use'];
 
 export function S2Quest() {
   const { g, q, set, reach } = useQuest('stage02');
-  const [cur, setCur] = useState(Math.min(q.phase, 5));
+  const [cur, setCur] = useState(g.ui.overlayParams.adv && !!g.save.v4?.approved?.stage02 && q.plan.length ? 5 : Math.min(q.phase, 5));
   const go = (n: number) => { sfx('click'); reach(n); setCur(n); };
   const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
   const addFound = (ids: string[]) => set((x) => { for (const id of ids) if (!x.found.includes(id)) x.found.push(id); });
@@ -231,6 +232,7 @@ function Result2({ plan, order, run, priority, onPriority, onRetry, onAdvanced, 
       </div>
       <div className="q5-card"><h3>使う人の声</h3><Voices list={s2Stakeholders(ev.flow)} /></div>
       <EvalPanel ev={ev} priority={priority} onPriority={onPriority} />
+      <WriteBox eventId="write:stage02.choose" stage="stage02" prompt="作戦をくらべて、なぜこの作戦にした？ 次に同じ問題が起きたら、どうする？" compact />
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <Btn icon="back" onClick={onRetry} testId="s2-retry">設計を見直す</Btn>
         {ev.pass && !keyed && <Btn variant="gold" onClick={() => { if (giveKey('stage02', plan, { 家庭の水: ev.flow.homes, 全体: ev.flow.served, 費用: ev.flow.cost }, { order })) setKeyed(true); }} testId="s2-key">この設計で鍵を受けとる</Btn>}
@@ -257,6 +259,7 @@ function Advanced({ owned, links, found, plan, order, runs, cleared, onPlan, onC
             <Btn onClick={() => setRan(false)} testId="s2-adv-again">設計にもどる</Btn>
           </>
         )}
+      <RegionLinkCards stage="stage02" />
     </>
   );
 }

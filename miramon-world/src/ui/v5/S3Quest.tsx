@@ -2,6 +2,7 @@
 // Read facility usage → predict tomorrow's use per time block → predict which blocks run short with the old plant →
 // choose generation / storage / saving / smart cards and a priority order → run the day → compare → other weather days.
 import { useState } from 'react';
+import { WriteBox } from '../components/Quiz';
 import { Btn } from '../components/common';
 import { sfx } from '../../core/audio';
 import { toast } from '../../core/engine';
@@ -13,7 +14,7 @@ import {
   type Block, type Facility, type S3Day, type WeatherId,
 } from '../../core/v5/s3';
 import { predGap, runBlock } from '../../core/v5/state';
-import { ChangePicker, EvalPanel, Hint5, Msg, OrderList, ReasonPicker, Stepper, Voices } from './common5';
+import { ChangePicker, EvalPanel, Hint5, Msg, OrderList, RegionLinkCards, ReasonPicker, Stepper, Voices } from './common5';
 import { doRun, giveKey, QuestShell, useQuest, usePlanInputs } from './questKit';
 
 const LABELS = ['問題', '施設を読む', 'あしたを予測', '計画', '結果', '別の天気'];
@@ -29,7 +30,7 @@ const EVID: Record<string, { title: string; text: string }> = {
 
 export function S3Quest() {
   const { g, q, set, reach } = useQuest('stage03');
-  const [cur, setCur] = useState(Math.min(q.phase, 5));
+  const [cur, setCur] = useState(g.ui.overlayParams.adv && !!g.save.v4?.approved?.stage03 && q.plan.length ? 5 : Math.min(q.phase, 5));
   const go = (n: number) => { sfx('click'); reach(n); setCur(n); };
   const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
   const addFound = (ids: string[]) => set((x) => { for (const id of ids) if (!x.found.includes(id)) x.found.push(id); });
@@ -203,6 +204,7 @@ function Result3({ plan, order, run, priority, onPriority, onRetry, onNext, hasK
       </div>
       <div className="q5-card"><h3>施設ごとの結果（優先した順番の えいきょう）</h3><Voices list={s3Stakeholders(ev.day)} /></div>
       <EvalPanel ev={ev} priority={priority} onPriority={onPriority} />
+      <WriteBox eventId="write:stage03.choose" stage="stage03" prompt="作戦をくらべて、なぜこの作戦にした？ 次に同じ問題が起きたら、どうする？" compact />
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <Btn icon="back" onClick={onRetry} testId="s3-retry">計画を見直す</Btn>
         {ev.pass && !keyed && <Btn variant="gold" onClick={() => { if (giveKey('stage03', plan, { 足りない電気: ev.day.short, 費用: ev.day.cost }, { order: order.join(',') })) setKeyed(true); }} testId="s3-key">この計画で鍵を受けとる</Btn>}
@@ -229,6 +231,7 @@ function OtherDays({ owned, links, found, plan, order, runs, cleared, onPlan, on
             <Btn onClick={() => setRan(false)} testId="s3-adv-again">計画にもどる</Btn>
           </>
         )}
+      <RegionLinkCards stage="stage03" />
     </>
   );
 }

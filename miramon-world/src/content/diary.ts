@@ -1,3 +1,4 @@
+import { questLines } from '../core/v5/record';
 // v4.1 F (2026-12-07): learning record views built only from what the save already holds (no new scoring).
 // - diaryCards: the child's 冒険日記 card per region — 学んだこと・発見・次の目標.
 // - reportRegions: the parent/teacher report grouped by region — 探究力・知識・投資判断・記述（原文）・講師所見,
@@ -69,7 +70,8 @@ export function reportRegions(save: SaveData, rubricNames: string[], slots: { ev
   return REGIONS.filter((st) => save.stages[st] !== 'locked').map((st) => {
     const mine = log.filter((e) => e.stage === st);
     const board = mine.filter((e) => e.kind === 'board');
-    const inquiry = board.map((e) => `${e.prompt}：${e.latestAnswer}${e.attempts > 1 ? `（${e.attempts}回目で決定。はじめ「${e.firstAnswer}」）` : ''}`);
+    // v5: the inquiry quest's thinking record first, then any answers from the older board
+    const inquiry = [...questLines(save, st), ...board.map((e) => `${e.prompt}：${e.latestAnswer}${e.attempts > 1 ? `（${e.attempts}回目で決定。はじめ「${e.firstAnswer}」）` : ''}`)];
     const quizzes = mine.filter((e) => e.kind === 'quiz');
     const knowledge = [`クイズ ${quizzes.length}問・再挑戦して理解 ${quizzes.filter((e) => e.attempts > 1).length}問`, ...quizzes.filter((e) => e.attempts > 1).slice(0, 8).map((e) => `${e.prompt}：はじめ「${e.firstAnswer}」→ さいご「${e.latestAnswer}」`)];
     const invest = mine.filter((e) => e.kind === 'invest').map((e) => `${e.prompt}：${e.latestAnswer}`);

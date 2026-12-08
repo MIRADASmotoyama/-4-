@@ -95,9 +95,9 @@ const uniqMoves = (stage: string) => bossForStage(stage).moves.filter((m, i, a) 
 function BossObjective({ st }: { st: BattleState }) {
   const o = st.obj!;
   // the full explanation shows on the first turn (or when opened) so the panel does not hide the boss afterwards
-  const [pinned, setPinned] = useState(false);
-  const more = pinned || st.turn === 0;
-  const setMore = (v: boolean) => setPinned(v);
+  const [view, setView] = useState<'auto' | 'open' | 'closed'>('auto');
+  const more = view === 'open' || (view === 'auto' && st.turn === 0);
+  const setMore = (v: boolean) => setView(v ? 'open' : 'closed');
   const weakNames = (WEAK[st.stage] ?? []).map((m) => MONSTER_MAP[m as MonsterId]?.name).join('・');
   return (
     <div className="boss5-obj" data-testid="bt-obj">

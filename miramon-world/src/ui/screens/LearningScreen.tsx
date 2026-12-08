@@ -15,11 +15,12 @@ import { MONSTER_MAP } from '../../content/monsters';
 import { TECH_MAP } from '../../content/techs';
 import econ from '../../data/pack/economy_learning.json';
 import { diaryCards, reportRegions } from '../../content/diary';
+import { linkLines, missionLines, questLines, researchLines } from '../../core/v5/record';
 
 /** v4.1: the rubric in use is 0–2 (3 levels). The original plan had 0–3 (4 levels); scores are not converted. */
 export const RUBRIC_NOTE = '講師ルーブリックは 0〜2 の3段階（0：まだ、1：一つできる、2：複数を使って説明できる）。元の案の 0〜3（4段階）とは段階の数がちがうため、数値をそのまま比べないでください。';
 
-type Tab = 'diary' | 'log' | 'write' | 'challenge' | 'teacher' | 'report';
+type Tab = 'diary' | 'think' | 'log' | 'write' | 'challenge' | 'teacher' | 'report';
 const STAGE_NAME: Record<string, string> = { prologue: 'プロローグ', stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン', evolution: '進化', future: '技術', lesson: '授業' };
 const RUBRIC = econ.learningLog.rubric as { name: string; '0': string; '1': string; '2': string }[];
 
@@ -45,7 +46,7 @@ export function LearningScreen() {
   const slots = writeSlots(s.stages);
   const extra = Object.values(log).filter((e) => e.writtenText && !slots.some((x) => x.eventId === e.eventId));
   const [ch, setCh] = useState<string | null>(null);
-  const tabs: [Tab, string, string][] = [['diary', '冒険日記', 'book'], ['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者レポート', 'poster']];
+  const tabs: [Tab, string, string][] = [['diary', '冒険日記', 'book'], ['think', '考えた記録', 'scope'], ['log', 'クイズの記録', 'check'], ['write', '自分の考え', 'quest'], ['challenge', '発展問題', 'star'], ['teacher', '講師用（試作）', 'lock'], ['report', '保護者レポート', 'poster']];
   if (!SHOW_TEACHER_PROTO) tabs.splice(tabs.findIndex((t) => t[0] === 'teacher'), 1); // student build: no teacher scoring
   return (
     <div className="lg" data-testid="learning">
@@ -67,6 +68,7 @@ export function LearningScreen() {
             {!diaryCards(s).length && <div className="lg-row">冒険を始めると、ここに日記ができるよ。</div>}
           </div>
         )}
+        {tab === 'think' && <ThinkRecord />}
         {tab === 'log' && (
           <>
             <div className="muted" style={{ fontWeight: 800 }}>まちがえても大丈夫。説明を読んで再挑戦した記録も、学びのあしあとだよ。最初の答えは先生が見るために残しているよ。</div>
@@ -107,6 +109,22 @@ export function LearningScreen() {
         {tab === 'teacher' && SHOW_TEACHER_PROTO && <TeacherProto log={log} slots={slots} />}
         {tab === 'report' && <ParentReport />}
       </div>
+    </div>
+  );
+}
+
+/** v5 (§13): how the child thought, per region, plus missions / link experiments / investment research. */
+function ThinkRecord() {
+  const g = useGame();
+  const s = g.save;
+  const regions = (['stage01', 'stage02', 'stage03'] as const).map((st) => ({ st, lines: questLines(s, st) })).filter((r) => r.lines.length);
+  const other: [string, string[]][] = [['得意分野ミッション', missionLines(s)], ['ミラリンク実験', linkLines(s)], ['投資の調べ学習', researchLines(s)]];
+  return (
+    <div className="col" style={{ gap: 10 }} data-testid="think">
+      <div className="muted" style={{ fontWeight: 800 }}>正解かどうかより、「どう考えて、どう変えたか」の記録です。自分の言葉で書いた考えは、先生が読みます（自動で点数はつきません）。</div>
+      {!regions.length && <div className="muted">まだ記録がないよ。プロジェクト本部の「探究ミッション」から始めよう。</div>}
+      {regions.map((r) => <div key={r.st} className="panel" style={{ padding: 10 }} data-testid={`think-${r.st}`}><b style={{ fontSize: 19 }}>{STAGE_NAME[r.st]}</b><ul style={{ margin: '4px 0 0', fontWeight: 700 }}>{r.lines.map((l, i) => <li key={i}>{l}</li>)}</ul></div>)}
+      {other.filter(([, xs]) => xs.length).map(([t, xs]) => <div key={t} className="panel" style={{ padding: 10 }}><b style={{ fontSize: 19 }}>{t}</b><ul style={{ margin: '4px 0 0', fontWeight: 700 }}>{xs.map((l, i) => <li key={i}>{l}</li>)}</ul></div>)}
     </div>
   );
 }
@@ -154,10 +172,11 @@ export function reportHtml(): string {
     + sec(S[0], `<p>ぼうけんレベル ${playerLevel(v.xp)}／解決した地域：${['stage01', 'stage02', 'stage03'].filter((x) => s.stages[x] === 'cleared').map((x) => STAGE_NAME[x]).join('・') || 'なし'}／仲間 ${owned.length}体</p>`)
     + sec(S[1], `<p>技術：${s.techs.map((t) => esc(TECH_MAP[t]?.name ?? t)).join('、') || 'なし'}</p><p>仲間の専門：${owned.map((k) => esc(MONSTER_MAP[k as 'tech'].name)).join('、')}</p>`)
     + regions.map((r) => `<h2>${esc(r.title)}</h2>`
-      + `<h3>探究力（課題解決ボード）</h3>${ul(r.inquiry)}`
+      + `<h3>探究力（考えたすじみち）</h3>${ul(r.inquiry)}`
       + `<h3>知識（クイズ）</h3>${ul(r.knowledge)}`
       + `<h3>投資の判断（練習・任意）</h3>${ul(r.invest)}`
       + `<h3>記述（本人の原文）と講師所見</h3>${r.writes.length ? `<table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>問い</th><th>状態</th><th>本人の記述</th><th>講師所見</th></tr>${r.writes.map((w) => `<tr><td>${esc(w.prompt)}</td><td>${w.status}</td><td>${esc(w.text) || '（未回答）'}</td><td>${esc(w.teacher)}</td></tr>`).join('')}</table>` : '<p>未回答</p>'}`).join('')
+    + [['得意分野ミッション', missionLines(s)], ['ミラリンク実験', linkLines(s)], ['投資の調べ学習（理由を見直す。もうけは評価しない）', researchLines(s)]].filter(([, xs]) => (xs as string[]).length).map(([t, xs]) => `<h2>${esc(t as string)}</h2>${ul(xs as string[])}`).join('')
     + `<p style="font-size:13px">※「未回答」はまだ書いていないもの、「未評価」は書いたが講師がまだ見ていないもの。講師所見は試作機能（認証なし）で記録したものです。${esc(RUBRIC_NOTE)}</p>`
     + sec(S[5], `<p>${esc(v.log['write:dream']?.writtenText || '未回答')}</p>`)
     + `</body></html>`;
