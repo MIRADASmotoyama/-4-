@@ -1,5 +1,5 @@
 import { TEST_HOOKS } from './core/buildFlags';
-import { useEffect, useState, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense, type CSSProperties } from 'react';
 import { useGame } from './ui/components/common';
 import { LEVEL_NAME, knowledgeText, newKnowledge } from './core/rules/knowledge';
 import { TitleScreen } from './ui/screens/TitleScreen';
@@ -33,6 +33,10 @@ import { InquiryScreen } from './ui/screens/InquiryScreen';
 import { RequestsScreen } from './ui/screens/RequestsScreen';
 import { BattleScreen, PartyScreen } from './ui/screens/BattleScreen';
 import { Board5Screen } from './ui/screens/Board5Screen';
+import { Quest5Screen } from './ui/v5/Quest5Screen';
+import { SpMissionScreen } from './ui/v5/SpMissionScreen';
+import { Links5Screen } from './ui/v5/Links5Screen';
+import { Research5Screen } from './ui/v5/Research5Screen';
 import { AfterClearScreen } from './ui/screens/AfterClearScreen';
 import { InvestScreen } from './ui/screens/InvestScreen';
 import { WorksheetScreen } from './ui/screens/WorksheetScreen';
@@ -116,6 +120,10 @@ function Overlay() {
     case 'battle': return <BattleScreen key={JSON.stringify(g.ui.overlayParams)} />;
     case 'party': return <PartyScreen />;
     case 'board5': return <Board5Screen key={String(g.ui.overlayParams.stage)} />;
+    case 'quest5': return <Quest5Screen key={String(g.ui.overlayParams.stage)} />;
+    case 'spmission': return <SpMissionScreen key={String(g.ui.overlayParams.id)} />;
+    case 'links5': return <Links5Screen />;
+    case 'research5': return <Research5Screen />;
     case 'afterClear': return <AfterClearScreen />;
     case 'invest': return <InvestScreen />;
     case 'learning': return <LearningScreen />;
@@ -181,7 +189,7 @@ export function App() {
   return (
     <div className={`viewport ${g.settings.reduceMotion ? 'reduce-motion' : ''}`}>
       <StageCtx.Provider value={{ scale, w: W, h }}>
-      <div className="stage" style={{ width: W, height: h, transform: `scale(${scale})` }} data-testid="stage">
+      <div className={`stage ${scale < 0.98 ? 'stage-small' : ''}`} style={{ width: W, height: h, transform: `scale(${scale})`, ['--s' as string]: Math.max(0.5, scale) } as CSSProperties} data-testid="stage">
         {showWorld && <PhaserGame width={W} height={h} />}
         {screen === 'title' && <TitleScreen />}
         {screen === 'avatar' && <AvatarScreen />}
