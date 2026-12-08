@@ -44,7 +44,8 @@ describe('v4.1 battle', () => {
       stage03: [['ener', 'aqua', 'tech'], ['agri', 'ener', 'aqua']],
     };
     for (const [stage, list] of Object.entries(parties)) for (const p of list) {
-      let s = startBattle(stage, 'final', p);
+      // v5: the region objective rules are tested in v5-battle.test.ts; here the v4 rules (v5:false) stay winnable
+      let s = startBattle(stage, 'final', p, { v5: false });
       for (let i = 0; i < 40 && !s.result; i++) s = resolveTurn(s, manual(s));
       expect(s.result, `${stage} ${p.join('+')}`).toBe('win');
     }

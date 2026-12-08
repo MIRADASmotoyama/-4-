@@ -2,6 +2,7 @@
 import monstersJson from '../data/monsters.json';
 import type { BoardState } from './rules/board';
 import type { V4State } from './v4';
+import type { V5State } from './v5/state';
 
 export type MonsterId =
   | 'tech' | 'agri' | 'ener' | 'logi' | 'aqua' | 'seed'
@@ -87,6 +88,8 @@ export interface SaveData {
   knowledge: string[];
   /** added 2026-12-07 (pack rebuild): player level, achievements, regions, learning log, investment. Older saves are migrated. */
   v4?: V4State;
+  /** added 2026-12-08 (v5 inquiry RPG): thinking record, specialty missions, experiments, research. Optional. */
+  v5?: V5State;
 }
 
 export type SubmissionStatus = 'draft' | 'pending' | 'needsRevision' | 'approved';

@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, MONSTER_IDS } from './types';
 import { emptyInquiry, sanitizeInquiry } from './inquiry';
 import { reachedKnowledge } from './rules/knowledge';
 import { emptyV4, sanitizeV4 } from './v4';
+import { sanitizeV5 } from './v5/state';
 import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
@@ -168,6 +169,9 @@ export function sanitize(raw: unknown): SaveData | null {
   out.knowledge = isStrArr(raw.knowledge) ? [...new Set(raw.knowledge)].slice(0, 100) : reachedKnowledge(out);
   // ---- 2026-12-07 rebuild block (older saves are migrated, never reset)
   out.v4 = sanitizeV4(raw.v4, out);
+  // ---- 2026-12-08 v5 block (optional; missing in older saves)
+  const v5 = sanitizeV5(raw.v5);
+  if (v5) out.v5 = v5;
   return out;
 }
 
