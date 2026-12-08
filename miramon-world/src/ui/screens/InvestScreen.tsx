@@ -10,6 +10,7 @@ import { sfx } from '../../core/audio';
 import { logAnswer, v4r } from '../../core/v4';
 import { MODELS, MODEL_MAP, NOTICE, STEP, buy, extraUnlockLabel, fromWallet, holdingsValue, lotValue, modelUnlocked, sell, toWallet } from '../../core/rules/invest';
 import inv from '../../data/pack/investment.json';
+import { researched } from '../v5/Research5Screen';
 
 const STAGE_NAME: Record<string, string> = { stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン' };
 
@@ -51,6 +52,9 @@ export function InvestScreen() {
     sfx('ok'); toast(msg); setConfirm(null); setGuess(null); saveNow();
   };
   const byModel = MODELS.map((m) => ({ m, lots: st.lots.filter((l) => l.model === m.id) }));
+  // v5 (§10): no investing without research — buying unlocks for this round once the reasoning is recorded
+  const needResearch = !researched(s, stageNow);
+  const openResearch = () => openScreen('research5', { from: 'invest', round: stageNow, ...(from === 'afterClear' ? { stage: g.ui.overlayParams.stage } : {}) });
   return (
     <div className="inv" data-testid="invest">
       <div className="b5-head"><span className="panel-title"><Icon name="chart" size={28} />投資のれんしゅう</span><div className="inv-notice" data-testid="inv-notice">{NOTICE}</div></div>
@@ -61,6 +65,9 @@ export function InvestScreen() {
             <div data-testid="inv-cash"><span>投資用のお金（現金）</span><b>{st.cash.toLocaleString()} ミラ</b></div>
             <div data-testid="inv-value"><span>持っている事業の評価額</span><b>{value.toLocaleString()} ミラ</b><span className={value - principal >= 0 ? 'up' : 'down'} style={{ fontSize: 14 }}>（元本 {principal.toLocaleString()}／{value - principal >= 0 ? '+' : ''}{(value - principal).toLocaleString()}・売るまで確定しない）</span></div>
             <div data-testid="inv-wallet"><span>冒険のおさいふ</span><b>{s.mira.toLocaleString()} ミラ</b></div>
+          </div>
+          <div className="row" style={{ gap: 8, alignItems: 'center' }} data-testid="inv-research">
+            {needResearch ? <><b style={{ flex: 1, fontSize: 15 }}>買う前に、ニュースを読んで理由を決めよう（投資しない判断もOK）。</b><Btn variant="gold" icon="scope" onClick={openResearch} testId="inv-research-open">事業を調べる</Btn></> : <><span style={{ flex: 1, fontSize: 15, fontWeight: 800 }}>この回の調べ学習は記録ずみ。</span><Btn size="small" icon="scope" onClick={openResearch} testId="inv-research-open">調べた記録を見る</Btn></>}
           </div>
           <div className="coin-say"><MonImg id="coin" /><div><b>コインモン</b><div>使うお金・残すお金・投資するお金を分けて考えよう。全部を投資しなくてもいいよ。利息や手数料はないし、ランキングもないよ。</div></div></div>
           <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
@@ -100,7 +107,7 @@ export function InvestScreen() {
                     <Btn size="small" disabled={a <= STEP} onClick={() => setAmounts((x) => ({ ...x, [m.id]: a - STEP }))}>−</Btn>
                     <b style={{ minWidth: 60, textAlign: 'center' }}>{a.toLocaleString()}</b>
                     <Btn size="small" disabled={a + STEP > st.cash} onClick={() => setAmounts((x) => ({ ...x, [m.id]: a + STEP }))}>＋</Btn>
-                    <Btn size="small" variant="gold" disabled={st.cash < a} onClick={() => setConfirm({ kind: 'buy', model: m.id, amount: a })} testId={`buy-${m.id}`}>買う</Btn>
+                    <Btn size="small" variant="gold" disabled={st.cash < a || needResearch} onClick={() => setConfirm({ kind: 'buy', model: m.id, amount: a })} testId={`buy-${m.id}`}>買う</Btn>
                   </div>
                 ) : <Icon name="lock" size={34} />}
               </div>

@@ -1,5 +1,9 @@
 import { FIELD_MAP, LEVEL_NAME } from '../../core/rules/knowledge';
 import { QuizRunner } from '../components/Quiz';
+import { MissionRunner } from '../v5/SpMissionScreen';
+import { LinkExperiment } from '../v5/Links5Screen';
+import { missionFor } from '../../core/v5/missions';
+import { LINK_SPEC_MAP } from '../../core/v5/links5';
 import { quizGroup, PACK_LINK } from '../../content/pack';
 import { achievementLabel, achievements, addAchievement, awardXp } from '../../core/v4';
 import { TECHS, findRecipe } from '../../content/techs';
@@ -93,6 +97,7 @@ function EvoTab() {
   const [flash, setFlash] = useState(false);
   const [learned, setLearned] = useState<string | null>(null);
   const [quiz, setQuiz] = useState(false);
+  const [mission, setMission] = useState(false);
   if (!sel) return <Panel>まだ仲間がいないよ。</Panel>;
   const m = s.monsters[sel]!;
   const def = MONSTER_MAP[sel];
@@ -102,7 +107,10 @@ function EvoTab() {
   // 2026-12-07: evolution = level + unique specialty achievements + a 3-question quiz (explanation and retry)
   const startEvolve = () => {
     if (!c.ok || !c.next) return;
-    if (c.quizGroup && quizGroup(c.quizGroup).length) setQuiz(true);
+    // v5: the first evolution challenge is the monster's applied specialty mission; later ones keep the short quiz
+    const em = missionFor(sel, 'evo');
+    if (em && !s.v5?.missions?.[em.id]?.done) setMission(true);
+    else if (c.quizGroup && quizGroup(c.quizGroup).length) setQuiz(true);
     else doEvolve();
   };
   const got = achievements(s, sel);
@@ -176,6 +184,9 @@ function EvoTab() {
         {c.next && (() => { const job = evoJobsOf(sel).find((j) => j.form === c.next); return job ? <div className="evo-newjob" data-testid="evo-newjob"><Icon name="spark" size={20} />進化すると新しい専門能力「<b>{job.name}</b>」：{job.work}（{STAGE_SHORT[job.stage]}の作戦ボードで使える）</div> : null; })()}
         {field && c.next && <div className="muted" style={{ fontSize: 14, marginTop: 6 }} data-testid="evo-know-next">進化すると「{field.field}」の知識「{LEVEL_NAME[c.next]}」が図鑑に増えるよ。進化はしなくてもステージはクリアできます。</div>}
       </Panel>
+      {mission && missionFor(sel, 'evo') && (
+        <div className="overlay-dim" data-testid="evo-mission"><MissionRunner mission={missionFor(sel, 'evo')!} onCancel={() => setMission(false)} onDone={() => { setMission(false); store.setSave((sv) => { addAchievement(sv, sel, 'mission:evo'); }); doEvolve(); }} /></div>
+      )}
       {quiz && c.quizGroup && (
         <div data-testid="evo-quiz"><QuizRunner items={quizGroup(c.quizGroup)} stage="evolution" title={`進化チャレンジ：${field?.field ?? def.name}`} art={<MonImg id={sel} form={m.form} style={{ height: 100, display: 'block', margin: '0 auto' }} />} onCancel={() => setQuiz(false)} onDone={() => { setQuiz(false); doEvolve(); }} /></div>
       )}
@@ -243,12 +254,14 @@ function LinkTab() {
             <div className="row" style={{ justifyContent: 'center', margin: '8px 0', gap: 12 }}>{L.monsters.map((x) => <MonImg key={x} id={x} form={s.monsters[x]?.form} style={{ height: 110 }} />)}<img src={`assets/v4/link/scene/${learn.id}.webp`} alt="" style={{ height: 150, borderRadius: 14, border: '3px solid var(--ink)' }} data-testid="ml-scene" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} /></div>
             <div style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.6 }}>{L.explanation}</div>
             <div style={{ fontSize: 17, fontWeight: 700, marginTop: 6 }}>気をつけること：{L.tradeoff}</div>
-            <div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}><Btn variant="gold" onClick={() => setLearn({ id: learn.id, step: 'quiz' })} testId="ml-explain-next">理解をたしかめる</Btn></div>
+            <div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}><Btn variant="gold" onClick={() => setLearn({ id: learn.id, step: 'quiz' })} testId="ml-explain-next">実験でたしかめる</Btn></div>
           </Panel>
         </div>
       )}
       {learn && L && learn.step === 'quiz' && (
-        <QuizRunner items={[{ id: L.quiz.id, prompt: L.quiz.prompt, options: L.quiz.options, answerIndex: L.quiz.answerIndex, explanation: L.quiz.feedback }]} stage={L.stage} title="技術の理解チェック" onCancel={() => setLearn(null)} onDone={() => register(learn.id)} />
+        LINK_SPEC_MAP[learn.id]
+          ? <div className="overlay-dim" data-testid="ml-exp"><div className="mission5" style={{ position: 'relative', inset: 'auto', width: 960, maxHeight: '96%', overflow: 'auto', borderRadius: 18, border: '4px solid var(--ink)', padding: 12 }}><LinkExperiment id={learn.id} onCancel={() => setLearn(null)} onDone={() => register(learn.id)} /></div></div>
+          : <QuizRunner items={[{ id: L.quiz.id, prompt: L.quiz.prompt, options: L.quiz.options, answerIndex: L.quiz.answerIndex, explanation: L.quiz.feedback }]} stage={L.stage} title="技術の理解チェック" onCancel={() => setLearn(null)} onDone={() => register(learn.id)} />
       )}
       <Panel title="ミラリンク装置" icon="link" style={{ flex: 1 }}>
         <div className="muted">2体のミラモンの力をつないで、新しい技術を発見しよう。ミラモンがいなくなることはないよ。</div>

@@ -4,20 +4,20 @@ import { startBattle, resolveTurn, autoActs, bossForStage, bossMove, usableLinks
 import type { MonsterId } from '../../src/core/types';
 
 function run(stage: string, party: MonsterId[], techs: string[] = [], max = 40) {
-  let s = startBattle(stage, 'final', party);
+  let s = startBattle(stage, 'final', party, { v5: false });
   for (let i = 0; i < max && !s.result; i++) s = resolveTurn(s, autoActs(s, techs));
   return s;
 }
 
 describe('boss battle rules', () => {
   it('party is capped at 3 and HP starts full', () => {
-    const s = startBattle('stage01', 'final', ['tech', 'agri', 'aqua', 'logi']);
+    const s = startBattle('stage01', 'final', ['tech', 'agri', 'aqua', 'logi'], { v5: false });
     expect(s.party.length).toBe(PARTY_MAX);
     expect(s.party.every((f) => f.hp === 100)).toBe(true);
     expect(s.boss.hp).toBe(210);
   });
   it('telegraph shows the real target of a single attack before choosing', () => {
-    const s = startBattle('stage01', 'final', ['tech', 'agri']);
+    const s = startBattle('stage01', 'final', ['tech', 'agri'], { v5: false });
     expect(bossMove(s).type).toBe('single');
     const t = s.target!;
     const after = resolveTurn(s, [{ kind: 'attack' }, { kind: 'attack' }]);
@@ -25,7 +25,7 @@ describe('boss battle rules', () => {
     expect(after.party[1 - t].hp).toBe(100);
   });
   it('interrupt blocks the regen heal; missing it lets the boss heal', () => {
-    let s = startBattle('stage01', 'final', ['ener', 'logi']);
+    let s = startBattle('stage01', 'final', ['ener', 'logi'], { v5: false });
     s = resolveTurn(s, [{ kind: 'attack' }, { kind: 'attack' }]); // vine
     expect(bossMove(s).id).toBe('regen');
     const hp = s.boss.hp;
@@ -35,7 +35,7 @@ describe('boss battle rules', () => {
     expect(blocked.boss.hp).toBe(hp - 8 - 22);
   });
   it('guard reduces damage to 40%; shield absorbs first', () => {
-    let s = startBattle('stage01', 'final', ['ener', 'agri']);
+    let s = startBattle('stage01', 'final', ['ener', 'agri'], { v5: false });
     s = resolveTurn(s, [{ kind: 'attack' }, { kind: 'attack' }]);
     s = resolveTurn(s, [{ kind: 'interrupt' }, { kind: 'attack' }]);
     expect(bossMove(s).id).toBe('quake'); // 20 to everyone
@@ -45,7 +45,7 @@ describe('boss battle rules', () => {
     expect(s.party[0].hp - sh.party[0].hp).toBe(2);
   });
   it('voltreis burst is weakened only when the charge was interrupted', () => {
-    let s = startBattle('stage03', 'final', ['tech', 'ener', 'gear']);
+    let s = startBattle('stage03', 'final', ['tech', 'ener', 'gear'], { v5: false });
     s = resolveTurn(s, [{ kind: 'guard' }, { kind: 'guard' }, { kind: 'guard' }]);
     const weak = resolveTurn(resolveTurn(s, [{ kind: 'special' }, { kind: 'attack' }, { kind: 'attack' }]), [{ kind: 'attack' }, { kind: 'attack' }, { kind: 'attack' }]);
     const strong = resolveTurn(resolveTurn(s, [{ kind: 'attack' }, { kind: 'attack' }, { kind: 'attack' }]), [{ kind: 'attack' }, { kind: 'attack' }, { kind: 'attack' }]);
@@ -61,7 +61,7 @@ describe('boss battle rules', () => {
     expect(s.party[0].hp).toBeGreaterThan(0);
   });
   it('link gauge: +25 per turn, link needs both members and a discovered tech, consumes both actions', () => {
-    let s = startBattle('stage01', 'final', ['agri', 'aqua', 'logi']);
+    let s = startBattle('stage01', 'final', ['agri', 'aqua', 'logi'], { v5: false });
     for (let i = 0; i < 4; i++) s = resolveTurn(s, [{ kind: 'guard' }, { kind: 'guard' }, { kind: 'guard' }]);
     expect(s.gauge).toBe(100);
     expect(usableLinks(s, [])).toEqual([]);

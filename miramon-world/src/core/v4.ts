@@ -179,6 +179,7 @@ export function achievementLabel(eventId: string): string {
     case 'boss': return `${ST[a] ?? a}のボス戦${b === 'final' ? 'で勝利' : 'に参加'}`;
     case 'link': return `ミラリンクで技術を発見（${a}）`;
     case 'prologue': return '配送センターの問題を解決';
+    case 'mission': return a === 'evo' ? '専門ミッション（応用）に成功' : '専門ミッションに成功';
     default: return eventId;
   }
 }

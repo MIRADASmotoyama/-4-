@@ -113,7 +113,7 @@ export function AfterClearScreen() {
           <>
             <Speaker who="coin">投資は「しなくてもいい」よ。今のお金：投資用 {v4r(g.save).invest.cash.toLocaleString()} ミラ／冒険のおさいふ {g.save.mira.toLocaleString()} ミラ。メニューの「投資」からいつでも見直せるよ。</Speaker>
             {stage === 'stage03' && <div className="muted" style={{ fontWeight: 800 }}>今回の冒険はここまで。第3で選べるようになった事業は、今回の範囲では次の変動がないよ。</div>}
-            <div className="row"><Btn icon="chart" onClick={() => openScreen('invest', { from: 'afterClear', stage })} testId="ac-open-invest">投資の画面を見る</Btn></div>
+            <div className="row"><Btn variant="gold" icon="scope" onClick={() => openScreen('research5', { from: 'invest', round: stage, stage })} testId="ac-open-research">事業を調べて決める</Btn><Btn icon="chart" onClick={() => openScreen('invest', { from: 'afterClear', stage })} testId="ac-open-invest">投資の画面を見る</Btn></div>
           </>
         )}
         {step === 'dream' && (

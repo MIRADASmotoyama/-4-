@@ -1,3 +1,5 @@
+import { monstersOf } from '../core/v5/legacy';
+import { S1_GOAL } from '../core/v5/s1';
 import type { SaveData } from '../core/types';
 import { atLeast } from '../core/v4';
 import { TECHS } from './techs';
@@ -29,16 +31,18 @@ export function currentQuest(s: SaveData): QuestView | null {
     const t = STAGE01_TESTIMONY.filter((x) => s.clues.includes(x)).length;
     const e = STAGE01_EVIDENCE.filter((x) => s.clues.includes(x)).length;
     // monsters the player's own board plan needs (falls back to the classic four)
-    const plan = s.boards.stage01?.solutions.flatMap((p) => p.monsters) ?? [];
-    const need = [...new Set(plan.length ? plan : ['aqua', 'seed', 'dro', 'friz'])];
+    // v5: monsters used in the player's own quest plan; else the old board plan; else the two the food flow needs most
+    const v5plan = s.v5?.quests?.stage01?.plan ?? [];
+    const plan = v5plan.length ? monstersOf('stage01', v5plan) : s.boards.stage01?.solutions.flatMap((p) => p.monsters) ?? [];
+    const need = [...new Set(plan.length ? plan : ['aqua', 'friz'])];
     const team = need.filter((x) => s.monsters[x as keyof typeof s.monsters] && !s.monsters[x as keyof typeof s.monsters]?.borrowed).length;
     return {
       chapter: '第1ステージ', title: '食料危機に立ち向かえ', steps: [
         { label: `住民の話を聞く ${t}/${STAGE01_TESTIMONY.length}（${STAGE01_BOARD_REQ.testimony}人以上）`, done: t >= STAGE01_BOARD_REQ.testimony },
         { label: `現地を調査する ${e}/${STAGE01_EVIDENCE.length}（${STAGE01_BOARD_REQ.evidence}か所以上）`, done: e >= STAGE01_BOARD_REQ.evidence },
-        { label: '本部で課題解決ボードを完成', done: !!f['s1.board'] },
+        { label: '本部の探究ミッションで原因をつきとめる', done: !!f['s1.board'] },
         { label: `プランのミラモンを仲間にする ${team}/${need.length}`, done: plan.length ? team >= need.length : team >= 2 },
-        { label: '作戦を検証して「作戦の鍵」を手に入れる（90人分以上）', done: atLeast(s, 'stage01', 'planApproved') },
+        { label: `作戦を検証して「作戦の鍵」を手に入れる（${S1_GOAL}人分以上）`, done: atLeast(s, 'stage01', 'planApproved') },
         { label: 'ボス「グラントル」に再挑戦して地域を復旧', done: !!f['stage01.cleared'] },
       ],
     };
@@ -50,7 +54,7 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: '村長の話を聞く', done: c('w_village') },
         { label: '漁師の話を聞く', done: c('w_river') },
         { label: 'わき水を調べる', done: c('w_spring') },
-        { label: '本部で課題解決ボードを完成', done: !!f['s2.board'] },
+        { label: '本部の探究ミッションで水の実験をする', done: !!f['s2.board'] },
         { label: '作戦を検証して「作戦の鍵」を手に入れる', done: atLeast(s, 'stage02', 'planApproved') },
         { label: 'ボス「サンドレイン」に再挑戦して地域を復旧', done: !!f['stage02.cleared'] },
       ],
@@ -63,7 +67,7 @@ export function currentQuest(s: SaveData): QuestView | null {
         { label: '町長の話を聞く', done: c('v_night') },
         { label: '発電所の技師の話を聞く', done: c('v_plant') },
         { label: '町の子の話を聞く', done: c('v_waste') },
-        { label: '本部で課題解決ボードを完成', done: !!f['s3.board'] },
+        { label: '本部の探究ミッションで電気を予測する', done: !!f['s3.board'] },
         { label: '作戦を検証して「作戦の鍵」を手に入れる', done: atLeast(s, 'stage03', 'planApproved') },
         { label: 'ボス「ボルトレイス」に再挑戦して地域を復旧', done: !!f['stage03.cleared'] },
       ],

@@ -8,6 +8,8 @@ import type { MonsterId } from '../../core/types';
 import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
 import { QuizRunner } from '../components/Quiz';
+import { MissionRunner } from '../v5/SpMissionScreen';
+import { missionFor } from '../../core/v5/missions';
 import { joinQuiz, PACK_MON } from '../../content/pack';
 
 const BG: Record<string, string> = {
@@ -38,6 +40,7 @@ export function EncounterScreen() {
   const id = params.monster;
   const m = MONSTER_MAP[id];
   const [phase, setPhase] = useState<'meet' | 'detail' | 'play' | 'quiz' | 'joined'>('meet');
+  const [skipped, setSkipped] = useState(false);
   if (!m) return null;
   const st = ATTR_STYLE[m.attribute];
   const mapId = g.save.location.map;
@@ -45,7 +48,7 @@ export function EncounterScreen() {
   if (phase === 'play') {
     return renderGame(params.game, id, () => {
       if (store.get().save.monsters[id] && !store.get().save.monsters[id]!.borrowed) { setPhase('joined'); return; }
-      setPhase('quiz'); // 2026-12-07: 3-question join quiz (explanation + retry; first answers are logged)
+      setPhase('quiz'); // v5: recruit mission (was the 3-question join quiz)
     }, () => setPhase('meet'));
   }
   if (phase === 'quiz') {
@@ -53,11 +56,20 @@ export function EncounterScreen() {
     return (
       <div className="screen" data-testid="encounter">
         <div className="encounter-bg" style={{ backgroundImage: bg, background: bg.startsWith('url') ? undefined : bg }} />
-        <QuizRunner items={joinQuiz(id)} stage={stage} title={`${m.name}の得意分野クイズ`} art={<MonImg id={id} style={{ height: 120, display: 'block', margin: '0 auto' }} />} onDone={() => {
-          recruit(id, params.game);
-          runActions([{ type: 'exp', amount: 15 }]);
-          setPhase('joined');
-        }} />
+        {/* v5: a specialty mission that USES the monster's skill replaces the join quiz (quiz kept as a fallback) */}
+        {missionFor(id, 'recruit') ? (
+          <MissionRunner mission={missionFor(id, 'recruit')!} onCancel={() => setPhase('meet')} onDone={() => {
+            recruit(id, skipped ? undefined : params.game);
+            runActions([{ type: 'exp', amount: 15 }]);
+            setPhase('joined');
+          }} />
+        ) : (
+          <QuizRunner items={joinQuiz(id)} stage={stage} title={`${m.name}の得意分野クイズ`} art={<MonImg id={id} style={{ height: 120, display: 'block', margin: '0 auto' }} />} onDone={() => {
+            recruit(id, params.game);
+            runActions([{ type: 'exp', amount: 15 }]);
+            setPhase('joined');
+          }} />
+        )}
       </div>
     );
   }
@@ -87,7 +99,8 @@ export function EncounterScreen() {
       {phase !== 'joined' ? (
         <>
           <div className="encounter-actions">
-            <Btn variant="gold" size="big" icon="heart" onClick={() => { sfx('ok'); if (!alreadySeen) store.setSave((s) => { s.seen.push(id); }); setPhase('play'); }} testId="btn-recruit">なかまにする！</Btn>
+            <Btn variant="gold" size="big" icon="heart" onClick={() => { sfx('ok'); if (!alreadySeen) store.setSave((s) => { s.seen.push(id); }); setSkipped(false); setPhase('play'); }} testId="btn-recruit">なかまにする！</Btn>
+            <Btn icon="scope" onClick={() => { sfx('ok'); if (!alreadySeen) store.setSave((s) => { s.seen.push(id); }); if (store.get().save.monsters[id] && !store.get().save.monsters[id]!.borrowed) { setPhase('joined'); return; } setSkipped(true); setPhase('quiz'); }} testId="btn-skip-game">ミニゲームなしでミッションへ</Btn>
             <Btn icon="book" onClick={() => setPhase('detail')} testId="btn-detail">くわしくみる</Btn>
             <Btn icon="back" onClick={() => { if (!alreadySeen) store.setSave((s) => { s.seen.push(id); }); closeOverlay(); }} testId="btn-later">またあとで</Btn>
           </div>
