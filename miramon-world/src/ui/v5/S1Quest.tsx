@@ -182,7 +182,7 @@ function CauseMap({ found, arrows, hypo, hypoAfter, onArrows, onHypoAfter, onNex
 }
 
 const NODE_ORDER: S1Node[] = ['water', 'farm', 'store', 'truck', 'market'];
-export function FlowS1({ f, title }: { f: S1Flow; title: string }) {
+export function FlowS1({ f, title, goal = S1_GOAL }: { f: S1Flow; title: string; goal?: number }) {
   const W = 900; const H = 170;
   const pts = [
     { label: '水', v: f.water, loss: 0 },
@@ -206,7 +206,7 @@ export function FlowS1({ f, title }: { f: S1Flow; title: string }) {
           </g>;
         })}
       </svg>
-      <div className="q5-muted">単位：人分／日。必要 {f.demand}人分・目標 {S1_GOAL}人分。</div>
+      <div className="q5-muted">単位：人分／日。必要 {f.demand}人分・目標 {goal}人分。</div>
     </div>
   );
 }
@@ -317,7 +317,7 @@ function Future1({ plan, cleared, onClear, onEdit }: { plan: string[]; cleared: 
         </div>
       ) : (
         <>
-          <FlowS1 f={f} title="未来の年の流れ" />
+          <FlowS1 f={f} title="未来の年の流れ" goal={S1_FUTURE_GOAL} />
           <Msg kind={ok ? 'ok' : 'ng'} testId="s1-fut-res">{ok ? `${f.eaten}人分 食べられた！ 水や品種、保存の工夫が、条件が悪い年のそなえになった。` : `${f.eaten}人分（目標 ${S1_FUTURE_GOAL}）。いちばん弱いのは「${S1_NODE_LABEL[f.bottleneck]}」。雨がへると、どこが先に足りなくなる？`}</Msg>
           <div className="row" style={{ gap: 8 }}><Btn onClick={() => setRan(false)} testId="s1-fut-again">もう一度</Btn><Btn icon="back" onClick={onEdit}>作戦を見直す</Btn></div>
         </>

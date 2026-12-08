@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage (5.4m)
+  ✓  2 [pc] › tests/e2e/game.spec.ts:247:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings (1.6m)
+  ✓  3 [pc] › tests/e2e/game.spec.ts:316:3 › MIRAMON WORLD — main flow › stages 02 and 03: first boss trial → inquiry quest → key → final boss → restore → news update (4.5m)
+
+  Slow test file: [pc] › tests/e2e/game.spec.ts (11.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 passed (11.6m)
