@@ -3,6 +3,7 @@
 // retried without penalty. Tries and hints are recorded for the teacher (v5.missions).
 import { useState } from 'react';
 import { Btn, CloseBtn, MonImg, useGame } from '../components/common';
+import { Art, hasOfficialArt } from '../components/Art';
 import { sfx } from '../../core/audio';
 import { closeOverlay, saveNow } from '../../core/engine';
 import { store } from '../../core/store';
@@ -109,7 +110,7 @@ export function MissionRunner({ mission, onDone, onCancel }: { mission: Mission;
       <div className="q5-body">
         <div className="q5-main">
           <div className="row" style={{ gap: 12, alignItems: 'flex-start' }}>
-            <MonImg id={mission.mon} style={{ height: 110, flex: 'none' }} />
+            {hasOfficialArt(`v5.mission.${mission.id}`) ? <Art slot={`v5.mission.${mission.id}`} size={150} /> : <MonImg id={mission.mon} style={{ height: 110, flex: 'none' }} />}
             <div className="q5-prompt" style={{ flex: 1 }}>{mission.story}<br /><span className="q5-muted" style={{ fontSize: 15 }}>{mon?.name}の得意分野：{mon?.projectSkill}</span></div>
           </div>
           {mission.table && <Table5 head={mission.table.head} rows={mission.table.rows} />}

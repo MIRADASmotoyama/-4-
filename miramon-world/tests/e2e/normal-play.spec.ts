@@ -2,10 +2,12 @@
 // タイトルの「はじめる」から第3ステージのエンディングまで、ふつうの操作だけで進める。
 // 使う操作：クリック・タップ・矢印キー・HUDの「行き先」ボタン（歩いて移動。障害物はよける。テレポートではない）。
 // 使わないもの：デバッグAPI、セーブデータの注入・読み取り、正解の読み取り、画面の強制切りかえ。
-// クイズと課題解決ボードの問いは、表示された選択肢を順に試して（まちがえたら解説を読んでやり直す）進める。
+// v5：仲間は得意分野ミッション、本部は探究ミッション（仮説→調べる→予想と理由→実行）。作戦は画面に出るルールから考える
+// （テストではゲームのルールモジュールで計算＝ルールを理解したプレイヤーの代わり。答えをデバッグAPIから読むことはしない）。
 // 仲間は各地のミニゲーム・クイズ・課題解決バトルで加入させる。ログ：artifacts/test-logs/normal_play_<相棒>.json
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { playMission, playQuest1, playQuest2, playQuest3 } from './v5';
 
 const LOG_DIR = 'artifacts/test-logs';
 const SHOT_DIR = 'artifacts/screenshots/normal';
@@ -58,7 +60,7 @@ async function go(page: Page, r: Run, id: string, why: string) {
   // wait until something opens (dialogue / overlay) or the walk ends
   for (let i = 0; i < 400; i++) {
     await page.waitForTimeout(200);
-    if (await has(page, '[data-testid=dialogue] .box, .overlay, [data-testid=encounter], [data-testid=worldmap], [data-testid=board5], [data-testid=quiz]')) break;
+    if (await has(page, '[data-testid=dialogue] .box, .overlay, [data-testid=encounter], [data-testid=worldmap], [data-testid=board5], [data-testid=quest5], [data-testid=mission5], [data-testid=quiz]')) break;
     if (i > 5) {
       // the HUD button disappears when a screen opens between two checks (encounter): never wait on it without a limit
       const t = await page.locator('[data-testid=btn-nav]').textContent({ timeout: 1000 }).catch(() => null);
@@ -115,6 +117,8 @@ async function fight(page: Page, r: Run, maxTurns = 40) {
   let turns = 0;
   for (; turns < maxTurns; turns++) {
     if (await has(page, '.bt-result')) break;
+    // v5: guess the boss's next move first (the first choice; a wrong guess is fine), then the warning shows
+    if (await has(page, '[data-testid^=bt-read-]')) { await click(page, r, '[data-testid^=bt-read-]'); await page.waitForTimeout(80); }
     const tele = (await page.locator('[data-testid=bt-telegraph]').textContent({ timeout: 1000 }).catch(() => '')) ?? '';
     let usedLink = false;
     if (await has(page, '[data-testid^=bt-link-]:not([disabled])')) { await click(page, r, '[data-testid^=bt-link-]:not([disabled])'); usedLink = true; r.log('連携技', 'ゲージがたまったので連携技を使った'); }
@@ -132,6 +136,7 @@ async function fight(page: Page, r: Run, maxTurns = 40) {
       if (hp / max < 0.4 && (await can('firstAid'))) k = 'firstAid';
       else if (!interruptSet && /ため|チャージ|回復|大わざ|力をためて/.test(tele) && (await can('interrupt'))) { k = 'interrupt'; interruptSet = true; }
       else if (/全体|みんな/.test(tele) && hp / max < 0.5) k = 'guard';
+      else if (await can('work')) k = 'work'; // v5: the region objective (unknot the vines / clean the water / keep the power)
       else if (await can('special')) k = 'special';
       await click(page, r, `[data-testid=act-${id}-${k}]`);
     }
@@ -142,55 +147,27 @@ async function fight(page: Page, r: Run, maxTurns = 40) {
   return turns;
 }
 
-/** 5-question board: problem and causes by trial and error, then the player's plan, impact, verify. */
-async function board(page: Page, r: Run, plan: (string | null)[] | null, opts: { closeAfterCauses?: boolean; reason?: string } = {}) {
-  await page.waitForSelector('[data-testid=board5]', { timeout: 15000 });
-  if (await has(page, '[data-testid=b5-problem]')) {
-    const n = await page.locator('[data-testid^=b5-p-]').count();
-    for (let k = 0; k < n; k++) { await click(page, r, `[data-testid=b5-p-${k}]`); if (await has(page, '.quiz-explain.ok')) break; r.wrong++; }
-    await click(page, r, '[data-testid=b5-next]');
-    const nc = await page.locator('[data-testid^=b5-cause-]').count();
-    for (let i = 0; i < nc; i++) {
-      const effs = await page.locator('[data-testid^=b5-effect-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
-      for (const e of effs) {
-        if (await page.locator(`[data-testid=${e}]`).isDisabled()) continue;
-        await click(page, r, `[data-testid=b5-cause-${i}]`);
-        await click(page, r, `[data-testid=${e}]`);
-        if (await has(page, '[data-testid=b5-evidence]')) { await evidence(page, r); break; } // connected → choose the supporting evidence
-        r.wrong++;
-      }
-    }
-    // compare the strong and the weak hypothesis (trial and error, the explanation is shown)
-    for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await click(page, r, `[data-testid=b5-hypo-${k}]`); if (!(await page.locator('[data-testid=b5-next]').isEnabled())) r.wrong++; }
-    await click(page, r, '[data-testid=b5-next]');
-    r.log('ボード', '問題（事実を見て）・原因→結果・証拠・仮説の比較を考えた（まちがいは解説を読んでやり直し）');
-  }
-  if (opts.closeAfterCauses) { await click(page, r, '[data-testid=close]'); return null; }
-  if (!plan) return null;
-  for (const id of plan) {
-    await click(page, r, id ? `[data-testid=b5-opt-${id}]` : '[data-testid=b5-opt-none]');
-    await click(page, r, '[data-testid=b5-next]');
-  }
-  // impact: predict for residents / farmers / shops first (the answer check comes from the calculation)
-  for (const w of ['residents', 'farmers', 'industry']) await click(page, r, `[data-testid=b5-pred-${w}-ok]`);
-  r.log('影響の予想', `予想と計算の一致：${await page.locator('[data-testid^=b5-truth-].ok').count()}/3`);
-  if (opts.reason && (await has(page, '[data-testid=write-text]'))) { await page.locator('[data-testid=write-text]').first().fill(opts.reason); r.ops++; }
-  await click(page, r, '[data-testid=b5-next]');
-  await click(page, r, '[data-testid=b5-verify]');
-  const ok = await has(page, '[data-testid=b5-success]');
-  r.log('ボード検証', ok ? `成功：${plan.filter(Boolean).join('+')}` : '失敗');
-  return ok;
+/** v5 specialty mission (recruit / first evolution). The first try of an ordering step is checked as given, so the
+ *  explanation of a mistake is seen before the fix. Answers come from the rules the screen shows, not from a hook. */
+async function mission(page: Page, r: Run) {
+  await page.waitForSelector('[data-testid=mission5], [data-testid=quiz]', { timeout: 15000 }).catch(() => {});
+  if (await has(page, '[data-testid=quiz]')) { await quiz(page, r, 0); return; }
+  if (!(await has(page, '[data-testid=mission5]'))) return;
+  const id = await playMission(page, { wrongFirst: true });
+  await click(page, r, '[data-testid=m5-finish]');
+  r.log(`ミッション ${id}`, '得意分野を使うミッション（まちがえたら説明を読んでやり直し）');
 }
 
-async function evidence(page: Page, r: Run) {
-  for (let t = 0; t < 6 && (await has(page, '[data-testid=b5-evidence]')); t++) {
-    const ids = await page.locator('[data-testid^=b5-ev-]:not([disabled])').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
-    for (const id of ids) {
-      await click(page, r, `[data-testid=${id}]`);
-      if (!(await has(page, '[data-testid=b5-evidence]')) || !(await has(page, '.b5-evcard.ng'))) break;
-      r.wrong++;
-    }
-  }
+/** v5 HQ inquiry quest for one region; owned = the monsters this run has met (tracked by the test, not read from the save). */
+async function quest(page: Page, r: Run, stage: string, owned: string[]) {
+  await page.waitForSelector('[data-testid=quest5]', { timeout: 15000 });
+  const play = stage === 'stage01' ? playQuest1 : stage === 'stage02' ? playQuest2 : playQuest3;
+  const plan = await play(page, owned);
+  r.ops += 30;
+  r.log(`${stage} 探究ミッション`, `仮説→調べる→予想して実行→鍵（作戦：${plan.join('+')}）`);
+  await page.screenshot({ path: `${SHOT_DIR}/${r.starter}_${stage}_quest.png` });
+  await click(page, r, '[data-testid=close]');
+  await page.waitForTimeout(300);
 }
 
 async function afterClear(page: Page, r: Run, invest: number) {
@@ -212,7 +189,7 @@ async function recruit(page: Page, r: Run, spot: string, mon: string, game: stri
   expect(await talkUntil(page, r, '[data-testid=btn-recruit]'), `${mon}: recruit button`).toBe(true);
   await click(page, r, '[data-testid=btn-recruit]');
   await minigame(page, r, game);
-  await quiz(page, r);
+  await mission(page, r);
   await page.locator('[data-testid=btn-joined-ok]').click({ timeout: 15000 }); r.ops++;
   await page.waitForTimeout(400);
   await talk(page, r);
@@ -221,7 +198,7 @@ async function recruit(page: Page, r: Run, spot: string, mon: string, game: stri
 }
 
 /** One region: first trial → retreat → hear the people → board → key → party → final → restore → after-clear. */
-async function region(page: Page, r: Run, stage: string, hq: string, people: string[], plan: (string | null)[], invest: number, before?: () => Promise<void>) {
+async function region(page: Page, r: Run, stage: string, hq: string, people: string[], invest: number, before?: () => Promise<void>) {
   await click(page, r, '[data-testid=btn-stage-go]');
   await page.waitForTimeout(1500);
   expect(await talkUntil(page, r, '[data-testid=bt-confirm]')).toBe(true);
@@ -233,10 +210,12 @@ async function region(page: Page, r: Run, stage: string, hq: string, people: str
   for (const id of people) { await go(page, r, id, '話を聞く'); await talk(page, r); }
   if (before) await before();
   await go(page, r, hq, '本部で作戦を立てる');
-  expect(await talkUntil(page, r, '[data-testid=board5]', 40)).toBe(true);
-  expect(await board(page, r, plan, { reason: '住民と自然の両方にやさしい作戦だから' })).toBe(true);
-  await page.screenshot({ path: `${SHOT_DIR}/${r.starter}_${stage}_board.png` });
-  await click(page, r, '[data-testid=b5-boss]');
+  expect(await talkUntil(page, r, '[data-testid=quest5]', 40)).toBe(true);
+  await quest(page, r, stage, Object.keys(r.recruits));
+  // back at HQ: 「作戦の鍵でボスに挑む」
+  await go(page, r, hq, '作戦の鍵でボスに挑む');
+  expect(await talkUntil(page, r, '[data-testid=dialogue] .choices', 40)).toBe(true);
+  await click(page, r, '[data-testid=choice-2]');
   await expect(page.locator('[data-testid=party-key]')).toBeVisible();
   await click(page, r, '[data-testid=btn-party-go]');
   const t2 = await fight(page, r);
@@ -299,8 +278,8 @@ for (const starter of ['agri', 'logi', 'tech', 'ener']) {
       await click(page, r, `[data-testid=starter-${starter}]`);
       await click(page, r, '[data-testid=btn-starter-ok]');
       await click(page, r, '[data-testid=btn-starter-confirm]');
-      await quiz(page, r);
-      r.recruits[starter] = '相棒（診断のあと自分でえらび、加入クイズ3問）';
+      await mission(page, r);
+      r.recruits[starter] = '相棒（診断のあと自分でえらぶ）';
       await talk(page, r);
       await minigame(page, r, starter);
       await talk(page, r);
@@ -326,27 +305,23 @@ for (const starter of ['agri', 'logi', 'tech', 'ener']) {
       // ---------------- stage 01 (recruit on the way: aqua, friz + the two other starters needed by the plan)
       await page.waitForTimeout(800);
       await travel(page, r, 'door_gate', 'stage01');
-      await region(page, r, 'stage01', 'gl_hq', ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price'], ['aqua', 'agri', 'friz', 'logi'], starter === 'agri' ? 1000 : 0, async () => {
-        // think about the problem first (board steps 1–2), then gather the friends the plan needs
-        await go(page, r, 'gl_hq', 'ボードで原因を考える');
-        expect(await talkUntil(page, r, '[data-testid=board5]', 40)).toBe(true);
-        await board(page, r, null, { closeAfterCauses: true });
-        await page.waitForTimeout(300);
-        await recruit(page, r, 'cave_crystal', 'aqua', 'pipes', '水晶の洞窟：水路パズル（ミニゲーム）＋加入クイズ');
-        await recruit(page, r, 'cave_ice', 'friz', 'battle_spoil', '氷の洞窟：課題解決バトル＋加入クイズ');
-        if (starter !== 'logi') await recruit(page, r, 'gl_wild_logi', 'logi', 'carry', 'グリーンランド：荷物はこび（ミニゲーム）＋加入クイズ');
-        if (starter !== 'agri') await recruit(page, r, 'gl_wild_agri', 'agri', 'grow', 'グリーンランド：水やり（ミニゲーム）＋加入クイズ');
-        if (starter !== 'tech') await recruit(page, r, 'gl_wild_tech', 'tech', 'repair', 'グリーンランド：機械の修理（ミニゲーム）＋加入クイズ');
+      await region(page, r, 'stage01', 'gl_hq', ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price'], starter === 'agri' ? 1000 : 0, async () => {
+        // gather friends met through the interviews (each joins after its specialty mission)
+        await recruit(page, r, 'cave_crystal', 'aqua', 'pipes', '水晶の洞窟：水路パズル（ミニゲーム）＋得意分野ミッション');
+        await recruit(page, r, 'cave_ice', 'friz', 'battle_spoil', '氷の洞窟：課題解決バトル＋得意分野ミッション');
+        if (starter !== 'logi') await recruit(page, r, 'gl_wild_logi', 'logi', 'carry', 'グリーンランド：荷物はこび（ミニゲーム）＋得意分野ミッション');
+        if (starter !== 'agri') await recruit(page, r, 'gl_wild_agri', 'agri', 'grow', 'グリーンランド：水やり（ミニゲーム）＋得意分野ミッション');
+        if (starter !== 'tech') await recruit(page, r, 'gl_wild_tech', 'tech', 'repair', 'グリーンランド：機械の修理（ミニゲーム）＋得意分野ミッション');
       });
       save();
       // ---------------- stage 02
       await travel(page, r, 'gl_exit', 'stage02');
-      await region(page, r, 'stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], ['aqua', 'logi', null, 'B'], 0);
+      await region(page, r, 'stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], 0);
       save();
       // ---------------- stage 03 (ener joins on Volt Mountain if it is not the partner)
       await travel(page, r, 'av_exit', 'stage03');
-      await region(page, r, 'stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], ['ener', 'aqua', 'tech', null], 0, async () => {
-        if (starter !== 'ener') await recruit(page, r, 'vm_wild_ener', 'ener', 'circuit', 'ボルトマウンテン：回路パズル（ミニゲーム）＋加入クイズ');
+      await region(page, r, 'stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], 0, async () => {
+        if (starter !== 'ener') await recruit(page, r, 'vm_wild_ener', 'ener', 'circuit', 'ボルトマウンテン：回路パズル（ミニゲーム）＋得意分野ミッション');
       });
       await expect(page.locator('[data-testid=ending]')).toBeVisible({ timeout: 15000 });
       await page.screenshot({ path: `${SHOT_DIR}/${starter}_ending.png` });

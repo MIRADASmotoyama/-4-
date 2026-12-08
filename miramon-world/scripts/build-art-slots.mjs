@@ -309,6 +309,38 @@ for (const [id, name, fb, size, desc] of TT) add({
   reference: ['Google Drive「タイムトラベラー投資ゲーム」「タイムトラベラー投資_KEC様」（ユーザー所有の元素材）'], priority: 'A', fallback: fb, prompt: `${desc}. No text, no logos. ${STYLE}`,
 });
 
+
+// ---------------------------------------------------------------- 2026-12-08 v5 探究型RPG（新規の差し込み枠。v5 では新しい画像を作っていない）
+// 今は既存の正式素材（ミラモン・人物）と CSS の図で表示している。ファイルを置くと自動で切り替わる（ミッションは実装済み、
+// ほかの枠は登録のみ＝絵が届いた時点で画面に配置する）。
+const MSN = JSON.parse(readFileSync(new URL('../design/v5-20261208/missions-slots.json', import.meta.url), 'utf8'));
+for (const m of MSN) add({
+  id: `v5.mission.${m.id}`, name: `専門ミッションの場面：${m.title}`, category: 'work-scene', screens: [m.kind === 'recruit' ? '仲間ミッション（加入）' : '進化ミッション'],
+  purpose: 'ミッションの状況を1枚で伝える場面絵（今はミラモンの正式原画を表示）', file: `assets/v5/mission/${m.id}.webp`, size: '768x512', aspect: '3:2',
+  reference: ['design/v5-20261208/MISSIONS_12.md', `public/assets/monsters/${m.mon}.webp（正式原画。形を変えない）`], priority: 'B', fallback: `img:assets/monsters/${m.mon}.webp`,
+  prompt: `Scene for a kids' inquiry mission: the Miramon "${m.mon}" (use the official reference exactly, do not redesign) working on: ${m.story}. Calm, readable, one focal point. No text, no numbers. ${STYLE}`,
+});
+const V5Q = [
+  ['s1.site.farm', '第1 聞きこみ：畑（水が来ない・人手不足）', 'img:assets/chars/npc_farmer.webp', 'a dry vegetable field with a farmer and an empty water channel'],
+  ['s1.site.store', '第1 聞きこみ：倉庫（冷蔵室が小さい）', 'img:assets/chars/npc_manager.webp', 'a warehouse with a small cold room and many crates outside it'],
+  ['s1.site.truck', '第1 聞きこみ：配送センター（トラック1台）', 'img:assets/chars/npc_driver.webp', 'a delivery center with one truck and a queue of boxes'],
+  ['s1.site.market', '第1 聞きこみ：市場（形の悪い野菜）', 'img:assets/chars/npc_seller.webp', 'a market stall sorting good-looking and odd-shaped vegetables'],
+  ['s1.site.home', '第1 聞きこみ：住民の家（買える量が少ない）', 'img:assets/chars/npc_grandma.webp', 'a family kitchen with a nearly empty basket'],
+  ['s2.lab', '第2 水の実験（川・わき水・雨水、浄水の順番）', 'icon:drop', 'three glass jars of river water, spring water and rain water next to a simple filter setup (settle, sand, sterilize)'],
+  ['s2.network', '第2 水の道（水源→浄水→タンク→管→家庭・畑・工場）', 'icon:drop', 'a valley water network seen from above: spring, purifier, tank, pipes to homes, fields and a small factory'],
+  ['s3.forecast', '第3 天気予報とあしたの電気', 'icon:bolt', 'a mountain town weather forecast board (cloudy, windy in the evening) with a hospital, school, homes and a factory'],
+  ['s3.grid', '第3 発電と蓄電（太陽・風・水・電池）', 'icon:bolt', 'solar panels, a wind turbine, a small hydro plant and a battery building connected to a town'],
+  ['boss.s1.vines', 'ボス戦の目的：畑・倉庫・市場をふさぐツル', 'icon:leaf', 'thorny vines blocking a field, a warehouse door and a market stall; glowing points where they can be untied'],
+  ['boss.s2.river', 'ボス戦の目的：にごった川がすみわたる', 'icon:drop', 'a river half muddy brown and half clear blue'],
+  ['boss.s3.hospital', 'ボス戦の目的：嵐の中で病院の電気を守る', 'icon:bolt', 'a small hospital with lit windows on a stormy mountain night, power lines glowing'],
+  ['research.news', '投資の調べ学習：ニュースを読むコインモン', 'img:assets/monsters/coin.webp', 'Coinmon (official reference) reading newspaper cards with plus and minus marks, a magnifying glass'],
+];
+for (const [id, name, fb, desc] of V5Q) add({
+  id: `v5.${id}`, name, category: 'region', screens: ['探究ミッション（本部）', 'ボス戦', '投資の調べ学習'].filter((x) => (id.startsWith('boss') ? x === 'ボス戦' : id.startsWith('research') ? x === '投資の調べ学習' : x === '探究ミッション（本部）')),
+  purpose: 'v5 探究ミッションの場面絵（今は既存の正式素材・アイコン・CSS の図で表示）', file: `assets/v5/${id.replace(/\./g, '_')}.webp`, size: '1024x576', aspect: '16:9',
+  reference: ['design/v5-20261208/SPECS_V5.md'], priority: 'C', fallback: fb, prompt: `${desc}. No text, no numbers, no logos. ${STYLE}`,
+});
+
 // required for the main flow (screens every player sees) vs. quality-up extras
 const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);
 for (const x of slots) x.need = REQUIRED.has(x.category) && x.priority !== 'C' ? 'required' : 'quality';

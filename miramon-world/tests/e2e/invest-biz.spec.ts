@@ -1,6 +1,7 @@
 // 12/07: investment targets are Miramon businesses (〇〇モンの「…」事業). The time-traveler practice is NOT part of investing
 // (user request 12/07: 「投資からタイムトラベラーのところは消して もとに戻して」).
 import { test, expect, type Page } from '@playwright/test';
+import { doResearch } from './helpers';
 
 const mon = (id: string) => ({ id, level: 3, exp: 0, form: 1, obtainedAt: 1 });
 const save0 = {
@@ -12,7 +13,7 @@ const save0 = {
 };
 const sv = (page: Page) => page.evaluate(() => (window as any).__MW.store.get().save);
 
-test('投資＝ミラモンの事業／タイムトラベルなしで、すぐに買える', async ({ page }) => {
+test('投資＝ミラモンの事業／タイムトラベルなし。調べて理由を記録したら買える', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/');
@@ -29,6 +30,9 @@ test('投資＝ミラモンの事業／タイムトラベルなしで、すぐ�
   // no time-traveler gate or button on the investment screen
   await expect(page.locator('[data-testid=inv-prelearn]')).toHaveCount(0);
   await expect(page.locator('[data-testid=invest]')).not.toContainText('タイムトラベル');
+  // v5: buying waits until the news research and the reason are recorded (deciding not to invest is also OK)
+  await expect(page.locator('[data-testid=buy-farm]')).toBeDisabled();
+  await doResearch(page, 'farm');
   await expect(page.locator('[data-testid=buy-farm]')).toBeEnabled();
   await page.click('[data-testid=buy-farm]');
   await page.click('[data-testid=inv-confirm-ok]');

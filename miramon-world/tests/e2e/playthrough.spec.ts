@@ -1,17 +1,18 @@
 // 体験版 通しプレイ（2026-12-07 新仕様）：タイトル → 相棒診断・加入クイズ → プロローグ → 第1〜3ステージ
-// （初戦・撤退 → 聞き込み → 5つの問いのボード → 鍵 → 仲間選び → 再戦 → 復旧 → 報酬 → ふりかえり・投資）→ エンディング → クリア後。
+// （初戦・撤退 → 聞き込み → 得意分野ミッションで仲間 → 探究ミッション（v5）→ 鍵 → 仲間選び → 再戦 → 復旧 → 報酬 → ふりかえり・投資）→ エンディング → クリア後。
 // 1つのセーブで最後まで進め、セーブ/ロード・報酬の重複なし・クリア後の操作も確認する。
 // 省略しているのは第3ステージ用の仲間集めミニゲームのみ（エネルモン/テックモン/リンクモンをデバッグAPIで加入。各ミニゲームは他のテストで検証）。
 // 旧版（6フェーズのボード → 配置画面）は 12/06 までの通しプレイ。旧画面は残っており、redesign/board spec で検証している。
 import { test, expect, type Page } from '@playwright/test';
-import { advance, advanceUntil, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, playBoard5, solveAbility, state, pickEvidence } from './helpers';
+import { advance, advanceUntil, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, solveAbility, state } from './helpers';
+import { playQuest1, playQuest2, playQuest3 } from './v5';
 
 const OUT = 'artifacts/screenshots/play';
 type S = { save: Record<string, any>; ui: { overlay: string | null; screen: string } };
 const shot = (page: Page, name: string) => page.screenshot({ path: `${OUT}/${name}.png` });
 
-/** One region: first boss trial → retreat → talk → 5-step board → key → party → final → restore → reward → after-clear. */
-async function region(page: Page, stage: string, hq: string, npcs: string[], plan: (string | null)[], tag: string, invest = 0) {
+/** One region: first boss trial → retreat → talk → v5 inquiry quest → key → party → final → restore → reward → after-clear. */
+async function region(page: Page, stage: string, hq: string, npcs: string[], play: typeof playQuest2, tag: string, invest = 0) {
   await page.click('[data-testid=btn-stage-go]');
   await page.waitForTimeout(1500);
   expect(await advanceUntil(page, '[data-testid=bt-confirm]')).toBe(true);
@@ -23,11 +24,14 @@ async function region(page: Page, stage: string, hq: string, npcs: string[], pla
   await advance(page);
   for (const id of npcs) await interact(page, id);
   await interact(page, hq);
-  if (!(await advanceUntil(page, '[data-testid=board5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('board5', { stage: st }), stage);
-  await playBoard5(page, plan);
-  await expect(page.locator('[data-testid=b5-success]')).toBeVisible();
-  await shot(page, `${tag}_2_board_key`);
-  await page.click('[data-testid=b5-boss]');
+  if (!(await advanceUntil(page, '[data-testid=quest5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('quest5', { stage: st }), stage);
+  const owned = Object.keys(((await state(page)) as S).save.monsters);
+  await play(page, owned, [], (n) => shot(page, `${tag}_2_${n}`));
+  await page.click('[data-testid=close]');
+  await page.waitForTimeout(300);
+  await interact(page, hq);
+  await advanceUntil(page, '[data-testid=choice-2]');
+  await page.click('[data-testid=choice-2]');
   await expect(page.locator('[data-testid=party-key]')).toBeVisible();
   await page.click('[data-testid=btn-party-go]');
   await fightBattle(page);
@@ -105,16 +109,6 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   await page.waitForTimeout(400);
   await advance(page);
   for (const id of ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price']) await interact(page, id);
-  await interact(page, 'gl_hq');
-  await advanceUntil(page, '[data-testid=board5]');
-  await page.click('[data-testid=b5-p-1]');
-  await page.click('[data-testid=b5-next]');
-  const n = await page.locator('[data-testid^=b5-cause-]').count();
-  for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); await pickEvidence(page); }
-  for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
-  await page.click('[data-testid=b5-next]');
-  await page.click('[data-testid=close]');
-  await page.waitForTimeout(300);
   await interact(page, 'cave_crystal');
   await page.click('[data-testid=btn-recruit]');
   await clickN(page, '[data-testid=tile-1-0]', 3); await clickN(page, '[data-testid=tile-2-0]', 2); await clickN(page, '[data-testid=tile-2-1]', 3); await clickN(page, '[data-testid=tile-2-2]', 1); await clickN(page, '[data-testid=tile-3-2]', 3);
@@ -133,17 +127,15 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   await page.waitForTimeout(2200);
   await answerQuiz(page);
   await page.click('[data-testid=btn-joined-ok]');
+  // v5: the HQ inquiry quest (hypothesis → interviews → conflicts → causal map → plan with prediction) gives the key
   await interact(page, 'gl_hq');
-  await advanceUntil(page, '[data-testid=choice-0]');
-  await page.click('[data-testid=choice-0]');
-  await expect(page.locator('[data-testid=board5]')).toBeVisible();
-  for (const id of ['aqua', 'agri', 'friz', 'logi']) { await page.click(`[data-testid=b5-opt-${id}]`); await page.click('[data-testid=b5-next]'); }
-  for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`);
-  await page.click('[data-testid=b5-next]');
-  await page.click('[data-testid=b5-verify]');
-  await expect(page.locator('[data-testid=b5-success]')).toBeVisible();
-  await shot(page, '11_s1_board_key');
-  await page.click('[data-testid=b5-boss]');
+  await advanceUntil(page, '[data-testid=quest5]');
+  await playQuest1(page, ['agri', 'aqua', 'friz', 'logi'], [], (n) => shot(page, `11_${n}`));
+  await page.click('[data-testid=close]');
+  await page.waitForTimeout(300);
+  await interact(page, 'gl_hq');
+  await advanceUntil(page, '[data-testid=choice-2]');
+  await page.click('[data-testid=choice-2]');
   await page.click('[data-testid=btn-party-go]');
   await fightBattle(page);
   await page.click('[data-testid=bt-win-ok]');
@@ -174,14 +166,14 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   expect(st.save.v4.invest.lots.length).toBe(1);
   // ---------------- stage 02 (purifier + pipes + route, with the monsters met so far)
   await page.evaluate(() => (window as any).__MW.openScreen('stageIntro', { stage: 'stage02' }));
-  await region(page, 'stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], ['aqua', 'logi', null, 'B'], '20_s2');
+  await region(page, 'stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], playQuest2, '20_s2');
   st = (await state(page)) as S;
   expect(st.save.stages.stage02).toBe('cleared');
   expect(st.save.v4.processed).toContain('invest:update:stage02');
   // ---------------- stage 03
   await page.evaluate(() => (window as any).__MW.runActions(['ener', 'tech', 'link'].map((id) => ({ type: 'monster', id }))));
   await page.evaluate(() => (window as any).__MW.openScreen('stageIntro', { stage: 'stage03' }));
-  await region(page, 'stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], ['ener', 'aqua', 'tech', null], '30_s3');
+  await region(page, 'stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], playQuest3, '30_s3');
   // ---------------- ending
   await expect(page.locator('[data-testid=ending]')).toBeVisible({ timeout: 10000 });
   for (let i = 0; i < 5; i++) {

@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { playMission } from './v5';
 
 export const SHOTS = 'artifacts/screenshots';
 
@@ -114,7 +115,14 @@ export async function linkCards(page: Page, a: string, b: string, aKind: 'fnode'
 /** Answer every question of an open QuizRunner correctly (uses the __MW.quizAnswer test hook). */
 export async function answerQuiz(page: Page, max = 6, waitMs = 12000) {
   // the quiz opens after join animations / crisis battles: wait for it before answering
-  await page.waitForSelector('[data-testid=quiz]', { timeout: waitMs }).catch(() => {});
+  await page.waitForSelector('[data-testid=quiz], [data-testid=mission5]', { timeout: waitMs }).catch(() => {});
+  // v5: recruit / first evolution is a specialty mission instead of a quiz
+  if (await page.locator('[data-testid=mission5]').count()) {
+    await playMission(page);
+    await page.click('[data-testid=m5-finish]');
+    await page.waitForTimeout(300);
+    return 3;
+  }
   for (let i = 0; i < max; i++) {
     if (!(await page.locator('[data-testid=quiz]').count())) return i;
     const a = await page.evaluate(() => (window as unknown as { __MW: { quizAnswer: number } }).__MW.quizAnswer);
@@ -147,11 +155,18 @@ export async function advanceUntil(page: Page, sel: string, max = 60) {
   return !!(await page.locator(sel).count());
 }
 
+/** v5: before the telegraph shows, the player guesses the boss's next move (any guess reveals it). */
+export async function readBoss(page: Page) {
+  const r = page.locator('[data-testid^=bt-read-]');
+  if (await r.count()) { await r.first().click(); await page.waitForTimeout(60); }
+}
+
 /** Fight a boss battle with the "recommended" actions until it ends (win / retreat). */
 export async function fightBattle(page: Page, maxTurns = 40) {
   await page.waitForSelector('[data-testid=bt-confirm]');
   for (let t = 0; t < maxTurns; t++) {
     if (await page.locator('.bt-result').count()) break;
+    await readBoss(page);
     await page.click('[data-testid=bt-hint]');
     await page.click('[data-testid=bt-auto]');
     await page.click('[data-testid=bt-confirm]');
@@ -212,4 +227,36 @@ export async function pickEvidence(page: Page) {
     const ids = await page.locator('[data-testid^=b5-ev-]:not([disabled])').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
     for (const id of ids) { await page.click(`[data-testid=${id}]`); if (!(await page.locator('[data-testid=b5-evidence]').count()) || !(await page.locator('.b5-evcard.ng').count())) break; }
   }
+}
+
+/** v5 Mira-Link check: predict (with link → more), run with/without, read what was learned, register. */
+export async function playLinkExperiment(page: Page, pred: 'up' | 'same' | 'down' = 'up') {
+  await page.waitForSelector('[data-testid=link5-exp]');
+  await page.click(`[data-testid=link5-pred-${pred}]`);
+  await page.click('[data-testid=link5-run]');
+  await page.click('[data-testid=link5-learn]');
+  await page.click('[data-testid=link5-done]');
+  await page.waitForTimeout(200);
+}
+
+/** v5 investment research (needed before buying): read 3 news, mark a key card, choose, give a reason, predict, save. */
+export async function doResearch(page: Page, choice = 'farm') {
+  await page.click('[data-testid=inv-research-open]');
+  await page.waitForSelector('[data-testid=research5]');
+  await page.click(`[data-testid=r5-choice-${choice}]`);
+  const picks = await page.locator('[data-testid^=r5-pick-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
+  const seen = new Set<string>();
+  for (const id of picks) {
+    const news = id.slice('r5-pick-'.length).split('-')[0];
+    if (seen.has(news)) continue;
+    seen.add(news);
+    await page.click(`[data-testid=${id}]`);
+    if (seen.size === 1) await page.click(`[data-testid=r5-key-${news}]`);
+    if (seen.size >= 3) break;
+  }
+  await page.click('[data-testid=r5-reason-news]');
+  if (await page.locator('[data-testid=r5-pred-up]').count()) await page.click('[data-testid=r5-pred-up]');
+  await page.click('[data-testid=r5-save]');
+  await page.click('[data-testid=r5-to-invest]');
+  await page.waitForTimeout(200);
 }

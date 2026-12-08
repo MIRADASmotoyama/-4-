@@ -1,13 +1,23 @@
 # IMPLEMENTATION_STATUS
 
-最終更新: 2026-12-07（このファイルは作業のたびに更新。中断後はここから再開）
+最終更新: 2026-12-08（このファイルは作業のたびに更新。中断後はここから再開）
 
 ## 概要
 - 場所：リポジトリ直下の `miramon-world/`（既存の `index.html`＝別作品には手を触れていない）
 - 技術：Phaser 4.2.1 / React 19.3 / TypeScript 7 / Vite 8.4 / Vitest 5 / Playwright 1.65（ロックファイル `package-lock.json`）
 - 起動：`cd miramon-world && npm install && npm run dev` → http://localhost:5173
 
-## 2026-12-07 v4.1 改修（パック MIRAMON_v4_review）— 最新
+## 2026-12-08 v5 改修（探究型RPG化・プロローグ〜第3ステージ）— 最新
+
+ローカルコミットのみ（1fc2ee3 → 675dd82 → 11b4dee → 041129a → 以降）。**push・デプロイ・外部公開はしていない。**
+v5 改修パックはこの環境に届いていないため、指示書本文を正として設計（`design/v5-20261208/DESIGN_V5.md`）。
+資料一式：`design/v5-20261208/`（DESIGN_V5／SPECS_V5／MISSIONS_12／LINKS_13／IMPLEMENTATION_REPORT_V5／TEST_RESULTS_V5／ASSET_LEDGER_V5／CHATGPT_MISSING_V5_*.csv／UNFINISHED_V5）。ZIP は `bash scripts/make-handoff-v5.sh`。
+- 本部の探究ミッション（第1 探偵＋物流、第2 実験＋水の道、第3 予測＋電気）。実行は予想＋根拠が必須、6観点の評価、複数の作戦で鍵。
+- 12体の専門ミッション（加入・初回の進化）、13リンクの実験、ボスの地域目的・分析・行動予想、調べてから投資、4段ヒント、考えた記録、地域のつながり・クリア後の問題。
+- 新しい画像 0 枚・正式原画の上書き 0 件。場面の絵は差し込み枠 37 を登録。
+- テスト結果：`design/v5-20261208/TEST_RESULTS_V5.md`。児童テスト・実機 iPad は未実施（UNFINISHED_V5.md）。
+
+## 2026-12-07 v4.1 改修（パック MIRAMON_v4_review）
 
 ローカルコミットのみ（b49e0f3 → a65c00c → 0840322 → 55dc5ba → 84a83cb → 51cc1e3 → 以降）。**push・デプロイ・外部公開はしていない。**
 資料一式：`design/v41-20261207/`（SPEC_V41.md／IMPLEMENTATION_REPORT_V41.md／AUDIT_55_RESPONSE.csv／TEST_RESULTS_V41.md／UNFINISHED_V41.md／IPAD_LAN_TEST.md／calc/／ledger/）。ZIP は `bash scripts/make-handoff-v41.sh`。

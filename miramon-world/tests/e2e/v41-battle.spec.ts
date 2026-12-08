@@ -1,6 +1,7 @@
 // v4.1 battle (2026-12-07): field layout (3 allies, no overlap), barrier break intro, hint panel → 「ヒントどおりに入れる」,
 // cancel a chosen action, Mira-Link tutorial (once), final battle starts at gauge 50.
 import { test, expect } from '@playwright/test';
+import { readBoss } from './helpers';
 
 const mon = (id: string) => ({ id, level: 6, exp: 60, form: 1, obtainedAt: 1 });
 const IDS = ['logi', 'aqua', 'agri', 'friz'];
@@ -33,7 +34,8 @@ for (const [dev, W, H] of [['pc', 1280, 720], ['ipad', 1024, 768]] as const) {
       expect(ax + aw <= bx + 1 || bx + boxes[j][2] <= ax + 1).toBe(true);
     }
     for (const [x, y, w, h] of boxes) expect(x >= 0 && y >= 0 && x + w <= W && y + h <= H).toBe(true);
-    // hint panel → auto, then cancel one choice
+    // v5: guess the boss's next move first; then hint panel → auto, then cancel one choice
+    await readBoss(page);
     await page.click('[data-testid=bt-hint]');
     await expect(page.locator('[data-testid=bt-hintpanel]')).toBeVisible();
     await page.click('[data-testid=bt-auto]');
@@ -47,6 +49,7 @@ for (const [dev, W, H] of [['pc', 1280, 720], ['ipad', 1024, 768]] as const) {
     let tip = 0;
     for (let t = 0; t < 30; t++) {
       if (await page.locator('.bt-result').count()) break;
+      await readBoss(page);
       if (await page.locator('[data-testid=bt-link-tip]').count()) { tip++; await page.click('[data-testid=bt-link-tip-ok]'); }
       if (!(await page.locator('[data-testid=bt-hintpanel]').count())) await page.click('[data-testid=bt-hint]');
       await page.click('[data-testid=bt-auto]');

@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-07（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（159件）を参照。
+> 最終更新：2026-12-08（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（196件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -33,11 +33,14 @@
 | 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 結果「ミラモンのはたらき」（施設の上に重ねる） | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
 | 計画画面のジオラマ | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
+| 仲間ミッション（加入） | `v5.mission.tech.r` `v5.mission.agri.r` `v5.mission.ener.r` `v5.mission.logi.r` `v5.mission.aqua.r` `v5.mission.seed.r` ほか | 12 |
+| 進化ミッション | `v5.mission.tech.e` `v5.mission.agri.e` `v5.mission.ener.e` `v5.mission.logi.e` `v5.mission.aqua.e` `v5.mission.seed.e` ほか | 12 |
 | 探索マップ（同行） | `sprite.mon.tech` `sprite.mon.agri` `sprite.mon.ener` `sprite.mon.logi` `sprite.mon.aqua` `sprite.mon.seed` ほか | 12 |
 | 出会い | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
 | ステージ出発 | `bg.greenland.before` `bg.aquavalley.before` `bg.voltmountain.before` `region.stage04` `region.stage05` `region.stage06` ほか | 9 |
+| 探究ミッション（本部） | `v5.s1.site.farm` `v5.s1.site.store` `v5.s1.site.truck` `v5.s1.site.market` `v5.s1.site.home` `v5.s2.lab` ほか | 9 |
 | 事前学習（タイムトラベル） | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
 | 投資のれんしゅう | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
 | ふりかえり：現実の会社 | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
@@ -45,9 +48,6 @@
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
 | 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
 | 配送センターの解決（相棒ごとの解き方カード） | `scene.prologue.tech` `scene.prologue.ener` `scene.prologue.logi` `scene.prologue.agri` | 4 |
-| 作戦ボード（第1ステージ） | `icon.local.water` `icon.local.farm` `icon.local.storage` `icon.local.delivery` | 4 |
-| 報酬画面 | `item.berry` `item.pebble` `reward.badge` `fx.clear` | 4 |
-| 応用ミッションの結果 | `work.dro.mission` `work.friz.mission` `work.logi.mission` `work.cure.mission` | 4 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 

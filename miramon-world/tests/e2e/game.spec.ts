@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { playLinkExperiment, readBoss } from './helpers';
+import { playMission, playQuest1, playQuest2, playQuest3 } from './v5';
 import { SHOTS, advance, advanceUntil, playBoard5, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state, pickEvidence } from './helpers';
 
 type S = { save: { flags: Record<string, unknown>; stages: Record<string, string>; monsters: Record<string, unknown>; clues: string[]; mira: number; location: { map: string; x: number; y: number }; techs: string[] }; ui: { screen: string; overlay: string | null } };
@@ -124,7 +126,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     }
   });
 
-  test('stage 01: interviews, board (with wrong link hint), recruits, failed plan, improved plan, recovery, next stage', async ({ page }) => {
+  test('stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage', async ({ page }) => {
     await fresh(page);
     await newGameToTown(page, 'テスト', 'agri');
     await page.evaluate(() => (window as any).__MW.runActions([{ type: 'flag', key: 'p.cleared' }, { type: 'stage', id: 'stage01', status: 'open' }]));
@@ -138,7 +140,8 @@ test.describe('MIRAMON WORLD — main flow', () => {
     // 12/07: arrival → the boss blocks the way (barrier, 2 turns, nobody is lost) → retreat
     await advanceUntil(page, '[data-testid=bt-confirm]');
     await page.screenshot({ path: `${SHOTS}/09a_first_boss.png` });
-    await expect(page.locator('[data-testid=bt-target]')).toBeVisible(); // the telegraph shows the real target
+    await readBoss(page); // v5: guess the next move first, then the telegraph shows the real target
+    await expect(page.locator('[data-testid=bt-target]')).toBeVisible();
     await fightBattle(page);
     await expect(page.locator('[data-testid=bt-retreat-ok]')).toBeVisible();
     await page.click('[data-testid=bt-retreat-ok]');
@@ -147,28 +150,14 @@ test.describe('MIRAMON WORLD — main flow', () => {
     expect(((await state(page)) as S & { save: { v4: { regions: Record<string, string> } } }).save.v4.regions.stage01).toBe('exploring');
     for (const id of ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price']) await interact(page, id);
     await page.screenshot({ path: `${SHOTS}/10_greenland.png` });
-    // ---- 5-step board: one question per screen
-    await interact(page, 'gl_hq');
-    await advanceUntil(page, '[data-testid=board5]');
-    await page.click('[data-testid=b5-p-0]');
-    await expect(page.locator('[data-testid=b5-next]')).toBeDisabled(); // wrong answer → hint only
-    await page.click('[data-testid=b5-p-1]');
-    await page.click('[data-testid=b5-next]');
-    const n = await page.locator('[data-testid^=b5-cause-]').count();
-    for (let i = 0; i < n; i++) { await page.click(`[data-testid=b5-cause-${i}]`); await page.click(`[data-testid=b5-effect-${i}]`); await pickEvidence(page); }
-  for (const k of [0, 1]) { if (await page.locator('[data-testid=b5-next]').isEnabled()) break; await page.click(`[data-testid=b5-hypo-${k}]`); }
-    await page.screenshot({ path: `${SHOTS}/11a_board5_causes.png` });
-    await page.click('[data-testid=b5-next]');
-    expect(((await state(page)) as S).save.flags['s1.board']).toBe(true);
-    await expect(page.locator('[data-testid=b5-opt-aqua]')).toContainText('まだ仲間じゃない');
-    await page.click('[data-testid=close]');
-    await page.waitForTimeout(300);
-    // recruit aqua (pipes), friz (ice) and logi (carry): each ends with a 3-question join quiz
+    // recruit aqua (pipes), friz (ice) and logi (carry): v5 — each ends with a specialty mission (no quiz)
     await interact(page, 'cave_crystal');
     await page.screenshot({ path: `${SHOTS}/12_encounter.png` });
     await page.click('[data-testid=btn-recruit]');
     await clickN(page, '[data-testid=tile-1-0]', 3); await clickN(page, '[data-testid=tile-2-0]', 2); await clickN(page, '[data-testid=tile-2-1]', 3); await clickN(page, '[data-testid=tile-2-2]', 1); await clickN(page, '[data-testid=tile-3-2]', 3);
     await page.waitForTimeout(2200);
+    await page.waitForSelector('[data-testid=mission5]', { timeout: 12000 });
+    await expect(page.locator('[data-testid=quiz]')).toHaveCount(0);
     expect(await answerQuiz(page)).toBeGreaterThanOrEqual(3);
     await page.click('[data-testid=btn-joined-ok]');
     await interact(page, 'cave_ice');
@@ -185,23 +174,19 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.waitForTimeout(2200);
     await answerQuiz(page);
     await page.click('[data-testid=btn-joined-ok]');
-    // back to HQ → board step 3 (assign) → impact → verify → key → party → final boss
+    // ---- v5 inquiry quest at HQ: hypothesis → interviews → conflicts → causal map → plan (predict + reason) → key
     await interact(page, 'gl_hq');
-    await advanceUntil(page, '[data-testid=choice-0]');
-    await page.click('[data-testid=choice-0]');
-    await expect(page.locator('[data-testid=board5]')).toBeVisible();
-    for (const id of ['aqua', 'agri', 'friz', 'logi']) {
-      if (await page.locator(`[data-testid=b5-opt-${id}]`).isEnabled()) await page.click(`[data-testid=b5-opt-${id}]`);
-      await page.click('[data-testid=b5-next]');
-    }
-    for (const w of ['residents', 'farmers', 'industry']) await page.click(`[data-testid=b5-pred-${w}-ok]`);
-    await page.click('[data-testid=b5-next]');
+    await advanceUntil(page, '[data-testid=quest5]');
     const mira = ((await state(page)) as S).save.mira;
-    await page.click('[data-testid=b5-verify]');
-    await expect(page.locator('[data-testid=b5-success]')).toBeVisible();
+    await playQuest1(page, ['agri', 'aqua', 'friz', 'logi']);
+    expect(((await state(page)) as S).save.flags['s1.board']).toBe(true);
     await page.screenshot({ path: `${SHOTS}/14_success.png` });
     expect(((await state(page)) as S).save.mira).toBe(mira); // trying a plan never costs personal money
-    await page.click('[data-testid=b5-boss]');
+    await page.click('[data-testid=close]');
+    await page.waitForTimeout(300);
+    await interact(page, 'gl_hq');
+    await advanceUntil(page, '[data-testid=choice-2]');
+    await page.click('[data-testid=choice-2]');
     await expect(page.locator('[data-testid=party-key]')).toBeVisible();
     await page.click('[data-testid=btn-party-go]');
     await fightBattle(page);
@@ -287,10 +272,10 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=linkmon-agri]');
     await page.click('[data-testid=linkmon-aqua]');
     await page.click('[data-testid=btn-link]');
-    // 12/07: a new link is explained (scene art) and checked with one question before it is registered
+    // v5: a new link is explained (scene art), then checked with a with/without experiment (predict first)
     await expect(page.locator('[data-testid=ml-explain]')).toBeVisible();
     await page.click('[data-testid=ml-explain-next]');
-    await answerQuiz(page);
+    await playLinkExperiment(page);
     // discovery effect (design 03) appears and is dismissed by the player
     await expect(page.locator('[data-testid=ml-found]')).toContainText('新しい技術を発見');
     await page.screenshot({ path: `${SHOTS}/17_miralink.png` });
@@ -298,17 +283,14 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=btn-ml-found-ok]');
     await page.click('[data-testid=labtab-evo]');
     await page.click('[data-testid=evo-agri]');
-    // 12/07: evolution = level + 2 kinds of specialty achievements + a 3-question quiz (no items or flags).
+    // v5: evolution = level + 2 kinds of specialty achievements + the monster's specialty mission (no quiz).
     // (agri already has its starter event and the Mira-Link above → 2 kinds)
     await expect(page.locator('[data-testid=evo-achv]')).not.toContainText('まだない');
     await page.click('[data-testid=btn-evolve]');
-    await expect(page.locator('[data-testid=evo-quiz] [data-testid=quiz]')).toBeVisible();
-    // a wrong answer shows the explanation and lets the player try again
-    const a0 = await page.evaluate(() => (window as any).__MW.quizAnswer);
-    await page.click(`[data-testid=quiz-opt-${a0 === 0 ? 1 : 0}]`);
-    await expect(page.locator('[data-testid=quiz-explain]')).toContainText('もう一度');
-    await page.click('[data-testid=quiz-next]');
-    await answerQuiz(page);
+    await expect(page.locator('[data-testid=evo-mission] [data-testid=mission5]')).toBeVisible();
+    await expect(page.locator('[data-testid=evo-quiz]')).toHaveCount(0);
+    await playMission(page, { wrongFirst: true });
+    await page.click('[data-testid=m5-finish]');
     await expect(page.locator('[data-testid=evo-learned]')).toContainText('産業');
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${SHOTS}/18_evolution.png` });
@@ -331,7 +313,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.screenshot({ path: `${SHOTS}/20_settings.png` });
   });
 
-  test('stages 02 and 03: first boss trial → 5-step board → key → final boss → restore → news update', async ({ page }) => {
+  test('stages 02 and 03: first boss trial → inquiry quest → key → final boss → restore → news update', async ({ page }) => {
     test.setTimeout(600_000);
     await fresh(page);
     await newGameToTown(page, 'テスト', 'tech');
@@ -341,7 +323,8 @@ test.describe('MIRAMON WORLD — main flow', () => {
       M.runActions([{ type: 'flag', key: 'p.cleared' }, { type: 'flag', key: 'stage01.cleared' }, { type: 'stage', id: 'stage01', status: 'cleared' }, { type: 'stage', id: 'stage02', status: 'open' }]);
       M.openScreen('stageIntro', { stage: 'stage02' });
     });
-    const region = async (stage: string, hq: string, npcs: string[], plan: (string | null)[], shot: string) => {
+    const owned = ['tech', 'aqua', 'gear', 'ener', 'logi'];
+    const region = async (stage: string, hq: string, npcs: string[], play: typeof playQuest2, shot: string) => {
       await page.click('[data-testid=btn-stage-go]');
       await page.waitForTimeout(1500);
       await advanceUntil(page, '[data-testid=bt-confirm]');
@@ -351,11 +334,14 @@ test.describe('MIRAMON WORLD — main flow', () => {
       await advance(page);
       for (const id of npcs) await interact(page, id);
       await interact(page, hq);
-      if (!(await advanceUntil(page, '[data-testid=board5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('board5', { stage: st }), stage);
-      await playBoard5(page, plan);
-      await expect(page.locator('[data-testid=b5-success]')).toBeVisible();
+      if (!(await advanceUntil(page, '[data-testid=quest5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('quest5', { stage: st }), stage);
+      await play(page, owned);
       await page.screenshot({ path: `${SHOTS}/${shot}_plan.png` });
-      await page.click('[data-testid=b5-boss]');
+      await page.click('[data-testid=close]');
+      await page.waitForTimeout(300);
+      await interact(page, hq);
+      await advanceUntil(page, '[data-testid=choice-2]');
+      await page.click('[data-testid=choice-2]');
       await page.click('[data-testid=btn-party-go]');
       await fightBattle(page);
       await page.click('[data-testid=bt-win-ok]');
@@ -364,7 +350,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
       await page.click('[data-testid=btn-reward-ok]');
       await expect(page.locator('[data-testid=after-clear]')).toBeVisible();
     };
-    await region('stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], ['aqua', 'gear', null, 'B'], '21_stage2');
+    await region('stage02', 'av_hq', ['av_chief', 'av_fisher', 'av_spring'], playQuest2, '21_stage2');
     // the fictional news update runs once per region (here nothing was bought, so holdings stay 0)
     await page.click('[data-testid=ac-next]');
     await expect(page.locator('[data-testid^=news-]').first()).toBeVisible();
@@ -373,7 +359,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     expect(st.save.stages.stage02).toBe('cleared');
     expect(st.save.v4.processed).toContain('invest:update:stage02');
     await page.evaluate(() => (window as any).__MW.openScreen('stageIntro', { stage: 'stage03' }));
-    await region('stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], ['ener', 'gear', 'tech', null], '22_stage3');
+    await region('stage03', 'vm_hq', ['vm_mayor', 'vm_engineer', 'vm_kid'], playQuest3, '22_stage3');
     await finishAfterClear(page);
     st = (await state(page)) as S & { save: { v4: { processed: string[] } } };
     expect(st.save.stages.stage03).toBe('cleared');
