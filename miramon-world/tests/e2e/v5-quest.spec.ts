@@ -133,13 +133,16 @@ test('なかまミッション：クイズではなく得意分野を使う。�
   await open(page, 'encounter', { monster: 'friz', game: 'cool' });
   await page.click('[data-testid=btn-skip-game]');
   await page.screenshot({ path: `${SHOTS}/v5/pc/mission-recruit.png` });
-  const id = await playMission(page, { wrongFirst: true });
+  const id = await playMission(page, { wrongFirst: true, shot: shotter(page, 'pc') });
   expect(id).toBe('friz.r');
   await page.click('[data-testid=m5-finish]');
+  // v5.1: the mission ended with a simulation and a changed condition (both runs are recorded)
   await expect(page.locator('[data-testid=btn-joined-ok]')).toBeVisible();
   const s = await getSave(page);
   expect(s.monsters.friz).toBeTruthy();
   expect(s.v5.missions['friz.r'].done).toBe(true);
+  const runs = s.v5.attempts.filter((a: { scenarioId: string }) => a.scenarioId.startsWith('mission:friz.r@'));
+  expect(runs.map((a: { kind: string }) => a.kind)).toEqual(['mission', 'transfer']);
 });
 
 test('ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録', async ({ page }) => {

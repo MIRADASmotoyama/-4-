@@ -7,6 +7,7 @@ import { S1_TRANSFER } from '../../src/core/v5/s1field';
 import { S2_CARDS, s2Evaluate, s2Simulate, s2Valid } from '../../src/core/v5/s2';
 import { S3_CARDS, s3Evaluate, s3Simulate, s3Valid, BLOCKS, type Facility } from '../../src/core/v5/s3';
 import { MISSION_MAP, checkStep, type Answer, type Step } from '../../src/core/v5/missions';
+import { MISSION_SIMS, simGrid, simInit } from '../../src/core/v5/missionSims';
 
 type Card = { id: string; mon?: string; link?: string; cost: number };
 /** Smallest passing plan (by size, then cost) from the cards the player can use. */
@@ -230,7 +231,7 @@ function solveStep(step: Step): Answer {
 }
 
 /** Solve the open mission screen through its controls; ends on the "join / evolve" button. */
-export async function playMission(page: Page, opts: { wrongFirst?: boolean } = {}) {
+export async function playMission(page: Page, opts: { wrongFirst?: boolean; shot?: (n: string) => Promise<void> } = {}) {
   await page.waitForSelector('[data-testid=mission5]');
   const id = (await page.getAttribute('[data-testid=mission5]', 'data-mission'))!;
   const m = MISSION_MAP[id];
@@ -255,6 +256,35 @@ export async function playMission(page: Page, opts: { wrongFirst?: boolean } = {
     await page.waitForSelector('[data-testid=m5-next]');
     await tap(page, 'm5-next');
   }
+  await playMissionSim(page, id, opts.shot);
   await page.waitForSelector('[data-testid=m5-done]');
   return id;
+}
+
+/** v5.1 mission simulation: a setting that works today but not on the changed day (so the change is seen), then a fix. */
+export async function playMissionSim(page: Page, id: string, shot?: (n: string) => Promise<void>) {
+  const sim = MISSION_SIMS[id];
+  if (!sim || !(await page.locator('[data-testid=m5-sim]').count())) return;
+  const [a, b] = sim.conds.map((c) => c.id);
+  const grid = simGrid(sim);
+  const first = grid.find((g) => sim.run(g, a).ok && !sim.run(g, b).ok)!;
+  const cur = simInit(sim);
+  const setTo = async (target: Record<string, number>) => {
+    for (const k of sim.knobs) {
+      while (cur[k.id] < target[k.id]) { await tap(page, `m5-k-${k.id}-plus`); cur[k.id] += k.step; }
+      while (cur[k.id] > target[k.id]) { await tap(page, `m5-k-${k.id}-minus`); cur[k.id] -= k.step; }
+    }
+  };
+  await setTo(first);
+  await tap(page, 'm5-sim-run');
+  await page.waitForSelector('[data-testid=m5-sim-next]');
+  if (shot) { await page.waitForTimeout(1000); await shot('mission-sim-1'); }
+  await tap(page, 'm5-sim-next');
+  await page.waitForSelector('[data-testid=m5-sim-carry]');
+  if (shot) await shot('mission-sim-2-changed');
+  const dist = (g: Record<string, number>) => sim.knobs.reduce((t, k) => t + Math.abs(g[k.id] - first[k.id]) / k.step, 0);
+  const fix = grid.filter((g) => sim.run(g, b).ok).sort((x, y) => dist(x) - dist(y))[0];
+  await setTo(fix);
+  await tap(page, 'm5-sim-run');
+  await tap(page, 'm5-sim-done');
 }

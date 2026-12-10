@@ -11,6 +11,8 @@ import { MONSTER_MAP } from '../../content/monsters';
 import { checkStep, MISSION_MAP, type Answer, type Check, type Mission, type Step } from '../../core/v5/missions';
 import { v5 } from '../../core/v5/state';
 import { Hint5, Msg, OrderList, Stepper, Table5 } from './common5';
+import { MissionSimPanel } from './MissionSim';
+import { MISSION_SIMS } from '../../core/v5/missionSims';
 
 function initAnswer(step: Step): Answer {
   switch (step.kind) {
@@ -74,6 +76,9 @@ export function MissionRunner({ mission, onDone, onCancel }: { mission: Mission;
   const [ans, setAns] = useState<Answer>(() => initAnswer(mission.steps[0]));
   const [res, setRes] = useState<(Check & { reveal?: string }) | null>(null);
   const [finished, setFinished] = useState(false);
+  // v5.1: after the thinking steps, the child operates the mission's simulation (and a changed condition) before finishing.
+  const [simming, setSimming] = useState(false);
+  const legacy = !!g.save.flags?.['v51.legacy'];
   const rec = g.save.v5?.missions?.[mission.id];
   const mon = MONSTER_MAP[mission.mon];
   const check = () => {
@@ -89,6 +94,10 @@ export function MissionRunner({ mission, onDone, onCancel }: { mission: Mission;
   };
   const next = () => {
     if (i + 1 < mission.steps.length) { setI(i + 1); setAns(initAnswer(mission.steps[i + 1])); setRes(null); return; }
+    if (MISSION_SIMS[mission.id] && !legacy && !simming) { sfx('click'); setSimming(true); return; }
+    finish();
+  };
+  const finish = () => {
     store.setSave((s) => {
       const v = v5(s);
       const cur = v.missions[mission.id] ?? { done: false, tries: 1, hints: 0, at: Date.now() };
@@ -104,17 +113,17 @@ export function MissionRunner({ mission, onDone, onCancel }: { mission: Mission;
     <div className="mission5" data-testid="mission5" data-mission={mission.id}>
       <div className="q5-head">
         <span className="q5-title">{mission.kind === 'recruit' ? 'なかまミッション' : '進化ミッション'}：{mission.title}</span>
-        <span className="q5-muted" data-testid="m5-step">ステップ {i + 1}/{mission.steps.length}{rec?.tries ? `・ためした回数 ${rec.tries}` : ''}</span>
+        <span className="q5-muted" data-testid="m5-step">{simming && !finished ? 'やってみよう' : `ステップ ${i + 1}/${mission.steps.length}`}{rec?.tries ? `・ためした回数 ${rec.tries}` : ''}</span>
       </div>
       {onCancel && <CloseBtn onClick={onCancel} />}
       <div className="q5-body">
         <div className="q5-main">
           <div className="row" style={{ gap: 12, alignItems: 'flex-start' }}>
-            {hasOfficialArt(`v5.mission.${mission.id}`) ? <Art slot={`v5.mission.${mission.id}`} size={150} /> : <MonImg id={mission.mon} style={{ height: 110, flex: 'none' }} />}
+            {simming && !finished ? <MonImg id={mission.mon} style={{ height: 80, flex: 'none' }} /> : hasOfficialArt(`v5.mission.${mission.id}`) ? <Art slot={`v5.mission.${mission.id}`} size={150} /> : <MonImg id={mission.mon} style={{ height: 110, flex: 'none' }} />}
             <div className="q5-prompt" style={{ flex: 1 }}>{mission.story}<br /><span className="q5-muted" style={{ fontSize: 15 }}>{mon?.name}の得意分野：{mon?.projectSkill}</span></div>
           </div>
           {mission.table && <Table5 head={mission.table.head} rows={mission.table.rows} />}
-          {!finished ? (
+          {simming && !finished ? <MissionSimPanel missionId={mission.id} onDone={finish} /> : !finished ? (
             <>
               <div className="q5-card">
                 <h3 data-testid="m5-prompt">{step.prompt}</h3>
