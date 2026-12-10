@@ -283,3 +283,37 @@ export async function doResearch51(page: Page, choice = 'farm', amount: 'none' |
   await page.waitForSelector('[data-testid=r51-quality]');
   return c;
 }
+
+/** v5.1 arrival (after 出発！): stage01 = Grantor's vines (an event, not a battle); stage02/03 = no battle (dialogue only). */
+export async function arriveRegion(page: Page, stage: string, shot?: () => Promise<unknown>) {
+  if (stage === 'stage01') {
+    if (!(await advanceUntil(page, '[data-testid=vines51]'))) throw new Error('vine event did not open');
+    await shot?.();
+    await page.locator('[data-testid^=vine-]').first().click();
+    await page.click('[data-testid=vines-go]');
+    await page.waitForTimeout(500);
+  } else {
+    await page.waitForTimeout(300);
+    await shot?.();
+  }
+  await advance(page);
+  if (await page.locator('[data-testid=battle]').count()) throw new Error(`${stage}: a battle opened on arrival`);
+}
+
+/** v5.1 stage 2: Sandrain raids the lab after the water experiment (protect it for 2 turns) → back to HQ → quest again. */
+export async function raidS2(page: Page, hq = 'av_hq') {
+  if (!(await advanceUntil(page, '[data-testid=bt-confirm]', 60))) throw new Error('raid battle did not open');
+  await fightBattle(page, 8);
+  await page.click('[data-testid=bt-retreat-ok]');
+  await page.waitForTimeout(400);
+  await advance(page);
+  await interact(page, hq);
+  await advanceUntil(page, '[data-testid=quest5], [data-testid=dialogue] .choices', 40);
+  if (await page.locator('[data-testid=dialogue] .choices').count()) await page.click('[data-testid=choice-0]');
+}
+
+/** HQ menu: the final-battle choice (its label names the region's battle: 決戦 / 作戦の鍵でボスに挑む). */
+export async function chooseBoss(page: Page) {
+  await advanceUntil(page, '[data-testid=dialogue] .choices');
+  await page.locator('[data-testid^=choice-]', { hasText: /決戦|ボスに挑む/ }).first().click();
+}

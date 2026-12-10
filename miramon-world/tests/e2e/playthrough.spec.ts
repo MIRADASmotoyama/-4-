@@ -4,7 +4,7 @@
 // 省略しているのは第3ステージ用の仲間集めミニゲームのみ（エネルモン/テックモン/リンクモンをデバッグAPIで加入。各ミニゲームは他のテストで検証）。
 // 旧版（6フェーズのボード → 配置画面）は 12/06 までの通しプレイ。旧画面は残っており、redesign/board spec で検証している。
 import { test, expect, type Page } from '@playwright/test';
-import { advance, advanceUntil, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, solveAbility, state } from './helpers';
+import { advance, advanceUntil, answerQuiz, arriveRegion, chooseBoss, raidS2, clickN, fightBattle, finishAfterClear, fresh, interact, solveAbility, state } from './helpers';
 import { playQuest1, playQuest2, playQuest3 } from './v5';
 
 const OUT = 'artifacts/screenshots/play';
@@ -15,23 +15,17 @@ const shot = (page: Page, name: string) => page.screenshot({ path: `${OUT}/${nam
 async function region(page: Page, stage: string, hq: string, npcs: string[], play: typeof playQuest2, tag: string, invest = 0) {
   await page.click('[data-testid=btn-stage-go]');
   await page.waitForTimeout(1500);
-  expect(await advanceUntil(page, '[data-testid=bt-confirm]')).toBe(true);
-  await shot(page, `${tag}_1_first_boss`);
-  await fightBattle(page);
-  await expect(page.locator('[data-testid=bt-retreat-ok]')).toBeVisible(); // the first trial never loses anything
-  await page.click('[data-testid=bt-retreat-ok]');
-  await page.waitForTimeout(400);
-  await advance(page);
+  await arriveRegion(page, stage, () => shot(page, `${tag}_1_arrival`)); // v5.1: no battle on arrival
   for (const id of npcs) await interact(page, id);
   await interact(page, hq);
   if (!(await advanceUntil(page, '[data-testid=quest5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('quest5', { stage: st }), stage);
   const owned = Object.keys(((await state(page)) as S).save.monsters);
-  await play(page, owned, [], (n) => shot(page, `${tag}_2_${n}`));
+  if (stage === 'stage02') await playQuest2(page, owned, [], (n) => shot(page, `${tag}_2_${n}`), () => raidS2(page, hq));
+  else await play(page, owned, [], (n) => shot(page, `${tag}_2_${n}`));
   await page.click('[data-testid=close]');
   await page.waitForTimeout(300);
   await interact(page, hq);
-  await advanceUntil(page, '[data-testid=choice-2]');
-  await page.click('[data-testid=choice-2]');
+  await chooseBoss(page);
   await expect(page.locator('[data-testid=party-key]')).toBeVisible();
   await page.click('[data-testid=btn-party-go]');
   await fightBattle(page);
@@ -102,12 +96,7 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   // the region helper starts at the stage intro; recruits happen between the trial and the board, so stage 01 is spelled out
   await page.click('[data-testid=btn-stage-go]');
   await page.waitForTimeout(1500);
-  await advanceUntil(page, '[data-testid=bt-confirm]');
-  await shot(page, '10_s1_first_boss');
-  await fightBattle(page);
-  await page.click('[data-testid=bt-retreat-ok]');
-  await page.waitForTimeout(400);
-  await advance(page);
+  await arriveRegion(page, 'stage01', () => shot(page, '10_s1_arrival_vines'));
   for (const id of ['gl_farmer', 'gl_manager', 'gl_driver', 'gl_shop', 'gl_resident', 'gl_researcher', 'ev_spring', 'ev_channel', 'ev_warehouse', 'ev_truck', 'ev_shelf', 'ev_price']) await interact(page, id);
   await interact(page, 'cave_crystal');
   await page.click('[data-testid=btn-recruit]');
@@ -134,8 +123,7 @@ test('体験版 通しプレイ（12/07）：タイトル → 第3ステージ �
   await page.click('[data-testid=close]');
   await page.waitForTimeout(300);
   await interact(page, 'gl_hq');
-  await advanceUntil(page, '[data-testid=choice-2]');
-  await page.click('[data-testid=choice-2]');
+  await chooseBoss(page);
   await page.click('[data-testid=btn-party-go]');
   await fightBattle(page);
   await page.click('[data-testid=bt-win-ok]');

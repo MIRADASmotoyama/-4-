@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { playLinkExperiment, readBoss } from './helpers';
+import { arriveRegion, chooseBoss, playLinkExperiment, raidS2, readBoss } from './helpers';
 import { playMission, playQuest1, playQuest2, playQuest3 } from './v5';
 import { SHOTS, advance, advanceUntil, playBoard5, answerQuiz, clickN, fightBattle, finishAfterClear, fresh, interact, linkCards, newGameToTown, solveAbility, solveBoardPhase1, state, pickEvidence } from './helpers';
 
@@ -137,14 +137,12 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=btn-wm-go]');
     await page.click('[data-testid=btn-stage-go]');
     await page.waitForTimeout(1500);
-    // 12/07: arrival → the boss blocks the way (barrier, 2 turns, nobody is lost) → retreat
-    await advanceUntil(page, '[data-testid=bt-confirm]');
+    // v5.1: arrival → Grantor's vines block the way (an event, not a battle screen) → untie one → explore
+    await advanceUntil(page, '[data-testid=vines51]');
+    await expect(page.locator('[data-testid=battle]')).toHaveCount(0);
     await page.screenshot({ path: `${SHOTS}/09a_first_boss.png` });
-    await readBoss(page); // v5: guess the next move first, then the telegraph shows the real target
-    await expect(page.locator('[data-testid=bt-target]')).toBeVisible();
-    await fightBattle(page);
-    await expect(page.locator('[data-testid=bt-retreat-ok]')).toBeVisible();
-    await page.click('[data-testid=bt-retreat-ok]');
+    await page.locator('[data-testid^=vine-]').first().click();
+    await page.click('[data-testid=vines-go]');
     await page.waitForTimeout(500);
     await advance(page);
     expect(((await state(page)) as S & { save: { v4: { regions: Record<string, string> } } }).save.v4.regions.stage01).toBe('exploring');
@@ -185,8 +183,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.click('[data-testid=close]');
     await page.waitForTimeout(300);
     await interact(page, 'gl_hq');
-    await advanceUntil(page, '[data-testid=choice-2]');
-    await page.click('[data-testid=choice-2]');
+    await chooseBoss(page);
     await expect(page.locator('[data-testid=party-key]')).toBeVisible();
     await page.click('[data-testid=btn-party-go]');
     await fightBattle(page);
@@ -313,7 +310,7 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await page.screenshot({ path: `${SHOTS}/20_settings.png` });
   });
 
-  test('stages 02 and 03: first boss trial → inquiry quest → key → final boss → restore → news update', async ({ page }) => {
+  test('stages 02 and 03: arrival (no battle) → inquiry quest (stage 2: lab raid)  → key → final boss → restore → news update', async ({ page }) => {
     test.setTimeout(600_000);
     await fresh(page);
     await newGameToTown(page, 'テスト', 'tech');
@@ -327,21 +324,17 @@ test.describe('MIRAMON WORLD — main flow', () => {
     const region = async (stage: string, hq: string, npcs: string[], play: typeof playQuest2, shot: string) => {
       await page.click('[data-testid=btn-stage-go]');
       await page.waitForTimeout(1500);
-      await advanceUntil(page, '[data-testid=bt-confirm]');
-      await fightBattle(page);
-      await page.click('[data-testid=bt-retreat-ok]'); // barrier: no damage gets through, nobody is lost
-      await page.waitForTimeout(400);
-      await advance(page);
+      await arriveRegion(page, stage); // v5.1: no battle on arrival in stages 2/3 (Sandrain raids the lab mid-quest)
       for (const id of npcs) await interact(page, id);
       await interact(page, hq);
       if (!(await advanceUntil(page, '[data-testid=quest5]', 20))) await page.evaluate((st) => (window as any).__MW.openScreen('quest5', { stage: st }), stage);
-      await play(page, owned);
+      if (stage === 'stage02') await playQuest2(page, owned, [], undefined, () => raidS2(page, hq));
+      else await play(page, owned);
       await page.screenshot({ path: `${SHOTS}/${shot}_plan.png` });
       await page.click('[data-testid=close]');
       await page.waitForTimeout(300);
       await interact(page, hq);
-      await advanceUntil(page, '[data-testid=choice-2]');
-      await page.click('[data-testid=choice-2]');
+      await chooseBoss(page);
       await page.click('[data-testid=btn-party-go]');
       await fightBattle(page);
       await page.click('[data-testid=bt-win-ok]');
