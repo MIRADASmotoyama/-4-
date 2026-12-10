@@ -18,8 +18,8 @@ import { AttemptLog } from './AttemptLog';
 import { doRun, recordAttempt } from './questKit';
 
 const SLOTS: { part: S2Part; x: number; y: number; icon: string }[] = [
-  { part: 'source', x: 9, y: 52, icon: 'drop' }, { part: 'clean', x: 27, y: 30, icon: 'lab' }, { part: 'tank', x: 44, y: 30, icon: 'box' },
-  { part: 'pipe', x: 61, y: 52, icon: 'gear' }, { part: 'reuse', x: 44, y: 76, icon: 'leaf' }, { part: 'use', x: 76, y: 88, icon: 'quest' },
+  { part: 'source', x: 9, y: 52, icon: 'drop' }, { part: 'clean', x: 25, y: 30, icon: 'lab' }, { part: 'tank', x: 42, y: 30, icon: 'box' },
+  { part: 'pipe', x: 58, y: 52, icon: 'gear' }, { part: 'reuse', x: 42, y: 76, icon: 'leaf' }, { part: 'use', x: 66, y: 87, icon: 'quest' },
 ];
 export const cardLabel2 = (id: string) => (id.startsWith('conn:') ? 'つなぎ方' : id.startsWith('order:') ? '先に送る所' : S2_CARD_MAP[id]?.label.split('：').pop() ?? id);
 /** Pseudo ids so that a change of connections or of the valve counts as a change in the attempt record. */
@@ -39,7 +39,7 @@ export function NetCanvas({ plan, conn, order, f, play, focus, onSlot, onConn, o
       <div className="v51-net-line other" style={{ height: f ? w(f.other) : 12 }}><span className={f ? 'flow' : ''} key={`o${play}`} /></div>
       <div className="v51-net-tag drink">飲み水の線{f && <b data-testid="s2-net-drink"> {f.drink}</b>}</div>
       <div className="v51-net-tag other">畑・工場用の線{f && <b data-testid="s2-net-other"> {f.other}</b>}</div>
-      <div className="v51-net-src" style={{ left: '1%', top: '18%' }}>川（にごり）<small>120</small></div>
+      <div className="v51-net-src" style={{ left: '1%', top: '3%' }}>川（にごり）<small>120</small></div>
       {SLOTS.map((s) => {
         const cards = plan.filter((id) => S2_CARD_MAP[id]?.part === s.part);
         return (
@@ -50,15 +50,16 @@ export function NetCanvas({ plan, conn, order, f, play, focus, onSlot, onConn, o
           </button>
         );
       })}
-      <div className="v51-leaks" style={{ left: '61%', top: '68%' }} data-testid="s2-leaks">
+      <div className="v51-leaks" style={{ left: '58%', top: '66%' }} data-testid="s2-leaks">
         {leak === null ? <small>もれ：流してみるまでわからない</small> : Array.from({ length: leakSpots(leak) }, (_, i) => <button type="button" key={`${play}-${i}`} className="v51-drip" style={{ animationDelay: `${i * 0.2}s` }} onClick={onLeak} disabled={!onLeak} data-testid={`s2-leak-${i}`} aria-label="もれている場所"><i /></button>)}
         {leak !== null && <small data-testid="s2-leak-label">もれ {Math.round(leak * 100)}%{f ? `（${f.lost} むだ）` : ''}</small>}
       </div>
-      {USERS2.map((u, i) => {
+      <div className="v51-users">
+      {USERS2.map((u) => {
         const v = f ? f[u.id] : null;
         const need = f ? (u.id === 'homes' ? f.homesNeed : u.id === 'farm' ? f.farmNeed : f.factoryNeed) : u.need;
         return (
-          <div key={u.id} className={`v51-user ${conn[u.id] ?? 'none'}`} style={{ top: `${12 + i * 30}%` }} data-testid={`s2-user-${u.id}`}>
+          <div key={u.id} className={`v51-user ${conn[u.id] ?? 'none'}`} data-testid={`s2-user-${u.id}`}>
             <b>{u.label}</b><small>{u.note}・必要 {need}</small>
             <div className="row" style={{ gap: 4 }}>
               {(['drink', 'other'] as Line[]).map((l) => <button type="button" key={l} className={`v51-sock ${l} ${conn[u.id] === l ? 'on' : ''}`} disabled={!onConn} onClick={() => onConn?.(u.id, l)} data-testid={`s2-conn-${u.id}-${l}`}>{l === 'drink' ? '飲み水' : '畑・工場用'}</button>)}
@@ -67,6 +68,7 @@ export function NetCanvas({ plan, conn, order, f, play, focus, onSlot, onConn, o
           </div>
         );
       })}
+      </div>
       <button type="button" className="v51-valve" disabled={!onOrder} onClick={() => onOrder?.(order === 'farm' ? 'factory' : 'farm')} data-testid="s2-valve">足りないとき先に送る：<b>{order === 'farm' ? '畑' : '工場'}</b></button>
       {f?.unsafe && <div className="v51-net-warn" data-testid="s2-unsafe">⚠ 家庭に検査していない水が届いた</div>}
     </div>

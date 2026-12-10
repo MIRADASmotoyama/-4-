@@ -32,7 +32,8 @@ for (const [dev, width, height] of [['pc', 1280, 720], ['ipad', 1024, 768]] as c
       await boot(page, save({ ids: s1 }));
       await open(page, 'quest5', { stage: 'stage01' });
       await playQuest1(page, s1, [], dev === 'ipad' ? shot : undefined);
-      await page.click('[data-testid=s1-adv]');
+      await close(page); // v5.1: the advanced problem opens from the HQ menu (quest5 with adv)
+      await open(page, 'quest5', { stage: 'stage01', adv: true });
       await shot('s1-6-future');
       await page.click('[data-testid=s1-fut-run]');
       await shot('s1-7-future-result');
@@ -46,14 +47,15 @@ for (const [dev, width, height] of [['pc', 1280, 720], ['ipad', 1024, 768]] as c
       await boot(page, save({ ids: s2, stage: 'stage02', cleared: ['stage01'] }));
       await open(page, 'quest5', { stage: 'stage02' });
       await playQuest2(page, s2, [], shot);
-      await page.click('[data-testid=s2-adv]');
+      await close(page);
+      await open(page, 'quest5', { stage: 'stage02', adv: true });
       await shot('s2-5-advanced');
       const s3 = ['ener', 'link', 'gear', 'aqua'];
       await boot(page, save({ ids: s3, stage: 'stage03', cleared: ['stage01', 'stage02'] }));
       await open(page, 'quest5', { stage: 'stage03' });
       await playQuest3(page, s3, [], shot);
-      await page.click('[data-testid=s3-adv]');
-      await page.click('[data-testid=s3-w-rainy_calm]');
+      await close(page);
+      await open(page, 'quest5', { stage: 'stage03', adv: true });
       await shot('s3-5-otherday');
       // ---- missions (recruit + evolution), link notebook + experiment, research
       await boot(page, save({ ids: ['agri', 'aqua'], techs: ['agri-aqua'] }));
