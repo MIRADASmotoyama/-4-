@@ -3,7 +3,7 @@
 // iPad here = the browser at the iPad's size with touch, not a real iPad (not verified on a device).
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { SHOTS } from './helpers';
+import { SHOTS, readBoss } from './helpers';
 import { playMission, playQuest1, playQuest2, playQuest3 } from './v5';
 import { boot, save, type W } from './v5save';
 
@@ -85,7 +85,7 @@ for (const [dev, width, height] of [['pc', 1280, 720], ['ipad', 1024, 768]] as c
       await open(page, 'battle', { stage: 'stage01', mode: 'final', party: ids });
       await page.waitForTimeout(1500);
       await shot('boss-objective');
-      await page.locator('[data-testid^=bt-read-]').first().click();
+      await readBoss(page);
       await shot('boss-read');
       writeFileSync(`${SHOTS}/v5/ui_check_${dev}.json`, JSON.stringify({ device: dev, viewport: [width, height], note: 'buttons under 44 CSS px (after the iPad 0.8 scaling)', small }, null, 1));
       expect(errors).toEqual([]);

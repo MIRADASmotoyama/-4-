@@ -195,18 +195,24 @@ test('投資：調べて理由を記録するまで買えない。投資しな�
   expect(s.v5.research[0].reasonScore).toBe(3);
 });
 
-test('ボス戦：目的・予想してから予告を見る・ぶんせき・専門の仕事で勝つ（攻撃連打では勝てない）', async ({ page }) => {
+test('ボス戦 v5.1：調査ずみなら予告が最初から見える（予想は強制しない）・作戦の設備で支援・専門の仕事で勝つ', async ({ page }) => {
   const ids = ['friz', 'logi', 'agri'];
   const approved = { stage01: { stage: 'stage01', team: ids, techs: [], plan: { v5: 'm_friz,m_logi' }, score: {}, usedActions: [], at: 1 } };
-  await boot(page, save({ ids, region: 'planApproved', approved, flags: { 's1.board': true } }));
+  const q = { phase: 6, talked: [], found: [], settled: [], arrows: [], plan: ['m_aqua', 'm_friz', 'm_logi', 'k_outlet'], runs: [], passed: true, advanced: [], discoveries: [] };
+  await boot(page, save({ ids, region: 'planApproved', approved, flags: { 's1.board': true }, v5: { quests: { stage01: q }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {} } }));
   await open(page, 'battle', { stage: 'stage01', mode: 'final', party: ids });
   await page.waitForTimeout(1400);
   await expect(page.locator('[data-testid=bt-obj]')).toBeVisible();
-  await expect(page.locator('[data-testid=bt-read]')).toBeVisible();
-  await expect(page.locator('[data-testid=bt-telegraph]')).toHaveCount(0);
-  await page.screenshot({ path: `${SHOTS}/v5/pc/boss-read.png` });
-  await page.locator('[data-testid^=bt-read-]').first().click();
+  await expect(page.locator('[data-testid=bt-obj-art]')).toBeVisible();
+  await expect(page.locator('[data-testid=bt-read]')).toHaveCount(0);
   await expect(page.locator('[data-testid=bt-telegraph]')).toBeVisible();
+  // the facilities of the approved plan help once: each covered place loosens by 1 (does not win by itself)
+  await expect(page.locator('[data-testid=bt-support]')).toContainText('倉庫');
+  await page.screenshot({ path: `${SHOTS}/v5/pc/boss-support.png` });
+  await page.click('[data-testid=bt-support-use]');
+  await expect(page.locator('[data-testid=bt-node-store]')).toContainText('1/2');
+  await expect(page.locator('[data-testid=bt-node-market]')).toContainText('1/2');
+  await expect(page.locator('[data-testid=bt-support-use]')).toBeDisabled();
   await page.click('[data-testid=act-friz-analyze]');
   await page.click('[data-testid=act-logi-work]');
   await page.click('[data-testid=act-agri-work]');
@@ -216,12 +222,25 @@ test('ボス戦：目的・予想してから予告を見る・ぶんせき・�
   await expect(page.locator('[data-testid=bt-next]')).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/v5/pc/boss-objective.png` });
   for (let t = 0; t < 30 && !(await page.locator('.bt-result').count()); t++) {
-    if (await page.locator('[data-testid^=bt-read-]').count()) await page.locator('[data-testid^=bt-read-]').first().click();
+    await expect(page.locator('[data-testid=bt-read]')).toHaveCount(0);
     await page.click('[data-testid=bt-hint]'); await page.click('[data-testid=bt-auto]'); await page.click('[data-testid=bt-confirm]');
     await page.waitForTimeout(200);
   }
   await expect(page.locator('[data-testid=bt-winby]')).toBeVisible({ timeout: 4000 });
   await page.screenshot({ path: `${SHOTS}/v5/pc/boss-win.png` });
+});
+
+test('ボス戦（v5.1以前のセーブ）：予想してから予告を見る。予想しないで見ることもできる', async ({ page }) => {
+  const ids = ['friz', 'logi', 'agri'];
+  const approved = { stage01: { stage: 'stage01', team: ids, techs: [], plan: { v5: 'm_friz,m_logi' }, score: {}, usedActions: [], at: 1 } };
+  await boot(page, save({ ids, region: 'planApproved', approved, flags: { 's1.board': true }, legacy: true }));
+  await open(page, 'battle', { stage: 'stage01', mode: 'final', party: ids });
+  await page.waitForTimeout(1400);
+  await expect(page.locator('[data-testid=bt-read]')).toBeVisible();
+  await expect(page.locator('[data-testid=bt-support]')).toHaveCount(0);
+  await page.screenshot({ path: `${SHOTS}/v5/pc/boss-read.png` });
+  await page.click('[data-testid=bt-read-skip]');
+  await expect(page.locator('[data-testid=bt-telegraph]')).toBeVisible();
 });
 
 test('古いセーブ（v5の記録なし）でも読みこめて、探究ミッションを始められる', async ({ page }) => {

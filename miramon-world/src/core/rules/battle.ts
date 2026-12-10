@@ -60,6 +60,10 @@ export interface BattleState {
   reads?: { tries: number; right: number };
   /** how the battle was won: hp / flow / clean / storm */
   winBy?: string;
+  // ---- v5.1: the region investigation lets the child see the next move without guessing (prediction is optional)
+  foresight?: boolean;
+  /** the facility support from the approved plan has been used (once per battle) */
+  supportUsed?: boolean;
 }
 export interface ObjNode { id: string; label: string; need: string; roles: string[]; work: number; goal: number }
 export interface Objective { kind: 'flow' | 'clean' | 'grid'; title: string; text: string; nodes?: ObjNode[]; meter?: number; goal?: number; turnsGoal?: number; power?: Record<string, number> }
@@ -99,7 +103,18 @@ export function readMove(prev: BattleState, moveId: string): BattleState {
   return s;
 }
 /** Is the telegraph visible now? (initial trial: always; final: after a prediction or while analyzed) */
-export const telegraphVisible = (s: BattleState) => s.mode === 'initial' || !s.obj || !!s.predicted || (s.analyzed ?? 0) > 0;
+export const telegraphVisible = (s: BattleState) => s.mode === 'initial' || !s.obj || !!s.foresight || !!s.predicted || (s.analyzed ?? 0) > 0;
+/** v5.1: use the facilities of the approved plan once (does not use a turn; never wins by itself). */
+export function applySupport(prev: BattleState, sup: { label: string; nodes?: string[]; meter?: number }): BattleState {
+  const s: BattleState = structuredClone(prev);
+  if (s.supportUsed || s.result || !s.obj) return s;
+  s.supportUsed = true;
+  const o = s.obj;
+  if (sup.nodes && o.nodes) for (const n of o.nodes) if (sup.nodes.includes(n.id) && n.work < n.goal - 1) n.work++;
+  if (sup.meter && o.meter !== undefined) o.meter = Math.min((o.goal ?? 100) - 1, o.meter + sup.meter);
+  s.log = [...s.log, `設備の支援：${sup.label}`].slice(-30);
+  return s;
+}
 /** The boss's next moves (shown while analyzed). */
 export function nextMoves(s: BattleState, n = 3): BossMove[] {
   const def = bossForStage(s.stage);
@@ -121,7 +136,7 @@ function pickTarget(s: BattleState): number | null {
   return a[s.turn % a.length][1];
 }
 
-export function startBattle(stage: string, mode: 'initial' | 'final', party: MonsterId[], opts: { v5?: boolean; weakKnown?: boolean } = {}): BattleState {
+export function startBattle(stage: string, mode: 'initial' | 'final', party: MonsterId[], opts: { v5?: boolean; weakKnown?: boolean; foresight?: boolean } = {}): BattleState {
   const def = bossForStage(stage);
   const v5 = mode === 'final' && opts.v5 !== false;
   const s: BattleState = {
@@ -130,7 +145,7 @@ export function startBattle(stage: string, mode: 'initial' | 'final', party: Mon
     party: party.slice(0, PARTY_MAX).map((id) => ({ id, hp: B.hp, max: B.hp, shield: 0, guard: false })),
     turn: 0, moveIndex: 0, target: null, gauge: mode === 'final' ? GAUGE_FINAL_START : 0, firstAidLeft: B.firstAid.maxUsesPerBattle, weakened: false,
     log: [], result: null, missedInterrupt: 0, unguardedAoE: 0,
-    ...(v5 ? { obj: objectiveFor(stage), analyzed: 0, weakKnown: !!opts.weakKnown, predicted: false, reads: { tries: 0, right: 0 } } : {}),
+    ...(v5 ? { obj: objectiveFor(stage), analyzed: 0, weakKnown: !!opts.weakKnown, predicted: false, reads: { tries: 0, right: 0 }, ...(opts.foresight ? { foresight: true } : {}) } : {}),
   };
   s.target = pickTarget(s);
   return s;

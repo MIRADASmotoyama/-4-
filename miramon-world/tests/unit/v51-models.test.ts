@@ -79,3 +79,28 @@ describe('24ミッション：シミュレーションと条件の変化', () =>
     });
   }
 });
+
+import { applySupport, startBattle, telegraphVisible } from '../../src/core/rules/battle';
+import { bossSupportFor } from '../../src/core/v5/bossSupport';
+describe('ボス戦 v5.1', () => {
+  it('調査ずみ（foresight）なら予想しなくても予告が見える。旧セーブは予想または「そのまま見る」', () => {
+    expect(telegraphVisible(startBattle('stage01', 'final', ['friz'], { foresight: true }))).toBe(true);
+    expect(telegraphVisible(startBattle('stage01', 'final', ['friz']))).toBe(false);
+  });
+  it('設備の支援は作戦の中身で変わり、1回だけ。それだけでは勝たない', () => {
+    expect(bossSupportFor('stage01', [])).toBeNull();
+    const sup = bossSupportFor('stage01', ['m_friz'])!;
+    expect(sup.nodes).toEqual(['store']);
+    const s0 = startBattle('stage01', 'final', ['friz'], { foresight: true });
+    const s1 = applySupport(s0, sup);
+    expect(s1.obj!.nodes!.find((n) => n.id === 'store')!.work).toBe(1);
+    expect(applySupport(s1, sup).obj!.nodes!.find((n) => n.id === 'store')!.work).toBe(1);
+    for (const st of ['stage02', 'stage03']) {
+      const full = bossSupportFor(st, st === 'stage02' ? ['m_aqua', 'm_gear'] : ['m_ener', 'b_batt'])!;
+      const b = applySupport(startBattle(st, 'final', ['aqua'], { foresight: true }), full);
+      expect(b.result).toBeNull();
+      expect(b.obj!.meter!).toBeLessThan(b.obj!.goal ?? 100);
+    }
+    expect(bossSupportFor('stage02', ['m_agri'])).toBeNull();
+  });
+});

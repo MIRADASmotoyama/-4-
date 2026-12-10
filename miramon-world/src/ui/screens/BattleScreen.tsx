@@ -2,6 +2,8 @@
 // the battle never writes to the save until the result (first-trial event / final victory) is confirmed.
 import { TEST_HOOKS } from '../../core/buildFlags';
 import { useEffect, useMemo, useState } from 'react';
+import { bossSupportFor } from '../../core/v5/bossSupport';
+import { Art, hasOfficialArt } from '../components/Art';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { MONSTER_MAP } from '../../content/monsters';
@@ -14,7 +16,7 @@ import { hasKey, v4, type RegionId } from '../../core/v4';
 import { REGION_NAME, finalVictory, firstTrialDone } from '../../core/region';
 import {
   BATTLE, PARTY_MAX, WEAK, WEAK_TEXT, canWork, nextMoves, readMove, telegraphVisible, GAUGE_MAX, SPECIALS, LINKS, actLabel, actPreview, autoActs, bossForStage, bossMove, resolveTurn,
-  retryHint, startBattle, turnAdvice, usableLinks, GAUGE_GAIN, type Act, type BattleState,
+  applySupport, retryHint, startBattle, turnAdvice, usableLinks, GAUGE_GAIN, type Act, type BattleState,
 } from '../../core/rules/battle';
 import { storyScene } from '../../content/pack';
 
@@ -92,6 +94,8 @@ const WIN_BY: Record<string, string> = {
 const uniqMoves = (stage: string) => bossForStage(stage).moves.filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i);
 
 /** v5: the region objective (more than one way to win) and the weakness when known. */
+/** v5.1: the region objective drawn (vines / river / hospital). The numbers stay in the UI layer. */
+const OBJ_ART: Record<string, string> = { stage01: 'v5.boss.s1.vines', stage02: 'v5.boss.s2.river', stage03: 'v5.boss.s3.hospital' };
 function BossObjective({ st }: { st: BattleState }) {
   const o = st.obj!;
   // the full explanation shows on the first turn (or when opened) so the panel does not hide the boss afterwards
@@ -102,7 +106,7 @@ function BossObjective({ st }: { st: BattleState }) {
   return (
     <div className="boss5-obj" data-testid="bt-obj">
       <div className="q5-card">
-        <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}><b style={{ fontSize: 16 }}>目的：{o.title}</b><button type="button" className="bt-cancel" onClick={() => setMore(!more)} data-testid="bt-obj-more">{more ? 'とじる' : 'くわしく'}</button></div>
+        <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>{hasOfficialArt(OBJ_ART[st.stage]) && <span className="boss5-objart" data-testid="bt-obj-art"><Art slot={OBJ_ART[st.stage]} fit="cover" style={{ width: '100%', height: '100%' }} /></span>}<b style={{ fontSize: 16, flex: 1 }}>目的：{o.title}</b><button type="button" className="bt-cancel" onClick={() => setMore(!more)} data-testid="bt-obj-more">{more ? 'とじる' : 'くわしく'}</button></div>
         {more && <div style={{ fontSize: 13, fontWeight: 700 }} data-testid="bt-obj-text">{o.text}{st.weakKnown && <><br />{WEAK_TEXT[st.stage]}</>}</div>}
         {o.nodes?.map((n) => <div key={n.id} className="boss5-node" data-testid={`bt-node-${n.id}`}><span>{n.label}（{n.need}）</span><span>{n.work >= n.goal ? 'ほどけた！' : `${n.work}/${n.goal}`}</span></div>)}
         {o.meter !== undefined && <><div className="boss5-meter" data-testid="bt-meter"><div style={{ width: `${Math.min(100, o.meter)}%` }} /></div><div style={{ fontSize: 14, fontWeight: 900 }}>{o.kind === 'clean' ? `水のきれいさ ${o.meter}/${o.goal}` : `病院の電気 ${o.meter}/100（嵐まで あと ${Math.max(0, (o.turnsGoal ?? 8) - st.turn)} ターン）`}</div></>}
@@ -120,7 +124,10 @@ export function BattleScreen() {
   const party = given.length ? given : [g.save.partner, g.save.companion, ...ownedIds()].filter((x, i, a): x is MonsterId => !!x && !g.save.monsters[x]?.borrowed && a.indexOf(x) === i).slice(0, PARTY_MAX);
   // v5: the weakness is already known when the region investigation reached the planning step
   const weakKnown = (g.save.v5?.quests?.[stage]?.phase ?? 0) >= 3;
-  const [st, setSt] = useState<BattleState>(() => startBattle(stage, mode, party, { weakKnown }));
+  // v5.1: the region investigation (needed for the key) lets the child see the boss's next move without a forced guess
+  const foresight = !g.save.flags['v51.legacy'];
+  const support = foresight && mode === 'final' ? bossSupportFor(stage, g.save.v5?.quests?.[stage]?.plan ?? []) : null;
+  const [st, setSt] = useState<BattleState>(() => startBattle(stage, mode, party, { weakKnown, foresight }));
   const [acts, setActs] = useState<(Act | undefined)[]>([]);
   const [anim, setAnim] = useState<{ fx?: string; cut?: string; hit?: boolean } | null>(null);
   const [ended, setEnded] = useState(false);
@@ -139,7 +146,7 @@ export function BattleScreen() {
     const w = window as unknown as { __MW?: Record<string, unknown> };
     if (TEST_HOOKS && w.__MW) w.__MW.battle = { state: st, auto: () => setActs(autoActs(st, techs)) };
   }, [st, techs]);
-  const restart = () => { recordReads(); setSt(startBattle(stage, mode, party, { weakKnown })); setActs([]); setEnded(false); setIntro(mode === 'final'); };
+  const restart = () => { recordReads(); setSt(startBattle(stage, mode, party, { weakKnown, foresight })); setActs([]); setEnded(false); setIntro(mode === 'final'); };
   const cancel = (i: number) => { sfx('click'); setActs((prev) => { const next = [...prev]; if (next[i]?.kind === 'link') return next.map((x) => (x?.kind === 'link' ? undefined : x)); next[i] = undefined; return next; }); };
   const nextToPick = st.party.findIndex((f, i) => f.hp > 0 && !acts[i]);
   const dismissTip = () => { setTipSeen(true); store.setSave((sv) => { sv.flags['tip.miralink'] = true; }); };
@@ -257,7 +264,7 @@ export function BattleScreen() {
       {st.obj && <BossObjective st={st} />}
       {!st.result && !telegraphVisible(st) && (
         <div className="bt-tele" data-testid="bt-read">
-          <div className="lbl">ボスは次に何をしてくる？ 予想しよう（ぶんせきすると先まで見える）</div>
+          <div className="lbl row" style={{ justifyContent: 'space-between', gap: 6 }}><span>ボスは次に何をしてくる？ 予想してもいいし、そのまま見てもいい</span><button type="button" className="bt-cancel" onClick={() => { sfx('click'); setSt({ ...st, predicted: true }); }} data-testid="bt-read-skip">そのまま見る</button></div>
           <div className="boss5-read">{uniqMoves(stage).map((m) => <button type="button" key={m.id} className="bt-act" onClick={() => { sfx('click'); setSt(readMove(st, m.id)); }} data-testid={`bt-read-${m.id}`}>{m.label}</button>)}</div>
         </div>
       )}
@@ -268,6 +275,14 @@ export function BattleScreen() {
           {move.type === 'single' && st.target !== null && <div data-testid="bt-target">ねらい：{monName(st.party[st.target].id)}</div>}
           {move.type === 'all' && move.ifChargeInterrupted !== undefined && st.weakened && <div style={{ color: '#1f8a3a' }}>蓄電を止めたので弱くなる！</div>}
           {(st.analyzed ?? 0) > 0 && <div style={{ fontSize: 14 }} data-testid="bt-next">ぶんせき：このあと {nextMoves(st, 3).slice(1).map((m) => m.label).join(' → ')}</div>}
+        </div>
+      )}
+      {support && !st.result && (
+        <div className="bt-support" data-testid="bt-support">
+          <button type="button" className="bt-act" disabled={!!st.supportUsed} onClick={() => { sfx('fanfare'); setSt(applySupport(st, support)); }} data-testid="bt-support-use" title={support.text}>
+            {st.supportUsed ? '設備の支援：使った' : `設備の支援：${support.label}`}
+          </button>
+          <small>{support.text}（1回だけ・ターンを使わない）</small>
         </div>
       )}
       <div className="bt-gauge" data-testid="bt-gauge"><div className="row" style={{ justifyContent: 'space-between' }}><span>ミラリンク</span><span>{st.gauge}/{GAUGE_MAX}</span></div><div className="bt-hp"><i style={{ width: `${st.gauge}%` }} /></div><div style={{ fontSize: 14 }}>1ターンで +{GAUGE_GAIN}。満タンで連携技</div>
