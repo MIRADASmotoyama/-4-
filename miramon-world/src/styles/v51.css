@@ -1,0 +1,16 @@
+/* v5.1 (2026-12-10): field investigation, facility canvas, control-room timeline, events. Tap targets ≥ 56 stage px (iPad ≥ 44 real px). */
+.v51-event { position: absolute; inset: 0; display: flex; flex-direction: column; background: #10203a; }
+.v51-event-art { position: relative; flex: 1; min-height: 0; }
+.v51-event-art .art { position: absolute; inset: 0; }
+.v51-vine { position: absolute; transform: translate(-50%, -50%); min-width: 150px; min-height: 96px; border: 4px solid #2f5d1e; border-radius: 22px; background: rgba(60, 120, 40, 0.82); color: #fff; font-weight: 900; font-size: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 0 0 6px rgba(255, 230, 120, 0.55); animation: v51pulse 1.4s infinite; }
+.v51-vine:disabled { cursor: default; animation: none; }
+.v51-vine.cut { background: rgba(255, 246, 200, 0.92); color: #2f5d1e; box-shadow: none; transform: translate(-50%, -50%) scale(1.06); }
+.v51-vine-knot { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #fff7b0, #f5a800); border: 3px solid #2f5d1e; }
+.v51-vine.cut .v51-vine-knot { background: #c8f0b8; }
+.v51-event-partner { position: absolute; left: 4%; bottom: 0; height: 46%; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25)); animation: v51in 0.5s ease-out; }
+.v51-event-text { background: #fffdf6; border-top: 5px solid var(--ink); padding: 14px 22px 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.v51-say { font-size: 20px; font-weight: 800; line-height: 1.5; }
+.v51-ask { font-size: 22px; font-weight: 900; }
+.v51-note { background: #e3f0ff; border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 18px; font-weight: 800; line-height: 1.5; }
+@keyframes v51pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(255, 230, 120, 0.4); } 50% { box-shadow: 0 0 0 12px rgba(255, 230, 120, 0.75); } }
+@keyframes v51in { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }

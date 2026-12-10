@@ -131,11 +131,16 @@ add(
 // ------------------------------------------------------------------ STAGE 01
 add(
   d('s1_arrival', [
-    ['dr_mira', '（通信）ここがグリーンランド。100人が暮らすこの地域では、今は48人分しか食料が届いていないんだ。'],
-    ['dr_mira', '何が起きているのか、住民の話を聞いてみよう。話を聞く順番は自由だよ。'],
-    ['dr_mira', '見つけた{事実|じじつ}やデータは冒険ノートにたまっていく。手がかりがそろったら、プロジェクト本部で原因を整理しよう。'],
+    [null, '市場の前。野菜の棚が半分以上 空っぽだ。値札には「きのうより 高くなりました」と書き直したあとがある。'],
+    ['dr_mira', '（通信）ここがグリーンランド。100人が暮らしているのに、市場に届く野菜は 48人分だけなんだ。'],
+    ['dr_mira', '農家の人は「つくっている」と言う。では、食べ物はどこで消えたんだろう？'],
     [null, '※このステージの数値は、考えるための{架空|かくう}のモデルです。'],
   ], [flag('s1.arrived'), { type: 'save' }]),
+  // v5.1: a short obstruction by Grantor (not a battle screen) — the vines are the boss's doing, the shortage is not only that
+  d('s1_vines', [
+    [null, '地面がゆれた。市場へ続く道に、太いツルがのびてくる！'],
+    ['boss_grantor', 'この土地の力は、わたしが集める。流れを止めてやろう！'],
+  ], [open('vines51', { stage: 'stage01' })]),
   d('s1_farmer', [
     ['farmer', '雨が少なくて、水が足りないんだ。畑を広げるだけでは育たないよ。'],
     ['farmer', '北の水源から水路で水を引いているんだけど……最近はほとんど流れてこないの。'],
@@ -182,7 +187,11 @@ add(
     ['dr_mira', '（通信）原因が見えてきたね。次は、水源・農場・倉庫・配送センターにミラモンを配置して、計画を立てよう。'],
     ['dr_mira', '予算は120ミラ（プロジェクト用）。キミのおこづかいは減らないから、何度でも試していいよ。'],
   ], [open('placement', { stage: 'stage01' })]),
-  d('s1_hq_menu', [['dr_mira', '（通信）課題解決ボードのプランができているね。どうする？']], undefined, [
+  d('s1_hq_menu', [['dr_mira', '（通信）本部へようこそ。どうする？']], undefined, [
+    { label: '探究ミッションの続き', actions: [open('quest5', { stage: 'stage01' })] },
+    { label: 'つるをほどきに行く（決戦）', actions: [open('party', { stage: 'stage01', mode: 'final' })] },
+  ]),
+  d('s1_hq_menu_legacy', [['dr_mira', '（通信）課題解決ボードのプランができているね。どうする？']], undefined, [
     { label: '探究ミッションの続き', actions: [open('quest5', { stage: 'stage01' })] },
     { label: '前の版のボード（5つの問い）', actions: [open('board5', { stage: 'stage01', step: 2 })] },
     { label: '作戦の鍵でボスに挑む', actions: [open('party', { stage: 'stage01', mode: 'final' })] },
@@ -193,6 +202,7 @@ add(
     { label: '新しい問題に挑む（発展・任意）', actions: [open('quest5', { stage: 'stage01', adv: true })] },
     { label: '探究の記録を見る', actions: [open('learning', { tab: 'think' })] },
     { label: 'あとで', actions: [] },
+    { label: '前の版のボードで復習（鍵には使わない）', actions: [open('board5', { stage: 'stage01', step: 2, review: true })] },
   ]),
   d('s1_board_done', [
     ['dr_mira', '（通信）すばらしい整理だ！ 食料不足は、1つの原因だけで起きていたわけじゃないんだね。'],
@@ -246,15 +256,24 @@ add(
 // ------------------------------------------------------------------ STAGE 02 / 03
 add(
   d('s2_arrival', [
-    ['dr_mira', '（通信）ここはアクアバレー。川の水がにごって、村に安全な水が届いていないんだ。'],
-    ['dr_mira', '水源、{浄化|じょうか}、水路……どこに問題があるか調べてみよう。'],
+    [null, '村の広場の蛇口をひねると、ちょろちょろとしか水が出ない。でも、谷には大きな川が流れている。'],
+    ['dr_mira', '（通信）ここはアクアバレー。水は「ある」のに、きれいな水が家まで「届いて」いないんだ。'],
+    ['dr_mira', '蛇口と水源をくらべて、水の量・水の質・水の行き先を調べよう。本部に実験室があるよ。'],
     [null, '※このステージの数値は、考えるための架空のモデルです。'],
   ], [flag('s2.arrived'), { type: 'save' }]),
+  // v5.1: Sandrain comes in the MIDDLE (after the water experiment) — protect the lab for 2 turns, no forced defeat
+  d('s2_raid', [
+    [null, '実験室の外で、砂がうずをまいた！ ためておいた水が、砂の中へ吸いこまれていく！'],
+    ['boss_sandrain', '水は一か所に集めれば守れる。ぜんぶ わたしがもらう！'],
+    ['dr_mira', '（通信）実験室の設備を守って！ 2ターン もちこたえれば、サンドレインは砂にもぐるはずだ。'],
+  ], [open('battle', { stage: 'stage02', mode: 'initial', party: [], raid: true })]),
   d('s3_arrival', [
-    ['dr_mira', '（通信）ボルトマウンテンへようこそ。夜になると電気が足りなくなって、町が暗くなってしまうんだ。'],
-    ['dr_mira', '発電・{蓄電|ちくでん}・省エネ。時間ごとの電気の使われ方に注目してみよう。'],
+    [null, 'ピピッ。通信機が鳴った。山のふもとの病院からだ。'],
+    ['assistant', '（通信）こちら病院です。きのうの夜、町が停電しかけて、予備の電源に切りかえました。あしたの夜も同じことが起きないか心配です。'],
+    ['dr_mira', '（通信）ボルトマウンテンでは、昼は電気があまる日もあるのに、夕方と夜に足りなくなるらしい。'],
+    ['dr_mira', '発電所・学校・家庭・工場がいつ電気を使うかを調べて、あしたの電気を「運用」しよう。急がなくていい。本部が電力司令室だよ。'],
     [null, '※このステージの数値は、考えるための架空のモデルです。'],
-  ], [flag('s3.arrived'), { type: 'save' }]),
+  ], [flag('s3.arrived'), flag('s3.call'), { type: 'save' }]),
   d('s2_chief', [
     ['mother', 'ようこそアクアバレーへ。村の井戸がかれてしまって、安全な水が足りないの。'],
     ['mother', '川の水はたくさんあるけれど、にごっていて そのままでは飲めないのよ。'],
@@ -273,7 +292,11 @@ add(
   d('ev2_spring', [[null, 'わき水はすきとおっている。でも、量は 40 くらいしかない。']], [clue('w_spring'), exp(3)]),
   d('ev2_river', [[null, '川の水は茶色くにごっている。近くに「森をぬける近道ルート」の工事計画書があった。'], ['player', '近道は安いけど、木を切ることになるみたい……。']], [clue('w_forest'), exp(3)]),
   d('s2_hq_board', [['dr_mira', '（通信）手がかりがそろったね。まずは水の実験で「きれいにする順番」を確かめて、それから水の道を設計しよう。']], [open('quest5', { stage: 'stage02' })]),
-  d('s2_hq_menu', [['dr_mira', '（通信）水のプランができているね。どうする？']], undefined, [
+  d('s2_hq_menu', [['dr_mira', '（通信）本部へようこそ。どうする？']], undefined, [
+    { label: '探究ミッションの続き', actions: [open('quest5', { stage: 'stage02' })] },
+    { label: '水の吸収を止める決戦へ', actions: [open('party', { stage: 'stage02', mode: 'final' })] },
+  ]),
+  d('s2_hq_menu_legacy', [['dr_mira', '（通信）水のプランができているね。どうする？']], undefined, [
     { label: '探究ミッションの続き', actions: [open('quest5', { stage: 'stage02' })] },
     { label: '前の版のボード（5つの問い）', actions: [open('board5', { stage: 'stage02', step: 2 })] },
     { label: '作戦の鍵でボスに挑む', actions: [open('party', { stage: 'stage02', mode: 'final' })] },
@@ -285,6 +308,7 @@ add(
     { label: '新しい問題に挑む（発展・任意）', actions: [open('quest5', { stage: 'stage02', adv: true })] },
     { label: '探究の記録を見る', actions: [open('learning', { tab: 'think' })] },
     { label: 'あとで', actions: [] },
+    { label: '前の版のボードで復習（鍵には使わない）', actions: [open('board5', { stage: 'stage02', step: 2, review: true })] },
   ]),
   d('s2_clear', [
     ['mother', '村じゅうに、安全な水が届いたわ！'],
@@ -307,7 +331,11 @@ add(
   ], [clue('v_waste'), exp(5)]),
   d('s3_kid_after', [['driver', 'わたし、使わない電気は消すようにしてるよ！']]),
   d('s3_hq_board', [['dr_mira', '（通信）町の人の話がそろったね。あしたの天気予報が届いた。時間ごとの電気を予測して、停電しない計画を立てよう。急がなくていいよ。']], [open('quest5', { stage: 'stage03' })]),
-  d('s3_hq_menu', [['dr_mira', '（通信）電気のプランができているね。どうする？']], undefined, [
+  d('s3_hq_menu', [['dr_mira', '（通信）本部へようこそ。どうする？']], undefined, [
+    { label: '探究ミッションの続き', actions: [open('quest5', { stage: 'stage03' })] },
+    { label: '嵐から病院を守る決戦へ', actions: [open('party', { stage: 'stage03', mode: 'final' })] },
+  ]),
+  d('s3_hq_menu_legacy', [['dr_mira', '（通信）電気のプランができているね。どうする？']], undefined, [
     { label: '探究ミッションの続き', actions: [open('quest5', { stage: 'stage03' })] },
     { label: '前の版のボード（5つの問い）', actions: [open('board5', { stage: 'stage03', step: 2 })] },
     { label: '作戦の鍵でボスに挑む', actions: [open('party', { stage: 'stage03', mode: 'final' })] },
@@ -319,6 +347,7 @@ add(
     { label: '新しい問題に挑む（発展・任意）', actions: [open('quest5', { stage: 'stage03', adv: true })] },
     { label: '探究の記録を見る', actions: [open('learning', { tab: 'think' })] },
     { label: 'あとで', actions: [] },
+    { label: '前の版のボードで復習（鍵には使わない）', actions: [open('board5', { stage: 'stage03', step: 2, review: true })] },
   ]),
   d('s3_clear', [
     ['clerk', '町に明かりがともった！ ありがとう！'],

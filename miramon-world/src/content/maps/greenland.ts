@@ -128,6 +128,7 @@ export const GREENLAND: MapDef = {
     { id: 'gl_hq', kind: 'spot', x: 1600, y: 1410, r: 100, label: 'プロジェクト本部', marker: 'door', talk: [
       { when: CLEARED, dialogue: 's1_hq_after' },
       { when: { flag: 's1.board', not: true }, actions: [{ type: 'dialogue', id: 's1_hq_board' }] },
+      { when: { flag: 'v51.legacy' }, actions: [{ type: 'dialogue', id: 's1_hq_menu_legacy' }] },
       { actions: [{ type: 'dialogue', id: 's1_hq_menu' }] },
     ] },
     // recruit places

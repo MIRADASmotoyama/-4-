@@ -107,13 +107,13 @@ describe('stage 3 energy forecast', () => {
 });
 
 describe('run needs thinking (anti brute force)', () => {
-  it('prediction and a reason card are required; from the 2nd run a change + why', () => {
+  it('prediction and a reason card are required (v5.1: the change is detected automatically, not asked)', () => {
     expect(runBlock({ runs: [] }, { pred: null, reasons: ['d_cold'] })).toMatch(/予想/);
     expect(runBlock({ runs: [] }, { pred: 60, reasons: [] })).toMatch(/理由/);
     expect(runBlock({ runs: [] }, { pred: 60, reasons: ['d_cold'] })).toBeNull();
     const one = { runs: [{}] } as never;
-    expect(runBlock(one, { pred: 60, reasons: ['d_cold'] })).toMatch(/変えた/);
-    expect(runBlock(one, { pred: 60, reasons: ['d_cold'], change: { what: 'weak', why: 'result' } })).toBeNull();
+    expect(runBlock(one, { pred: 60, reasons: ['d_cold'] })).toBeNull();
+    expect(runBlock(one, { pred: null, reasons: ['d_cold'] })).toMatch(/予想/);
   });
   it('v5 save block sanitises garbage and keeps old saves loadable', () => {
     expect(sanitizeV5(undefined)).toBeUndefined();

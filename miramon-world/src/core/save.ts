@@ -5,7 +5,7 @@ import { DEFAULT_SETTINGS, MONSTER_IDS } from './types';
 import { emptyInquiry, sanitizeInquiry } from './inquiry';
 import { reachedKnowledge } from './rules/knowledge';
 import { emptyV4, sanitizeV4 } from './v4';
-import { sanitizeV5 } from './v5/state';
+import { emptyV5, sanitizeV5 } from './v5/state';
 import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
@@ -58,6 +58,7 @@ export function newSave(): SaveData {
     missions: {},
     inquiry: emptyInquiry(),
     knowledge: [],
+    v5: { ...emptyV5(), ver: 51 },
     v4: emptyV4(),
   };
 }
@@ -172,6 +173,9 @@ export function sanitize(raw: unknown): SaveData | null {
   // ---- 2026-12-08 v5 block (optional; missing in older saves)
   const v5 = sanitizeV5(raw.v5);
   if (v5) out.v5 = v5;
+  else delete out.v5; // (base came from newSave, which marks v5.1)
+  // ---- 2026-12-10 v5.1: a save made before v5.1 keeps the old boards (and their key); new saves use the v5.1 routes only
+  if (out.v5?.ver !== 51) out.flags['v51.legacy'] = true;
   return out;
 }
 

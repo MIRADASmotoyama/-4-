@@ -152,8 +152,8 @@ export function s2Evaluate(ids: string[], order: S2Order = 'farm', scenario: S2S
 export interface Sample { id: string; label: string; look: string; amount: string; quality: 1 | 2 | 3; test: string }
 export const S2_SAMPLES: Sample[] = [
   { id: 'river', label: '川の水', look: '茶色くにごっている', amount: '120（多い）', quality: 1, test: 'にごり：多い／においあり。このままでは飲めない' },
-  { id: 'spring', label: 'わき水', look: 'すきとおっている', amount: '40（少ない）', quality: 3, test: 'にごり：なし。飲める。でも量が少ない' },
-  { id: 'rain', label: '雨水', look: 'ほぼ とうめい', amount: '雨の日だけ 20', quality: 2, test: '少しごみが入る。畑や工場なら使える' },
+  { id: 'spring', label: 'わき水', look: 'すきとおっている', amount: '40（少ない）', quality: 3, test: 'この世界では水質検査ずみ：飲み水の基準に合う。でも量が少ない' },
+  { id: 'rain', label: '雨水', look: 'ほぼ とうめい', amount: '雨の日だけ 20', quality: 2, test: '見た目はとうめいでも、検査ではごみが入っている。飲み水の基準に合わない。畑や工場なら使える' },
 ];
 /** Purification steps; the player orders them (several orders are tried in the experiment). */
 export const S2_STEPS = [
@@ -164,7 +164,7 @@ export const S2_STEPS = [
 /** Result of an order: 3 = drinkable. The right order is settle→filter→disinfect; others clog or leave mud. */
 export function purifyOrder(order: string[]): { quality: 1 | 2 | 3; text: string } {
   const key = order.join('>');
-  if (key === 'settle>filter>disinfect') return { quality: 3, text: 'すきとおった水になり、菌もへった。飲める水になった！' };
+  if (key === 'settle>filter>disinfect') return { quality: 3, text: 'すきとおった水になり、菌もへった。水質検査（この世界の設定）で基準に合えば、飲み水として送れる。' };
   if (order[0] === 'filter') return { quality: 1, text: '大きなどろで フィルターがすぐつまってしまった。先にどろをしずめよう。' };
   if (order[0] === 'disinfect') return { quality: 1, text: 'どろが多いと消毒がききにくい。にごったまま。' };
   return { quality: 2, text: 'どろはへったけど、消毒の前にこさないと ごみが残る。' };

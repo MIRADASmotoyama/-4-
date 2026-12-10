@@ -37,6 +37,7 @@ import { Quest5Screen } from './ui/v5/Quest5Screen';
 import { SpMissionScreen } from './ui/v5/SpMissionScreen';
 import { Links5Screen } from './ui/v5/Links5Screen';
 import { Research5Screen } from './ui/v5/Research5Screen';
+import { VinesEvent } from './ui/v5/VinesEvent';
 import { AfterClearScreen } from './ui/screens/AfterClearScreen';
 import { InvestScreen } from './ui/screens/InvestScreen';
 import { WorksheetScreen } from './ui/screens/WorksheetScreen';
@@ -124,6 +125,7 @@ function Overlay() {
     case 'spmission': return <SpMissionScreen key={String(g.ui.overlayParams.id)} />;
     case 'links5': return <Links5Screen />;
     case 'research5': return <Research5Screen />;
+    case 'vines51': return <VinesEvent />;
     case 'afterClear': return <AfterClearScreen />;
     case 'invest': return <InvestScreen />;
     case 'learning': return <LearningScreen />;

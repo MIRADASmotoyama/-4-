@@ -198,12 +198,13 @@ export function BattleScreen() {
     if (!r || (!r.tries && !won)) return;
     store.setSave((sv) => { const b = v5(sv).bossReads; const cur = b[stage] ?? { tries: 0, right: 0 }; b[stage] = { tries: cur.tries + r.tries, right: cur.right + r.right, ...(won || cur.won ? { won: won ?? cur.won } : {}) }; });
   };
+  const raid = !!g.ui.overlayParams.raid;
   const retreat = () => {
     if (ended) return;
     setEnded(true);
     firstTrialDone(stage, party);
     closeOverlay();
-    toast(BATTLE.initialTrial.retreatText);
+    toast(raid ? '実験室を守りきった！ サンドレインは砂にもぐった。本部で、水の道の設計にもどろう' : BATTLE.initialTrial.retreatText);
   };
   const win = () => {
     if (ended) return;
@@ -219,7 +220,7 @@ export function BattleScreen() {
       <div className="bt-bg" style={{ backgroundImage: `url(assets/v4/battle_bg/${boss.id}.webp)` }} />
       <div className="bt-top">
         <div className="bt-bossbar">
-          <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontSize: 22 }}>{boss.name}</b><span className="chip">{mode === 'initial' ? '初戦：バリアあり' : '最終戦：作戦の鍵でバリア解除'}　ターン {st.turn + 1}</span></div>
+          <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontSize: 22 }}>{boss.name}</b><span className="chip">{mode === 'initial' ? (raid ? '襲来：実験室の設備を2ターン守る' : '初戦：バリアあり') : '最終戦：作戦の鍵でバリア解除'}　ターン {st.turn + 1}</span></div>
           <div className="bt-hp boss" data-testid="boss-hp"><i style={{ width: `${(st.boss.hp / st.boss.max) * 100}%` }} /><b>{st.boss.hp} / {st.boss.max}</b></div>
         </div>
         {mode === 'initial' && <Btn size="small" icon="back" onClick={retreat} testId="btn-retreat">てったいする</Btn>}

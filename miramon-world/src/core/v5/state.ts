@@ -3,6 +3,7 @@
 // Pure functions; the UI calls them inside store.setSave (one write = one transaction).
 import type { SaveData } from '../types';
 import type { RegionId } from '../v4';
+import { sanitizeAttempts, type Attempt } from './attempts';
 
 export interface QuestRun {
   at: number;
@@ -58,10 +59,16 @@ export interface V5State {
   after: Record<string, boolean>;
   /** boss battle: predictions made / right */
   bossReads: Record<string, { tries: number; right: number; won?: string }>;
+  /** v5.1: 51 when the save was created by v5.1 (older saves have no ver → old boards stay usable for them) */
+  ver?: number;
+  /** v5.1: every run / experiment / mission simulation / investment decision (what was thought, done and seen) */
+  attempts: Attempt[];
+  /** v5.1: Mira-Link condition experiments: link id → condition id → measured with/without */
+  linkExp: Record<string, Record<string, { with: number; without: number; at: number }>>;
 }
 
 export const emptyQuest = (): Quest => ({ phase: 0, talked: [], found: [], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] });
-export const emptyV5 = (): V5State => ({ quests: {}, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {} });
+export const emptyV5 = (): V5State => ({ quests: {}, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {}, attempts: [], linkExp: {} });
 
 export function v5(save: SaveData): V5State {
   if (!save.v5) save.v5 = emptyV5();
@@ -125,16 +132,26 @@ export function sanitizeV5(raw: unknown): V5State | undefined {
   out.links = strs(o.links, 30);
   if (o.after && typeof o.after === 'object') for (const [k, v] of Object.entries(o.after as Record<string, unknown>)) if (k.length <= 20) out.after[k] = v === true;
   if (o.bossReads && typeof o.bossReads === 'object') for (const [k, v] of Object.entries(o.bossReads as Record<string, unknown>)) if (k.length <= 10 && v && typeof v === 'object') { const b = v as Record<string, unknown>; out.bossReads[k] = { tries: num(b.tries), right: num(b.right), won: typeof b.won === 'string' ? b.won.slice(0, 20) : undefined }; }
+  if (o.ver === 51) out.ver = 51;
+  out.attempts = sanitizeAttempts(o.attempts);
+  if (o.linkExp && typeof o.linkExp === 'object') for (const [k, v] of Object.entries(o.linkExp as Record<string, unknown>)) {
+    if (k.length > 20 || !v || typeof v !== 'object') continue;
+    const m: Record<string, { with: number; without: number; at: number }> = {};
+    for (const [c, r] of Object.entries(v as Record<string, unknown>).slice(0, 8)) if (c.length <= 20 && r && typeof r === 'object') { const x = r as Record<string, unknown>; m[c] = { with: num(x.with), without: num(x.without), at: num(x.at) }; }
+    out.linkExp[k] = m;
+  }
   return out;
 }
 
 // ------------------------------------------------------------------ anti brute force: running a plan needs thinking
 export interface RunInput { pred?: number | null; reasons: string[]; change?: { what: string; why: string } | null }
-/** Why the run button is locked (null = can run). Applies to every region quest. */
-export function runBlock(q: Pick<Quest, 'runs'>, inp: RunInput): string | null {
+/**
+ * Why the run button is locked (null = can run). v5.1: only a minimal operation guard (a prediction and one reason card).
+ * The change from the previous run is detected automatically (attempts.ts), so it is no longer asked for.
+ */
+export function runBlock(_q: Pick<Quest, 'runs'>, inp: RunInput): string | null {
   if (inp.pred === undefined || inp.pred === null) return '先に「結果の予想」を入れよう';
   if (!inp.reasons.length) return 'この作戦にした理由（証拠カード）を1つ以上えらぼう';
-  if (q.runs.length > 0 && (!inp.change?.what || !inp.change?.why)) return '前の作戦から「何を変えたか」と「なぜか」をえらぼう';
   return null;
 }
 /** Record a run (only when runBlock allows it). Returns false when blocked. */

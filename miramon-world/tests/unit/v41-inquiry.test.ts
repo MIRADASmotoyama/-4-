@@ -136,6 +136,11 @@ describe('v4.1 key gate: every board needs the problem/cause thinking first', ()
     expect(approve(plan)).toBe(false);
     expect(store.get().save.v4?.approved?.stage01).toBeUndefined();
     store.setSave((x) => { x.flags['s1.board'] = true; });
+    // v5.1: a save made by v5.1 cannot take the key from an old board (only from a v5 plan) …
+    expect(approve(plan)).toBe(false);
+    expect(approve({ ...plan, plan: { v5: 'm_friz,m_logi' } })).toBe(true);
+    store.setSave((x) => { delete x.v4!.approved.stage01; x.v4!.regions.stage01 = 'exploring'; x.flags['v51.legacy'] = true; });
+    // … a save made before v5.1 keeps the old boards
     expect(approve(plan)).toBe(true);
     expect(store.get().save.v4?.approved?.stage01).toBeTruthy();
   });

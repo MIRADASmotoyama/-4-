@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { arrive } from '../../core/region';
+import { arrive, firstTrialDone } from '../../core/region';
 import type { RegionId } from '../../core/v4';
 import { Btn, CloseBtn, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
@@ -124,8 +124,13 @@ export function StageIntro() {
     store.setSave((s) => { s.flags[`${stageId}.visited`] = true; });
     runActions([{ type: 'goto', map: impl.map }]);
     if (first) startDialogue(impl.intro);
-    // 2026-12-07: the first boss trial happens on arrival (until it has been done once)
-    if (['stage01', 'stage02', 'stage03'].includes(stageId) && arrive(stageId as RegionId)) startDialogue(`boss_first_${stageId}`);
+    // v5.1 (2026-12-10): each region opens differently (no common "first battle on arrival"):
+    // stage01 = a short vine obstruction event, stage02 = Sandrain comes later (after the water experiment),
+    // stage03 = a call from the hospital (no battle). The internal region state is kept for save compatibility.
+    if (['stage01', 'stage02', 'stage03'].includes(stageId) && arrive(stageId as RegionId)) {
+      if (stageId === 'stage01') startDialogue('s1_vines');
+      if (stageId === 'stage03') firstTrialDone('stage03', []);
+    }
   };
   const theme: Record<string, string> = { stage01: 'linear-gradient(180deg,#bfe8ff,#9be06a)', stage02: 'linear-gradient(180deg,#bfe8ff,#4cc3f0)', stage03: 'linear-gradient(180deg,#ffe6b0,#9bc96a)' };
   return (

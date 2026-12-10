@@ -12,6 +12,9 @@ import type { MonsterId } from './types';
 export const REGION_NAME: Record<RegionId, string> = { stage01: 'グリーンランド', stage02: 'アクアバレー', stage03: 'ボルトマウンテン' };
 export const REGION_MAP: Record<RegionId, string> = { stage01: 'greenland', stage02: 'aquavalley', stage03: 'voltmountain' };
 
+/** v5.1: the old boards (5 questions, placement screens, old cause map) give a key only in saves made before v5.1. */
+export const oldBoardsAllowed = (save: { flags: Record<string, unknown> }) => !!save.flags['v51.legacy'];
+
 /** A successful plan on the board: save the snapshot, give the key (XP once). */
 const BOARD_FLAG: Record<string, string> = { stage01: 's1.board', stage02: 's2.board', stage03: 's3.board' };
 /**
@@ -19,6 +22,7 @@ const BOARD_FLAG: Record<string, string> = { stage01: 's1.board', stage02: 's2.b
  * problem and the cause→effect links were thought through (flag set by the 5-step board or the cause map).
  */
 export function approve(plan: Omit<ApprovedPlan, 'at'>): boolean {
+  if (!oldBoardsAllowed(store.get().save) && !(plan.plan as Record<string, unknown> | undefined)?.v5) { toast('前の版のボードは「復習」用です。作戦の鍵は、探究ミッションで実際に作戦をためすと手に入る'); return false; }
   if (!store.get().save.flags[BOARD_FLAG[plan.stage]]) { toast('先に課題解決ボードで「問題」と「原因」を考えよう。鍵はそのあとで手に入る'); return false; }
   let ups: string[] = [];
   const before = regionState(store.get().save, plan.stage);
