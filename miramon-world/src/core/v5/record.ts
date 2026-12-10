@@ -11,7 +11,7 @@ import { LINK_SPEC_MAP } from './links5';
 import { REASONS, ROUND_MAP, actualChange, predOf } from './research';
 import { MODEL_MAP } from '../rules/invest';
 
-const HYPO: Record<string, string> = {
+export const HYPO: Record<string, string> = {
   farm: '畑でつくる量が少ない', store: '倉庫で傷んでいる', truck: 'トラックが足りない', market: '市場ですてている', eat: 'みんなが前よりたくさん食べる', many: '原因はいくつもある',
   amount: '川の水の量が足りない', quality: '水がにごっていて飲めない', leak: '運ぶとちゅうでもれている', use: 'みんなが水を使いすぎている',
   more: '発電所をふやせば解決', time: '時間によって足りなさがちがう', waste: 'むだづかいが多い',

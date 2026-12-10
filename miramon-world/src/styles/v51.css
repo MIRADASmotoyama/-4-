@@ -228,3 +228,8 @@
 .v51-r-axis em { position: absolute; top: 16px; font-style: normal; font-size: 12px; font-weight: 900; transform: translateX(-50%); }
 .v51-r-q { display: flex; flex-direction: column; border-left: 6px solid #4cc26b; padding: 2px 8px; margin: 4px 0; }
 .v51-r-q.todo { border-color: #f0b23a; } .v51-r-q small { font-size: 13px; }
+
+/* v5.1 learning note */
+.v51-note { display: flex; flex-direction: column; gap: 4px; }
+.v51-note-row { display: grid; grid-template-columns: 150px 1fr; gap: 8px; border-top: 2px dashed #c9d6e8; padding-top: 4px; font-weight: 700; font-size: 15px; }
+.v51-note-row > b { color: #1c4f8a; }

@@ -16,6 +16,7 @@ import { TECH_MAP } from '../../content/techs';
 import econ from '../../data/pack/economy_learning.json';
 import { diaryCards, reportRegions } from '../../content/diary';
 import { linkLines, missionLines, questLines, researchLines } from '../../core/v5/record';
+import { regionNote, type RegionNote } from '../../core/v5/note51';
 
 /** v4.1: the rubric in use is 0–2 (3 levels). The original plan had 0–3 (4 levels); scores are not converted. */
 export const RUBRIC_NOTE = '講師ルーブリックは 0〜2 の3段階（0：まだ、1：一つできる、2：複数を使って説明できる）。元の案の 0〜3（4段階）とは段階の数がちがうため、数値をそのまま比べないでください。';
@@ -113,6 +114,22 @@ export function LearningScreen() {
   );
 }
 
+/** v5.1: the concrete path of thinking in one region (first idea → evidence → changes → result → different day). */
+function NoteCard({ n }: { n: RegionNote }) {
+  const row = (k: string, v: React.ReactNode, id: string) => <div className="v51-note-row" data-testid={`note-${n.stage}-${id}`}><b>{k}</b><span>{v}</span></div>;
+  return (
+    <div className="panel v51-note" style={{ padding: 10 }} data-testid={`note-${n.stage}`}>
+      <b style={{ fontSize: 19 }}>{STAGE_NAME[n.stage]}：考えの道すじ</b>
+      {row('最初の考え', <>{n.firstIdea ?? '—'}{n.firstPlan && <><br /><small>最初の作戦：{n.firstPlan.join('・')}（予想 {n.firstPred ?? '—'} → 結果 {n.firstValue ?? '—'}）</small></>}</>, 'first')}
+      {row('根拠にした記録', n.evidence.length ? n.evidence.join('・') : 'まだえらんでいない', 'evidence')}
+      {row('変えたこと', n.changes.length ? <ul style={{ margin: 0, paddingLeft: 18 }}>{n.changes.map((c, i) => <li key={i}>{c}</li>)}</ul> : n.runs ? '1回で決めた' : '—', 'changes')}
+      {row('結果', n.result ? `最後の回の${n.valueName} ${n.result.value}（${n.result.passed ? '目標に届いた回がある' : 'まだ目標に届いていない'}）` : '—', 'result')}
+      {row('別の日（転用）', n.transfer ? `同じ作戦の予想 ${n.transfer.pred ?? '—'} → 実際 ${n.transfer.same ?? '—'}${n.transfer.after !== undefined ? ` → ${n.transfer.changed}で ${n.transfer.after}` : ''}` : 'まだ', 'transfer')}
+      {row('自分で／ヒント', n.help.maxHint ? `ヒントを ${n.help.maxHint}段目まで使った（自分で ${n.help.selfRuns}回・ヒントのあと ${n.help.supportedRuns}回）` : `自分で考えた（${n.help.selfRuns}回）`, 'help')}
+    </div>
+  );
+}
+
 /** v5 (§13): how the child thought, per region, plus missions / link experiments / investment research. */
 function ThinkRecord() {
   const g = useGame();
@@ -123,6 +140,7 @@ function ThinkRecord() {
     <div className="col" style={{ gap: 10 }} data-testid="think">
       <div className="muted" style={{ fontWeight: 800 }}>正解かどうかより、「どう考えて、どう変えたか」の記録です。自分の言葉で書いた考えは、先生が読みます（自動で点数はつきません）。</div>
       {!regions.length && <div className="muted">まだ記録がないよ。プロジェクト本部の「探究ミッション」から始めよう。</div>}
+      {(['stage01', 'stage02', 'stage03'] as const).map((st) => { const n = regionNote(s, st); return n ? <NoteCard key={`n-${st}`} n={n} /> : null; })}
       {regions.map((r) => <div key={r.st} className="panel" style={{ padding: 10 }} data-testid={`think-${r.st}`}><b style={{ fontSize: 19 }}>{STAGE_NAME[r.st]}</b><ul style={{ margin: '4px 0 0', fontWeight: 700 }}>{r.lines.map((l, i) => <li key={i}>{l}</li>)}</ul></div>)}
       {other.filter(([, xs]) => xs.length).map(([t, xs]) => <div key={t} className="panel" style={{ padding: 10 }}><b style={{ fontSize: 19 }}>{t}</b><ul style={{ margin: '4px 0 0', fontWeight: 700 }}>{xs.map((l, i) => <li key={i}>{l}</li>)}</ul></div>)}
     </div>

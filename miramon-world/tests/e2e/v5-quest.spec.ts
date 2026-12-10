@@ -37,6 +37,13 @@ test('第1ステージ v5.1：現地調査→推理ボード（根拠つき検�
   await page.click('[data-testid=s1-run]');
   await page.click('[data-testid=s1-see]');
   await expect(page.locator('[data-testid=attempt-log-row]').last()).toContainText('を外した');
+  // the learning note shows the path: first idea → evidence → what changed → result → different day → self / hints
+  await page.click('[data-testid=close]');
+  await open(page, 'learning', { tab: 'think' });
+  await expect(page.locator('[data-testid=note-stage01-first]')).toContainText('畑でつくる量');
+  await expect(page.locator('[data-testid=note-stage01-changes]')).toContainText('を外した');
+  await expect(page.locator('[data-testid=note-stage01-transfer]')).toContainText('→');
+  await page.screenshot({ path: `${SHOTS}/v5/pc/learning-note.png` });
 });
 
 test('第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる', async ({ page }) => {

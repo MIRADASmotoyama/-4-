@@ -138,3 +138,28 @@ describe('投資 v5.1：相反する情報・幅の予想・判断の質と損�
     expect(decisionBlock(c, { ...good, tags: {} })).toMatch(/分けて/);
   });
 });
+
+import { regionNote } from '../../src/core/v5/note51';
+import { makeAttempt, pushAttempt, type Attempt } from '../../src/core/v5/attempts';
+import { emptyV5 } from '../../src/core/v5/state';
+describe('学習ノート v5.1', () => {
+  it('最初の考え・根拠・変えたこと・結果・別の日・自力/ヒントを、保存された試行からつくる', () => {
+    const v = emptyV5();
+    const list: Attempt[] = v.attempts;
+    const add = (x: Omit<Attempt, 'attemptId' | 'changeDiff' | 'at'>) => pushAttempt(list, makeAttempt(list, x));
+    add({ kind: 'region', scenarioId: 'stage01', planIds: ['f_expand'], evidenceIds: ['d_farm'], predictedValue: 80, actualMetrics: { value: 48 }, hintLevel: 0 });
+    add({ kind: 'region', scenarioId: 'stage01', planIds: ['f_expand', 'm_friz'], evidenceIds: ['d_cold'], predictedValue: 70, actualMetrics: { value: 82 }, hintLevel: 2 });
+    add({ kind: 'transfer', scenarioId: 'stage01@truck-broken', planIds: ['f_expand', 'm_friz'], evidenceIds: [], predictedValue: 75, actualMetrics: { value: 72 }, hintLevel: 0 });
+    add({ kind: 'transfer', scenarioId: 'stage01@truck-broken', planIds: ['f_expand', 'm_friz', 'd_truck'], evidenceIds: [], actualMetrics: { value: 80 }, hintLevel: 0 });
+    v.quests.stage01 = { phase: 6, talked: [], found: [], settled: [], arrows: [], plan: [], runs: [], passed: true, advanced: [], discoveries: [], hypo: 'truck' };
+    const n = regionNote({ v5: v } as never, 'stage01')!;
+    expect(n.firstIdea).toBe('トラックが足りない');
+    expect(n.evidence.length).toBe(2);
+    expect(n.changes[0]).toMatch(/を足した/);
+    expect(n.result).toEqual({ value: 82, passed: true });
+    expect(n.transfer!.same).toBe(72);
+    expect(n.transfer!.after).toBe(80);
+    expect(n.help).toEqual({ maxHint: 2, selfRuns: 3, supportedRuns: 1 });
+    expect(regionNote({ v5: v } as never, 'stage02')).toBeNull();
+  });
+});
