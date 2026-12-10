@@ -119,6 +119,8 @@ async function fight(page: Page, r: Run, maxTurns = 40) {
     if (await has(page, '.bt-result')) break;
     // v5: guess the boss's next move first (the first choice; a wrong guess is fine), then the warning shows
     if (await has(page, '[data-testid^=bt-read-]')) { await click(page, r, '[data-testid^=bt-read-]'); await page.waitForTimeout(80); }
+    // v5.1: the facilities of the approved plan help once (does not use a turn)
+    if (await has(page, '[data-testid=bt-support-use]:not([disabled])')) { await click(page, r, '[data-testid=bt-support-use]'); r.log('設備の支援', '作戦で作った設備でボスの妨害をおさえた'); }
     const tele = (await page.locator('[data-testid=bt-telegraph]').textContent({ timeout: 1000 }).catch(() => '')) ?? '';
     let usedLink = false;
     if (await has(page, '[data-testid^=bt-link-]:not([disabled])')) { await click(page, r, '[data-testid^=bt-link-]:not([disabled])'); usedLink = true; r.log('連携技', 'ゲージがたまったので連携技を使った'); }
@@ -162,12 +164,25 @@ async function mission(page: Page, r: Run) {
 async function quest(page: Page, r: Run, stage: string, owned: string[]) {
   await page.waitForSelector('[data-testid=quest5]', { timeout: 15000 });
   const play = stage === 'stage01' ? playQuest1 : stage === 'stage02' ? playQuest2 : playQuest3;
-  const plan = await play(page, owned);
+  const plan = stage === 'stage02' ? await playQuest2(page, owned, [], undefined, () => raid(page, r)) : await play(page, owned);
   r.ops += 30;
   r.log(`${stage} 探究ミッション`, `仮説→調べる→予想して実行→鍵（作戦：${plan.join('+')}）`);
   await page.screenshot({ path: `${SHOT_DIR}/${r.starter}_${stage}_quest.png` });
   await click(page, r, '[data-testid=close]');
   await page.waitForTimeout(300);
+}
+
+/** v5.1 stage 2: Sandrain attacks the lab after the water experiment (protect it for 2 turns), then back to HQ. */
+async function raid(page: Page, r: Run) {
+  expect(await talkUntil(page, r, '[data-testid=bt-confirm]', 40)).toBe(true);
+  const t = await fight(page, r, 6);
+  r.log('stage02 襲来', `${t}ターン 実験室の設備を守った（強制敗北なし）`);
+  await click(page, r, '[data-testid=bt-retreat-ok]');
+  await page.waitForTimeout(400);
+  await talk(page, r);
+  await go(page, r, 'av_hq', '本部にもどって水の道の設計へ');
+  expect(await talkUntil(page, r, '[data-testid=quest5], [data-testid=dialogue] .choices', 40)).toBe(true);
+  if (await has(page, '[data-testid=dialogue] .choices')) await click(page, r, '[data-testid=choice-0]');
 }
 
 async function afterClear(page: Page, r: Run, invest: number) {
@@ -201,10 +216,14 @@ async function recruit(page: Page, r: Run, spot: string, mon: string, game: stri
 async function region(page: Page, r: Run, stage: string, hq: string, people: string[], invest: number, before?: () => Promise<void>) {
   await click(page, r, '[data-testid=btn-stage-go]');
   await page.waitForTimeout(1500);
-  expect(await talkUntil(page, r, '[data-testid=bt-confirm]')).toBe(true);
-  const t1 = await fight(page, r);
-  r.log(`${stage} 初戦`, `${t1}ターン → バリアで撤退（損失なし）`);
-  await click(page, r, '[data-testid=bt-retreat-ok]');
+  // v5.1: each region opens differently — S1 a short vine obstruction (not a battle), S2 no battle on arrival
+  // (Sandrain raids the lab later), S3 a call from the hospital (no battle)
+  if (stage === 'stage01') {
+    expect(await talkUntil(page, r, '[data-testid=vines51]')).toBe(true);
+    await click(page, r, '[data-testid^=vine-]');
+    await click(page, r, '[data-testid=vines-go]');
+    r.log('stage01 到着', 'グラントルのツルを1か所ほどいた（戦闘画面ではない）→ 現地調査へ');
+  } else r.log(`${stage} 到着`, stage === 'stage02' ? '蛇口と水源を見に行く（初戦なし）' : '病院からの通信（初戦なし）');
   await page.waitForTimeout(400);
   await talk(page, r);
   for (const id of people) { await go(page, r, id, '話を聞く'); await talk(page, r); }
@@ -215,7 +234,7 @@ async function region(page: Page, r: Run, stage: string, hq: string, people: str
   // back at HQ: 「作戦の鍵でボスに挑む」
   await go(page, r, hq, '作戦の鍵でボスに挑む');
   expect(await talkUntil(page, r, '[data-testid=dialogue] .choices', 40)).toBe(true);
-  await click(page, r, '[data-testid=choice-2]');
+  await page.locator('[data-testid^=choice-]', { hasText: /決戦|ボスに挑む/ }).first().click(); r.ops++;
   await expect(page.locator('[data-testid=party-key]')).toBeVisible();
   await click(page, r, '[data-testid=btn-party-go]');
   const t2 = await fight(page, r);

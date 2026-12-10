@@ -66,7 +66,7 @@ function substitute(text: string): string {
 export { substitute };
 
 export function openScreen(screen: ScreenId, params: Record<string, unknown> = {}) {
-  const overlayScreens: ScreenId[] = ['lab', 'zukan', 'shop', 'bag', 'menu', 'settings', 'notebook', 'encounter', 'board', 'placement', 'minigame', 'worldmap', 'starter', 'story', 'stageIntro', 'reward', 'ending', 'discovery', 'mission', 'inquiry', 'requests', 'battle', 'party', 'board5', 'afterClear', 'invest', 'learning', 'quiz', 'companions', 'worksheet', 'quest5', 'spmission', 'links5', 'research5'];
+  const overlayScreens: ScreenId[] = ['lab', 'zukan', 'shop', 'bag', 'menu', 'settings', 'notebook', 'encounter', 'board', 'placement', 'minigame', 'worldmap', 'starter', 'story', 'stageIntro', 'reward', 'ending', 'discovery', 'mission', 'inquiry', 'requests', 'battle', 'party', 'board5', 'afterClear', 'invest', 'learning', 'quiz', 'companions', 'worksheet', 'quest5', 'spmission', 'links5', 'research5', 'vines51'];
   if (overlayScreens.includes(screen)) {
     store.setUi({ overlay: screen, overlayParams: params, busy: true });
   } else {

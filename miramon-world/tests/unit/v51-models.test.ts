@@ -163,3 +163,33 @@ describe('学習ノート v5.1', () => {
     expect(regionNote({ v5: v } as never, 'stage02')).toBeNull();
   });
 });
+
+describe('セーブの互換 v5.1', () => {
+  it('新しいセーブは v5.1（旧ボードの鍵なし）。v5.1 より前のセーブは読みこむと legacy になり、記録は消えない', async () => {
+    const { newSave, sanitize } = await import('../../src/core/save');
+    const { oldBoardsAllowed } = await import('../../src/core/region');
+    const fresh = sanitize(JSON.parse(JSON.stringify(newSave())))!;
+    expect(fresh.v5?.ver).toBe(51);
+    expect(oldBoardsAllowed(fresh)).toBe(false);
+    const old = JSON.parse(JSON.stringify(newSave()));
+    delete old.v5;
+    const a = sanitize(old)!;
+    expect(a.v5).toBeUndefined();
+    expect(oldBoardsAllowed(a)).toBe(true);
+    const v5old = JSON.parse(JSON.stringify(newSave()));
+    v5old.v5.ver = undefined;
+    v5old.v5.research = [];
+    const b = sanitize(v5old)!;
+    expect(b.v5).toBeTruthy();
+    expect(oldBoardsAllowed(b)).toBe(true);
+  });
+});
+
+describe('v5.1 の新しい画面は重ねて開く（地図の上）', () => {
+  it('グラントルのつる（vines51）は overlay として開く', async () => {
+    const { openScreen } = await import('../../src/core/engine');
+    const { store } = await import('../../src/core/store');
+    openScreen('vines51', { stage: 'stage01' });
+    expect(store.get().ui.overlay).toBe('vines51');
+  });
+});

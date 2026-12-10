@@ -46,6 +46,28 @@ test('第1ステージ v5.1：現地調査→推理ボード（根拠つき検�
   await page.screenshot({ path: `${SHOTS}/v5/pc/learning-note.png` });
 });
 
+test('第1ステージ v5.1：到着するとグラントルの「つる」イベント（戦闘画面ではない）→ほどくと地図にもどる', async ({ page }) => {
+  const s = save({ ids: ['agri'], region: 'locked' }) as Record<string, unknown>;
+  s.location = { map: 'town', x: 800, y: 600 };
+  await boot(page, s);
+  await page.evaluate(() => (window as unknown as W).__MW.openScreen('stageIntro' as never, { stage: 'stage01' }));
+  await page.click('[data-testid=btn-stage-go]');
+  for (let i = 0; i < 40 && !(await page.locator('[data-testid=vines51]').count()); i++) {
+    const box = page.locator('[data-testid=dialogue] .box');
+    if (await box.count()) await box.click().catch(() => {});
+    await page.waitForTimeout(250);
+  }
+  await expect(page.locator('[data-testid=vines51]')).toBeVisible();
+  await expect(page.locator('[data-testid=battle]')).toHaveCount(0);
+  await page.screenshot({ path: `${SHOTS}/v5/pc/s1-arrival-vines.png` });
+  await page.locator('[data-testid^=vine-]').first().click();
+  await page.click('[data-testid=vines-go]');
+  await expect(page.locator('[data-testid=vines51]')).toHaveCount(0);
+  const sv = await page.evaluate(() => (window as unknown as W).__MW.store.get().save);
+  expect(sv.v4.regions.stage01).toBe('exploring');
+  expect(sv.flags['v51.s1.vine']).toBeTruthy();
+});
+
 test('第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる', async ({ page }) => {
   await boot(page, save({ ids: ['agri', 'aqua', 'friz', 'logi'], v5: { ver: 51, quests: { stage01: { phase: 2, hypo: 'farm', talked: ['t_farmer'], found: ['d_farm', 'd_cold', 'd_shelf'], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] } }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {}, attempts: [], linkExp: {} } }));
   await open(page, 'quest5', { stage: 'stage01' });
