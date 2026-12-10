@@ -1,0 +1,146 @@
+# final full PC E2E (dist-e2e, final code), 2026-12-10T13:43:11+00:00
+
+Running 56 tests using 1 worker
+
+[1/56] [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved
+[2/56] [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works
+[3/56] [pc] › tests/e2e/game.spec.ts:10:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens
+[4/56] [pc] › tests/e2e/game.spec.ts:90:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach)
+[5/56] [pc] › tests/e2e/game.spec.ts:118:3 › MIRAMON WORLD — main flow › every starter can finish its ability tutorial (no dead ends)
+[6/56] [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage
+[7/56] [pc] › tests/e2e/game.spec.ts:212:3 › MIRAMON WORLD — main flow › save → reload → continue restores progress; corrupt save is recovered from backup
+[8/56] [pc] › tests/e2e/game.spec.ts:244:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings
+[9/56] [pc] › tests/e2e/game.spec.ts:313:3 › MIRAMON WORLD — main flow › stages 02 and 03: arrival (no battle) → inquiry quest (stage 2: lab raid)  → key → final boss → restore → news update
+[10/56] [pc] › tests/e2e/game.spec.ts:363:3 › MIRAMON WORLD — main flow › touch: virtual stick moves the player; iPad and portrait layouts
+[11/56] [pc] › tests/e2e/intake.spec.ts:28:1 › intake screens
+[12/56] [pc] › tests/e2e/invest-biz.spec.ts:16:1 › 投資＝ミラモンの事業／タイムトラベルなし。調べて理由を記録したら買える
+[13/56] [pc] › tests/e2e/invest-biz.spec.ts:45:1 › 第1地域クリア後のふりかえり：タイムトラベルの段階も帯もない（企業は紹介のみ）
+[14/56] [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped
+[15/56] [pc] › tests/e2e/next1206.spec.ts:59:3 › 12/06 additions › evolution job appears on the stage 2 board only after evolving, and works
+[16/56] [pc] › tests/e2e/next1206.spec.ts:75:3 › 12/06 additions › carry minigame asks which parcel first; clear banner shows a one-line note
+[17/56] [pc] › tests/e2e/next1206.spec.ts:85:3 › 12/06 additions › Aqua Valley stays a desert after the fix; Volt Mountain lights come on (no page errors)
+[18/56] [pc] › tests/e2e/playthrough.spec.ts:45:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後
+[19/56] [pc] › tests/e2e/redesign.spec.ts:33:3 › education redesign › stage 1 board: one question at a time; solution shows only matching monsters
+[20/56] [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there"
+[21/56] [pc] › tests/e2e/redesign.spec.ts:98:3 › education redesign › real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found
+[22/56] [pc] › tests/e2e/redesign.spec.ts:148:3 › education redesign › own solution → teacher tool → RP: no auto grant, pending does not block, no double grant, re-evaluation, reload
+[23/56] [pc] › tests/e2e/redesign.spec.ts:231:3 › education redesign › student build does not contain the teacher tool
+[24/56] [pc] › tests/e2e/redesign.spec.ts:237:3 › education redesign › 8-step journey follows the save; work scenes use delivered art, else role cards
+[25/56] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+[26/56] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+[27/56] [pc] › tests/e2e/v41-board.spec.ts:17:1 › 第1ステージのボード：事実→原因と証拠→仮説の比較→担当の比較→影響の予想→検証表（途中保存して再開）
+[28/56] [pc] › tests/e2e/v41-board.spec.ts:86:1 › ボードの「仲間にしに行く」：ボードを閉じて、その場所まで歩いて行く
+[29/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1950,610) から cave_ice へ歩いて着き、話が始まる
+[30/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (450,450) から cave_ice へ歩いて着き、話が始まる
+[31/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1650,1350) から cave_ice へ歩いて着き、話が始まる
+[32/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (900,560) から av_spring へ歩いて着き、話が始まる
+[33/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (150,450) から av_spring へ歩いて着き、話が始まる
+[34/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (1650,1350) から av_spring へ歩いて着き、話が始まる
+[35/56] [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別
+[36/56] [pc] › tests/e2e/v41-prelearn.spec.ts:116:1 › 事前学習：「はじめから」で途中の記録が消え、3,000 から始まる
+[37/56] [pc] › tests/e2e/v5-quest.spec.ts:12:1 › 第1ステージ v5.1：現地調査→推理ボード（根拠つき検証）→物流ライン→結果→別の日（転用）→鍵
+[38/56] [pc] › tests/e2e/v5-quest.spec.ts:49:1 › 第1ステージ v5.1：到着するとグラントルの「つる」イベント（戦闘画面ではない）→ほどくと地図にもどる
+[39/56] [pc] › tests/e2e/v5-quest.spec.ts:71:1 › 第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる
+[40/56] [pc] › tests/e2e/v5-quest.spec.ts:84:1 › 第1ステージ：生産だけをふやす作戦では解決しない（あたえられた予算内）
+[41/56] [pc] › tests/e2e/v5-quest.spec.ts:99:1 › 第2ステージ v5.1：村の蛇口→実験室（検査・ビーカー）→水の道キャンバス→結果→雨が降らない週→鍵→発展
+[42/56] [pc] › tests/e2e/v5-quest.spec.ts:115:1 › 第2ステージ v5.1：家庭を畑・工場用の線につなぐと、流せるが「検査していない水」として失敗が見える
+[43/56] [pc] › tests/e2e/v5-quest.spec.ts:131:1 › 第3ステージ v5.1：病院からの連絡→メーター→制御室→計画→時間ごとに動かす→雨で風のない日→鍵→発展
+[44/56] [pc] › tests/e2e/v5-quest.spec.ts:145:1 › 第3ステージ v5.1：時間を進めるまで結果は見えない。病院を最後にすると病院が停電する
+[45/56] [pc] › tests/e2e/v5-quest.spec.ts:160:1 › なかまミッション：クイズではなく得意分野を使う。まちがえても説明が出てやり直せる
+[46/56] [pc] › tests/e2e/v5-quest.spec.ts:177:1 › ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録
+[47/56] [pc] › tests/e2e/v5-quest.spec.ts:205:1 › 投資 v5.1：同じ事業によい知らせと心配な知らせ→カードを分けてつなぐ→分からないこと→幅で予想→一部だけ→判断の質（損益とは別）
+[48/56] [pc] › tests/e2e/v5-quest.spec.ts:240:1 › 投資（v5.1以前のセーブ）：調べて理由を記録するまで買えない。投資しない判断も記録できる
+[49/56] [pc] › tests/e2e/v5-quest.spec.ts:262:1 › ボス戦 v5.1：調査ずみなら予告が最初から見える（予想は強制しない）・作戦の設備で支援・専門の仕事で勝つ
+[50/56] [pc] › tests/e2e/v5-quest.spec.ts:297:1 › ボス戦（v5.1以前のセーブ）：予想してから予告を見る。予想しないで見ることもできる
+[51/56] [pc] › tests/e2e/v5-quest.spec.ts:310:1 › 古いセーブ（v5の記録なし）でも読みこめて、探究ミッションを始められる
+[52/56] [pc] › tests/e2e/v5-quest.spec.ts:330:3 › iPad（1024×768） › 探究ミッションのボタンは実寸 44px 以上・はみ出しなし
+[53/56] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（pc） › すべての v5 画面を撮影・押せる部品の大きさを計測（pc）
+[54/56] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（ipad） › すべての v5 画面を撮影・押せる部品の大きさを計測（ipad）
+[55/56] [pc] › tests/e2e/worksheet.spec.ts:17:1 › 授業ワークシート：事前学習の結果が自動で入り、事業を選んで理由を書ける（端末内のみ）
+[56/56] [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる
+  Slow test file: [pc] › tests/e2e/game.spec.ts (28.6m)
+  Slow test file: [pc] › tests/e2e/playthrough.spec.ts (10.2m)
+  Slow test file: [pc] › tests/e2e/v5-screens.spec.ts (5.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  56 passed (55.4m)
+
+# earlier runs today (fixed since): vines overlay missing (00a8dfd), old v5 routes in game/playthrough/screens specs (573f204, d0078e6)
+## e2e-pc-full-run1-stopped
+[1/55] [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved
+[2/55] [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works
+[3/55] [pc] › tests/e2e/game.spec.ts:10:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens
+[4/55] [pc] › tests/e2e/game.spec.ts:90:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach)
+## e2e-pc-full
+[1/56] [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved
+[2/56] [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works
+[3/56] [pc] › tests/e2e/game.spec.ts:10:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens
+[4/56] [pc] › tests/e2e/game.spec.ts:90:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach)
+[5/56] [pc] › tests/e2e/game.spec.ts:118:3 › MIRAMON WORLD — main flow › every starter can finish its ability tutorial (no dead ends)
+[6/56] [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage
+  1) [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage 
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+[7/56] [pc] › tests/e2e/game.spec.ts:215:3 › MIRAMON WORLD — main flow › save → reload → continue restores progress; corrupt save is recovered from backup
+[8/56] [pc] › tests/e2e/game.spec.ts:247:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings
+[9/56] [pc] › tests/e2e/game.spec.ts:316:3 › MIRAMON WORLD — main flow › stages 02 and 03: first boss trial → inquiry quest → key → final boss → restore → news update
+  2) [pc] › tests/e2e/game.spec.ts:316:3 › MIRAMON WORLD — main flow › stages 02 and 03: first boss trial → inquiry quest → key → final boss → restore → news update 
+    Error: page.waitForSelector: Test timeout of 600000ms exceeded.
+[10/56] [pc] › tests/e2e/game.spec.ts:370:3 › MIRAMON WORLD — main flow › touch: virtual stick moves the player; iPad and portrait layouts
+[11/56] [pc] › tests/e2e/intake.spec.ts:28:1 › intake screens
+[12/56] [pc] › tests/e2e/invest-biz.spec.ts:16:1 › 投資＝ミラモンの事業／タイムトラベルなし。調べて理由を記録したら買える
+[13/56] [pc] › tests/e2e/invest-biz.spec.ts:45:1 › 第1地域クリア後のふりかえり：タイムトラベルの段階も帯もない（企業は紹介のみ）
+[14/56] [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped
+[15/56] [pc] › tests/e2e/next1206.spec.ts:59:3 › 12/06 additions › evolution job appears on the stage 2 board only after evolving, and works
+[16/56] [pc] › tests/e2e/next1206.spec.ts:75:3 › 12/06 additions › carry minigame asks which parcel first; clear banner shows a one-line note
+[17/56] [pc] › tests/e2e/next1206.spec.ts:85:3 › 12/06 additions › Aqua Valley stays a desert after the fix; Volt Mountain lights come on (no page errors)
+[18/56] [pc] › tests/e2e/playthrough.spec.ts:51:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後
+## e2e-pc-part2
+[1/39] [pc] › tests/e2e/playthrough.spec.ts:45:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後
+[2/39] [pc] › tests/e2e/redesign.spec.ts:33:3 › education redesign › stage 1 board: one question at a time; solution shows only matching monsters
+[3/39] [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there"
+[4/39] [pc] › tests/e2e/redesign.spec.ts:98:3 › education redesign › real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found
+[5/39] [pc] › tests/e2e/redesign.spec.ts:148:3 › education redesign › own solution → teacher tool → RP: no auto grant, pending does not block, no double grant, re-evaluation, reload
+[6/39] [pc] › tests/e2e/redesign.spec.ts:231:3 › education redesign › student build does not contain the teacher tool
+[7/39] [pc] › tests/e2e/redesign.spec.ts:237:3 › education redesign › 8-step journey follows the save; work scenes use delivered art, else role cards
+[8/39] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+[9/39] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+[10/39] [pc] › tests/e2e/v41-board.spec.ts:17:1 › 第1ステージのボード：事実→原因と証拠→仮説の比較→担当の比較→影響の予想→検証表（途中保存して再開）
+[11/39] [pc] › tests/e2e/v41-board.spec.ts:86:1 › ボードの「仲間にしに行く」：ボードを閉じて、その場所まで歩いて行く
+[12/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1950,610) から cave_ice へ歩いて着き、話が始まる
+[13/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (450,450) から cave_ice へ歩いて着き、話が始まる
+[14/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1650,1350) から cave_ice へ歩いて着き、話が始まる
+[15/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (900,560) から av_spring へ歩いて着き、話が始まる
+[16/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (150,450) から av_spring へ歩いて着き、話が始まる
+[17/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (1650,1350) から av_spring へ歩いて着き、話が始まる
+[18/39] [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別
+[19/39] [pc] › tests/e2e/v41-prelearn.spec.ts:116:1 › 事前学習：「はじめから」で途中の記録が消え、3,000 から始まる
+[20/39] [pc] › tests/e2e/v5-quest.spec.ts:12:1 › 第1ステージ v5.1：現地調査→推理ボード（根拠つき検証）→物流ライン→結果→別の日（転用）→鍵
+[21/39] [pc] › tests/e2e/v5-quest.spec.ts:49:1 › 第1ステージ v5.1：到着するとグラントルの「つる」イベント（戦闘画面ではない）→ほどくと地図にもどる
+[22/39] [pc] › tests/e2e/v5-quest.spec.ts:71:1 › 第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる
+[23/39] [pc] › tests/e2e/v5-quest.spec.ts:84:1 › 第1ステージ：生産だけをふやす作戦では解決しない（あたえられた予算内）
+[24/39] [pc] › tests/e2e/v5-quest.spec.ts:99:1 › 第2ステージ v5.1：村の蛇口→実験室（検査・ビーカー）→水の道キャンバス→結果→雨が降らない週→鍵→発展
+[25/39] [pc] › tests/e2e/v5-quest.spec.ts:115:1 › 第2ステージ v5.1：家庭を畑・工場用の線につなぐと、流せるが「検査していない水」として失敗が見える
+[26/39] [pc] › tests/e2e/v5-quest.spec.ts:131:1 › 第3ステージ v5.1：病院からの連絡→メーター→制御室→計画→時間ごとに動かす→雨で風のない日→鍵→発展
+[27/39] [pc] › tests/e2e/v5-quest.spec.ts:145:1 › 第3ステージ v5.1：時間を進めるまで結果は見えない。病院を最後にすると病院が停電する
+[28/39] [pc] › tests/e2e/v5-quest.spec.ts:160:1 › なかまミッション：クイズではなく得意分野を使う。まちがえても説明が出てやり直せる
+[29/39] [pc] › tests/e2e/v5-quest.spec.ts:177:1 › ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録
+[30/39] [pc] › tests/e2e/v5-quest.spec.ts:205:1 › 投資 v5.1：同じ事業によい知らせと心配な知らせ→カードを分けてつなぐ→分からないこと→幅で予想→一部だけ→判断の�
+[31/39] [pc] › tests/e2e/v5-quest.spec.ts:240:1 › 投資（v5.1以前のセーブ）：調べて理由を記録するまで買えない。投資しない判断も記録できる
+[32/39] [pc] › tests/e2e/v5-quest.spec.ts:262:1 › ボス戦 v5.1：調査ずみなら予告が最初から見える（予想は強制しない）・作戦の設備で支援・専門の仕事で勝つ
+[33/39] [pc] › tests/e2e/v5-quest.spec.ts:297:1 › ボス戦（v5.1以前のセーブ）：予想してから予告を見る。予想しないで見ることもできる
+[34/39] [pc] › tests/e2e/v5-quest.spec.ts:310:1 › 古いセーブ（v5の記録なし）でも読みこめて、探究ミッションを始められる
+[35/39] [pc] › tests/e2e/v5-quest.spec.ts:330:3 › iPad（1024×768） › 探究ミッションのボタンは実寸 44px 以上・はみ出しなし
+[36/39] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（pc） › すべての v5 画面を撮影・押せる部品の大きさを計測（pc）
+  1) [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（pc） › すべての v5 画面を撮影・押せる部品の大きさを計測（pc） ─────────
+    Error: page.click: Test timeout of 420000ms exceeded.
+[37/39] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（ipad） › すべての v5 画面を撮影・押せる部品の大きさを計測（ipad）
+  2) [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（ipad） › すべての v5 画面を撮影・押せる部品の大きさを計測（ipad） ─────
+    Error: page.click: Test timeout of 420000ms exceeded.
+[38/39] [pc] › tests/e2e/worksheet.spec.ts:17:1 › 授業ワークシート：事前学習の結果が自動で入り、事業を選んで理由を書ける（端末内のみ）
+[39/39] [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる
+  2 failed
+  37 passed (35.5m)
+## e2e-screens
+[1/2] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（pc） › すべての v5 画面を撮影・押せる部品の大きさを計測（pc）
+[2/2] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（ipad） › すべての v5 画面を撮影・押せる部品の大きさを計測（ipad）
+  2 passed (5.7m)

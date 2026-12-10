@@ -1,4 +1,4 @@
-# official art (public/assets) vs the hash list taken before v5.1 work (2026-12-10T10:50:45+00:00)
+# official art (public/assets) vs the hash list taken before v5.1 work (2026-12-10T13:43:23+00:00)
 ./asset-manifest.json: OK
 ./bg/delivery_inside.jpg: OK
 ./bg/home.jpg: OK
