@@ -1,0 +1,34 @@
+# normal play on the final student build (dist/, no __MW), 2026-12-10, two processes in parallel
+
+Running 2 tests using 1 worker
+
+[1/2] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 agri でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+[2/2] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 logi でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  Slow test file: [student] › tests/e2e/normal-play.spec.ts (31.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 passed (31.7m)
+
+Running 2 tests using 1 worker
+
+[1/2] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 tech でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+[2/2] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 ener でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  Slow test file: [student] › tests/e2e/normal-play.spec.ts (31.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 passed (31.3m)
+
+# earlier runs on the build before the water-canvas layout fix (all passed): agri, then logi (run interrupted by a container restart after logi), then tech+ener
+
+Running 1 test using 1 worker
+
+[1/1] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 agri でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  Slow test file: [student] › tests/e2e/normal-play.spec.ts (15.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (15.5m)
+
+Running 2 tests using 1 worker
+
+[1/2] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 tech でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+[2/2] [student] › tests/e2e/normal-play.spec.ts:264:3 › 通常プレイ：相棒 ener でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  Slow test file: [student] › tests/e2e/normal-play.spec.ts (31.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 passed (31.3m)
