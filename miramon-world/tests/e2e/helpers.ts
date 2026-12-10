@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { playMission } from './v5';
+import { caseOf, casesFor } from '../../src/core/v5/research51data';
 
 export const SHOTS = 'artifacts/screenshots';
 
@@ -246,6 +247,7 @@ export async function playLinkExperiment(page: Page, pred: 'up' | 'same' | 'down
 export async function doResearch(page: Page, choice = 'farm') {
   await page.click('[data-testid=inv-research-open]');
   await page.waitForSelector('[data-testid=research5]');
+  if (await page.locator('[data-testid=r51]').count()) { await doResearch51(page, choice); await page.click('[data-testid=r5-to-invest]'); await page.waitForTimeout(200); return; }
   await page.click(`[data-testid=r5-choice-${choice}]`);
   const picks = await page.locator('[data-testid^=r5-pick-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
   const seen = new Set<string>();
@@ -262,4 +264,22 @@ export async function doResearch(page: Page, choice = 'farm') {
   await page.click('[data-testid=r5-save]');
   await page.click('[data-testid=r5-to-invest]');
   await page.waitForTimeout(200);
+}
+
+/** v5.1 case study: sort the cards, connect sales and cost, name an unknown, a range, a part, a reason, record. */
+export async function doResearch51(page: Page, choice = 'farm', amount: 'none' | 'part' | 'more' = 'part') {
+  const round = (await page.getAttribute('[data-testid=research5]', 'data-round'))!;
+  const c = caseOf(round, choice) ?? casesFor(round)[0];
+  await page.click(`[data-testid=r51-case-${c.model}]`);
+  for (const x of c.cards) await page.click(`[data-testid=r51-tag-${x.id}-${x.type}]`);
+  await page.click(`[data-testid=r51-sales-${c.cards.find((x) => x.side === 'sales')!.id}]`);
+  await page.click(`[data-testid=r51-cost-${c.cards.find((x) => x.side === 'cost')!.id}]`);
+  await page.click(`[data-testid=r51-unk-${c.unknowns.find((u) => u.key)!.id}]`);
+  for (let i = 0; i < 2; i++) await page.click('[data-testid=r51-lo-minus]');
+  for (let i = 0; i < 3; i++) await page.click('[data-testid=r51-hi-plus]');
+  await page.click(`[data-testid=r51-amt-${amount}]`);
+  await page.click('[data-testid=r51-reason-cost]');
+  await page.click('[data-testid=r51-save]');
+  await page.waitForSelector('[data-testid=r51-quality]');
+  return c;
 }

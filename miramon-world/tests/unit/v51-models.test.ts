@@ -104,3 +104,37 @@ describe('ボス戦 v5.1', () => {
     expect(bossSupportFor('stage02', ['m_agri'])).toBeNull();
   });
 });
+
+import { CASES, caseOutcome, decisionBlock, judgeQuality, type Decision } from '../../src/core/v5/research51';
+import { ROUND_MAP } from '../../src/core/v5/research';
+describe('投資 v5.1：相反する情報・幅の予想・判断の質と損益を分ける', () => {
+  it('各ケースは その回に投資できる事業で、売上側と費用側の情報があり、うわさ・意見もまじる', () => {
+    for (const c of CASES) {
+      expect(ROUND_MAP[c.round].models).toContain(c.model);
+      expect(c.cards.some((x) => x.side === 'sales')).toBe(true);
+      expect(c.cards.some((x) => x.side === 'cost')).toBe(true);
+      expect(c.cards.some((x) => x.type === 'rumor' || x.type === 'opinion')).toBe(true);
+      expect(c.unknowns.some((u) => u.key) && c.unknowns.some((u) => !u.key)).toBe(true);
+    }
+  });
+  it('よい知らせがあっても下がる例（予想外）と、心配な知らせがあっても上がる例がある', () => {
+    const pcts = CASES.map(caseOutcome).filter(Boolean).map((o) => o!.pct);
+    expect(pcts.some((p) => p < 0)).toBe(true);
+    expect(pcts.some((p) => p > 0)).toBe(true);
+  });
+  const c = CASES[0];
+  const good: Decision = { tags: Object.fromEntries(c.cards.map((x) => [x.id, x.type])), sales: 'c1_freeze', cost: 'c1_power', unknowns: ['u_how_many'], range: [-15, 10], amount: 'part', reason: 'cost' };
+  it('判断の質は結果を使わずに決まる。根拠・両面・不明点・幅・金額', () => {
+    expect(decisionBlock(c, good)).toBeNull();
+    expect(judgeQuality(c, good).every((q) => q.ok)).toBe(true);
+    const poor: Decision = { ...good, sales: 'c1_rumor', cost: '', noCost: true, unknowns: ['u_color'], range: [20, 20], amount: 'more', reason: 'rumor' };
+    const q = judgeQuality(c, poor);
+    expect(q.filter((x) => !x.ok).map((x) => x.id).sort()).toEqual(['amount', 'both', 'range', 'solid', 'unknown']);
+  });
+  it('投資しない・一部だけも「よい判断」になりうる', () => {
+    expect(judgeQuality(c, { ...good, amount: 'none' }).find((q) => q.id === 'amount')!.ok).toBe(true);
+  });
+  it('カードを分けずに記録はできない', () => {
+    expect(decisionBlock(c, { ...good, tags: {} })).toMatch(/分けて/);
+  });
+});

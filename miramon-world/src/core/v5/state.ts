@@ -54,7 +54,9 @@ export interface Quest {
 }
 export interface MissionRec { done: boolean; tries: number; hints: number; at: number; answer?: string }
 export interface LabExp { pred: string; ok: boolean; at: number }
-export interface InvestResearch { at: number; round: string; picks: Record<string, '+' | '-' | '?'>; key: string; reason: string; choice: string; pred: string; result?: string; reasonScore?: number }
+export interface InvestResearch { at: number; round: string; picks: Record<string, '+' | '-' | '?'>; key: string; reason: string; choice: string; pred: string; result?: string; reasonScore?: number; v51?: Invest51 }
+/** v5.1 case study: the business studied, the two cards connected, the unknowns, the range, the amount and the judgement quality items passed */
+export interface Invest51 { model: string; sales: string; cost: string; unknowns: string[]; range: [number, number]; amount: string; quality: string[]; tagsOk: number }
 export interface V5State {
   quests: Partial<Record<RegionId, Quest>>;
   missions: Record<string, MissionRec>;
@@ -77,6 +79,10 @@ export interface V5State {
 }
 
 export const emptyQuest = (): Quest => ({ phase: 0, talked: [], found: [], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] });
+function sanitizeInvest51(x: Record<string, unknown>): Invest51 {
+  const rg = Array.isArray(x.range) ? x.range.map((v) => Math.max(-100, Math.min(100, num(v)))) : [0, 0];
+  return { model: String(x.model ?? '').slice(0, 20), sales: String(x.sales ?? '').slice(0, 20), cost: String(x.cost ?? '').slice(0, 20), unknowns: strs(x.unknowns, 6, 20), range: [rg[0] ?? 0, rg[1] ?? 0], amount: String(x.amount ?? '').slice(0, 10), quality: strs(x.quality, 8, 20), tagsOk: num(x.tagsOk) };
+}
 export const emptyV5 = (): V5State => ({ quests: {}, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {}, attempts: [], linkExp: {} });
 
 export function v5(save: SaveData): V5State {
@@ -142,6 +148,7 @@ export function sanitizeV5(raw: unknown): V5State | undefined {
   if (Array.isArray(o.research)) out.research = (o.research as unknown[]).filter((x): x is Record<string, unknown> => !!x && typeof x === 'object').slice(-20).map((r) => ({
     at: num(r.at), round: String(r.round ?? '').slice(0, 20), picks: Object.fromEntries(Object.entries((r.picks ?? {}) as Record<string, unknown>).filter(([k, v]) => k.length <= 20 && (v === '+' || v === '-' || v === '?')).slice(0, 10)) as Record<string, '+' | '-' | '?'>,
     key: String(r.key ?? '').slice(0, 20), reason: String(r.reason ?? '').slice(0, 40), choice: String(r.choice ?? '').slice(0, 20), pred: String(r.pred ?? '').slice(0, 20), result: r.result === undefined ? undefined : String(r.result).slice(0, 20), reasonScore: r.reasonScore === undefined ? undefined : Math.max(0, Math.min(3, num(r.reasonScore))),
+    ...(r.v51 && typeof r.v51 === 'object' ? { v51: sanitizeInvest51(r.v51 as Record<string, unknown>) } : {}),
   }));
   out.links = strs(o.links, 30);
   if (o.after && typeof o.after === 'object') for (const [k, v] of Object.entries(o.after as Record<string, unknown>)) if (k.length <= 20) out.after[k] = v === true;

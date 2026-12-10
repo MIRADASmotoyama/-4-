@@ -10,6 +10,7 @@ import { MODEL_MAP, NOTICE } from '../../core/rules/invest';
 import { v5, type InvestResearch } from '../../core/v5/state';
 import { actualChange, PRED, predOf, REASONS, researchBlock, ROUND_MAP, scoreReason, type Sign } from '../../core/v5/research';
 import { Hint5, Msg } from './common5';
+import { Research51 } from './Research51';
 
 const NEXT: Record<Sign, Sign> = { '?': '+', '+': '-', '-': '?' };
 const SIGN_LABEL: Record<Sign, string> = { '?': '・', '+': '＋', '-': '−' };
@@ -35,6 +36,14 @@ export function Research5Screen() {
   const back = () => (from === 'invest' ? openScreen('invest', g.ui.overlayParams.stage ? { from: 'afterClear', stage: g.ui.overlayParams.stage } : {}) : closeOverlay());
   if (!r) return (
     <div className="screen mission5" data-testid="research5"><CloseBtn onClick={back} /><div className="q5-body"><Msg kind="info">グリーンランドを救うと、事業の調べ学習ができるよ。</Msg></div></div>
+  );
+  // v5.1: one business, information that pulls both ways, judgement quality separate from profit (older saves keep the v5 table)
+  if (!g.save.flags['v51.legacy']) return (
+    <div className="screen mission5" data-testid="research5" data-round={r.id}>
+      <div className="q5-head"><span className="q5-title">事業を調べて決めよう（{r.next ? 'つぎの地域の前' : '第3ステージのあと'}）</span><span className="q5-muted" style={{ fontSize: 14 }}>{NOTICE}</span></div>
+      <CloseBtn onClick={back} />
+      <div className="q5-body"><Research51 round={r.id} back={back} /></div>
+    </div>
   );
   const block = researchBlock(r, picks, key, reason, choice, pred);
   const save = () => {

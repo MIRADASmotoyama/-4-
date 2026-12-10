@@ -173,8 +173,43 @@ test('ミラリンク v5.1：条件を2つ切りかえて実験→効かない�
   expect(s.v5.attempts.filter((a: { kind: string }) => a.kind === 'link').length).toBe(2);
 });
 
-test('投資：調べて理由を記録するまで買えない。投資しない判断も記録できる', async ({ page }) => {
+test('投資 v5.1：同じ事業によい知らせと心配な知らせ→カードを分けてつなぐ→分からないこと→幅で予想→一部だけ→判断の質（損益とは別）', async ({ page }) => {
   await boot(page, save({ ids: ['agri', 'friz'], stage: 'stage02', cleared: ['stage01'] }));
+  await open(page, 'invest', {});
+  await expect(page.locator('[data-testid=buy-cold]')).toBeDisabled();
+  await page.click('[data-testid=inv-research-open]');
+  await page.waitForSelector('[data-testid=r51]');
+  await page.click('[data-testid=r51-case-cold]');
+  await expect(page.locator('[data-testid=r51-save]')).toBeDisabled();
+  await expect(page.locator('[data-testid=r51-block]')).toContainText('分けて');
+  // a rumour used as the sales evidence, no unknowns named well, a point prediction, "more" → judged weak (the outcome is not used)
+  for (const [id, t] of [['c1_freeze', 'forecast'], ['c1_power', 'fact'], ['c1_boss', 'opinion'], ['c1_rumor', 'fact']]) await page.click(`[data-testid=r51-tag-${id}-${t}]`);
+  await page.click('[data-testid=r51-sales-c1_rumor]');
+  await page.click('[data-testid=r51-cost-c1_power]');
+  await expect(page.locator('[data-testid=r51-scale]')).toContainText('分からない');
+  await page.click('[data-testid=r51-unk-u_color]');
+  await page.click('[data-testid=r51-hi-plus]'); await page.click('[data-testid=r51-lo-plus]');
+  await page.click('[data-testid=r51-amt-more]');
+  await page.click('[data-testid=r51-reason-rumor]');
+  await page.locator('[data-testid=r51-chain]').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/v5/pc/research-case.png` });
+  await page.click('[data-testid=r51-save]');
+  await expect(page.locator('[data-testid=r51-q-solid]')).toContainText('△');
+  await expect(page.locator('[data-testid=r51-q-range]')).toContainText('△');
+  await expect(page.locator('[data-testid=r51-q-amount]')).toContainText('△');
+  await expect(page.locator('[data-testid=r51-q-types]')).toContainText('うわさ');
+  await page.locator('[data-testid=r51-quality]').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/v5/pc/research-quality.png` });
+  await page.click('[data-testid=r5-to-invest]');
+  await expect(page.locator('[data-testid=buy-cold]')).toBeEnabled();
+  const s = await getSave(page);
+  expect(s.v5.research[0].v51.model).toBe('cold');
+  expect(s.v5.research[0].v51.range).toEqual([5, 5]);
+  expect(s.v5.attempts.some((a: { kind: string }) => a.kind === 'invest')).toBe(true);
+});
+
+test('投資（v5.1以前のセーブ）：調べて理由を記録するまで買えない。投資しない判断も記録できる', async ({ page }) => {
+  await boot(page, save({ ids: ['agri', 'friz'], stage: 'stage02', cleared: ['stage01'], legacy: true }));
   await open(page, 'invest', {});
   await expect(page.locator('[data-testid=buy-farm]')).toBeDisabled();
   await page.click('[data-testid=inv-research-open]');
