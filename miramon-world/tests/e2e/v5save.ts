@@ -2,7 +2,7 @@
 import type { Page } from '@playwright/test';
 
 const mon = (id: string) => ({ id, level: 3, exp: 0, form: 1, obtainedAt: 1 });
-type Opt = { ids: string[]; stage?: 'stage01' | 'stage02' | 'stage03'; region?: string; techs?: string[]; flags?: Record<string, boolean>; cleared?: string[]; v5?: unknown; approved?: Record<string, unknown> };
+type Opt = { ids: string[]; stage?: 'stage01' | 'stage02' | 'stage03'; region?: string; techs?: string[]; flags?: Record<string, boolean>; cleared?: string[]; v5?: Record<string, unknown>; legacy?: boolean; approved?: Record<string, unknown> };
 const MAP: Record<string, string> = { stage01: 'greenland', stage02: 'aquavalley', stage03: 'voltmountain' };
 export const save = (o: Opt) => {
   const stage = o.stage ?? 'stage01';
@@ -16,7 +16,8 @@ export const save = (o: Opt) => {
     stages: { prologue: 'cleared', stage01: st('stage01'), stage02: st('stage02'), stage03: st('stage03') },
     stageBest: {}, mira: 300, items: {}, labDecor: [], opened: [], boards: {}, favorites: [],
     v4: { xp: 0, levelPaid: [], regions: { ...Object.fromEntries(cleared.map((c) => [c, 'cleared'])), [stage]: o.region ?? 'exploring' }, approved: o.approved ?? {}, achievements: {}, log: {}, processed: [], party: [], invest: { cash: 3000, seeded: true, lots: [], trades: [], nextLot: 1, tutorialDone: true } },
-    ...(o.v5 ? { v5: o.v5 } : {}),
+    // v5.1: new saves carry v5.ver = 51 (old boards are review-only). legacy: true = a save made before v5.1.
+    ...(o.v5 ? { v5: { ver: 51, attempts: [], linkExp: {}, ...o.v5 } } : o.legacy ? {} : { v5: { ver: 51, quests: {}, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {}, attempts: [], linkExp: {} } }),
   };
 };
 export type W = { __MW: { openScreen: (s: string, p: unknown) => void; store: { get: () => { save: Record<string, any>; ui: Record<string, any> } } } };

@@ -5,11 +5,12 @@ import { Icon } from '../components/Icon';
 import { closeOverlay, saveNow, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { approve, REGION_NAME } from '../../core/region';
-import { quest, questR, recordRun, type Quest, type QuestRun } from '../../core/v5/state';
+import { quest, questR, recordRun, v5, type Quest, type QuestRun } from '../../core/v5/state';
 import { legacyActions, linksOf, monstersOf } from '../../core/v5/legacy';
 import { addAchievement, type RegionId } from '../../core/v4';
-import type { MonsterId } from '../../core/types';
+import type { MonsterId, SaveData } from '../../core/types';
 import { PhaseBar } from './common5';
+import { makeAttempt, pushAttempt, type Attempt } from '../../core/v5/attempts';
 
 export const FLAG: Record<RegionId, string> = { stage01: 's1.board', stage02: 's2.board', stage03: 's3.board' };
 
@@ -65,4 +66,22 @@ export function usePlanInputs() {
   const [change, setChange] = useState<{ what: string; why: string } | null>(null);
   const reset = () => { setPred(null); setWeak(null); setReasons([]); setChange(null); };
   return { pred, setPred, weak, setWeak, reasons, setReasons, change, setChange, reset };
+}
+
+/** Highest Dr. Mira hint level used for hint ids starting with `prefix` (0 = solved by themself). */
+export function hintLevelFor(save: SaveData, prefix: string): number {
+  const h = save.v5?.hints ?? {};
+  return Object.entries(h).filter(([k]) => k.startsWith(prefix)).reduce((m, [, v]) => Math.max(m, v as number), 0);
+}
+/** Record a learning attempt (what was thought → done → seen). The change from the previous attempt is computed. */
+export function recordAttempt(x: Omit<Attempt, 'attemptId' | 'changeDiff' | 'at' | 'hintLevel'> & { hintPrefix: string }): Attempt {
+  let made: Attempt | null = null;
+  store.setSave((s) => {
+    const st = v5(s);
+    const { hintPrefix, ...rest } = x;
+    made = makeAttempt(st.attempts, { ...rest, hintLevel: hintLevelFor(s, hintPrefix) });
+    pushAttempt(st.attempts, made);
+  });
+  saveNow();
+  return made!;
 }

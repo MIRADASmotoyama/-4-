@@ -9,37 +9,61 @@ const open = (page: Page, screen: string, p: unknown) => page.evaluate(([s, x]) 
 const getSave = (page: Page) => page.evaluate(() => (window as unknown as W).__MW.store.get().save);
 const shotter = (page: Page, dir: string) => async (n: string) => { await page.screenshot({ path: `${SHOTS}/v5/${dir}/${n}.png` }); };
 
-test('第1ステージ：聞きこみ→くいちがい→因果マップ→予想して実行→鍵（実行前の予想と理由が必須）', async ({ page }) => {
+test('第1ステージ v5.1：現地調査→推理ボード（根拠つき検証）→物流ライン→結果→別の日（転用）→鍵', async ({ page }) => {
   await boot(page, save({ ids: ['agri', 'aqua', 'friz', 'logi'] }));
   await open(page, 'quest5', { stage: 'stage01' });
-  // the investigation cannot be skipped: next is disabled until a hypothesis is chosen
   await expect(page.locator('[data-testid=q5-next]')).toBeDisabled();
   const plan = await playQuest1(page, ['agri', 'aqua', 'friz', 'logi'], [], shotter(page, 'pc'));
   const s = await getSave(page);
   expect(s.flags['s1.board']).toBe(true);
   expect(s.v4.approved.stage01.plan.v5).toBe(plan.join(','));
   const q = s.v5.quests.stage01;
-  expect(q.runs.length).toBe(1);
-  expect(q.runs[0].reasons.length).toBeGreaterThan(0);
-  expect(q.arrows.length).toBeGreaterThanOrEqual(7);
-  // retry: a second run needs "what changed and why"
-  await page.click('[data-testid=s1-retry]');
+  expect(q.visitOrder[0]).toBe('market');
+  expect(q.firstWhy).toBe('hypo');
+  expect(q.arrows.every((a: { ev?: string[] }) => a.ev?.length)).toBe(true);
+  expect(q.checks).toBeGreaterThanOrEqual(1);
+  expect(q.transfer.done).toBe(true);
+  const at = s.v5.attempts;
+  expect(at.filter((a: { kind: string }) => a.kind === 'region').length).toBe(1);
+  expect(at.filter((a: { kind: string }) => a.kind === 'transfer').length).toBe(2);
+  expect(at[0].predictedBottleneck).toBe('farm');
+  // a second run: no "what changed" form — the change is detected and shown in the attempt table
+  await page.click('[data-testid=q5-phase-3]');
+  await page.click(`[data-testid=s1-card-${plan[plan.length - 1]}]`);
+  await page.click('[data-testid=s1-st-store]');
   await page.click('[data-testid=s1-pred-plus]');
   await page.locator('[data-testid^=reason-]').first().click();
-  await page.click('[data-testid=s1-weak-farm]');
-  await expect(page.locator('[data-testid=s1-run]')).toBeDisabled();
-  await expect(page.locator('[data-testid=s1-block]')).toContainText('変えた');
+  await expect(page.locator('[data-testid=s1-run]')).toBeEnabled();
+  await page.click('[data-testid=s1-run]');
+  await page.click('[data-testid=s1-see]');
+  await expect(page.locator('[data-testid=attempt-log-row]').last()).toContainText('を外した');
+});
+
+test('第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる', async ({ page }) => {
+  await boot(page, save({ ids: ['agri', 'aqua', 'friz', 'logi'], v5: { ver: 51, quests: { stage01: { phase: 2, hypo: 'farm', talked: ['t_farmer'], found: ['d_farm', 'd_cold', 'd_shelf'], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] } }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {}, attempts: [], linkExp: {} } }));
+  await open(page, 'quest5', { stage: 'stage01' });
+  await page.click('[data-testid=s1-node-rain]'); await page.click('[data-testid=s1-node-water]');
+  await page.click('[data-testid=s1-verify]');
+  await expect(page.locator('[data-testid=s1-arrow-verdict]')).toContainText('保留');
+  await page.click('[data-testid=s1-ev-t_farmer]');
+  await page.click('[data-testid=s1-verify]');
+  await expect(page.locator('[data-testid=s1-arrow-verdict]')).toContainText('情報不足');
+  await page.click('[data-testid=s1-go-needed]');
+  await expect(page.locator('[data-testid=s1-scene-farm]')).toBeVisible();
 });
 
 test('第1ステージ：生産だけをふやす作戦では解決しない（あたえられた予算内）', async ({ page }) => {
-  await boot(page, save({ ids: ['agri', 'aqua', 'friz', 'logi'], flags: { 's1.board': true }, v5: { quests: { stage01: { phase: 4, talked: [], found: ['d_farm', 'd_water'], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] } }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {} } }));
+  await boot(page, save({ ids: ['agri', 'aqua', 'friz', 'logi'], flags: { 's1.board': true }, v5: { ver: 51, quests: { stage01: { phase: 3, talked: [], found: ['d_farm', 'd_water'], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] } }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {}, attempts: [], linkExp: {} } }));
   await open(page, 'quest5', { stage: 'stage01' });
   for (const id of ['w_pump', 'f_hire', 'f_expand']) await page.click(`[data-testid=s1-card-${id}]`);
   await page.click('[data-testid=s1-pred-plus]');
   await page.locator('[data-testid^=reason-]').first().click();
-  await page.click('[data-testid=s1-weak-farm]');
+  await page.click('[data-testid=s1-st-farm]');
+  await expect(page.locator('[data-testid=s1-fit]')).toHaveAttribute('data-fit', 'fit');
   await page.click('[data-testid=s1-run]');
+  await page.click('[data-testid=s1-see]');
   await expect(page.locator('[data-testid=s1-result]')).toContainText('まだ足りない');
+  await expect(page.locator('[data-testid=s1-to-transfer]')).toHaveCount(0);
   await expect(page.locator('[data-testid=s1-key]')).toHaveCount(0);
 });
 
@@ -154,9 +178,10 @@ test('ボス戦：目的・予想してから予告を見る・ぶんせき・�
 });
 
 test('古いセーブ（v5の記録なし）でも読みこめて、探究ミッションを始められる', async ({ page }) => {
-  await boot(page, save({ ids: ['agri', 'logi'] }));
+  await boot(page, save({ ids: ['agri', 'logi'], legacy: true }));
   const s0 = await getSave(page);
   expect(s0.v5).toBeUndefined();
+  expect(s0.flags['v51.legacy']).toBe(true);
   await open(page, 'quest5', { stage: 'stage01' });
   await expect(page.locator('[data-testid=quest5]')).toBeVisible();
   await page.click('[data-testid=s1-hypo-truck]');

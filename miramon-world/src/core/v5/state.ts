@@ -27,10 +27,17 @@ export interface Quest {
   talked: string[];
   found: string[];
   settled: string[];
-  arrows: { from: string; to: string }[];
+  /** v5.1: each arrow carries the records the child attached and how sure they are */
+  arrows: { from: string; to: string; ev?: string[]; conf?: 'sure' | 'maybe' }[];
   plan: string[];
   order?: string[];
   runs: QuestRun[];
+  /** v5.1: places in the order they were visited, why the first one, verifications done */
+  visitOrder?: string[];
+  firstWhy?: string;
+  checks?: number;
+  /** v5.1: the one-time transfer (different condition): prediction, result with the same plan, the one change and the result after it */
+  transfer?: { pred: number; same: number; changed?: string[]; after?: number; done: boolean };
   passed: boolean;
   /** advanced missions cleared (stage 2: growth/drought; stage 3: weather ids) */
   advanced: string[];
@@ -101,7 +108,9 @@ function sanitizeRun(r: unknown): QuestRun | null {
 function sanitizeQuest(q: unknown): Quest | undefined {
   if (!q || typeof q !== 'object') return undefined;
   const o = q as Record<string, unknown>;
-  const arrows = Array.isArray(o.arrows) ? (o.arrows as unknown[]).filter((a): a is { from: string; to: string } => !!a && typeof (a as { from?: unknown }).from === 'string' && typeof (a as { to?: unknown }).to === 'string').slice(0, 40).map((a) => ({ from: a.from.slice(0, 20), to: a.to.slice(0, 20) })) : [];
+  const arrows = Array.isArray(o.arrows) ? (o.arrows as unknown[]).filter((a): a is { from: string; to: string; ev?: unknown; conf?: unknown } => !!a && typeof (a as { from?: unknown }).from === 'string' && typeof (a as { to?: unknown }).to === 'string').slice(0, 40)
+    .map((a) => ({ from: a.from.slice(0, 20), to: a.to.slice(0, 20), ...(Array.isArray(a.ev) ? { ev: strs(a.ev, 4) } : {}), ...(a.conf === 'sure' || a.conf === 'maybe' ? { conf: a.conf as 'sure' | 'maybe' } : {}) })) : [];
+  const tr = o.transfer && typeof o.transfer === 'object' ? (o.transfer as Record<string, unknown>) : undefined;
   const fc: Record<string, number> = {};
   if (o.forecast && typeof o.forecast === 'object') for (const [k, v] of Object.entries(o.forecast as Record<string, unknown>)) if (k.length < 12) fc[k] = Math.max(0, Math.min(200, num(v)));
   return {
@@ -111,6 +120,8 @@ function sanitizeQuest(q: unknown): Quest | undefined {
     passed: o.passed === true, advanced: strs(o.advanced, 10), experiment: o.experiment ? strs(o.experiment, 6) : undefined, forecast: Object.keys(fc).length ? fc : undefined,
     shortPred: o.shortPred ? strs(o.shortPred, 4) : undefined, priority: typeof o.priority === 'string' ? o.priority.slice(0, 12) : undefined,
     note: typeof o.note === 'string' ? o.note.slice(0, 200) : undefined, discoveries: strs(o.discoveries, 20, 80),
+    ...(o.visitOrder ? { visitOrder: strs(o.visitOrder, 8) } : {}), ...(typeof o.firstWhy === 'string' ? { firstWhy: o.firstWhy.slice(0, 20) } : {}), ...(typeof o.checks === 'number' ? { checks: Math.max(0, Math.min(999, Math.floor(o.checks))) } : {}),
+    ...(tr ? { transfer: { pred: num(tr.pred), same: num(tr.same), changed: tr.changed ? strs(tr.changed, 4) : undefined, after: tr.after === undefined ? undefined : num(tr.after), done: tr.done === true } } : {}),
   };
 }
 export function sanitizeV5(raw: unknown): V5State | undefined {

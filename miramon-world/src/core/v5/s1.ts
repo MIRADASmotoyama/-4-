@@ -67,7 +67,7 @@ export const S1_CARDS: S1Card[] = [
 ];
 export const S1_CARD_MAP: Record<string, S1Card> = Object.fromEntries(S1_CARDS.map((c) => [c.id, c]));
 
-export interface S1Cond { demand?: number; waterMul?: number }
+export interface S1Cond { demand?: number; waterMul?: number; /** v5.1 transfer: a truck is broken (−20) etc. */ truckAdd?: number }
 export interface S1Flow {
   water: number; produced: number; cold: number; room: number; stored: number; direct: number;
   delivered: number; discarded: number; eaten: number;
@@ -103,7 +103,7 @@ export function s1Simulate(ids: string[], cond: S1Cond = {}): S1Flow {
   const farmCap = S1_BASE.farm + sum('farm');
   const grow = Math.floor(water / need);
   const produced = Math.min(grow, farmCap);
-  const truckCap = S1_BASE.truck + sum('truck');
+  const truckCap = Math.max(0, S1_BASE.truck + sum('truck') + (cond.truckAdd ?? 0));
   const directWant = Math.min(sum('direct'), produced);
   const direct = Math.min(directWant, truckCap);
   const toStore = produced - direct;

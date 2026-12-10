@@ -2,7 +2,8 @@
 // Plans and mission answers are worked out from the game's own rule modules — the way a player who understands the
 // rules would — instead of reading answers from a debug hook.
 import type { Page } from '@playwright/test';
-import { S1_CARDS, S1_CONFLICTS, S1_SITES, s1Evaluate, s1Valid } from '../../src/core/v5/s1';
+import { S1_CARDS, s1Evaluate, s1Simulate, s1Valid } from '../../src/core/v5/s1';
+import { S1_TRANSFER } from '../../src/core/v5/s1field';
 import { S2_CARDS, s2Evaluate, s2Valid } from '../../src/core/v5/s2';
 import { S3_CARDS, s3Evaluate, s3Valid, BLOCKS, type Facility } from '../../src/core/v5/s3';
 import { MISSION_MAP, checkStep, type Answer, type Step } from '../../src/core/v5/missions';
@@ -42,27 +43,57 @@ async function predictAndRun(page: Page, pre: string) {
   await page.waitForTimeout(150);
 }
 
-/** Stage 1 quest from the first screen to the key. Returns the plan used. */
+/** The one change (add / swap one card) that does best on the truck-broken day. */
+export function transferFixS1(plan: string[], owned: string[], links: string[] = []): { add?: string; remove?: string } {
+  const cards = usable(S1_CARDS, owned, links);
+  const cost = (ids: string[]) => ids.reduce((a, id) => a + (S1_CARDS.find((c) => c.id === id)?.cost ?? 0), 0);
+  let best = { v: s1Simulate(plan, S1_TRANSFER.cond).eaten, add: undefined as string | undefined, remove: undefined as string | undefined };
+  for (const remove of [undefined, ...plan]) for (const c of cards) {
+    if (plan.includes(c.id)) continue;
+    const next = [...plan.filter((x) => x !== remove), c.id];
+    if (!s1Valid(next, (m) => owned.includes(m), links).ok || cost(next) > 120) continue;
+    const v = s1Simulate(next, S1_TRANSFER.cond).eaten;
+    if (v > best.v) best = { v, add: c.id, remove };
+  }
+  return best.add ? { add: best.add, remove: best.remove } : { add: undefined, remove: plan[plan.length - 1] };
+}
+/** Arrows a player who read the records would draw, each with the record that shows it. */
+export const S1_PLAYER_ARROWS: [string, string, string][] = [['rain', 'water', 'd_water'], ['water', 'grow', 'd_water'], ['labor', 'grow', 'd_farm'], ['grow', 'few', 'd_farm'], ['cold', 'spoil', 'd_cold'], ['spoil', 'few', 'd_cold'], ['ugly', 'few', 'd_shelf']];
+
+/** Stage 1 quest from the first screen to the key (field → board → line → result → transfer day). Returns the plan used. */
 export async function playQuest1(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>) {
   await page.waitForSelector('[data-testid=quest5][data-stage=stage01]');
-  await tap(page, 's1-hypo-farm'); await shot?.('s1-0-hypo'); await tap(page, 'q5-next');
-  for (const s of S1_SITES) {
-    await tap(page, `s1-site-${s.id}`);
-    for (const sel of ['[data-testid^=s1-talk-]', '[data-testid^=s1-find-]']) while (await page.locator(sel).count()) { await page.locator(sel).first().click(); await page.waitForTimeout(30); }
+  await tap(page, 's1-hypo-farm'); await shot?.('s1-0-mystery'); await tap(page, 'q5-next');
+  for (const site of ['market', 'farm', 'store', 'truck', 'home']) {
+    await tap(page, `s1-go-${site}`);
+    if (await page.locator('[data-testid=s1-why]').count()) { await shot?.('s1-1-why'); await tap(page, 's1-why-hypo'); }
+    await page.waitForSelector(`[data-testid=s1-scene-${site}]`);
+    const spots = page.locator('[data-testid^=s1-spot-]');
+    for (let i = 0; i < await spots.count(); i++) { await spots.nth(i).click(); await page.waitForTimeout(30); }
+    if (site === 'farm') await shot?.('s1-1-scene');
+    await tap(page, 's1-back-map');
   }
-  await shot?.('s1-1-interviews'); await tap(page, 'q5-next');
-  for (const c of S1_CONFLICTS) await tap(page, `s1-settle-${c.id}-${c.settle[0]}`);
-  await shot?.('s1-2-conflicts'); await tap(page, 'q5-next');
-  for (const [a, b] of [['rain', 'water'], ['water', 'grow'], ['labor', 'grow'], ['grow', 'few'], ['cold', 'spoil'], ['spoil', 'few'], ['ugly', 'few']]) { await tap(page, `s1-node-${a}`); await tap(page, `s1-node-${b}`); }
-  await tap(page, 's1-after-many'); await shot?.('s1-3-map'); await tap(page, 'q5-next');
+  await shot?.('s1-1-field'); await tap(page, 'q5-next');
+  for (const [a, b, ev] of S1_PLAYER_ARROWS) { await tap(page, `s1-node-${a}`); await tap(page, `s1-node-${b}`); await tap(page, `s1-ev-${ev}`); await tap(page, 's1-conf-sure'); }
+  await tap(page, 's1-verify');
+  await tap(page, 's1-after-many'); await shot?.('s1-2-board'); await tap(page, 'q5-next');
   const plan = planS1(owned, links);
   if (!plan) throw new Error(`no stage-1 plan for ${owned.join(',')}`);
   for (const id of plan) await tap(page, `s1-card-${id}`);
-  await tap(page, 's1-weak-water');
-  await shot?.('s1-4-plan');
+  await tap(page, 's1-st-farm');
+  await shot?.('s1-3-plan');
   await predictAndRun(page, 's1');
   await page.waitForSelector('[data-testid=s1-result]');
-  await shot?.('s1-5-result');
+  await page.waitForSelector('[data-testid=s1-line][data-step="6"]', { timeout: 8000 });
+  await shot?.('s1-4-run');
+  await tap(page, 's1-see'); await shot?.('s1-5-result');
+  await tap(page, 's1-to-transfer');
+  await tap(page, 's1-tr-pred-plus'); await tap(page, 's1-tr-run');
+  const fix = transferFixS1(plan, owned, links);
+  if (fix.remove) await tap(page, `s1-card-${fix.remove}`);
+  if (fix.add) await tap(page, `s1-card-${fix.add}`);
+  await shot?.('s1-6-transfer'); await tap(page, 's1-tr-run2');
+  await page.waitForSelector('[data-testid=s1-tr-res]');
   await tap(page, 's1-key');
   await page.waitForSelector('[data-testid=s1-keyed]');
   return plan;
