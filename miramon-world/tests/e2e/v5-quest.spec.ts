@@ -67,30 +67,65 @@ test('第1ステージ：生産だけをふやす作戦では解決しない（�
   await expect(page.locator('[data-testid=s1-key]')).toHaveCount(0);
 });
 
-test('第2ステージ：浄水の順番の実験→使う人→水の道の設計→鍵→発展ミッション（雨が降らない週）', async ({ page }) => {
+test('第2ステージ v5.1：村の蛇口→実験室（検査・ビーカー）→水の道キャンバス→結果→雨が降らない週→鍵→発展', async ({ page }) => {
   const ids = ['aqua', 'gear', 'agri', 'cure'];
   await boot(page, save({ ids, stage: 'stage02', cleared: ['stage01'] }));
   await open(page, 'quest5', { stage: 'stage02' });
   const plan = await playQuest2(page, ids, [], shotter(page, 'pc'));
   const s = await getSave(page);
   expect(s.v4.approved.stage02.plan.v5).toBe(plan.join(','));
-  expect(s.v5.quests.stage02.experiment?.length ?? 0).toBeGreaterThanOrEqual(0);
-  await page.click('[data-testid=s2-adv]');
+  const q = s.v5.quests.stage02;
+  expect(q.experiment.length).toBeGreaterThanOrEqual(2);
+  expect(q.slots.homes).toBe('drink');
+  expect(q.transfer.done).toBe(true);
+  expect(s.v5.attempts.filter((a: { scenarioId: string }) => a.scenarioId === 'stage02@drought').length).toBe(2);
+  await page.click('[data-testid=q5-phase-5]');
   await page.screenshot({ path: `${SHOTS}/v5/pc/s2-5-advanced.png` });
 });
 
-test('第3ステージ：使用量の予測→足りない時間の予測→優先順位つき計画→鍵→別の天気', async ({ page }) => {
+test('第2ステージ v5.1：家庭を畑・工場用の線につなぐと、流せるが「検査していない水」として失敗が見える', async ({ page }) => {
+  const ids = ['aqua', 'gear', 'agri', 'cure'];
+  await boot(page, save({ ids, stage: 'stage02', cleared: ['stage01'], v5: { quests: { stage02: { phase: 2, talked: [], found: ['x_tap', 'x_leak', 'x_river', 'x_order', 'x_need'], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [] } }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {} } }));
+  await open(page, 'quest5', { stage: 'stage02' });
+  await page.click('[data-testid=s2-leak-0]');
+  await expect(page.locator('[data-testid=s2-tray-pipe]')).toBeVisible();
+  for (const [slot, id] of [['clean', 'm_aqua'], ['pipe', 'm_gear'], ['source', 'src_spring']]) { await page.click(`[data-testid=s2-slot-${slot}]`); await page.click(`[data-testid=s2-card-${id}]`); }
+  await page.click('[data-testid=s2-conn-homes-other]'); await page.click('[data-testid=s2-conn-farm-other]'); await page.click('[data-testid=s2-conn-factory-other]');
+  await expect(page.locator('[data-testid=s2-conn-warn]')).toBeVisible();
+  await page.click('[data-testid=s2-pred-plus]');
+  await page.locator('[data-testid^=reason-]').first().click();
+  await page.click('[data-testid=s2-run]');
+  await expect(page.locator('[data-testid=s2-unsafe]')).toBeVisible();
+  await expect(page.locator('[data-testid=s2-to-transfer]')).toHaveCount(0);
+});
+
+test('第3ステージ v5.1：病院からの連絡→メーター→制御室→計画→時間ごとに動かす→雨で風のない日→鍵→発展', async ({ page }) => {
   const ids = ['ener', 'link', 'gear', 'aqua'];
   await boot(page, save({ ids, stage: 'stage03', cleared: ['stage01', 'stage02'] }));
   await open(page, 'quest5', { stage: 'stage03' });
-  await playQuest3(page, ids, [], shotter(page, 'pc'));
-  // priority matters: put the hospital last and the result screen shows who lost power
-  await page.click('[data-testid=s3-adv]');
-  await page.click('[data-testid=s3-w-rainy_calm]');
-  await page.screenshot({ path: `${SHOTS}/v5/pc/s3-5-otherday.png` });
+  const plan = await playQuest3(page, ids, [], shotter(page, 'pc'));
   const s = await getSave(page);
-  expect(s.v4.approved.stage03).toBeTruthy();
+  expect(s.v4.approved.stage03.plan.v5).toBe(plan.join(','));
   expect(s.v5.quests.stage03.forecast).toBeTruthy();
+  expect(s.v5.quests.stage03.transfer.done).toBe(true);
+  expect(s.v5.attempts.find((a: { scenarioId: string }) => a.scenarioId === 'stage03').predictedBottleneck).toBe('morning');
+  await page.click('[data-testid=q5-phase-5]');
+  await page.screenshot({ path: `${SHOTS}/v5/pc/s3-5-otherday.png` });
+});
+
+test('第3ステージ v5.1：時間を進めるまで結果は見えない。病院を最後にすると病院が停電する', async ({ page }) => {
+  const ids = ['ener', 'link', 'gear', 'aqua'];
+  await boot(page, save({ ids, stage: 'stage03', cleared: ['stage01', 'stage02'], v5: { quests: { stage03: { phase: 2, talked: [], found: ['y_hospital', 'y_plant', 'y_use'], settled: [], arrows: [], plan: [], runs: [], passed: false, advanced: [], discoveries: [], order: ['factory', 'homes', 'school', 'hospital'] } }, missions: {}, hints: {}, lab: {}, research: [], links: [], after: {}, bossReads: {} } }));
+  await open(page, 'quest5', { stage: 'stage03' });
+  await page.click('[data-testid=s3-card-g_oil]');
+  await page.click('[data-testid=s3-tl-day]');
+  await page.click('[data-testid=s3-pred-plus]');
+  await page.locator('[data-testid^=reason-]').first().click();
+  await page.click('[data-testid=s3-run]');
+  await expect(page.locator('[data-testid=s3-timeline]')).toHaveAttribute('data-shown', '0');
+  await expect(page.locator('[data-testid=s3-cmp-real]')).toHaveCount(0);
+  for (let i = 0; i < 4; i++) await page.click('[data-testid=s3-step]');
+  await expect(page.locator('[data-testid=s3-light-day-hospital]')).toContainText('✕');
 });
 
 test('なかまミッション：クイズではなく得意分野を使う。まちがえても説明が出てやり直せる', async ({ page }) => {
@@ -107,16 +142,23 @@ test('なかまミッション：クイズではなく得意分野を使う。�
   expect(s.v5.missions['friz.r'].done).toBe(true);
 });
 
-test('ミラリンク：予想→リンクなし／ありの実験→わかったこと→登録', async ({ page }) => {
+test('ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録', async ({ page }) => {
   await boot(page, save({ ids: ['agri', 'aqua'] }));
   await open(page, 'lab', { tab: 'link' });
   await page.click('[data-testid=linkmon-agri]');
   await page.click('[data-testid=linkmon-aqua]');
   await page.click('[data-testid=btn-link]');
   await page.click('[data-testid=ml-explain-next]', { timeout: 5000 });
+  await page.click('[data-testid=link5-cond-dry]');
   await page.click('[data-testid=link5-pred-up]');
   await page.click('[data-testid=link5-run]');
   await expect(page.locator('[data-testid=link5-res]')).toContainText('→');
+  await expect(page.locator('[data-testid=link5-learn]')).toHaveCount(0);
+  await page.click('[data-testid=link5-cond-wet]');
+  await page.click('[data-testid=link5-pred-up]');
+  await page.click('[data-testid=link5-run]');
+  await expect(page.locator('[data-testid=link5-res]')).toContainText('変わらなかった');
+  await expect(page.locator('[data-testid=link5-concl]')).toContainText('水が足りない畑');
   await page.screenshot({ path: `${SHOTS}/v5/pc/link-experiment.png` });
   await page.click('[data-testid=link5-learn]');
   await page.click('[data-testid=link5-done]');
@@ -124,6 +166,8 @@ test('ミラリンク：予想→リンクなし／ありの実験→わかっ�
   const s = await getSave(page);
   expect(s.techs).toContain('agri-aqua');
   expect(s.v5.lab['agri-aqua'].ok).toBe(true);
+  expect(Object.keys(s.v5.linkExp['agri-aqua'])).toEqual(['dry', 'wet']);
+  expect(s.v5.attempts.filter((a: { kind: string }) => a.kind === 'link').length).toBe(2);
 });
 
 test('投資：調べて理由を記録するまで買えない。投資しない判断も記録できる', async ({ page }) => {

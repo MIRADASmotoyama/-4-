@@ -229,11 +229,14 @@ export async function pickEvidence(page: Page) {
   }
 }
 
-/** v5 Mira-Link check: predict (with link → more), run with/without, read what was learned, register. */
+/** v5.1 Mira-Link check: two conditions, each predicted then run with/without; read what was learned, register. */
 export async function playLinkExperiment(page: Page, pred: 'up' | 'same' | 'down' = 'up') {
   await page.waitForSelector('[data-testid=link5-exp]');
-  await page.click(`[data-testid=link5-pred-${pred}]`);
-  await page.click('[data-testid=link5-run]');
+  const conds = await page.locator('[data-testid^=link5-cond-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!));
+  for (const c of conds.slice(0, 2)) {
+    await page.click(`[data-testid=${c}]`);
+    if (await page.locator('[data-testid=link5-run]').count()) { await page.click(`[data-testid=link5-pred-${pred}]`); await page.click('[data-testid=link5-run]'); }
+  }
   await page.click('[data-testid=link5-learn]');
   await page.click('[data-testid=link5-done]');
   await page.waitForTimeout(200);

@@ -4,8 +4,8 @@
 import type { Page } from '@playwright/test';
 import { S1_CARDS, s1Evaluate, s1Simulate, s1Valid } from '../../src/core/v5/s1';
 import { S1_TRANSFER } from '../../src/core/v5/s1field';
-import { S2_CARDS, s2Evaluate, s2Valid } from '../../src/core/v5/s2';
-import { S3_CARDS, s3Evaluate, s3Valid, BLOCKS, type Facility } from '../../src/core/v5/s3';
+import { S2_CARDS, s2Evaluate, s2Simulate, s2Valid } from '../../src/core/v5/s2';
+import { S3_CARDS, s3Evaluate, s3Simulate, s3Valid, BLOCKS, type Facility } from '../../src/core/v5/s3';
 import { MISSION_MAP, checkStep, type Answer, type Step } from '../../src/core/v5/missions';
 
 type Card = { id: string; mon?: string; link?: string; cost: number };
@@ -99,46 +99,107 @@ export async function playQuest1(page: Page, owned: string[], links: string[] = 
   return plan;
 }
 
-export async function playQuest2(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>) {
+/** One change for the dry week, as taps [slot part, card] (a new pipe card replaces the old one by itself). */
+export function transferFixS2(plan: string[], owned: string[], links: string[] = []): [string, string][] {
+  const cards = usable(S2_CARDS, owned, links);
+  const card = (id: string) => S2_CARDS.find((c) => c.id === id)!;
+  const cost = (ids: string[]) => ids.reduce((a, id) => a + card(id).cost, 0);
+  const score = (ids: string[]) => { const f = s2Simulate(ids, 'drought', 'farm'); return f.homes * 10 + f.served; };
+  let best = { v: score(plan), taps: [] as [string, string][] };
+  for (const remove of [undefined, ...plan]) for (const c of cards) {
+    if (plan.includes(c.id)) continue;
+    let next = [...plan.filter((x) => x !== remove), c.id];
+    const oldPipe = c.leakTo !== undefined ? next.find((x) => x !== c.id && card(x).leakTo !== undefined) : undefined;
+    if (oldPipe && remove) continue; // a pipe swap already is the one change
+    if (oldPipe) next = next.filter((x) => x !== oldPipe);
+    if (!s2Valid(next, (m) => owned.includes(m), links).ok || cost(next) > 110) continue;
+    const v = score(next);
+    if (v > best.v) best = { v, taps: [...(remove ? [[card(remove).part, remove] as [string, string]] : []), [c.part, c.id]] };
+  }
+  if (!best.taps.length) { const r = plan[plan.length - 1]; best.taps = [[card(r).part, r]]; }
+  return best.taps;
+}
+
+/** Stage 2 quest: village → lab → (raid, when the region is new) → pipe canvas → result → dry week → key. */
+export async function playQuest2(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>, onRaid?: () => Promise<void>) {
   await page.waitForSelector('[data-testid=quest5][data-stage=stage02]');
-  await tap(page, 's2-hypo-quality'); await tap(page, 'q5-next');
-  for (const s of ['river', 'spring', 'rain']) await tap(page, `s2-sample-${s}`);
-  // first try the given (wrong) order, see it fail, then put しずめる first
-  await tap(page, 's2-exp-pred-3'); await tap(page, 's2-exp-run');
-  await page.waitForSelector('[data-testid=s2-exp-res]');
-  await tap(page, 's2-ord-up-settle');
-  await tap(page, 's2-exp-pred-3'); await tap(page, 's2-exp-run');
-  await shot?.('s2-1-experiment'); await tap(page, 'q5-next');
-  for (const [u, o] of [['homes', 'drink'], ['farm', 'other'], ['factory', 'other']]) await tap(page, `s2-user-${u}-${o}`);
-  await tap(page, 's2-users-check'); await shot?.('s2-2-users'); await tap(page, 'q5-next');
+  if (await page.locator('[data-testid=s2-village]').count()) {
+    await tap(page, 's2-spot-tap'); await tap(page, 's2-spot-pipe');
+    await tap(page, 's2-hypo-quality'); await shot?.('s2-0-village'); await tap(page, 'q5-next');
+    for (const s of ['river', 'spring', 'rain']) { await tap(page, `s2-sample-${s}`); await page.waitForSelector(`[data-testid=s2-sample-${s}].done`); }
+    // first the given (wrong) order: the filter clogs in the beaker; then put しずめる first
+    await tap(page, 's2-exp-pred-3'); await tap(page, 's2-exp-run');
+    await page.waitForSelector('[data-testid=s2-exp-res]', { timeout: 8000 });
+    await tap(page, 's2-ord-up-settle');
+    await tap(page, 's2-exp-pred-3'); await tap(page, 's2-exp-run');
+    await page.waitForSelector('[data-testid=s2-exp-res] >> text=すきとおった', { timeout: 8000 });
+    await shot?.('s2-1-lab'); await tap(page, 'q5-next');
+    await page.waitForTimeout(400);
+    if (!(await page.locator('[data-testid=quest5]').count())) {
+      if (!onRaid) throw new Error('raid started but no handler');
+      await onRaid();
+      await page.waitForSelector('[data-testid=quest5][data-stage=stage02]', { timeout: 20000 });
+    }
+  }
   const plan = planS2(owned, links);
   if (!plan) throw new Error(`no stage-2 plan for ${owned.join(',')}`);
-  for (const id of plan) await tap(page, `s2-card-${id}`);
-  await tap(page, 's2-order-farm');
-  await shot?.('s2-3-design');
+  for (const id of plan) { await tap(page, `s2-slot-${S2_CARDS.find((c) => c.id === id)!.part}`); await tap(page, `s2-card-${id}`); }
+  await tap(page, 's2-conn-homes-drink'); await tap(page, 's2-conn-farm-other'); await tap(page, 's2-conn-factory-other');
+  await shot?.('s2-2-design');
   await predictAndRun(page, 's2');
   await page.waitForSelector('[data-testid=s2-result]');
-  await shot?.('s2-4-result');
+  await shot?.('s2-3-result');
+  await tap(page, 's2-to-transfer');
+  await tap(page, 's2-tr-pred-plus'); await tap(page, 's2-tr-run');
+  for (const [part, id] of transferFixS2(plan, owned, links)) { await tap(page, `s2-slot-${part}`); await tap(page, `s2-card-${id}`); }
+  await shot?.('s2-4-transfer'); await tap(page, 's2-tr-run2');
+  await page.waitForSelector('[data-testid=s2-tr-res]');
   await tap(page, 's2-key');
   await page.waitForSelector('[data-testid=s2-keyed]');
   return plan;
 }
 
+/** One change for the rainy, calm day (fewest shortages, hospital kept). */
+export function transferFixS3(plan: string[], owned: string[], links: string[] = []): string[] {
+  const cards = usable(S3_CARDS, owned, links);
+  const cost = (ids: string[]) => ids.reduce((a, id) => a + (S3_CARDS.find((c) => c.id === id)?.cost ?? 0), 0);
+  const ord = ['hospital', 'school', 'homes', 'factory'] as Facility[];
+  const score = (ids: string[]) => { const d = s3Simulate(ids, 'rainy_calm', ord); return d.short + (d.hospitalOk ? 0 : 1000); };
+  let best = { v: score(plan), taps: [] as string[] };
+  for (const remove of [undefined, ...plan]) for (const c of cards) {
+    if (plan.includes(c.id)) continue;
+    const next = [...plan.filter((x) => x !== remove), c.id];
+    if (!s3Valid(next, (m) => owned.includes(m), links).ok || cost(next) > 90) continue;
+    const v = score(next);
+    if (v < best.v) best = { v, taps: [...(remove ? [remove] : []), c.id] };
+  }
+  return best.taps.length ? best.taps : [plan[plan.length - 1]];
+}
+
+/** Stage 3 quest: hospital call → meters → control room → plan → step through the day → rainy day → key. */
 export async function playQuest3(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>) {
   await page.waitForSelector('[data-testid=quest5][data-stage=stage03]');
-  await tap(page, 's3-hypo-time'); await tap(page, 'q5-next');
-  for (const b of BLOCKS) await tap(page, `s3-fc-${b}-plus`);
-  await tap(page, 's3-fc-check'); await shot?.('s3-1-forecast'); await tap(page, 'q5-next');
-  await tap(page, 's3-short-evening'); await tap(page, 's3-short-check'); await shot?.('s3-2-shortage'); await tap(page, 'q5-next');
+  for (const s of ['hospital', 'plant', 'homes', 'factory']) await tap(page, `s3-spot-${s}`);
+  await tap(page, 's3-hypo-time'); await shot?.('s3-0-call'); await tap(page, 'q5-next');
+  const real = { morning: 50, day: 65, evening: 65, night: 40 } as Record<string, number>;
+  for (const b of BLOCKS) { await tap(page, `s3-fc-${b}-plus`); const v = Number(await page.locator(`[data-testid=s3-fc-${b}-value]`).textContent()); for (let i = 0; i < Math.round((real[b] - v) / 5) && i < 20; i++) await tap(page, `s3-fc-${b}-${real[b] > v ? 'plus' : 'minus'}`); }
+  await tap(page, 's3-fc-check'); await shot?.('s3-1-control'); await tap(page, 'q5-next');
   const plan = planS3(owned, links);
   if (!plan) throw new Error(`no stage-3 plan for ${owned.join(',')}`);
   for (const id of plan) await tap(page, `s3-card-${id}`);
-  await shot?.('s3-3-plan');
+  await tap(page, 's3-tl-morning');
+  await shot?.('s3-2-plan');
   await predictAndRun(page, 's3');
   await page.waitForSelector('[data-testid=s3-result]');
-  await shot?.('s3-4-result');
+  for (let i = 0; i < 4; i++) await tap(page, 's3-step');
+  await shot?.('s3-3-day');
+  await tap(page, 's3-to-transfer');
+  await tap(page, 's3-tr-pred-plus'); await tap(page, 's3-tr-run');
+  for (const id of transferFixS3(plan, owned, links)) await tap(page, `s3-card-${id}`);
+  await shot?.('s3-4-transfer'); await tap(page, 's3-tr-run2');
+  await page.waitForSelector('[data-testid=s3-tr-res]');
   await tap(page, 's3-key');
-  await page.waitForSelector('[data-testid=s3-adv]');
+  await page.waitForSelector('[data-testid=s3-keyed]');
   return plan;
 }
 

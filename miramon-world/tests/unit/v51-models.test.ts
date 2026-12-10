@@ -1,0 +1,81 @@
+// v5.1 models: water network connections, the energy day, link condition experiments and mission simulations.
+import { describe, expect, it } from 'vitest';
+import { connProblem, connReady, leakSpots, s2Run, s2RunSolved } from '../../src/core/v5/s2net';
+import { s2Simulate, s2Solved } from '../../src/core/v5/s2';
+import { S3_MAIN, S3_TRANSFER, firstShort } from '../../src/core/v5/s3day';
+import { s3Simulate, s3Solved } from '../../src/core/v5/s3';
+import { LINK_CONDS, experimentAt, linkConclusion } from '../../src/core/v5/links51';
+import { LINK_SPECS as LINKS5 } from '../../src/core/v5/links5';
+import { MISSION_SIMS, simGrid } from '../../src/core/v5/missionSims';
+import { MISSIONS as MISSIONS5 } from '../../src/core/v5/missions';
+
+describe('第2地域：水の道のつなぎ方', () => {
+  const plan = ['src_spring', 'm_aqua', 'm_gear'];
+  it('家庭を畑・工場用の線につなぐと、量が足りても失敗（検査していない水）', () => {
+    expect(s2Solved(s2Simulate(plan))).toBe(true);
+    const bad = s2Run(plan, { homes: 'other', farm: 'other', factory: 'other' });
+    expect(bad.unsafe).toBe(true);
+    expect(bad.homes).toBe(0);
+    expect(s2RunSolved(bad)).toBe(false);
+    expect(connProblem({ homes: 'other' })).toMatch(/検査/);
+  });
+  it('正しくつなげば成功、つなぎ方が決まるまでは流せない', () => {
+    expect(s2RunSolved(s2Run(plan, { homes: 'drink', farm: 'other', factory: 'other' }))).toBe(true);
+    expect(connReady({ homes: 'drink', farm: 'other' })).toBe(false);
+  });
+  it('もれの場所の数は もれの割合で変わる', () => {
+    expect(leakSpots(0.5)).toBe(5);
+    expect(leakSpots(0.15)).toBeLessThan(leakSpots(0.5));
+    expect(leakSpots(0)).toBe(0);
+  });
+});
+
+describe('第3地域：1日の電気', () => {
+  it('何もしない日は、どこかの時間で足りなくなる（最初に足りなくなる時間がわかる）', () => {
+    const d = s3Simulate([], S3_MAIN);
+    expect(s3Solved(d)).toBe(false);
+    expect(firstShort(d)).not.toBeNull();
+  });
+  it('別の日（雨で風のない日）は本番の日と天気がちがう', () => {
+    expect(S3_TRANSFER.weather).not.toBe(S3_MAIN);
+  });
+});
+
+describe('ミラリンク：条件をかえた実験', () => {
+  it('13種類すべてに条件が2つ以上あり、条件によって効き方がちがう', () => {
+    expect(Object.keys(LINK_CONDS).sort()).toEqual(LINKS5.map((l) => l.id).sort());
+    for (const id of Object.keys(LINK_CONDS)) {
+      const cs = LINK_CONDS[id];
+      expect(cs.length).toBeGreaterThanOrEqual(2);
+      const gains = cs.map((c) => { const r = experimentAt(id, c.id); return r.lowerBetter ? r.without - r.with : r.with - r.without; });
+      expect(new Set(gains).size, id).toBeGreaterThan(1);
+      expect(Math.max(...gains), id).toBeGreaterThan(0);
+    }
+  });
+  it('まとめは2条件をためしてから。「いつも良い」とは言わない', () => {
+    const id = 'agri-aqua';
+    expect(linkConclusion(id, ['dry'])).toBeNull();
+    const c = linkConclusion(id, ['dry', 'wet'])!;
+    expect(c).toMatch(/ほとんど変わらなかった|ちがった/);
+    expect(c).not.toMatch(/いつも/);
+  });
+});
+
+describe('24ミッション：シミュレーションと条件の変化', () => {
+  it('24ミッションすべてにシミュレーションがある', () => {
+    expect(Object.keys(MISSION_SIMS).sort()).toEqual(MISSIONS5.map((m) => m.id).sort());
+  });
+  for (const [id, sim] of Object.entries(MISSION_SIMS)) {
+    it(`${id}: 両方の条件に答えがあり、最初の答えのどれかが条件の変化で通らなくなる。でたらめでは通りにくい`, () => {
+      const grid = simGrid(sim);
+      const [a, b] = sim.conds.map((c) => c.id);
+      const okA = grid.filter((g) => sim.run(g, a).ok);
+      const okB = grid.filter((g) => sim.run(g, b).ok);
+      expect(okA.length, 'cond A solvable').toBeGreaterThan(0);
+      expect(okB.length, 'cond B solvable').toBeGreaterThan(0);
+      expect(okA.some((g) => !sim.run(g, b).ok), 'A answer fails B').toBe(true);
+      expect(okA.length / grid.length, 'random rarely passes').toBeLessThan(0.5);
+      expect(sim.run(Object.fromEntries(sim.knobs.map((k) => [k.id, k.init])), a).ok, 'init does not pass').toBe(false);
+    });
+  }
+});

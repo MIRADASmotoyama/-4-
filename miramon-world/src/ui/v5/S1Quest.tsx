@@ -40,7 +40,7 @@ export function S1Quest() {
       {cur === 4 && <S1Result plan={q.plan} lastRun={q.runs[q.runs.length - 1]} history={history} owned={owned} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(3)} passed={q.passed} onNext={() => go(5)} />}
       {cur === 5 && <S1Transfer plan={q.plan} owned={owned} links={g.save.techs} transfer={q.transfer} history={history} hasKey={hasKey}
         onSave={(t) => set((x) => { x.transfer = t; })}
-        onKey={() => { const ev = s1Evaluate(q.plan); giveKey('stage01', q.plan, { 食べられる量: ev.flow.eaten, 費用: ev.flow.cost }, { transfer: q.transfer?.after ?? 0 }); }} />}
+        onKey={() => { reach(6); const ev = s1Evaluate(q.plan); giveKey('stage01', q.plan, { 食べられる量: ev.flow.eaten, 費用: ev.flow.cost }, { transfer: q.transfer?.after ?? 0 }); }} />}
       {cur === 6 && <Future1 plan={q.plan} cleared={q.advanced.includes('future')} onClear={() => set((x) => { if (!x.advanced.includes('future')) x.advanced.push('future'); })} onEdit={() => setCur(3)} />}
     </QuestShell>
   );
