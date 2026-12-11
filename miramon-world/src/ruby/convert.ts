@@ -3,7 +3,8 @@ import { Fragment, jsx as rjsx, jsxs as rjsxs } from 'react/jsx-runtime';
 import type { ReactNode } from 'react';
 import { hasKanji, segment } from './segment';
 
-// The reading is CSS-generated (rt::before { content: attr(data-r) }): the DOM text of every label stays exactly the
+// The reading is CSS-generated (ruby[data-r]::after { content: attr(data-r) }, no <rt> element: an absolutely
+// positioned rt is blockified, which put line breaks into innerText / copy & paste): the DOM text of every label stays exactly the
 // same as without furigana (screen readers, copy & paste and E2E text matching read only the base text).
 /** Elements whose text must stay plain: ruby parts, form/SVG text (SVG text gets furigana through an HTML overlay). */
 const SKIP = new Set(['ruby', 'rt', 'rp', 'option', 'optgroup', 'textarea', 'title', 'style', 'script', 'text', 'tspan', 'textPath', 'desc', 'code', 'pre']);
@@ -15,7 +16,7 @@ function rubyOf(s: string): ReactNode {
   const segs = segment(s);
   if (segs.length === 1 && typeof segs[0] === 'string') r = s;
   // one inline span per text run: inside a flex row the whole run stays one item (no gaps between the words)
-  else r = rjsxs('span', { className: 'rb', children: segs.map((g, i) => (typeof g === 'string' ? g : rjsxs('ruby', { children: [g[0], rjsx('rt', { 'data-r': g[1], 'aria-hidden': 'true' })] }, i))) });
+  else r = rjsxs('span', { className: 'rb', children: segs.map((g, i) => (typeof g === 'string' ? g : rjsx('ruby', { 'data-r': g[1], children: g[0] }, i))) });
   if (cache.size > 6000) cache.clear();
   cache.set(s, r);
   return r;

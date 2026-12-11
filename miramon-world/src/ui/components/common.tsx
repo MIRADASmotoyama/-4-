@@ -22,9 +22,8 @@ export function RubyText({ text: raw }: { text: string }) {
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(<Fragment key={i++}>{text.slice(last, m.index)}</Fragment>);
     parts.push(
-      <ruby key={i++}>
+      <ruby key={i++} data-r={m[2]}>
         {m[1]}
-        <rt data-r={m[2]} />
       </ruby>,
     );
     last = m.index + m[0].length;
