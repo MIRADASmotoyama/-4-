@@ -227,9 +227,9 @@
 .bt-screen .bt-allies { width: 40%; }
 .bt-screen .bt-ally { width: 136px; height: 156px; }
 .bt-screen .bt-ally img { width: 124px; height: 124px; }
-.bt-screen .bt-ally[data-pos="0"] { left: 30%; bottom: 0; z-index: 3; }
+.bt-screen .bt-ally[data-pos="0"] { left: 33%; bottom: 0; z-index: 3; }
 .bt-screen .bt-ally[data-pos="1"] { left: 4%; bottom: 64px; z-index: 2; }
-.bt-screen .bt-ally[data-pos="2"] { left: 56%; bottom: 64px; z-index: 2; }
+.bt-screen .bt-ally[data-pos="2"] { left: 64%; bottom: 64px; z-index: 2; }
 .bt-screen .bt-ally[data-pos="1"] img, .bt-screen .bt-ally[data-pos="2"] img { width: 108px; height: 108px; }
 .bt-screen .bt-ally.picking { z-index: 4; }
 .bt-screen .bt-ally.picking img { transform: scale(1.12); transform-origin: 50% 100%; }
