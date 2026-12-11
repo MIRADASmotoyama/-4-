@@ -5,13 +5,14 @@ import battle from '../../data/pack/battle.json';
 import links from '../../data/pack/miralinks.json';
 import type { MonsterId } from '../types';
 import monstersJson from '../../data/monsters.json';
+import { V6_BOSSES, V6_GIMMICK, V6_OBJECTIVES, V6_WEAK } from '../v6/bosses6';
 const MONSTER_NAME: Record<string, string> = Object.fromEntries((monstersJson as { monsters: { id: string; name: string }[] }).monsters.map((m) => [m.id, m.name]));
 
 export const BATTLE = battle;
-export type BossId = 'grantor' | 'sandrain' | 'voltreis';
+export type BossId = 'grantor' | 'sandrain' | 'voltreis' | 'dusttide' | 'stopgear' | 'mistcall' | 'stormguard' | 'centralcore';
 export interface BossMove { id: string; label: string; telegraph: string; type: 'single' | 'heal' | 'all' | 'charge'; damage?: number; amount?: number; ifChargeInterrupted?: number }
 export interface BossDef { id: BossId; stage: string; name: string; hp: number; art: string; moves: BossMove[] }
-export const BOSSES = battle.bosses as BossDef[];
+export const BOSSES = [...(battle.bosses as BossDef[]), ...V6_BOSSES];
 export const bossForStage = (stage: string) => BOSSES.find((b) => b.stage === stage)!;
 export interface Special { monster: string; name: string; effect: 'interrupt' | 'shield' | 'damage' | 'heal'; amount: number }
 export const SPECIALS = Object.fromEntries((battle.specialtyMoves as Special[]).map((s) => [s.monster, s])) as Record<string, Special>;
@@ -64,11 +65,16 @@ export interface BattleState {
   foresight?: boolean;
   /** the facility support from the approved plan has been used (once per battle) */
   supportUsed?: boolean;
+  // ---- v6: the boss's guard breaks only when the region objective is done; then one short finish wins.
+  guardBroken?: boolean;
+  /** HP reached 0 before the objective: the boss staggered, but the obstacle is still there (said once) */
+  staggered?: boolean;
 }
 export interface ObjNode { id: string; label: string; need: string; roles: string[]; work: number; goal: number }
-export interface Objective { kind: 'flow' | 'clean' | 'grid'; title: string; text: string; nodes?: ObjNode[]; meter?: number; goal?: number; turnsGoal?: number; power?: Record<string, number> }
+export interface Objective { kind: 'flow' | 'clean' | 'grid'; title: string; text: string; winText?: string; nodes?: ObjNode[]; meter?: number; goal?: number; turnsGoal?: number; power?: Record<string, number> }
 /** v5: what each region's final battle is about (there is more than one way to win). */
 export function objectiveFor(stage: string): Objective {
+  if (V6_OBJECTIVES[stage]) return structuredClone(V6_OBJECTIVES[stage]);
   if (stage === 'stage01') return { kind: 'flow', title: '食べ物の流れを取りもどせ', text: 'ツルが畑・倉庫・市場をふさいでいる。合う専門の力で「仕事」をすると、ツルがほどける。3か所ともほどくと流れがもどり、グラントルはしずまる。', nodes: [
     { id: 'field', label: '畑', need: '水・育てる・機械の力', roles: ['agri', 'aqua', 'seed', 'tech', 'dro', 'ener'], work: 0, goal: 2 },
     { id: 'store', label: '倉庫', need: '冷やす・電気の力', roles: ['friz', 'ener', 'tech', 'gear'], work: 0, goal: 2 },
@@ -78,7 +84,7 @@ export function objectiveFor(stage: string): Objective {
   return { kind: 'grid', title: '病院の電気を守って、嵐をのりきれ', text: 'ボルトレイスが電気をうばう（毎ターン −10、蓄電を止めないと次の雷で −25）。発電や送電の力で「仕事」をすると電気がもどる。8ターン守りきると嵐が去る。', meter: 70, goal: 100, turnsGoal: 8, power: { ener: 30, link: 25, gear: 25, aqua: 20, coin: 15, tech: 15, cure: 10 } };
 }
 /** Weak to (when the weakness is known, these monsters' specialty moves deal ×1.5). */
-export const WEAK: Record<string, string[]> = { stage01: ['friz', 'logi', 'seed'], stage02: ['aqua', 'cure', 'gear'], stage03: ['aqua', 'link', 'gear'] };
+export const WEAK: Record<string, string[]> = { stage01: ['friz', 'logi', 'seed'], stage02: ['aqua', 'cure', 'gear'], stage03: ['aqua', 'link', 'gear'], ...V6_WEAK };
 export const WEAK_TEXT: Record<string, string> = {
   stage01: 'グラントルは「流れが止まったところ」から力をすっている。冷やす・運ぶ・品種の力（フリズモン・ロジモン・シードモン）の専門技が よくきく。',
   stage02: 'サンドレインはにごった水から力をすっている。浄水・衛生・修理の力（アクアモン・キュアモン・ギアモン）の専門技が よくきく。',
@@ -110,7 +116,13 @@ export function applySupport(prev: BattleState, sup: { label: string; nodes?: st
   if (s.supportUsed || s.result || !s.obj) return s;
   s.supportUsed = true;
   const o = s.obj;
-  if (sup.nodes && o.nodes) for (const n of o.nodes) if (sup.nodes.includes(n.id) && n.work < n.goal - 1) n.work++;
+  // v6: a role that nobody in the team can do is covered completely by the approved facility; otherwise it helps by one step
+  const ids = alive(s).map(([f]) => f.id as string);
+  if (sup.nodes && o.nodes) for (const n of o.nodes) {
+    if (!sup.nodes.includes(n.id)) continue;
+    if (!n.roles.some((r) => ids.includes(r))) n.work = n.goal;
+    else if (n.work < n.goal - 1) n.work++;
+  }
   if (sup.meter && o.meter !== undefined) o.meter = Math.min((o.goal ?? 100) - 1, o.meter + sup.meter);
   s.log = [...s.log, `設備の支援：${sup.label}`].slice(-30);
   return s;
@@ -198,6 +210,7 @@ export function actPreview(id: MonsterId, a: Act): string {
  * For a link, put {kind:'link', link} on BOTH members (the second one is ignored).
  */
 export function resolveTurn(prev: BattleState, acts: (Act | undefined)[]): BattleState {
+  if (prev.guardBroken && !prev.result) return finishBattle(prev); // v6: after the guard broke, any action is the finish
   const s: BattleState = structuredClone(prev);
   if (s.result) return s;
   const move = bossMove(s);
@@ -272,8 +285,8 @@ export function resolveTurn(prev: BattleState, acts: (Act | undefined)[]): Battl
       }
     }
   }
-  if (o?.nodes && o.nodes.every((n) => n.work >= n.goal)) { s.result = 'win'; s.winBy = 'flow'; s.log = [...s.log, ...log, '食べ物の流れがもどった！ グラントルは しずかな大地にもどっていった'].slice(-30); return s; }
-  if (o?.kind === 'clean' && (o.meter ?? 0) >= (o.goal ?? 100)) { s.result = 'win'; s.winBy = 'clean'; s.log = [...s.log, ...log, '川の水がすみわたった！ サンドレインは力を失った'].slice(-30); return s; }
+  if (o?.nodes && o.nodes.every((n) => n.work >= n.goal)) return breakGuard(s, log, 'flow');
+  if (o?.kind === 'clean' && (o.meter ?? 0) >= (o.goal ?? 100)) return breakGuard(s, log, 'clean');
   // defense: the boss is hard to hurt while the region problem is not addressed
   if (o && dmg > 0) {
     const sealed = o.nodes ? o.nodes.filter((n) => n.work < n.goal).length : 0;
@@ -291,8 +304,10 @@ export function resolveTurn(prev: BattleState, acts: (Act | undefined)[]): Battl
   // --- damage
   if (dmg > 0) {
     if (s.boss.barrier) log.push(`バリアにはね返された！ ${s.boss.name}にダメージが通らない……`);
-    else { s.boss.hp = Math.max(0, s.boss.hp - dmg); log.push(`${s.boss.name}に ${dmg} ダメージ！`); }
+    else { s.boss.hp = Math.max(o ? 1 : 0, s.boss.hp - dmg); log.push(`${s.boss.name}に ${dmg} ダメージ！`); }
   }
+  // v6: with a region objective, HP alone never wins — the boss staggers, but the obstacle stays until the objective is done
+  if (o && s.boss.hp <= 1 && !s.staggered) { s.staggered = true; log.push(`${s.boss.name}はひるんだ！ でも「${o.title}」がまだ終わっていない。HP をへらすだけでは止まらない`); }
   if (s.boss.hp <= 0) { s.result = 'win'; s.winBy = 'hp'; s.log = [...s.log, ...log, `${s.boss.name}をしずめた！`]; return s; }
   // --- boss
   const hit = (f: Fighter, raw: number) => {
@@ -333,14 +348,35 @@ export function resolveTurn(prev: BattleState, acts: (Act | undefined)[]): Battl
   s.turn++;
   s.moveIndex++;
   if (!alive(s).length) s.result = 'lose';
-  else if (o?.kind === 'grid' && s.turn >= (o.turnsGoal ?? 8)) { s.result = 'win'; s.winBy = 'storm'; log.push('病院の電気を守りきった！ 嵐が去り、ボルトレイスは山へ帰っていった'); }
+  else if (o?.kind === 'grid' && s.turn >= (o.turnsGoal ?? 8)) return breakGuard(s, log, 'storm');
   s.predicted = false;
   if (s.analyzed) s.analyzed = Math.max(0, s.analyzed - 1);
-  else if (s.mode === 'initial' && s.turn >= battle.initialTrial.maxTurns) { s.result = 'retreat'; log.push(battle.initialTrial.retreatText); }
+  else if (s.mode === 'initial' && s.turn >= battle.initialTrial.maxTurns) { s.result = 'retreat'; log.push(V6_GIMMICK[s.stage] ? `${V6_GIMMICK[s.stage].name}に対応できない……。いったん引いて、町を調べよう` : battle.initialTrial.retreatText); }
+  else if (s.mode === 'initial' && V6_GIMMICK[s.stage]) log.push(`${V6_GIMMICK[s.stage].name}：${V6_GIMMICK[s.stage].text}`);
   s.target = pickTarget(s);
   s.log = [...s.log, ...log].slice(-30);
   return s;
 }
+
+/** v6: the objective is done → the guard breaks (the boss does not act this turn). The finish is one more button. */
+function breakGuard(s: BattleState, log: string[], by: string): BattleState {
+  s.guardBroken = true;
+  s.winBy = by;
+  s.boss.barrier = false;
+  s.log = [...s.log, ...log, `${s.boss.name}の守りがとけた！ 「しあげ」でしずめよう`].slice(-30);
+  return s;
+}
+/** v6: the short finish after the guard broke (any member). */
+export function finishBattle(prev: BattleState): BattleState {
+  const s: BattleState = structuredClone(prev);
+  if (!s.guardBroken || s.result) return s;
+  s.boss.hp = 0;
+  s.result = 'win';
+  const t = s.obj?.winText ?? WIN_TEXT[s.winBy ?? ''] ?? `${s.boss.name}をしずめた！`;
+  s.log = [...s.log, 'みんなの力を合わせた「しあげ」！', t].slice(-30);
+  return s;
+}
+const WIN_TEXT: Record<string, string> = { flow: '食べ物の流れがもどった！ グラントルは しずかな大地にもどっていった', clean: '川の水がすみわたった！ サンドレインは力を失った', storm: '病院の電気を守りきった！ 嵐が去り、ボルトレイスは山へ帰っていった' };
 
 function weakest(s: BattleState): number {
   let best = -1;

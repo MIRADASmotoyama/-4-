@@ -189,7 +189,7 @@ export function App() {
   const screen = g.ui.screen;
   const showWorld = screen === 'explore';
   return (
-    <div className={`viewport ${g.settings.reduceMotion ? 'reduce-motion' : ''}`}>
+    <div className={`viewport ${g.settings.reduceMotion ? 'reduce-motion' : ''} ${g.settings.ruby ? '' : 'no-ruby'}`}>
       <StageCtx.Provider value={{ scale, w: W, h }}>
       <div className={`stage ${scale < 0.98 ? 'stage-small' : ''}`} style={{ width: W, height: h, transform: `scale(${scale})`, ['--s' as string]: Math.max(0.5, scale) } as CSSProperties} data-testid="stage">
         {showWorld && <PhaserGame width={W} height={h} />}

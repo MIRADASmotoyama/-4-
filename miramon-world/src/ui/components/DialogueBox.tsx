@@ -1,3 +1,4 @@
+import { autoMarkup } from '../../ruby/segment';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useGame, RubyText, Btn, HeroImg, MonImg } from './common';
@@ -15,7 +16,7 @@ export function DialogueBox() {
   const dlgState = g.ui.dialogue;
   const dlg = dlgState ? DIALOGUES[dlgState.id] : undefined;
   const line = dlg?.lines[dlgState!.index];
-  const full = line ? substitute(line.t) : '';
+  const full = line ? autoMarkup(substitute(line.t)) : '';
   const [shown, setShown] = useState(0);
   const timer = useRef<number | null>(null);
   const plainLen = full.replace(/\{([^|}]+)\|([^}]+)\}/g, '$1').length;
@@ -84,7 +85,7 @@ export function DialogueBox() {
   return (
     <>
       {portrait && <div key={s ?? 'n'} className={`portrait ${side}`}>{portrait}</div>}
-      <div className={`dialogue ${g.settings.ruby ? '' : 'no-ruby'}`} data-testid="dialogue">
+      <div className="dialogue" data-testid="dialogue">
         <div className="box" onClick={click} role="button" aria-label="次へ">
           {name && <div className="name">{name}</div>}
           <RubyText text={visible} />

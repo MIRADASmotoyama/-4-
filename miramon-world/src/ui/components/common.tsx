@@ -5,13 +5,15 @@ import { Icon } from './Icon';
 import { recoloredUrl } from '../../game/recolor';
 import type { MonsterId, PlayerProfile } from '../../core/types';
 import { monsterImage } from '../../content/monsters';
+import { autoMarkup } from '../../ruby/segment';
 
 export function useGame(): GameState {
   return useSyncExternalStore(store.subscribe, store.get, store.get);
 }
 
 /** Renders text with {漢字|かんじ} ruby markup. */
-export function RubyText({ text }: { text: string }) {
+export function RubyText({ text: raw }: { text: string }) {
+  const text = autoMarkup(raw); // v6: every kanji gets furigana (explicit markup wins)
   const parts: ReactNode[] = [];
   const re = /\{([^|}]+)\|([^}]+)\}/g;
   let last = 0;
@@ -22,7 +24,7 @@ export function RubyText({ text }: { text: string }) {
     parts.push(
       <ruby key={i++}>
         {m[1]}
-        <rt>{m[2]}</rt>
+        <rt data-r={m[2]} />
       </ruby>,
     );
     last = m.index + m[0].length;

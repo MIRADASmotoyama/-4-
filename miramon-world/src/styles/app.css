@@ -93,8 +93,12 @@ img { -webkit-user-drag: none; user-select: none; }
 .portrait { position: absolute; bottom: 150px; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.3)); z-index: 40; animation: pop 0.3s ease-out; }
 .portrait.left { left: 30px; }
 .portrait.right { right: 30px; }
-ruby rt { font-size: 0.45em; font-weight: 700; color: var(--ink-soft); }
+/* v6: furigana on every screen (src/ruby). The reading sits above the word without widening it or changing the line
+   height, so layouts and tap targets keep their size; .no-ruby (settings) hides the readings. */
+ruby { position: relative; display: inline-block; line-height: 1; text-indent: 0; }
+ruby rt { position: absolute; left: 50%; bottom: calc(100% - 0.02em); transform: translateX(-50%); font-size: 0.45em; line-height: 1; font-weight: 700; color: var(--ink-soft); white-space: nowrap; letter-spacing: -0.02em; pointer-events: none; }
 .no-ruby rt { display: none; }
+ruby rt[data-r]::before { content: attr(data-r); }
 
 /* ---------------- HUD ---------------- */
 .hud-top-left { position: absolute; left: 18px; top: 16px; display: flex; align-items: center; gap: 12px; }

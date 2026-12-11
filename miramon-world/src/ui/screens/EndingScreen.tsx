@@ -69,7 +69,7 @@ export function EndingScreen() {
         {page === 3 && (
           <div className="cert" data-testid="certificate">
             <div className="cert-in">
-              <div className="cert-title">冒 険 修 了 証</div>
+              <div className="cert-title" style={{ letterSpacing: "0.3em" }}>冒険修了証</div>
               <div className="cert-row"><HeroImg p={s.player} className="cert-hero" />
                 <div className="cert-body">
                   <div className="cert-name">{s.player.name} さん</div>

@@ -12,6 +12,10 @@ import { CHARACTERS } from '../content/npcs';
 import type { MonsterId } from '../core/types';
 import { playBgm, sfx } from '../core/audio';
 import { setPositionProvider, toast } from '../core/engine';
+import { hasKanji, readingOf } from '../ruby/segment';
+
+/** v6: canvas text cannot hold <ruby>; a small reading line is drawn above labels that contain kanji (settings: ふりがな). */
+const rubyOn = () => store.get().settings.ruby;
 
 interface Rect { x: number; y: number; w: number; h: number }
 
@@ -91,6 +95,7 @@ export class WorldScene extends Phaser.Scene {
   walkT = 0;
   prompt!: Phaser.GameObjects.Container;
   promptText!: Phaser.GameObjects.Text;
+  promptRuby!: Phaser.GameObjects.Text;
   nearest: Interactable | null = null;
   blockedTime = 0;
   stepT = 0;
@@ -140,7 +145,8 @@ export class WorldScene extends Phaser.Scene {
     this.prompt = this.add.container(0, 0).setDepth(100000).setVisible(false);
     const bg = this.add.graphics();
     this.promptText = this.add.text(0, 0, '', { fontFamily: '"M PLUS Rounded 1c", sans-serif', fontSize: '20px', color: '#1d2b53', fontStyle: '800' }).setOrigin(0.5);
-    this.prompt.add([bg, this.promptText]);
+    this.promptRuby = this.add.text(0, -13, '', { fontFamily: '"M PLUS Rounded 1c", sans-serif', fontSize: '10px', color: '#3a4a7a', fontStyle: '800' }).setOrigin(0.5);
+    this.prompt.add([bg, this.promptText, this.promptRuby]);
     (this.prompt as unknown as { bg: Phaser.GameObjects.Graphics }).bg = bg;
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointer(p));
@@ -291,6 +297,13 @@ export class WorldScene extends Phaser.Scene {
         backgroundColor: '#1f3a78', padding: { x: 10, y: 4 },
       }).setOrigin(0.5, 1).setDepth(o.y + 5000);
       this.worldObjects.push(t);
+      if (rubyOn() && hasKanji(o.label)) {
+        const r = this.add.text(o.x, t.y - t.height, readingOf(o.label), {
+          fontFamily: '"M PLUS Rounded 1c", sans-serif', fontSize: '11px', color: '#ffffff', fontStyle: '800',
+          backgroundColor: '#1f3a78', padding: { x: 6, y: 1 },
+        }).setOrigin(0.5, 1).setDepth(o.y + 5000);
+        this.worldObjects.push(r);
+      }
     }
   }
 
@@ -589,6 +602,9 @@ export class WorldScene extends Phaser.Scene {
     if (!n) { this.prompt.setVisible(false); return; }
     const h = n.kind === 'npc' ? NPC_H : n.kind === 'monster' ? MON_H : 30;
     this.promptText.setText(`▶ ${n.label}`);
+    const rb = rubyOn() && hasKanji(n.label);
+    this.promptText.setY(rb ? 4 : 0);
+    this.promptRuby.setText(rb ? `　${readingOf(n.label)}` : '');
     const bg = (this.prompt as unknown as { bg: Phaser.GameObjects.Graphics }).bg;
     const w = this.promptText.width + 28;
     bg.clear();

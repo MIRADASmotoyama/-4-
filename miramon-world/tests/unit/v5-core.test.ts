@@ -7,7 +7,7 @@ import { S3_CARDS, s3Evaluate, s3Simulate, s3Valid, s3Solved, forecastScore } fr
 import { MISSIONS, checkStep, randomAnswer, type Answer, type Step } from '../../src/core/v5/missions';
 import { LINK_SPECS, experiment } from '../../src/core/v5/links5';
 import { runBlock, sanitizeV5, emptyV5 } from '../../src/core/v5/state';
-import { startBattle, resolveTurn, autoActs, type BattleState, type Act } from '../../src/core/rules/battle';
+import { applySupport, startBattle, resolveTurn, autoActs, type BattleState, type Act } from '../../src/core/rules/battle';
 import type { MonsterId } from '../../src/core/types';
 import linksJson from '../../src/data/links.json';
 
@@ -183,9 +183,16 @@ describe('v5 boss battles: strategy beats mashing', () => {
   });
   it('the reasoned plan (analyse, region work, interrupt, guard) wins with or without links', () => {
     for (const [stage, list] of Object.entries(parties)) for (const p of list) {
-      const s = run(startBattle(stage, 'final', p), (x) => autoActs(x, []));
+      // v6: a team that cannot do one role needs the approved facility for it (HP alone never wins)
+      const start = stage === 'stage01' && p.join() === 'logi,aqua,agri' ? applySupport(startBattle(stage, 'final', p), { label: '倉庫', nodes: ['store'] }) : startBattle(stage, 'final', p);
+      const s = run(start, (x) => autoActs(x, []));
       expect(s.result, `${stage} ${p}`).toBe('win');
     }
+  });
+  it('v6: without the missing role (no facility), HP alone never wins; the guard breaks only with the objective', () => {
+    const s = run(startBattle('stage01', 'final', ['logi', 'aqua', 'agri']), (x) => autoActs(x, []));
+    expect(s.result).not.toBe('win');
+    expect(s.boss.hp).toBeGreaterThan(0);
   });
   it('there is more than one way to win (objective or HP)', () => {
     const wins = new Set<string>();
