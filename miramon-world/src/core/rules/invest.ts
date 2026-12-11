@@ -4,6 +4,7 @@
 // (half-up rounding per lot); only investment cash (realised) can move to the adventure wallet.
 // No real company names, logos or tickers are used anywhere in this module.
 import inv from '../../data/pack/investment.json';
+import { recordExperience } from '../v6/finance6';
 import type { SaveData } from '../types';
 import { v4, once, done, regionState, type Lot } from '../v4';
 
@@ -66,6 +67,7 @@ export function buy(save: SaveData, modelId: string, amount: number, stage: stri
     s.lots.push({ id: `L${s.nextLot++}`, model: modelId, principal: STEP, value: STEP, acquiredStage: stage, boughtAt: Date.now(), history: [] });
   }
   s.trades.push({ at: Date.now(), kind: 'buy', model: modelId, amount });
+  recordExperience(save, modelId); // v6: investmentExperience[domain] (kept after selling or a loss)
   return null;
 }
 

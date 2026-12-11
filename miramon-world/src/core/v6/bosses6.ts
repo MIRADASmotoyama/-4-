@@ -52,7 +52,7 @@ export const V6_OBJECTIVES: Record<string, Objective> = {
   stage07: { kind: 'flow', title: '町の人を安全に守りきれ', text: 'ストームガードの嵐で道と情報が止まる。安全な道を確かめ、避難の情報を届け、避難所を整えよう。', winText: '10世帯がみんな安全な場所にいる！ 嵐が去り、ストームガードは空へ帰った', nodes: [
     { id: 'road', label: '安全な道', need: '上空からの確認・地図', roles: ['dro', 'tech'], work: 0, goal: 2 },
     { id: 'info', label: '避難情報', need: '通信・移動支援', roles: ['link', 'logi'], work: 0, goal: 1 },
-    { id: 'shelter', label: '避難所の備え', need: '非常用電力・備蓄計画', roles: ['ener', 'coin'], work: 0, goal: 2 },
+    { id: 'shelter', label: '避難所の備え', need: '非常用電力・備蓄計画', roles: ['ener', 'coin', 'cure'], work: 0, goal: 2 },
   ] },
   stage08: { kind: 'flow', title: '街の3つのしくみをつなげ', text: 'セントラル・コアは食料・水・電気のしくみを順番に止めていく。3つともつなぎ直すと、コアの守りがとける。', winText: '食料・水・電気が街じゅうに届いた！ コアはおだやかな光にもどった', nodes: [
     { id: 'food', label: '食料', need: '育てる・冷やす', roles: ['agri', 'friz', 'seed'], work: 0, goal: 2 },

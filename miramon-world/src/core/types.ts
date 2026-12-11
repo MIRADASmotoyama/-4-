@@ -3,6 +3,7 @@ import monstersJson from '../data/monsters.json';
 import type { BoardState } from './rules/board';
 import type { V4State } from './v4';
 import type { V5State } from './v5/state';
+import type { V6State } from './v6/state';
 
 export type MonsterId =
   | 'tech' | 'agri' | 'ener' | 'logi' | 'aqua' | 'seed'
@@ -90,6 +91,8 @@ export interface SaveData {
   v4?: V4State;
   /** added 2026-12-08 (v5 inquiry RPG): thinking record, specialty missions, experiments, research. Optional. */
   v5?: V5State;
+  /** added 2026-12-11 (v6): stages 4–8, the reasoning board / puzzle per region, practice investing. Optional. */
+  v6?: V6State;
 }
 
 export type SubmissionStatus = 'draft' | 'pending' | 'needsRevision' | 'approved';

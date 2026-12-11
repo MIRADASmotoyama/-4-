@@ -6,6 +6,7 @@ import { emptyInquiry, sanitizeInquiry } from './inquiry';
 import { reachedKnowledge } from './rules/knowledge';
 import { emptyV4, sanitizeV4 } from './v4';
 import { emptyV5, sanitizeV5 } from './v5/state';
+import { emptyV6, sanitizeV6 } from './v6/state';
 import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
@@ -60,6 +61,7 @@ export function newSave(): SaveData {
     knowledge: [],
     v5: { ...emptyV5(), ver: 51 },
     v4: emptyV4(),
+    v6: emptyV6(),
   };
 }
 
@@ -176,6 +178,10 @@ export function sanitize(raw: unknown): SaveData | null {
   else delete out.v5; // (base came from newSave, which marks v5.1)
   // ---- 2026-12-10 v5.1: a save made before v5.1 keeps the old boards (and their key); new saves use the v5.1 routes only
   if (out.v5?.ver !== 51) out.flags['v51.legacy'] = true;
+  // ---- 2026-12-11 v6 block (optional; an older save gets it on first use, nothing is reset)
+  const v6s = sanitizeV6(raw.v6);
+  if (v6s) out.v6 = v6s;
+  else delete out.v6;
   return out;
 }
 

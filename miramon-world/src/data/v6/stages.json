@@ -1,0 +1,731 @@
+{
+  "s1": {
+    "name": "グリーンランド",
+    "budget": 7,
+    "slots": [
+      {
+        "id": "produce",
+        "label": "生産",
+        "options": [
+          {
+            "id": "agri",
+            "monster": "agri",
+            "cost": 3,
+            "value": 2,
+            "label": "作物を育てる"
+          },
+          {
+            "id": "aqua",
+            "monster": "aqua",
+            "cost": 3,
+            "value": 2,
+            "label": "水を届ける"
+          },
+          {
+            "id": "resident_farm",
+            "monster": "resident",
+            "cost": 2,
+            "value": 0,
+            "label": "今の畑を使う"
+          }
+        ]
+      },
+      {
+        "id": "store",
+        "label": "保存",
+        "options": [
+          {
+            "id": "friz",
+            "monster": "friz",
+            "cost": 2,
+            "value": 2,
+            "label": "冷蔵する"
+          },
+          {
+            "id": "ener",
+            "monster": "ener",
+            "cost": 3,
+            "value": 2,
+            "label": "冷蔵設備に電気を届ける"
+          },
+          {
+            "id": "resident_store",
+            "monster": "resident",
+            "cost": 1,
+            "value": 0,
+            "label": "今の倉庫を使う"
+          }
+        ]
+      },
+      {
+        "id": "deliver",
+        "label": "配送",
+        "options": [
+          {
+            "id": "logi",
+            "monster": "logi",
+            "cost": 2,
+            "value": 4,
+            "label": "効率よく配送"
+          },
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 2,
+            "value": 3,
+            "label": "配送ルートを整理"
+          },
+          {
+            "id": "resident_truck",
+            "monster": "resident",
+            "cost": 2,
+            "value": 3,
+            "label": "共同配送"
+          }
+        ]
+      }
+    ]
+  },
+  "s2": {
+    "name": "アクアバレー",
+    "budget": 7,
+    "slots": [
+      {
+        "id": "purify",
+        "label": "浄水",
+        "options": [
+          {
+            "id": "aqua",
+            "monster": "aqua",
+            "cost": 3,
+            "value": 6,
+            "label": "浄水設備を運用"
+          },
+          {
+            "id": "resident_filter",
+            "monster": "resident",
+            "cost": 2,
+            "value": 2,
+            "label": "小さな浄水設備"
+          },
+          {
+            "id": "ener",
+            "monster": "ener",
+            "cost": 2,
+            "value": 4,
+            "label": "既存浄水場に電力"
+          }
+        ]
+      },
+      {
+        "id": "repair",
+        "label": "漏水対策",
+        "options": [
+          {
+            "id": "gear",
+            "monster": "gear",
+            "cost": 3,
+            "value": 3,
+            "label": "修理"
+          },
+          {
+            "id": "dro",
+            "monster": "dro",
+            "cost": 2,
+            "value": 2,
+            "label": "点検後に住民が修理"
+          },
+          {
+            "id": "resident_pipe",
+            "monster": "resident",
+            "cost": 2,
+            "value": 1,
+            "label": "一部の水道管を修理"
+          }
+        ]
+      },
+      {
+        "id": "reuse",
+        "label": "節水・再利用",
+        "options": [
+          {
+            "id": "agri",
+            "monster": "agri",
+            "cost": 2,
+            "value": 2,
+            "label": "農業用水を再利用"
+          },
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 2,
+            "value": 2,
+            "label": "再利用設備をデータで管理"
+          },
+          {
+            "id": "resident_reuse",
+            "monster": "resident",
+            "cost": 1,
+            "value": 0,
+            "label": "今の使い方を維持"
+          }
+        ]
+      }
+    ]
+  },
+  "s3": {
+    "name": "ボルトマウンテン",
+    "budget": 6,
+    "slots": [
+      {
+        "id": "generate",
+        "label": "発電",
+        "options": [
+          {
+            "id": "ener",
+            "monster": "ener",
+            "cost": 3,
+            "value": [
+              1,
+              4,
+              1,
+              0
+            ],
+            "label": "太陽光と既存設備"
+          },
+          {
+            "id": "gear",
+            "monster": "gear",
+            "cost": 4,
+            "value": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "label": "風力設備"
+          },
+          {
+            "id": "resident_gen",
+            "monster": "resident",
+            "cost": 2,
+            "value": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "label": "小型の太陽光設備"
+          }
+        ]
+      },
+      {
+        "id": "store",
+        "label": "蓄電",
+        "options": [
+          {
+            "id": "link",
+            "monster": "link",
+            "cost": 2,
+            "value": 3,
+            "label": "蓄電と共有"
+          },
+          {
+            "id": "resident_batt",
+            "monster": "resident",
+            "cost": 1,
+            "value": 1,
+            "label": "小型蓄電池"
+          },
+          {
+            "id": "aqua",
+            "monster": "aqua",
+            "cost": 3,
+            "value": 3,
+            "label": "既存水力設備の蓄電運用"
+          }
+        ]
+      },
+      {
+        "id": "shift",
+        "label": "需要調整",
+        "options": [
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 2,
+            "value": 1,
+            "label": "昼に作業を移す"
+          },
+          {
+            "id": "logi",
+            "monster": "logi",
+            "cost": 1,
+            "value": 1,
+            "label": "充電時間を移す"
+          },
+          {
+            "id": "resident_shift",
+            "monster": "resident",
+            "cost": 1,
+            "value": 0,
+            "label": "今の時間を維持"
+          }
+        ]
+      }
+    ]
+  },
+  "s4": {
+    "name": "トレードポート",
+    "budget": 7,
+    "slots": [
+      {
+        "id": "prevent",
+        "label": "流出防止",
+        "options": [
+          {
+            "id": "coin",
+            "monster": "coin",
+            "cost": 2,
+            "value": 4,
+            "label": "回収容器の仕組み"
+          },
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 3,
+            "value": 4,
+            "label": "ごみ発生源を分析し対策"
+          },
+          {
+            "id": "resident_bins",
+            "monster": "resident",
+            "cost": 1,
+            "value": 1,
+            "label": "回収箱を少し増やす"
+          }
+        ]
+      },
+      {
+        "id": "collect",
+        "label": "回収",
+        "options": [
+          {
+            "id": "logi",
+            "monster": "logi",
+            "cost": 3,
+            "value": 7,
+            "label": "回収便を計画"
+          },
+          {
+            "id": "dro",
+            "monster": "dro",
+            "cost": 2,
+            "value": 6,
+            "label": "ごみの場所を調査・回収班へ"
+          },
+          {
+            "id": "resident_collect",
+            "monster": "resident",
+            "cost": 2,
+            "value": 5,
+            "label": "地域の回収班"
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "label": "分別",
+        "options": [
+          {
+            "id": "gear",
+            "monster": "gear",
+            "cost": 3,
+            "value": 7,
+            "label": "分別設備を整える"
+          },
+          {
+            "id": "tech_sort",
+            "monster": "tech",
+            "cost": 2,
+            "value": 6,
+            "label": "分別の記録を使い改善"
+          },
+          {
+            "id": "resident_sort",
+            "monster": "resident",
+            "cost": 2,
+            "value": 5,
+            "label": "住民の分別作業"
+          }
+        ]
+      }
+    ]
+  },
+  "s5": {
+    "name": "テックシティ・クラフトシティ",
+    "budget": 7,
+    "slots": [
+      {
+        "id": "produce",
+        "label": "組立",
+        "options": [
+          {
+            "id": "gear",
+            "monster": "gear",
+            "cost": 3,
+            "value": 10,
+            "label": "組立機を導入"
+          },
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 3,
+            "value": 9,
+            "label": "工程を最適化"
+          },
+          {
+            "id": "resident_work",
+            "monster": "resident",
+            "cost": 1,
+            "value": 7,
+            "label": "現状の作業台"
+          }
+        ]
+      },
+      {
+        "id": "inspect",
+        "label": "検品",
+        "options": [
+          {
+            "id": "dro",
+            "monster": "dro",
+            "cost": 2,
+            "value": 9,
+            "label": "画像点検を補助"
+          },
+          {
+            "id": "tech_inspect",
+            "monster": "tech",
+            "cost": 3,
+            "value": 10,
+            "label": "センサー点検"
+          },
+          {
+            "id": "resident_inspect",
+            "monster": "resident",
+            "cost": 2,
+            "value": 8,
+            "label": "検品担当を配置"
+          }
+        ]
+      },
+      {
+        "id": "pack",
+        "label": "梱包・出荷",
+        "options": [
+          {
+            "id": "logi",
+            "monster": "logi",
+            "cost": 2,
+            "value": 10,
+            "label": "荷物の流れを整える"
+          },
+          {
+            "id": "link",
+            "monster": "link",
+            "cost": 2,
+            "value": 9,
+            "label": "工程間の連絡"
+          },
+          {
+            "id": "resident_pack",
+            "monster": "resident",
+            "cost": 1,
+            "value": 7,
+            "label": "現状の梱包班"
+          }
+        ]
+      }
+    ]
+  },
+  "s6": {
+    "name": "ライフアイランド",
+    "budget": 7,
+    "slots": [
+      {
+        "id": "remote",
+        "label": "医師が遠隔可とした予約",
+        "options": [
+          {
+            "id": "link",
+            "monster": "link",
+            "cost": 3,
+            "value": 6,
+            "label": "通信環境と予約を整える"
+          },
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 3,
+            "value": 5,
+            "label": "予約システム"
+          },
+          {
+            "id": "resident_remote",
+            "monster": "resident",
+            "cost": 1,
+            "value": 3,
+            "label": "現状の連絡係"
+          }
+        ]
+      },
+      {
+        "id": "onsite",
+        "label": "対面診療・移動支援",
+        "options": [
+          {
+            "id": "logi",
+            "monster": "logi",
+            "cost": 3,
+            "value": 4,
+            "label": "医療者指定の移動支援"
+          },
+          {
+            "id": "cure",
+            "monster": "cure",
+            "cost": 3,
+            "value": 4,
+            "label": "医療機関の調整を支援"
+          },
+          {
+            "id": "resident_boat",
+            "monster": "resident",
+            "cost": 2,
+            "value": 4,
+            "label": "既存の送迎便"
+          }
+        ]
+      },
+      {
+        "id": "support",
+        "label": "物資と運営",
+        "options": [
+          {
+            "id": "friz",
+            "monster": "friz",
+            "cost": 2,
+            "value": 10,
+            "label": "指定温度で物資を保存"
+          },
+          {
+            "id": "ener",
+            "monster": "ener",
+            "cost": 2,
+            "value": 9,
+            "label": "施設に電力を供給"
+          },
+          {
+            "id": "resident_supply",
+            "monster": "resident",
+            "cost": 1,
+            "value": 7,
+            "label": "現状の物資管理"
+          }
+        ]
+      }
+    ]
+  },
+  "s7": {
+    "name": "リカバリータウン",
+    "budget": 8,
+    "slots": [
+      {
+        "id": "route",
+        "label": "安全な道",
+        "options": [
+          {
+            "id": "dro",
+            "monster": "dro",
+            "cost": 3,
+            "value": 12,
+            "label": "危険箇所を確認し迂回"
+          },
+          {
+            "id": "tech",
+            "monster": "tech",
+            "cost": 3,
+            "value": 10,
+            "label": "地図で安全な道を確認"
+          },
+          {
+            "id": "resident_route",
+            "monster": "resident",
+            "cost": 2,
+            "value": 10,
+            "label": "自治体の安全確認済み経路"
+          }
+        ]
+      },
+      {
+        "id": "evacuate",
+        "label": "避難支援",
+        "options": [
+          {
+            "id": "logi",
+            "monster": "logi",
+            "cost": 3,
+            "value": 10,
+            "label": "移動支援を配置"
+          },
+          {
+            "id": "link",
+            "monster": "link",
+            "cost": 2,
+            "value": 10,
+            "label": "避難情報を伝える"
+          },
+          {
+            "id": "resident_evac",
+            "monster": "resident",
+            "cost": 2,
+            "value": 9,
+            "label": "現状の避難支援"
+          }
+        ]
+      },
+      {
+        "id": "shelter",
+        "label": "避難所の備え",
+        "options": [
+          {
+            "id": "ener",
+            "monster": "ener",
+            "cost": 3,
+            "value": 10,
+            "label": "非常用電力・物資を整える"
+          },
+          {
+            "id": "coin",
+            "monster": "coin",
+            "cost": 3,
+            "value": 10,
+            "label": "備蓄計画を作り住民と整える"
+          },
+          {
+            "id": "resident_shelter",
+            "monster": "resident",
+            "cost": 2,
+            "value": 9,
+            "label": "現状の備蓄班"
+          }
+        ]
+      }
+    ]
+  },
+  "s8": {
+    "name": "ミラセントラル",
+    "budget": 8,
+    "slots": [
+      {
+        "id": "food",
+        "label": "食料",
+        "options": [
+          {
+            "id": "agri",
+            "monster": "agri",
+            "cost": 3,
+            "value": [
+              3,
+              1
+            ],
+            "label": "省資源の農場"
+          },
+          {
+            "id": "friz",
+            "monster": "friz",
+            "cost": 3,
+            "value": [
+              4,
+              2
+            ],
+            "label": "冷蔵設備を増やす"
+          },
+          {
+            "id": "resident_food",
+            "monster": "resident",
+            "cost": 2,
+            "value": [
+              2,
+              1
+            ],
+            "label": "食品ロス対策"
+          }
+        ]
+      },
+      {
+        "id": "water",
+        "label": "水",
+        "options": [
+          {
+            "id": "aqua",
+            "monster": "aqua",
+            "cost": 3,
+            "value": [
+              4,
+              2
+            ],
+            "label": "浄水設備"
+          },
+          {
+            "id": "gear",
+            "monster": "gear",
+            "cost": 3,
+            "value": [
+              3,
+              1
+            ],
+            "label": "漏水修理"
+          },
+          {
+            "id": "resident_water",
+            "monster": "resident",
+            "cost": 2,
+            "value": [
+              2,
+              1
+            ],
+            "label": "節水"
+          }
+        ]
+      },
+      {
+        "id": "energy",
+        "label": "電力",
+        "options": [
+          {
+            "id": "ener",
+            "monster": "ener",
+            "cost": 3,
+            "value": 5,
+            "label": "発電と蓄電の組み合わせ"
+          },
+          {
+            "id": "link",
+            "monster": "link",
+            "cost": 3,
+            "value": 4,
+            "label": "電力共有と調整"
+          },
+          {
+            "id": "resident_energy",
+            "monster": "resident",
+            "cost": 2,
+            "value": 3,
+            "label": "共同発電設備"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+// v6 第5ステージ テックシティ・クラフトシティ（ものづくり・人手不足）。数値：注文 10箱、出荷 8箱以上が目標、予算 7チップ。
+import type { Stage6 } from './types';
+
+export const STAGE05: Stage6 = {
+  id: 'stage05', key: 's5', name: 'テックシティ・クラフトシティ', title: '届かない注文のなぞ',
+  sky: 'linear-gradient(180deg,#d9d2ff 0%,#b7c8f5 60%,#8a8fb8 61%,#6d7299 100%)', ground: '#c9c4d8',
+  intro: [
+    '工場の町テックシティ・クラフトシティ。町の工房に注文が10箱来ているのに、届けられたのは少しだけ。',
+    'お店の人「注文したおもちゃが、こわれて届いたこともあるんだ」',
+    'ミラ博士「速く作るだけでは解決しないかもしれん。どの工程で止まっているのか、順番に見ていこう」',
+  ],
+  spots: [
+    { id: 'orders', label: '注文受付', x: 14, y: 40, who: '受付のミカさん', line: '1日に10箱の注文が来るのに、出荷できるのは6箱くらい。待っているお店からの電話が鳴りっぱなし。', cards: ['f_orders', 'i_wait'] },
+    { id: 'assembly', label: '組立ライン', x: 36, y: 66, who: '職人のテツさん', line: '人が少なくて、組み立てがいそがしい。でもいちばん詰まっているのは、この先の検品なんだ。', cards: ['f_staff', 'c_assembly'] },
+    { id: 'inspect', label: '検品台', x: 58, y: 40, who: '検品係のユイさん', line: '1つずつ目で確かめているから時間がかかる。急いで検品を飛ばしたら、こわれた箱が届いちゃったの。', cards: ['f_inspect', 'f_broken', 'c_inspect'] },
+    { id: 'packing', label: '梱包・出荷場', x: 80, y: 66, who: '出荷係のゴウさん', line: '検品が終わった箱がまとめて来るから、梱包の順番待ちができる。どの箱をどのトラックに乗せるかも毎回まよう。', cards: ['f_pack', 'c_pack'] },
+    { id: 'shop', label: '町のおもちゃ屋', x: 88, y: 24, who: 'おもちゃ屋のハルさん', line: '「機械が全部やってくれるから人はいらない」って聞いたけど、本当？ 届くのがおそいと、お客さんががっかりするよ。', cards: ['c_robot', 'i_trust'] },
+  ],
+  board: {
+    stageId: 'stage05',
+    nodes: [
+      { id: 'f_orders', stageId: 'stage05', column: 'fact', body: '注文は1日10箱、出荷できるのは6箱くらい', sourceId: 'orders' },
+      { id: 'f_staff', stageId: 'stage05', column: 'fact', body: '組立ラインの人が足りない', sourceId: 'assembly' },
+      { id: 'f_inspect', stageId: 'stage05', column: 'fact', body: '検品は1つずつ目で確かめていて時間がかかる', sourceId: 'inspect' },
+      { id: 'f_broken', stageId: 'stage05', column: 'fact', body: '検品を飛ばした日に、こわれた箱が届いた', sourceId: 'inspect' },
+      { id: 'f_pack', stageId: 'stage05', column: 'fact', body: '梱包の前で、箱が順番待ちになっている', sourceId: 'packing' },
+      { id: 'c_assembly', stageId: 'stage05', column: 'cause', body: '組み立てる力が足りない', sourceId: 'assembly' },
+      { id: 'c_inspect', stageId: 'stage05', column: 'cause', body: '検品に時間がかかり、ラインが詰まる', sourceId: 'inspect' },
+      { id: 'c_pack', stageId: 'stage05', column: 'cause', body: '梱包と出荷の流れが整っていない', sourceId: 'packing' },
+      { id: 'c_robot', stageId: 'stage05', column: 'cause', body: '機械を入れれば人も検品もいらない（うわさ）', sourceId: 'shop' },
+      { id: 'i_wait', stageId: 'stage05', column: 'impact', body: 'お店が商品を待ちつづける', sourceId: 'orders' },
+      { id: 'i_trust', stageId: 'stage05', column: 'impact', body: 'こわれた箱が届くと、お客さんの信用がなくなる', sourceId: 'shop' },
+    ],
+    truth: [
+      { from: 'f_staff', to: 'c_assembly', evidence: ['f_staff'] },
+      { from: 'f_orders', to: 'c_assembly', evidence: ['f_staff'] },
+      { from: 'f_inspect', to: 'c_inspect', evidence: ['f_inspect'] },
+      { from: 'f_broken', to: 'c_inspect', evidence: ['f_broken'] },
+      { from: 'f_pack', to: 'c_pack', evidence: ['f_pack'] },
+      { from: 'f_orders', to: 'c_pack', evidence: ['f_pack'] },
+      { from: 'c_assembly', to: 'i_wait', evidence: ['f_orders'] },
+      { from: 'c_inspect', to: 'i_wait', evidence: ['f_orders'] },
+      { from: 'c_inspect', to: 'i_trust', evidence: ['f_broken'] },
+      { from: 'c_pack', to: 'i_wait', evidence: ['f_pack'] },
+    ],
+    contra: [
+      { from: 'f_broken', to: 'c_robot', evidence: ['f_broken'], note: '検品を飛ばすと、こわれた箱が届いた' },
+      { from: 'f_inspect', to: 'c_robot', evidence: ['f_broken'], note: '機械を使っても、確かめる工程は必要' },
+      { from: 'f_staff', to: 'c_robot', evidence: ['f_inspect'], note: '人の仕事は検品などに残る' },
+    ],
+    mainCauses: ['c_assembly', 'c_inspect', 'c_pack'],
+  },
+  slotCause: { produce: 'c_assembly', inspect: 'c_inspect', pack: 'c_pack' },
+  units: { main: '注文は「箱」で数える。1日に 10箱。', goal: '検品まで終わった箱を 8箱以上 出荷', transfer: '別の日：検品と梱包の係が1人ずつ休み（それぞれ 1箱分 少ない）' },
+  metrics: [['made', '組み立てた箱', '箱'], ['inspected', '検品できた箱', '箱'], ['shipped', '出荷できた箱', '箱']],
+  recruits: [
+    { monster: 'gear', where: '組立ライン', line: '組立機を整えれば、くり返しの作業を助けられるよ！', q: 'ギアモンの「修理・自動化」の力は、どの原因に役立つ？', options: ['組み立てる力が足りない', 'お客さんが少ない'], answer: 0, why: '組立機が動くと、同じ人数でも多く作れる' },
+    { monster: 'dro', where: '検品台', line: 'カメラで見れば、小さなきずにも気づけるよ。でも最後に決めるのは人だよ！', q: 'ドロモンの「点検」の力は、何に役立つ？', options: ['検品を手伝って、時間を短くする', '検品を飛ばす'], answer: 0, why: '画像で点検を補助すると、確かめながら速くできる' },
+    { monster: 'logi', where: '梱包・出荷場', line: '荷物の流れを整えれば、待ち時間がへるよ！', q: 'ロジモンの「輸送」の力は、どの原因に役立つ？', options: ['梱包と出荷の流れ', '組立機の修理'], answer: 0, why: '順番と積みこみを整えると、梱包の待ちがへる' },
+    { monster: 'link', where: '注文受付', line: '工程どうしで連絡し合えば、詰まりにすぐ気づけるよ！', q: 'リンクモンの「通信」の力は、何に役立つ？', options: ['工程の間の連絡', '雨をふらせる'], answer: 0, why: '詰まりを早く伝えると、流れを整えられる' },
+    { monster: 'tech', where: '検品台', line: 'センサーとデータで、工程のどこが止まっているか見えるようにしよう！', q: 'テックモンの「分析・制御」の力は、何に役立つ？', options: ['工程の詰まりを見つけて直す', '注文をへらす'], answer: 0, why: 'データで止まっている所がわかる' },
+  ],
+  supportNode: { produce: 'fix', inspect: 'inspect', pack: 'inspect' },
+  before: '注文の半分ほどしか届かず、こわれた箱が届いた日もあった。',
+  after: '組立・検品・梱包の流れがそろい、検品を終えた箱がトラックで町のお店へ。人は「確かめる」「工夫する」仕事に集中できるようになった。',
+  story: {
+    monster: 'gear',
+    lines: [
+      'ボク、ギアモン。機械を整えて、人の仕事を助けるのが好きなんだ。',
+      '日本では、人手が足りない工場などでロボットを使う取り組みが進められている。でも、入れるための費用や、使いこなす人を育てることなど、課題もあるんだって（経済産業省）。',
+      '機械が全部やってくれるわけじゃない。確かめる・工夫する・決めるのは人の大事な仕事だよ。',
+    ],
+    sources: [{ org: '経済産業省', title: 'ロボット技術の導入と課題（報道発表）', url: 'https://www.meti.go.jp/press/2026/06/20260630004/20260630004.html', checked: '設計資料（2026-12-11）に記載・本作業では未再確認' }],
+  },
+  domains: ['repair', 'smart', 'monitor', 'food'],
+};

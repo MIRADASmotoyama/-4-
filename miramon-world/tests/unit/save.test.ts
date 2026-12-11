@@ -1,3 +1,4 @@
+import { practiceBuy, practiceNextDay, recordExperience } from '../../src/core/v6/finance6';
 import { describe, it, expect } from 'vitest';
 import { MemoryStorage, loadSave, writeSave, newSave, sanitize, SAVE_KEY, BACKUP_KEY, deleteSave, hasSave } from '../../src/core/save';
 import { evolutionChecks, evolve, miraLink } from '../../src/core/rules/progression';
@@ -75,6 +76,10 @@ describe('evolution & mira-link', () => {
     expect(evolutionChecks(s, 'tech').ok).toBe(false);
     addAchievement(s, 'tech', 'mg:repair');
     expect(evolutionChecks(s, 'tech').quizGroup).toBe('tech.evo2');
+    // v6: + investing experience in the Miramon's own business (practice account counts; no profit needed)
+    expect(evolve(s, 'tech')).toBe(false);
+    expect(practiceBuy(s, 'smart', 1000)).toBeNull();
+    practiceNextDay(s); practiceNextDay(s); practiceNextDay(s); practiceNextDay(s); // a loss does not remove the experience
     expect(evolve(s, 'tech')).toBe(true);
     expect(s.monsters.tech!.form).toBe(2);
     s.monsters.tech!.level = 9;
@@ -91,6 +96,7 @@ describe('evolution & mira-link', () => {
     const s = newSave();
     addMonster(s, 'agri');
     addMonster(s, 'aqua');
+    recordExperience(s, 'farm'); recordExperience(s, 'water'); // v6: both business domains
     addMonster(s, 'coin');
     expect(miraLink(s, 'agri', 'aqua')).toEqual({ kind: 'new', techId: 'agri-aqua' });
     expect(miraLink(s, 'aqua', 'agri')).toEqual({ kind: 'known', techId: 'agri-aqua' });

@@ -3,6 +3,7 @@ import type { MonsterId, SaveData } from '../types';
 import { nextForm } from '../../content/pack';
 import { achievements } from '../v4';
 import { findRecipe, TECHS } from '../../content/techs';
+import { evoInvestCheck, linkInvestCheck } from '../v6/finance6';
 
 export interface Check { label: string; ok: boolean }
 
@@ -21,6 +22,8 @@ export function evolutionChecks(save: SaveData, id: MonsterId): { next: 2 | 3 | 
   const checks: Check[] = [
     { label: `レベル ${f.minLevel} 以上（今 Lv.${m.level}）`, ok: m.level >= f.minLevel },
     { label: `専門の活やく ${f.uniqueSpecialtyEvents} 種類（今 ${Math.min(got, f.uniqueSpecialtyEvents)}）`, ok: got >= f.uniqueSpecialtyEvents },
+    // v6: experience of investing in the Miramon's own business domain (practice account counts; a profit is not needed)
+    evoInvestCheck(save, id),
   ];
   return { next: f.form as 2 | 3, checks, ok: checks.every((c) => c.ok), quizGroup: f.quizGroup };
 }
@@ -44,6 +47,9 @@ export function miraLink(save: SaveData, a: MonsterId, b: MonsterId): LinkResult
   const r = findRecipe(a, b);
   if (r) {
     if (save.techs.includes(r.id)) return { kind: 'known', techId: r.id };
+    // v6: a new link also needs investing experience in both Miramon's business domains (practice counts)
+    const inv = linkInvestCheck(save, a, b);
+    if (!inv.ok) return { kind: 'invalid', reason: `この2体の力は合わさりそう！ でもその前に、投資の練習で「${inv.missing.join('」「')}」を体験してみよう（もうけは関係ないよ）。` };
     save.techs.push(r.id);
     return { kind: 'new', techId: r.id };
   }
