@@ -7,7 +7,7 @@ import { Art, hasOfficialArt } from '../components/Art';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { MONSTER_MAP } from '../../content/monsters';
-import { closeOverlay, openScreen, toast } from '../../core/engine';
+import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { v5 } from '../../core/v5/state';
 import { sfx } from '../../core/audio';
@@ -17,8 +17,13 @@ import { REGION_NAME, finalVictory, firstTrialDone } from '../../core/region';
 import {
   BATTLE, PARTY_MAX, WEAK, WEAK_TEXT, canWork, nextMoves, readMove, telegraphVisible, GAUGE_MAX, SPECIALS, LINKS, actLabel, actPreview, autoActs, bossForStage, bossMove, resolveTurn,
   applySupport, retryHint, startBattle, turnAdvice, usableLinks, GAUGE_GAIN, type Act, type BattleState,
+  finishBattle,
 } from '../../core/rules/battle';
 import { storyScene } from '../../content/pack';
+import { isV6Stage } from '../../content/v6';
+import { V6_GIMMICK } from '../../core/v6/bosses6';
+import { encounterDone6, hasKey6, support6, victory6 } from '../../core/v6/flow';
+import { region6r, stepIndex } from '../../core/v6/state';
 
 const ownedIds = (): MonsterId[] => {
   const s = store.get().save;
@@ -38,7 +43,7 @@ export function PartyScreen() {
   const last = (g.save.v4?.party ?? []).filter((x) => ids.includes(x));
   const [sel, setSel] = useState<MonsterId[]>(last.length ? last : [g.save.partner, ...ids].filter((x, i, a): x is MonsterId => !!x && a.indexOf(x) === i).slice(0, PARTY_MAX));
   const boss = bossForStage(stage);
-  const key = hasKey(g.save, stage);
+  const key = isV6Stage(stage) ? hasKey6(g.save, stage) : hasKey(g.save, stage);
   const toggle = (id: MonsterId) => {
     sfx('click');
     setSel((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= PARTY_MAX ? p : [...p, id]));
@@ -55,7 +60,7 @@ export function PartyScreen() {
         <div className="sheet-head"><span className="panel-title"><Icon name="monster" size={30} />ボス戦のなかま（最大{PARTY_MAX}体）</span><div className="chip">{REGION_NAME[stage]}：{boss.name}</div></div>
         <CloseBtn onClick={closeOverlay} />
         <div className="sheet-body" style={{ flexDirection: 'column', gap: 10 }}>
-          {mode === 'final' && !key && <div className="b5-key" data-testid="party-nokey"><Icon name="lock" size={34} />バリアを開く「作戦の鍵」がまだない。課題解決ボードで成功する作戦を立てよう。</div>}
+          {mode === 'final' && !key && <div className="b5-key" data-testid="party-nokey"><Icon name="lock" size={34} />バリアを開く「作戦の鍵」がまだない。{isV6Stage(stage) ? '解決パズルで成功する作戦を決めよう。' : '課題解決ボードで成功する作戦を立てよう。'}</div>}
           {mode === 'final' && key && <div className="b5-key" data-testid="party-key"><img src="assets/v4/icons/boss_key.webp" alt="" style={{ width: 48, height: 48 }} />作戦の鍵でバリアを開ける！ 予告を見て、守る・止める・回復するを選ぼう。</div>}
           <div className="party-grid">
             {ids.map((id) => {
@@ -100,7 +105,8 @@ function BossObjective({ st }: { st: BattleState }) {
   const o = st.obj!;
   // the full explanation shows on the first turn (or when opened) so the panel does not hide the boss afterwards
   const [view, setView] = useState<'auto' | 'open' | 'closed'>('auto');
-  const more = view === 'open' || (view === 'auto' && st.turn === 0);
+  // v6: the explanation was shown in the briefing before the battle → the panel starts folded so it never covers the boss
+  const more = view === 'open' || (view === 'auto' && st.turn === 0 && !isV6Stage(st.stage));
   const setMore = (v: boolean) => setView(v ? 'open' : 'closed');
   const weakNames = (WEAK[st.stage] ?? []).map((m) => MONSTER_MAP[m as MonsterId]?.name).join('・');
   return (
@@ -123,10 +129,11 @@ export function BattleScreen() {
   const given = (g.ui.overlayParams.party as MonsterId[] | undefined) ?? [];
   const party = given.length ? given : [g.save.partner, g.save.companion, ...ownedIds()].filter((x, i, a): x is MonsterId => !!x && !g.save.monsters[x]?.borrowed && a.indexOf(x) === i).slice(0, PARTY_MAX);
   // v5: the weakness is already known when the region investigation reached the planning step
-  const weakKnown = (g.save.v5?.quests?.[stage]?.phase ?? 0) >= 3;
+  const v6 = isV6Stage(stage);
+  const weakKnown = v6 ? stepIndex(region6r(g.save, stage).step) >= stepIndex('puzzle') : (g.save.v5?.quests?.[stage]?.phase ?? 0) >= 3;
   // v5.1: the region investigation (needed for the key) lets the child see the boss's next move without a forced guess
   const foresight = !g.save.flags['v51.legacy'];
-  const support = foresight && mode === 'final' ? bossSupportFor(stage, g.save.v5?.quests?.[stage]?.plan ?? []) : null;
+  const support = v6 ? (mode === 'final' ? support6(g.save, stage) : null) : foresight && mode === 'final' ? bossSupportFor(stage, g.save.v5?.quests?.[stage]?.plan ?? []) : null;
   const [st, setSt] = useState<BattleState>(() => startBattle(stage, mode, party, { weakKnown, foresight }));
   const [acts, setActs] = useState<(Act | undefined)[]>([]);
   const [anim, setAnim] = useState<{ fx?: string; cut?: string; hit?: boolean } | null>(null);
@@ -209,6 +216,7 @@ export function BattleScreen() {
   const retreat = () => {
     if (ended) return;
     setEnded(true);
+    if (v6) { store.setSave((sv) => encounterDone6(sv, stage)); saveNow(); openScreen('quest6', { stage }); toast('いったん退いた。町の人の話を聞いて、作戦を考えよう'); return; }
     firstTrialDone(stage, party);
     closeOverlay();
     toast(raid ? '実験室を守りきった！ サンドレインは砂にもぐった。本部で、水の道の設計にもどろう' : BATTLE.initialTrial.retreatText);
@@ -218,13 +226,14 @@ export function BattleScreen() {
     setEnded(true);
     if (mode === 'initial') { retreat(); return; }
     recordReads(st.winBy ?? 'hp');
+    if (v6) { store.setSave((sv) => { victory6(sv, stage, party); }); saveNow(); openScreen('quest6', { stage }); return; }
     if (!finalVictory(stage, party)) closeOverlay();
   };
   const cutLink = anim?.cut ? LINKS.find((l) => l.id === anim.cut) : null;
   const line = mode === 'initial' ? storyScene(stage, 'first_boss')?.line : storyScene(stage, 'rematch')?.line;
   return (
     <div className="bt-screen" data-testid="battle">
-      <div className="bt-bg" style={{ backgroundImage: `url(assets/v4/battle_bg/${boss.id}.webp)` }} />
+      <div className={`bt-bg ${v6 ? 'v6' : ''}`} style={v6 ? undefined : { backgroundImage: `url(assets/v4/battle_bg/${boss.id}.webp)` }} />
       <div className="bt-top">
         <div className="bt-bossbar">
           <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontSize: 22 }}>{boss.name}</b><span className="chip">{mode === 'initial' ? (raid ? '襲来：実験室の設備を2ターン守る' : '初戦：バリアあり') : '最終戦：作戦の鍵でバリア解除'}　ターン {st.turn + 1}</span></div>
@@ -235,7 +244,7 @@ export function BattleScreen() {
       <div className="bt-field" data-testid="bt-field">
         <div className="bt-allies">
           {st.party.map((f, i) => (
-            <div key={f.id} className={`bt-ally ${f.hp <= 0 ? 'ko' : ''} ${lunge.includes(i) ? 'lunge' : ''} ${st.target === i && move.type === 'single' && !st.result ? 'targeted' : ''} ${i === nextToPick && !st.result ? 'picking' : ''}`} style={{ left: `calc(2% + ${i * 156}px)`, bottom: `${8 + (i % 2) * 22}px` }} data-testid={`bt-ally-${f.id}`}>
+            <div key={f.id} className={`bt-ally ${f.hp <= 0 ? 'ko' : ''} ${lunge.includes(i) ? 'lunge' : ''} ${st.target === i && move.type === 'single' && !st.result ? 'targeted' : ''} ${i === nextToPick && !st.result ? 'picking' : ''}`} data-pos={i} data-testid={`bt-ally-${f.id}`}>
               {st.target === i && move.type === 'single' && !st.result && <div className="bt-aim" data-testid="bt-aim">ねらわれている！</div>}
               <div className="bt-minihp"><i style={{ width: `${(f.hp / f.max) * 100}%` }} /></div>
               <div className="bt-shadow" />
@@ -248,7 +257,7 @@ export function BattleScreen() {
         <div className="bt-foe">
           <div className="bt-shadow big" />
           {(st.boss.barrier || intro) && <div className={`bt-barrier ${intro ? 'breaking' : ''}`} data-testid={intro ? 'bt-barrier-break' : 'bt-barrier'} />}
-          <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={`assets/v4/bosses/${boss.id}.webp`} alt={boss.name} />
+          {v6 ? <div className={`bt-boss bt-emblem ${anim?.hit ? 'hit' : ''}`} data-testid="bt-emblem"><span className="em-k">仮</span><b className="em-n">{boss.name}</b><em className="em-w">ボスのイラスト準備中</em></div> : <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={`assets/v4/bosses/${boss.id}.webp`} alt={boss.name} />}
           {pops.filter((x) => x.who === 'boss').map((x) => <span key={x.key} className={`bt-pop ${x.kind}`}>{x.text}</span>)}
           {intro && <div className="bt-introtext">作戦の鍵でバリアをこわした！</div>}
         </div>
@@ -262,6 +271,7 @@ export function BattleScreen() {
         </div>
       )}
       {st.obj && <BossObjective st={st} />}
+      {st.guardBroken && !st.result && <button type="button" className="bt-finish" onClick={() => { sfx('fanfare'); setSt(finishBattle(st)); }} data-testid="bt-finish">守りがとけた！ みんなで「しあげ」</button>}
       {!st.result && !telegraphVisible(st) && (
         <div className="bt-tele" data-testid="bt-read">
           <div className="lbl row" style={{ justifyContent: 'space-between', gap: 6 }}><span>ボスは次に何をしてくる？ 予想してもいいし、そのまま見てもいい</span><button type="button" className="bt-cancel" onClick={() => { sfx('click'); setSt({ ...st, predicted: true }); }} data-testid="bt-read-skip">そのまま見る</button></div>
@@ -336,8 +346,8 @@ export function BattleScreen() {
       {st.result && (
         <div className="bt-result">
           <Panel className="pop" style={{ width: 720, textAlign: 'center' }}>
-            {st.result === 'win' && <><div className="ribbon">{boss.name}をしずめた！</div><div style={{ fontSize: 19, fontWeight: 800, margin: '10px 0' }} data-testid="bt-winby">{WIN_BY[st.winBy ?? 'hp']}{st.reads?.tries ? `（行動の読み：${st.reads.right}/${st.reads.tries} 当たり）` : ''}<br />作戦どおりに力を合わせたから勝てた！ これから{REGION_NAME[stage]}を、作戦の計画どおりに復旧するよ。</div><Btn variant="gold" size="big" onClick={win} testId="bt-win-ok">地域を復旧する</Btn></>}
-            {st.result === 'retreat' && <><div className="ribbon">バリアで攻撃が通らない！</div><div style={{ fontSize: 19, fontWeight: 800, margin: '10px 0' }}>{BATTLE.initialTrial.retreatText}<br />町の人の話を聞いて、課題解決ボードで作戦を立てると「作戦の鍵」が手に入るよ。</div><Btn variant="gold" size="big" onClick={retreat} testId="bt-retreat-ok">町を調べにいく</Btn></>}
+            {st.result === 'win' && <><div className="ribbon">{boss.name}をしずめた！</div><div style={{ fontSize: 19, fontWeight: 800, margin: '10px 0' }} data-testid="bt-winby">{v6 ? st.obj?.winText : WIN_BY[st.winBy ?? 'hp']}{st.reads?.tries ? `（行動の読み：${st.reads.right}/${st.reads.tries} 当たり）` : ''}<br />作戦どおりに力を合わせたから勝てた！ これから{REGION_NAME[stage]}を、作戦の計画どおりに復旧するよ。</div><Btn variant="gold" size="big" onClick={win} testId="bt-win-ok">地域を復旧する</Btn></>}
+            {st.result === 'retreat' && <><div className="ribbon">{v6 ? `「${V6_GIMMICK[stage]?.name}」に対応できない！` : 'バリアで攻撃が通らない！'}</div><div style={{ fontSize: 19, fontWeight: 800, margin: '10px 0' }} data-testid="bt-retreat-text">{v6 ? <>{V6_GIMMICK[stage]?.text}<br />わかったこと：{V6_GIMMICK[stage]?.learned.join('／')}<br />町を調べて、推理ボードと解決パズルで作戦を決めよう。</> : <>{BATTLE.initialTrial.retreatText}<br />町の人の話を聞いて、課題解決ボードで作戦を立てると「作戦の鍵」が手に入るよ。</>}</div><Btn variant="gold" size="big" onClick={retreat} testId="bt-retreat-ok">町を調べにいく</Btn></>}
             {st.result === 'lose' && (
               <>
                 <div className="ribbon" style={{ background: 'linear-gradient(180deg,#e6ecff,#b9c6f0)' }}>みんな つかれてしまった……</div>

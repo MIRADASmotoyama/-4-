@@ -7,6 +7,7 @@ import { reachedKnowledge } from './rules/knowledge';
 import { emptyV4, sanitizeV4 } from './v4';
 import { emptyV5, sanitizeV5 } from './v5/state';
 import { emptyV6, sanitizeV6 } from './v6/state';
+import { syncOpen6 } from './v6/open6';
 import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
@@ -182,6 +183,8 @@ export function sanitize(raw: unknown): SaveData | null {
   const v6s = sanitizeV6(raw.v6);
   if (v6s) out.v6 = v6s;
   else delete out.v6;
+  // regions 4–8 open from the progress already made (stage03 cleared → 4–7 open); never closes anything
+  syncOpen6(out);
   return out;
 }
 

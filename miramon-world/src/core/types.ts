@@ -195,7 +195,7 @@ export type ScreenId =
   | 'title' | 'avatar' | 'story' | 'explore' | 'starter' | 'minigame'
   | 'encounter' | 'board' | 'placement' | 'worldmap' | 'lab' | 'zukan'
   | 'shop' | 'bag' | 'menu' | 'settings' | 'notebook' | 'stageIntro' | 'reward' | 'ending' | 'discovery' | 'mission' | 'inquiry' | 'requests'
-  | 'battle' | 'party' | 'board5' | 'afterClear' | 'invest' | 'learning' | 'quiz' | 'companions' | 'worksheet' | 'quest5' | 'spmission' | 'links5' | 'research5' | 'vines51';
+  | 'battle' | 'party' | 'board5' | 'afterClear' | 'invest' | 'learning' | 'quiz' | 'companions' | 'worksheet' | 'quest5' | 'spmission' | 'links5' | 'research5' | 'vines51' | 'quest6' | 'gold6';
 
 export interface DialogueLine {
   /** speaker id (npc id, 'player', 'partner', monster id) or null for narration */

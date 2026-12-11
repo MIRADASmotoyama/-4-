@@ -1,7 +1,7 @@
 // v6: result simulation of the solution puzzle — a line-by-line port of design/v6-20261211/pack/model.py
 // (the design model). Units: s1 マス（1マス＝10人分の食べ物・1日）, s2 水の単位, s3 時間帯ごとの電気, s4 ごみ（1日）,
 // s5 箱, s6 予約, s7 世帯, s8 くらしの点（10点満点）. tests/unit/v6-sim.test.ts checks the same counts as VALIDATION.json.
-import stagesJson from '../../data/v6/stages.json';
+import stagesJson from '../../data/v6/stages.json' with { type: 'json' };
 
 export type StageKey = 's1' | 's2' | 's3' | 's4' | 's5' | 's6' | 's7' | 's8';
 export interface Option { id: string; monster: string; cost: number; value: number | number[]; label: string }

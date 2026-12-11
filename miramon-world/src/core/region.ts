@@ -2,6 +2,7 @@
 // → party select → final boss → restore (uses the APPROVED plan snapshot) → summary → investment update (stage02/03)
 // → reason quiz → professor → company discovery → optional invest → cleared.
 // UI orchestration around the pure rules in v4.ts; each change is one store.setSave (= one save transaction).
+import { syncOpen6 } from './v6/open6';
 import { store } from './store';
 import { closeOverlay, openScreen, runActions, saveNow, startDialogue, toast } from './engine';
 import { addAchievement, advanceRegion, approvePlan, awardXp, invalidateKey, once, regionState, v4, type ApprovedPlan, type RegionId } from './v4';
@@ -93,6 +94,7 @@ export function markCleared(stage: RegionId) {
     s.stages[stage] = 'cleared';
     const next = stage === 'stage01' ? 'stage02' : stage === 'stage02' ? 'stage03' : null;
     if (next && s.stages[next] !== 'cleared') s.stages[next] = 'open';
+    syncOpen6(s); // v6: stage03 cleared → stages 4–7 open
   });
   saveNow();
 }

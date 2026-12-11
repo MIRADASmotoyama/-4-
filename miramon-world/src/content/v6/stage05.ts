@@ -60,7 +60,7 @@ export const STAGE05: Stage6 = {
     { monster: 'link', where: '注文受付', line: '工程どうしで連絡し合えば、詰まりにすぐ気づけるよ！', q: 'リンクモンの「通信」の力は、何に役立つ？', options: ['工程の間の連絡', '雨をふらせる'], answer: 0, why: '詰まりを早く伝えると、流れを整えられる' },
     { monster: 'tech', where: '検品台', line: 'センサーとデータで、工程のどこが止まっているか見えるようにしよう！', q: 'テックモンの「分析・制御」の力は、何に役立つ？', options: ['工程の詰まりを見つけて直す', '注文をへらす'], answer: 0, why: 'データで止まっている所がわかる' },
   ],
-  supportNode: { produce: 'fix', inspect: 'inspect', pack: 'inspect' },
+  supportNode: { produce: 'fix', inspect: 'check', pack: 'inspect' },
   before: '注文の半分ほどしか届かず、こわれた箱が届いた日もあった。',
   after: '組立・検品・梱包の流れがそろい、検品を終えた箱がトラックで町のお店へ。人は「確かめる」「工夫する」仕事に集中できるようになった。',
   story: {

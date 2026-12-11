@@ -9,6 +9,7 @@ import './styles/plan23.css';
 import './styles/v4.css';
 import './styles/v5.css';
 import './styles/v51.css';
+import './styles/v6.css';
 import { App } from './App';
 
 async function boot() {

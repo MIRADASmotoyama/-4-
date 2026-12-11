@@ -34,6 +34,8 @@ import { RequestsScreen } from './ui/screens/RequestsScreen';
 import { BattleScreen, PartyScreen } from './ui/screens/BattleScreen';
 import { Board5Screen } from './ui/screens/Board5Screen';
 import { Quest5Screen } from './ui/v5/Quest5Screen';
+import { Quest6Screen } from './ui/v6/Quest6Screen';
+import { Gold6Screen } from './ui/v6/Gold6Screen';
 import { SpMissionScreen } from './ui/v5/SpMissionScreen';
 import { Links5Screen } from './ui/v5/Links5Screen';
 import { Research5Screen } from './ui/v5/Research5Screen';
@@ -126,6 +128,8 @@ function Overlay() {
     case 'links5': return <Links5Screen />;
     case 'research5': return <Research5Screen />;
     case 'vines51': return <VinesEvent />;
+    case 'quest6': return <Quest6Screen key={`${String(g.ui.overlayParams.stage)}-${g.ui.overlayParams.ending ? 'e' : 'q'}`} />;
+    case 'gold6': return <Gold6Screen />;
     case 'afterClear': return <AfterClearScreen />;
     case 'invest': return <InvestScreen />;
     case 'learning': return <LearningScreen />;

@@ -10,6 +10,13 @@ import { sfx } from '../../core/audio';
 import { Art, hasOfficialArt } from '../components/Art';
 import { MonImg } from '../components/common';
 import type { MonsterId } from '../../core/types';
+import { isV6Stage } from '../../content/v6';
+
+const LOCK_TEXT: Record<string, string> = {
+  stage04: 'ボルトマウンテンを解決すると行けるよ（第4〜7は好きな順に行ける）。', stage05: 'ボルトマウンテンを解決すると行けるよ（第4〜7は好きな順に行ける）。',
+  stage06: 'ボルトマウンテンを解決すると行けるよ（第4〜7は好きな順に行ける）。', stage07: 'ボルトマウンテンを解決すると行けるよ（第4〜7は好きな順に行ける）。',
+  stage08: '第4〜7の4つの地域をすべて解決すると行けるよ。', bonus: 'ボルトマウンテンを解決して、ミラ博士との初めての投資体験をすると行けるよ。',
+};
 
 /** Region panel text (design 05). Theme/mechanic come from data/world.json; this adds the description and who lives there. */
 const REGION_INFO: Record<string, { desc: string; mons: MonsterId[] }> = {
@@ -17,6 +24,12 @@ const REGION_INFO: Record<string, { desc: string; mons: MonsterId[] }> = {
   stage01: { desc: '畑が広がる農業の地域。でも雨が少なく、100人の地域に48人分しか食料が届いていない……。', mons: ['aqua', 'seed', 'dro', 'friz', 'logi'] },
   stage02: { desc: '川と滝の谷にある村。水はあるのに、にごっていてそのまま飲めない。量と質の両方を考えよう。', mons: ['aqua', 'cure'] },
   stage03: { desc: '風が強い山のふもとの町。夕方から夜にかけて電気が足りず、町が暗くなってしまう。', mons: ['ener', 'gear', 'link'] },
+  stage04: { desc: '港と浜の町。毎日 10ふくろ のごみが出て、海にも流れこんでいる。回収・分別・流れを止める方法を考えよう。', mons: ['coin', 'gear', 'logi', 'dro', 'tech'] },
+  stage05: { desc: '工場と工房の町。注文は 10箱 なのに、届くのは6箱くらい。どの工程で止まっているのかな？', mons: ['gear', 'dro', 'logi', 'link', 'tech'] },
+  stage06: { desc: '海にうかぶ島。1日 10件 の予約があるのに、診てもらえない人が出てしまう。お医者さんが決めた方法で届けよう。', mons: ['link', 'friz', 'ener', 'tech', 'cure', 'logi'] },
+  stage07: { desc: '大雨のあとの町。避難が必要な家は 10世帯。安全な道・情報・避難所の備えを考えよう。', mons: ['dro', 'tech', 'link', 'logi', 'ener', 'coin'] },
+  stage08: { desc: 'ミラワールドの真ん中の大きな町。食料・水・電力の3つがつながっている。これまでの学びを全部使おう。', mons: ['agri', 'friz', 'aqua', 'gear', 'ener', 'link', 'seed'] },
+  bonus: { desc: '発展編（自由にあそべる）。練習用の 3,000ミラ を「いま使う・ためる・長く育てる」に分けて、ニュースの4日間を体験しよう。', mons: ['coin'] },
 };
 
 /** Which stages are actually playable in this build (others are clearly marked 開発中). */
@@ -25,6 +38,8 @@ export const IMPLEMENTED: Record<string, { map: string; intro: string } | 'town'
   stage01: { map: 'greenland', intro: 's1_arrival' },
   stage02: { map: 'aquavalley', intro: 's2_arrival' },
   stage03: { map: 'voltmountain', intro: 's3_arrival' },
+  // v6: stages 4–8 and Gold City are region screens (the field investigation is drawn in the region screen; no walking map yet)
+  stage04: { map: '', intro: '' }, stage05: { map: '', intro: '' }, stage06: { map: '', intro: '' }, stage07: { map: '', intro: '' }, stage08: { map: '', intro: '' }, bonus: { map: '', intro: '' },
 };
 
 const POS: Record<string, [number, number, string]> = {
@@ -43,7 +58,7 @@ const POS: Record<string, [number, number, string]> = {
 export function WorldMapScreen() {
   const g = useGame();
   const s = g.save;
-  const [sel, setSel] = useState<string>(s.stages.stage01 === 'cleared' ? 'stage02' : 'stage01');
+  const [sel, setSel] = useState<string>(s.stages.stage01 !== 'cleared' ? 'stage01' : (['stage02', 'stage03', 'stage04', 'stage05', 'stage06', 'stage07', 'stage08'].find((x) => s.stages[x] === 'open') ?? 'stage02'));
   const st = worldJson.stages.find((x) => x.id === sel)!;
   const status = s.stages[sel] ?? 'locked';
   const impl = IMPLEMENTED[sel];
@@ -51,6 +66,8 @@ export function WorldMapScreen() {
     sfx('open');
     if (impl === 'town') { runActions([{ type: 'goto', map: 'town', x: 1200, y: 1540 }]); return; }
     if (!impl) return;
+    if (isV6Stage(sel)) { openScreen('quest6', { stage: sel }); return; }
+    if (sel === 'bonus') { openScreen('gold6'); return; }
     openScreen('stageIntro', { stage: sel });
   };
   return (
@@ -104,7 +121,7 @@ export function WorldMapScreen() {
           </div>
         )}
         {!impl && <div className="panel" style={{ marginTop: 10, padding: 10, fontSize: 15 }}>このエリアはまだ作っているところです。完成をお楽しみに！</div>}
-        {impl && status === 'locked' && sel !== 'prologue' && <div className="muted" style={{ marginTop: 10 }}>前のステージを解決すると行けるよ。</div>}
+        {impl && status === 'locked' && sel !== 'prologue' && <div className="muted" style={{ marginTop: 10 }} data-testid="wm-lock">{LOCK_TEXT[sel] ?? '前のステージを解決すると行けるよ。'}</div>}
         <div style={{ marginTop: 'auto', paddingTop: 8, textAlign: 'right' }}>
           <Btn variant="gold" disabled={!impl || (status === 'locked' && sel !== 'prologue')} onClick={go} testId="btn-wm-go">{sel === 'prologue' ? 'ミラタウンにもどる' : 'この地域へ行く'}</Btn>
         </div>
