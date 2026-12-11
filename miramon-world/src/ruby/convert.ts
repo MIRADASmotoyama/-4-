@@ -47,12 +47,40 @@ function merge(arr: unknown[]): unknown[] {
 }
 const isText = (x: unknown) => typeof x === 'string' || (typeof x === 'number' && Number.isFinite(x));
 
+// Accessible names: Chromium puts a space around every absolutely-positioned reading, so a button 「買って装備する」 with
+// furigana would be announced as 「買 って 装備 する」. Buttons, links and tabs whose label got furigana therefore carry
+// aria-label = the plain label text (the readings are not part of it). An explicit aria-label always wins.
+const NAMED = new Set(['button', 'tab', 'link', 'menuitem', 'option', 'checkbox', 'radio', 'switch']);
+interface Plain { text: string; ruby: boolean }
+function plainOf(c: unknown, out: Plain) {
+  if (c == null || typeof c === 'boolean') return;
+  if (typeof c === 'string' || typeof c === 'number') { out.text += String(c); return; }
+  if (Array.isArray(c)) { for (const x of c) plainOf(x, out); return; }
+  if (typeof c === 'object' && c && 'props' in c) {
+    const el = c as { type: unknown; props: Record<string, unknown> };
+    if (el.type === 'ruby') out.ruby = true;
+    if (el.type === 'rt' || el.props['aria-hidden'] === true || el.props['aria-hidden'] === 'true') return;
+    plainOf(el.props.children, out); // components without children (icons, images) add no text
+  }
+}
+
 export function rubyProps(type: unknown, props: Record<string, unknown> | null | undefined): Record<string, unknown> | null | undefined {
   if (!props || props.children == null) return props;
   if (typeof type === 'string') {
     if (SKIP.has(type) || props['data-noruby'] !== undefined || props.dangerouslySetInnerHTML) return props;
   } else if (type !== Fragment) return props;
   const ch = props.children;
-  if (typeof ch !== 'string' && !Array.isArray(ch)) return props;
-  return { ...props, children: conv(ch, false, 0) };
+  const named = typeof type === 'string' && props['aria-label'] === undefined && props['aria-labelledby'] === undefined
+    && (type === 'button' || (type === 'a' && props.href !== undefined) || NAMED.has(String(props.role)));
+  if (typeof ch !== 'string' && !Array.isArray(ch)) {
+    if (!named) return props;
+    const pl: Plain = { text: '', ruby: false };
+    plainOf(ch, pl);
+    return pl.ruby ? { ...props, 'aria-label': pl.text.replace(/\s+/g, ' ').trim() } : props;
+  }
+  const children = conv(ch, false, 0);
+  if (!named) return { ...props, children };
+  const pl: Plain = { text: '', ruby: false };
+  plainOf(children, pl);
+  return pl.ruby ? { ...props, children, 'aria-label': pl.text.replace(/\s+/g, ' ').trim() } : { ...props, children };
 }

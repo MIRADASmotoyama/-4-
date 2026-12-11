@@ -61,3 +61,19 @@ describe('v6 furigana', () => {
     expect(q.children[2]).toBeNull();
   });
 });
+
+describe('v6 furigana: accessible names of buttons and links', () => {
+  // Chromium adds a space around each absolutely-positioned reading → buttons get aria-label = the plain label.
+  const span = (children: unknown) => ({ $$typeof: Symbol.for('react.transitional.element'), type: 'span', key: null, props: rubyProps('span', { children }) });
+  it('a button whose label gets furigana is named by its plain text', () => {
+    expect(rubyProps('button', { children: '買って装備する' })!['aria-label']).toBe('買って装備する');
+    expect(rubyProps('button', { children: ['つぎへ', ' ', '進む'] })!['aria-label']).toBe('つぎへ 進む');
+    expect(rubyProps('button', { children: span('練習口座') })!['aria-label']).toBe('練習口座');
+    expect(rubyProps('div', { role: 'button', children: '応援する' })!['aria-label']).toBe('応援する');
+  });
+  it('no aria-label when there is no kanji, on plain elements, or when one is given', () => {
+    expect(rubyProps('button', { children: 'つぎへ' })!['aria-label']).toBeUndefined();
+    expect(rubyProps('div', { children: '買って装備する' })!['aria-label']).toBeUndefined();
+    expect(rubyProps('button', { 'aria-label': 'とじる', children: '閉じる' })!['aria-label']).toBe('とじる');
+  });
+});
