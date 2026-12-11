@@ -32,6 +32,7 @@ export function MenuScreen() {
             <Btn icon="bag" onClick={() => openScreen('bag')} testId="menu-bag">装備・アイテム</Btn>
             <Btn icon="shop" onClick={() => openScreen('shop')} testId="menu-shop">ショップ</Btn>
             <Btn icon="chart" onClick={() => { if (v4r(s).invest.seeded) openScreen('invest'); else toast('グリーンランドを救うと、投資の練習ができるようになるよ'); }} testId="menu-invest">投資</Btn>
+            <Btn icon="coin" onClick={() => { if (v4r(s).invest.seeded) openScreen('practice6'); else toast('グリーンランドを救うと、練習口座が使えるようになるよ'); }} testId="menu-practice6">練習口座</Btn>
             <Btn icon="poster" onClick={() => openScreen('learning')} testId="menu-learning">学習記録</Btn>
             <Btn icon="quest" onClick={() => openScreen('worksheet')} testId="menu-worksheet">授業ワークシート</Btn>
             <Btn icon="settings" onClick={() => setSub('settings')} testId="btn-open-settings">設定</Btn>

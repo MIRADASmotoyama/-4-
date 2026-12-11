@@ -18,11 +18,12 @@ import { COMPANY_CARDS, companyUnlocked, storyScene } from '../../content/pack';
 import { MONSTER_MAP } from '../../content/monsters';
 import tutorial from '../../data/pack/finance_tutorial.json';
 import econ from '../../data/pack/economy_learning.json';
+import { FirstInvest6 } from '../v6/Practice6';
 
-type Step = 'summary' | 'update' | 'reason' | 'professor' | 'company' | 'seed' | 'tutorial' | 'invest' | 'dream';
+type Step = 'summary' | 'update' | 'reason' | 'professor' | 'company' | 'seed' | 'tutorial' | 'first6' | 'invest' | 'dream';
 
 export function stepsFor(stage: RegionId, heldUpdated: boolean): Step[] {
-  if (stage === 'stage01') return ['summary', 'company', 'seed', 'tutorial', 'invest'];
+  if (stage === 'stage01') return ['summary', 'company', 'seed', 'tutorial', 'first6', 'invest'];
   const s: Step[] = ['summary', 'update'];
   if (heldUpdated) s.push('reason');
   s.push('professor', 'company', 'invest');
@@ -109,6 +110,7 @@ export function AfterClearScreen() {
         {step === 'company' && <CompanyStep stage={stage} />}
         {step === 'seed' && <SeedStep />}
         {step === 'tutorial' && <TutorialStep onDone={next} />}
+        {step === 'first6' && <FirstInvest6 onDone={next} />}
         {step === 'invest' && (
           <>
             <Speaker who="coin">投資は「しなくてもいい」よ。今のお金：投資用 {v4r(g.save).invest.cash.toLocaleString()} ミラ／冒険のおさいふ {g.save.mira.toLocaleString()} ミラ。メニューの「投資」からいつでも見直せるよ。</Speaker>
@@ -122,7 +124,7 @@ export function AfterClearScreen() {
             <WriteBox eventId="write:dream" stage={stage} prompt={econ.learningLog.writePrompts[5]} />
           </>
         )}
-        {step !== 'reason' && step !== 'tutorial' && (
+        {step !== 'reason' && step !== 'tutorial' && step !== 'first6' && (
           <div className="row" style={{ justifyContent: 'flex-end' }}>
             <Btn variant="gold" onClick={next} testId="ac-next">{i + 1 < steps.length ? 'つぎへ' : stage === 'stage03' ? 'エンディングへ' : 'マップへもどる'}</Btn>
           </div>

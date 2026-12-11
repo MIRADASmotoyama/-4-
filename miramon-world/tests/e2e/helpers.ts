@@ -185,9 +185,19 @@ export async function finishAfterClear(page: Page, invest = 0) {
     if (await page.locator('[data-testid=prelearn]').count()) { await stepPrelearn(page); continue; }
     if (!picked && (await page.locator(`[data-testid=tut-amt-${invest}]`).count())) { await page.click(`[data-testid=tut-amt-${invest}]`); picked = true; if (invest) await page.locator('[data-testid^=tut-model-]').first().click(); }
     if (await page.locator('[data-testid=tut-next]').count()) { await page.click('[data-testid=tut-next]'); await page.waitForTimeout(120); continue; }
+    if (await stepFirst6(page)) continue;
     if (await page.locator('[data-testid=ac-next]').count()) { await page.click('[data-testid=ac-next]'); await page.waitForTimeout(200); continue; }
     await page.waitForTimeout(200);
   }
+  return false;
+}
+
+/** v6: the required first investment with Dr. Mira (pick a business → buy → reflection → news → next). */
+export async function stepFirst6(page: Page) {
+  const has = async (q: string) => (await page.locator(q).count()) > 0;
+  if (await has('[data-testid=first6-next]')) { await page.click('[data-testid=first6-next]'); await page.waitForTimeout(150); return true; }
+  if (await has('[data-testid=first6-buy]')) { await page.click('[data-testid=first6-dom-farm]'); await page.click('[data-testid=first6-buy]'); await page.waitForTimeout(150); return true; }
+  if (await has('[data-testid=first6-news]')) { await page.click('[data-testid=first6-ref-1]'); await page.click('[data-testid=first6-news]'); await page.waitForTimeout(150); return true; }
   return false;
 }
 

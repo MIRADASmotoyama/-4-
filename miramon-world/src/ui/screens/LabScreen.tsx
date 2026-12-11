@@ -18,6 +18,7 @@ import { ITEMS, ITEM_MAP } from '../../content/items';
 import { closeOverlay, gainExp, openScreen, toast } from '../../core/engine';
 import { store } from '../../core/store';
 import { evolutionChecks, evolve, miraLink } from '../../core/rules/progression';
+import { linkInvestCheck } from '../../core/v6/finance6';
 import type { MonsterId } from '../../core/types';
 import { sfx } from '../../core/audio';
 import { LabRoom } from './StoryScreen';
@@ -219,7 +220,12 @@ function LinkTab() {
       setAnim(false);
       // 2026-12-07: a new combination is explained and checked with one question before it is registered
       const rec = findRecipe(a, b);
-      if (rec && !store.get().save.techs.includes(rec.id) && PACK_LINK[rec.id] && !s.monsters[a]?.borrowed && !s.monsters[b]?.borrowed) { setLearn({ id: rec.id, step: 'explain' }); return; }
+      if (rec && !store.get().save.techs.includes(rec.id) && PACK_LINK[rec.id] && !s.monsters[a]?.borrowed && !s.monsters[b]?.borrowed) {
+        // v6: a new link also needs investing experience in both businesses (practice account counts, a profit does not matter)
+        const inv = linkInvestCheck(store.get().save, a, b);
+        if (!inv.ok) { setRes(`この2体の力は合わさりそう！ でもその前に、練習口座で「${inv.missing.join('」「')}」を応援してみよう（もうけは関係ないよ）。`); return; }
+        setLearn({ id: rec.id, step: 'explain' }); return;
+      }
       const box: { r: ReturnType<typeof miraLink> } = { r: { kind: 'invalid', reason: '' } };
       store.setSave((sv) => {
         box.r = miraLink(sv, a, b);
@@ -234,10 +240,13 @@ function LinkTab() {
   };
   const register = (id: string) => {
     let ups: string[] = [];
+    let r: ReturnType<typeof miraLink> = { kind: 'invalid', reason: '' };
     store.setSave((sv) => {
       const [x, y] = TECH_MAP[id].monsters;
-      if (miraLink(sv, x, y).kind === 'new') { gainExp(sv, 25, x); gainExp(sv, 25, y); addAchievement(sv, x, `link:${id}`); addAchievement(sv, y, `link:${id}`); ups = awardXp(sv, 'firstTechDiscovery', `tech:${id}`); }
+      r = miraLink(sv, x, y);
+      if (r.kind === 'new') { gainExp(sv, 25, x); gainExp(sv, 25, y); addAchievement(sv, x, `link:${id}`); addAchievement(sv, y, `link:${id}`); ups = awardXp(sv, 'firstTechDiscovery', `tech:${id}`); }
     });
+    if (r.kind === 'invalid') { setLearn(null); setRes(r.reason); return; }
     ups.forEach(toast);
     sfx('fanfare');
     setLearn(null);

@@ -15,7 +15,7 @@ function rubyOf(s: string): ReactNode {
   const segs = segment(s);
   if (segs.length === 1 && typeof segs[0] === 'string') r = s;
   // one inline span per text run: inside a flex row the whole run stays one item (no gaps between the words)
-  else r = rjsxs('span', { className: 'rb', children: segs.map((g, i) => (typeof g === 'string' ? g : rjsxs('ruby', { children: [g[0], rjsx('rt', { 'data-r': g[1] })] }, i))) });
+  else r = rjsxs('span', { className: 'rb', children: segs.map((g, i) => (typeof g === 'string' ? g : rjsxs('ruby', { children: [g[0], rjsx('rt', { 'data-r': g[1], 'aria-hidden': 'true' })] }, i))) });
   if (cache.size > 6000) cache.clear();
   cache.set(s, r);
   return r;

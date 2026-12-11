@@ -175,7 +175,8 @@ test('なかまミッション：クイズではなく得意分野を使う。�
 });
 
 test('ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録', async ({ page }) => {
-  await boot(page, save({ ids: ['agri', 'aqua'] }));
+  // v6: a new link needs investing experience in both businesses (practice account; a profit is not needed)
+  await boot(page, { ...save({ ids: ['agri', 'aqua'] }), v6: { ver: 60, regions: {}, exp: { farm: 1, water: 1 }, practice: { cash: 1000, lots: [], day: 0, trades: [], next: 1, resets: 0 }, done: [] } });
   await open(page, 'lab', { tab: 'link' });
   await page.click('[data-testid=linkmon-agri]');
   await page.click('[data-testid=linkmon-aqua]');

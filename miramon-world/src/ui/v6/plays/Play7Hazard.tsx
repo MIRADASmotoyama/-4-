@@ -30,7 +30,7 @@ export function Play7Hazard({ onDone, done }: { onDone: (r: Record<string, unkno
           {layer && [...SLIDE].map((k) => { const [x, y] = k.split(',').map(Number); return <rect key={`s${k}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} className="pl7-slide" />; })}
           {GROUPS.map((g) => { const r = route(g.id); return r ? <polyline key={g.id} points={r.path.map(([x, y]) => `${x * CELL + CELL / 2},${y * CELL + CELL / 2}`).join(' ')} className={`pl7-route g-${g.id} ${checked && unsafe.includes(g) ? 'bad' : ''}`} /> : null; })}
           {GROUPS.map((g) => <g key={`h${g.id}`}><rect x={g.at[0] * CELL + 8} y={g.at[1] * CELL + 8} width={CELL - 16} height={CELL - 16} rx="6" className={`pl7-home g-${g.id}`} /><text x={g.at[0] * CELL + CELL / 2} y={g.at[1] * CELL + CELL / 2 + 6} className="pl7-t">{g.homes}</text></g>)}
-          <rect x={SHELTER[0] * CELL + 4} y={4} width={CELL - 8} height={CELL - 8} rx="8" className="pl7-shelter" /><text x={SHELTER[0] * CELL + CELL / 2} y={CELL / 2 + 6} className="pl7-t">避</text>
+          <rect x={SHELTER[0] * CELL + 4} y={4} width={CELL - 8} height={CELL - 8} rx="8" className="pl7-shelter" /><text x={SHELTER[0] * CELL + CELL / 2} y={CELL / 2 + 6} className="pl7-t">ひなん</text>
         </svg>
         <div className="pl7-side">
           <button type="button" className={`btn ${layer ? 'blue' : ''}`} onClick={() => { sfx('click'); setLayer(!layer); setUsedLayer(true); }} data-testid="pl7-layer">{layer ? 'ハザードマップを外す' : 'ハザードマップを重ねる'}</button>

@@ -246,3 +246,8 @@
 .bt-screen .bt-mon .head img { width: 46px; height: 46px; }
 .bt-screen .bt-acts { grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .bt-screen .bt-act { min-height: 44px; font-size: 14px; padding: 2px 4px; }
+/* practice account + required first investment */
+.pi6 { display: flex; flex-direction: column; gap: 8px; }
+.pi6 .s6-doms { grid-template-columns: repeat(3, 1fr); }
+.pr6-exp { font-style: normal; font-size: 11px; background: #ffe58a; border-radius: 6px; padding: 0 4px; color: #6b4a00; }
+.g6 .s6-dom:disabled { opacity: .5; }

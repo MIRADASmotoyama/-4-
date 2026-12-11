@@ -99,7 +99,7 @@ export function practiceReset(save: SaveData): boolean {
   if (!canReset(save)) return false;
   const s = v6(save);
   const keep = { first: s.practice.first, resets: s.practice.resets + 1, trades: [...s.practice.trades, { at: Date.now(), kind: 'reset' as const, amount: 3000 }] };
-  s.practice = { ...emptyPractice(), ...keep, ...(keep.first ? {} : {}) };
+  s.practice = { ...emptyPractice(), ...keep };
   return true;
 }
 

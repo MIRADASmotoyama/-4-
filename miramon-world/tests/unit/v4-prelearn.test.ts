@@ -35,7 +35,7 @@ describe('prelearn time-travel simulation', () => {
     expect(plStrategy('a')).toBe(plStrategy('a')); // deterministic
   });
   it('is not part of the investment flow (12/07 user request: time-traveler removed from investing)', () => {
-    expect(stepsFor('stage01', false)).toEqual(['summary', 'company', 'seed', 'tutorial', 'invest']);
+    expect(stepsFor('stage01', false)).toEqual(['summary', 'company', 'seed', 'tutorial', 'first6', 'invest']);
     for (const st of ['stage02', 'stage03'] as const) expect(stepsFor(st, true)).not.toContain('prelearn' as never);
   });
   it('the real investment targets are the same kind of Miramon businesses', () => {

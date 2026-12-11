@@ -192,6 +192,9 @@ async function afterClear(page: Page, r: Run, invest: number) {
     if (await has(page, '[data-testid=quiz]')) { await quiz(page, r, 0); continue; }
     if (!picked && (await has(page, `[data-testid=tut-amt-${invest}]`))) { await click(page, r, `[data-testid=tut-amt-${invest}]`); picked = true; if (invest) await click(page, r, '[data-testid^=tut-model-]'); }
     if (await has(page, '[data-testid=tut-next]')) { await click(page, r, '[data-testid=tut-next]'); await page.waitForTimeout(120); continue; }
+    if (await has(page, '[data-testid=first6-next]')) { await click(page, r, '[data-testid=first6-next]'); continue; }
+    if (await has(page, '[data-testid=first6-buy]')) { await click(page, r, '[data-testid=first6-dom-farm]'); await click(page, r, '[data-testid=first6-buy]'); continue; }
+    if (await has(page, '[data-testid=first6-news]')) { await click(page, r, '[data-testid=first6-ref-1]'); await click(page, r, '[data-testid=first6-news]'); continue; }
     if (await has(page, '[data-testid=ac-next]')) { await click(page, r, '[data-testid=ac-next]'); await page.waitForTimeout(200); continue; }
     await page.waitForTimeout(200);
   }

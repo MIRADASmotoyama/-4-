@@ -18,9 +18,27 @@ export const shot = (page: Page, dir: string, name: string) => page.screenshot({
 
 async function clickAll(page: Page, sel: string, times: number) { for (let i = 0; i < times; i++) await page.click(sel); }
 
-export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { shots?: boolean; plan?: number } = {}) {
+/** Visible buttons / links smaller than 44×44 CSS px (in screen pixels of the scaled stage). */
+export async function smallTargets(page: Page) {
+  return page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of Array.from(document.querySelectorAll('button, [role=button], a[href], input, select'))) {
+      const r = (el as HTMLElement).getBoundingClientRect();
+      if (!r.width || !r.height || (el as HTMLButtonElement).disabled) continue;
+      const cs = getComputedStyle(el as HTMLElement);
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      if (r.width < 44 || r.height < 44) out.push(`${(el as HTMLElement).dataset.testid ?? el.tagName.toLowerCase()} ${Math.round(r.width)}x${Math.round(r.height)}`);
+    }
+    return out;
+  });
+}
+
+export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { shots?: boolean; plan?: number; small?: Record<string, string[]> } = {}) {
   const st = STAGES6[id];
-  const S = async (n: string) => { if (opts.shots !== false) await shot(page, dir, n); };
+  const S = async (n: string) => {
+    if (opts.shots !== false) await shot(page, dir, n);
+    if (opts.small) { const sm = await smallTargets(page); if (sm.length) opts.small[`${dir}/${n}`] = sm; }
+  };
   // world map → region
   await page.evaluate(() => (window as unknown as W).__MW.openScreen('worldmap', {}));
   await page.click(`[data-testid=wm-${id}]`);

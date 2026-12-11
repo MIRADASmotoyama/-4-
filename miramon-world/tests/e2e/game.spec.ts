@@ -265,6 +265,23 @@ test.describe('MIRAMON WORLD — main flow', () => {
     await expect(page.locator('[data-testid=zco-mira_logitech]')).toContainText('架空');
     await page.screenshot({ path: `${SHOTS}/16b_zukan_company.png` });
     await page.click('[data-testid=close]');
+    // v6: without investing experience in アクアモン's business the new link is not made yet (no profit needed)
+    await page.evaluate(() => (window as any).__MW.openScreen('lab', { tab: 'link' }));
+    await page.click('[data-testid=linkmon-agri]');
+    await page.click('[data-testid=linkmon-aqua]');
+    await page.click('[data-testid=btn-link]');
+    await expect(page.locator('[data-testid=ml-explain]')).toHaveCount(0);
+    await expect(page.locator('[data-testid=lab]')).toContainText('練習口座');
+    await page.click('[data-testid=close]');
+    // the practice account: a save without the first investment does it there first (farm), then supports
+    // アクアモン's water business with 1,000 practice mira
+    await page.evaluate(() => (window as any).__MW.openScreen('practice6', {}));
+    await page.click('[data-testid=first6-dom-farm]');
+    await page.click('[data-testid=first6-buy]');
+    await page.click('[data-testid=first6-ref-2]');
+    await page.click('[data-testid=first6-news]');
+    await page.click('[data-testid=pr6-buy-water]');
+    await page.click('[data-testid=close]');
     await page.evaluate(() => (window as any).__MW.openScreen('lab', { tab: 'link' }));
     await page.click('[data-testid=linkmon-agri]');
     await page.click('[data-testid=linkmon-aqua]');
