@@ -8,6 +8,7 @@ import type { RegionProg } from '../../core/v6/state';
 import { simulate, MODEL } from '../../core/v6/sim';
 import { sfx } from '../../core/audio';
 import { MonImg } from '../components/common';
+import { Art, hasOfficialArt } from '../components/Art';
 import type { MonsterId, SaveData } from '../../core/types';
 import { Mira, Scene6, monLabel } from './kit6';
 
@@ -18,7 +19,7 @@ export function Arrive6({ st, onFight }: { st: Stage6; onFight: () => void }) {
   const last = i >= st.intro.length;
   return (
     <div className="s6-arrive" data-testid="s6-arrive">
-      <Scene6 sky={st.sky} ground={st.ground}>
+      <Scene6 sky={st.sky} ground={st.ground} art={`v6.bg.${st.id}`}>
         <div className="s6-title"><b>{st.name}</b><span>{st.title}</span></div>
         {last && <div className="s6-boss" data-testid="s6-boss"><span className="s6-emblem">仮</span><b>{boss.name}</b><small>ボスのイラスト準備中</small></div>}
       </Scene6>
@@ -41,7 +42,7 @@ export function Field6({ st, prog, onVisit, onNext }: { st: Stage6; prog: Region
   const learned = V6_GIMMICK[st.id]?.learned ?? [];
   return (
     <div className="s6-field" data-testid="s6-field">
-      <Scene6 sky={st.sky} ground={st.ground} testId="s6-scene">
+      <Scene6 sky={st.sky} ground={st.ground} testId="s6-scene" art={`v6.bg.${st.id}`}>
         {st.spots.map((p) => (
           <button type="button" key={p.id} className={`s6-spot ${prog.spots.includes(p.id) ? 'seen' : ''} ${at === p.id ? 'cur' : ''}`} style={{ left: `${p.x}%`, top: `${p.y}%` }} onClick={() => { sfx('click'); setAt(p.id); onVisit(p.id); }} data-testid={`s6-spot-${p.id}`}>
             <i>{prog.spots.includes(p.id) ? '✓' : '？'}</i>{p.label}
@@ -51,6 +52,7 @@ export function Field6({ st, prog, onVisit, onNext }: { st: Stage6; prog: Region
       <div className="s6-side">
         {sp ? (
           <div className="s6-talk" data-testid="s6-talk">
+            {hasOfficialArt(`v6.npc.${st.id}.${sp.id}`) && <Art slot={`v6.npc.${st.id}.${sp.id}`} size={96} className="s6-npc" />}
             <b>{sp.who}（{sp.label}）</b>
             <p>{sp.line}</p>
             <div className="s6-got">手に入れたカード：{sp.cards.map((c) => <span key={c} className={`s6-card c-${st.board.nodes.find((n) => n.id === c)?.column}`}>{st.board.nodes.find((n) => n.id === c)?.body}</span>)}</div>
@@ -128,8 +130,8 @@ export function Recovery6({ st, prog, onNext }: { st: Stage6; prog: RegionProg; 
   return (
     <div className="s6-recovery" data-testid="s6-recovery">
       <div className="s6-ba">
-        <div className="b"><b>前</b><p>{st.before}</p></div>
-        <div className="a"><b>後</b><p>{st.after}</p></div>
+        <div className="b">{hasOfficialArt(`v6.recovery.${st.id}.before`) && <Art slot={`v6.recovery.${st.id}.before`} fit="cover" className="s6-ba-art" />}<b>前</b><p>{st.before}</p></div>
+        <div className="a">{hasOfficialArt(`v6.recovery.${st.id}.after`) && <Art slot={`v6.recovery.${st.id}.after`} fit="cover" className="s6-ba-art" />}<b>後</b><p>{st.after}</p></div>
       </div>
       {r && <div className="p6-metrics" data-testid="s6-rec-metrics">{st.metrics.map(([key, label, unit]) => <span key={key}>{label}<b>{String(r.metrics[key])}</b>{unit}</span>)}</div>}
       <div className="s6-who">はたらいたなかま：{opts.map((o) => <span key={o.id} className="s6-mchip">{o.monster === 'resident' ? '町の人' : <><MonImg id={o.monster as MonsterId} />{monLabel(o.monster)}</>}：{o.label}</span>)}</div>

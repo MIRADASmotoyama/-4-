@@ -1,4 +1,5 @@
 // v6 ミラセントラルのあと：全地域のふり返り → 100年後の未来をえらぶ → ゴールドシティ（発展編・任意）への案内。
+import { bgFor, hasOfficialArt } from '../components/Art';
 import { useGame, CloseBtn, MonImg } from '../components/common';
 import { closeOverlay, openScreen, saveNow } from '../../core/engine';
 import { store } from '../../core/store';
@@ -26,7 +27,7 @@ export function Ending6() {
   const g = useGame();
   const f = futureOf(g.save);
   return (
-    <div className="q6 e6" data-testid="ending6">
+    <div className="q6 e6" data-testid="ending6" style={hasOfficialArt('v6.ending.bg') ? { background: bgFor('v6.ending.bg', '', 0.35) } : undefined}>
       <CloseBtn onClick={() => { saveNow(); closeOverlay(); }} />
       <h2 className="e6-title">ミラワールドの冒険 ふり返り</h2>
       <div className="e6-grid">

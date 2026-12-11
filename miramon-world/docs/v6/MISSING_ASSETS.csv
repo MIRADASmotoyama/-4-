@@ -1,60 +1,60 @@
-﻿優先度,種類,仮ID,内容,使う画面,いまの表示（代わり）,推奨サイズ,メモ
-A,地域背景,v6.bg.stage04,トレードポート 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,海辺の港町・浜辺・回収センター・祭りの広場
-A,回復前後,v6.recovery.stage04.before/after,トレードポート 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」
-B,戦闘背景,v6.battlebg.stage04,トレードポート ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,
-C,地域紹介,region.stage04,トレードポート ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み
-A,地域背景,v6.bg.stage05,テックシティ・クラフトシティ 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,工房の町・組立ライン・検品台・出荷場
-A,回復前後,v6.recovery.stage05.before/after,テックシティ・クラフトシティ 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」
-B,戦闘背景,v6.battlebg.stage05,テックシティ・クラフトシティ ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,
-C,地域紹介,region.stage05,テックシティ・クラフトシティ ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み
-A,地域背景,v6.bg.stage06,ライフアイランド 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,離島・診療所・船着き場・薬の倉庫・学校
-A,回復前後,v6.recovery.stage06.before/after,ライフアイランド 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」
-B,戦闘背景,v6.battlebg.stage06,ライフアイランド ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,
-C,地域紹介,region.stage06,ライフアイランド ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み
-A,地域背景,v6.bg.stage07,リカバリータウン 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,大雨のあとの川ぞいの町・役場・避難所（体育館）・公園
-A,回復前後,v6.recovery.stage07.before/after,リカバリータウン 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」
-B,戦闘背景,v6.battlebg.stage07,リカバリータウン ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,
-C,地域紹介,region.stage07,リカバリータウン ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み
-A,地域背景,v6.bg.stage08,ミラセントラル 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,中央の都市・市場・浄水場・発電所・セントラルタワー
-A,回復前後,v6.recovery.stage08.before/after,ミラセントラル 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」
-B,戦闘背景,v6.battlebg.stage08,ミラセントラル ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,
-C,地域紹介,region.stage08,ミラセントラル ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み
-A,ボス,v6.boss.dusttide,ボス「ダストタイド」立ち絵（透過）,BattleScreen・Quest6 到着（stage04）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,ごみの波のボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い
-A,ボス,v6.boss.stopgear,ボス「ストップギア」立ち絵（透過）,BattleScreen・Quest6 到着（stage05）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,止まった歯車のボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い
-A,ボス,v6.boss.mistcall,ボス「ミストコール」立ち絵（透過）,BattleScreen・Quest6 到着（stage06）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,霧で連絡を止めるボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い
-A,ボス,v6.boss.stormguard,ボス「ストームガード」立ち絵（透過）,BattleScreen・Quest6 到着（stage07）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,嵐のボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い
-A,ボス,v6.boss.centralcore,ボス「セントラル・コア」立ち絵（透過）,BattleScreen・Quest6 到着（stage08）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,すべてのつながりを止める最終ボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い
-B,住民,v6.npc.stage04.beach,浜の清掃ボランティアのナミさん（砂浜）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage04.river,川の見守り係のセキさん（川の河口）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage04.harbor,漁師のハマさん（船着き場）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage04.center,回収センターのリサさん（回収センター）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage04.plaza,祭りの実行委員のコウくん（祭りの広場）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage05.orders,受付のミカさん（注文受付）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage05.assembly,職人のテツさん（組立ライン）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage05.inspect,検品係のユイさん（検品台）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage05.packing,出荷係のゴウさん（梱包・出荷場）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage05.shop,おもちゃ屋のハルさん（町のおもちゃ屋）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage06.clinic,看護師のマキさん（島の診療所）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage06.port,船長のカジさん（船着き場）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage06.pharmacy,薬剤師のヨシさん（薬と物資の倉庫）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage06.homes,おじいさんのトクさん（島の家々）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage06.school,保健の先生のアヤ先生（島の学校）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage07.office,防災係のオカさん（町役場）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage07.road,工事の人のダイさん（くずれた道）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage07.homes,おばあさんのフミさん（川ぞいの家）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage07.shelter,避難所係のサトさん（避難所（体育館））,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage07.park,小学生のリク（公園）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage08.market,市場のナナさん（中央市場）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage08.water,浄水場のミズキさん（浄水場）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage08.power,発電所のライさん（発電所）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage08.tower,町長のセンさん（セントラルタワー）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,住民,v6.npc.stage08.street,通りがかりのジンさん（大通り）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装
-B,遊びの部品,v6.play.stage04,ごみ12種のアイコン（ペットボトル・空きかん・乾電池・古い漁網・ぬれた紙くず・ライター・ボトルのふた・発泡スチロール・先のとがった物・食べ残し ほか）と回収箱3種,Play4Harbor,絵文字,各 128x128 透過,
-B,遊びの部品,v6.play.stage05,おもちゃの部品（外箱・中身・ラベル）と荷物・あて先ラベル,Play5Line,絵文字・文字,各 128x128 透過,
-B,遊びの部品,v6.play.stage06,予約カード・オンライン枠・船の便のアイコン,Play6Clinic,文字カード,各 128x128 透過,
-B,遊びの部品,v6.play.stage07,ハザードマップ（浸水・土砂くずれの重ね図）と町の地図タイル・避難所マーク,Play7Hazard,SVGの四角と色,各 128x128 透過,
-B,遊びの部品,v6.play.stage08,食料・水・電気のつながりジオラマの施設アイコン,Play8Diorama,絵文字・文字,各 128x128 透過,
-B,ゴールドシティ,v6.gold.bg,ゴールドシティの背景,Gold6Screen,色のみ,1280x720,発展編。お金の分け方（今使う・ためる・長く応援）を学ぶ街
-C,ゴールドシティ,v6.gold.icons,今使う／ためる／長く応援 の3つのアイコン,Gold6Screen,文字のみ,各 256x256 透過,
-B,エンディング,v6.ending.bg,全地域回復のエンディング背景,Ending6,グラデーション,1280x720,8地域がつながった世界
-C,練習口座,v6.practice.icon,練習口座のアイコン（通帳・ブタの貯金箱など）,Practice6 / メニュー,共通アイコン（coin）,256x256 透過,
+﻿優先度,種類,仮ID,差し込み枠,内容,使う画面,いまの表示（代わり）,推奨サイズ,メモ,保存先（届いたらここに置く）
+A,地域背景,v6.bg.stage04,登録済み（画像を置くと自動で切り替わる）,トレードポート 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,海辺の港町・浜辺・回収センター・祭りの広場,public/assets/v6/bg/stage04.webp
+A,回復前後,v6.recovery.stage04.before / v6.recovery.stage04.after,登録済み（画像を置くと自動で切り替わる）,トレードポート 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」,public/assets/v6/restore/stage04_before.webp / public/assets/v6/restore/stage04_after.webp
+B,戦闘背景,v6.battlebg.stage04,登録済み（画像を置くと自動で切り替わる）,トレードポート ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,,public/assets/v6/battlebg/stage04.webp
+C,地域紹介,region.stage04,登録済み（画像を置くと自動で切り替わる）,トレードポート ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み,public/assets/regions/stage04.webp
+A,地域背景,v6.bg.stage05,登録済み（画像を置くと自動で切り替わる）,テックシティ・クラフトシティ 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,工房の町・組立ライン・検品台・出荷場,public/assets/v6/bg/stage05.webp
+A,回復前後,v6.recovery.stage05.before / v6.recovery.stage05.after,登録済み（画像を置くと自動で切り替わる）,テックシティ・クラフトシティ 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」,public/assets/v6/restore/stage05_before.webp / public/assets/v6/restore/stage05_after.webp
+B,戦闘背景,v6.battlebg.stage05,登録済み（画像を置くと自動で切り替わる）,テックシティ・クラフトシティ ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,,public/assets/v6/battlebg/stage05.webp
+C,地域紹介,region.stage05,登録済み（画像を置くと自動で切り替わる）,テックシティ・クラフトシティ ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み,public/assets/regions/stage05.webp
+A,地域背景,v6.bg.stage06,登録済み（画像を置くと自動で切り替わる）,ライフアイランド 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,離島・診療所・船着き場・薬の倉庫・学校,public/assets/v6/bg/stage06.webp
+A,回復前後,v6.recovery.stage06.before / v6.recovery.stage06.after,登録済み（画像を置くと自動で切り替わる）,ライフアイランド 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」,public/assets/v6/restore/stage06_before.webp / public/assets/v6/restore/stage06_after.webp
+B,戦闘背景,v6.battlebg.stage06,登録済み（画像を置くと自動で切り替わる）,ライフアイランド ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,,public/assets/v6/battlebg/stage06.webp
+C,地域紹介,region.stage06,登録済み（画像を置くと自動で切り替わる）,ライフアイランド ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み,public/assets/regions/stage06.webp
+A,地域背景,v6.bg.stage07,登録済み（画像を置くと自動で切り替わる）,リカバリータウン 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,大雨のあとの川ぞいの町・役場・避難所（体育館）・公園,public/assets/v6/bg/stage07.webp
+A,回復前後,v6.recovery.stage07.before / v6.recovery.stage07.after,登録済み（画像を置くと自動で切り替わる）,リカバリータウン 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」,public/assets/v6/restore/stage07_before.webp / public/assets/v6/restore/stage07_after.webp
+B,戦闘背景,v6.battlebg.stage07,登録済み（画像を置くと自動で切り替わる）,リカバリータウン ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,,public/assets/v6/battlebg/stage07.webp
+C,地域紹介,region.stage07,登録済み（画像を置くと自動で切り替わる）,リカバリータウン ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み,public/assets/regions/stage07.webp
+A,地域背景,v6.bg.stage08,登録済み（画像を置くと自動で切り替わる）,ミラセントラル 地域の背景（探索画面）,Quest6 到着・調査・回復（Scene6）,色のグラデーション＋「背景イラスト準備中（仮の色）」,1280x720,中央の都市・市場・浄水場・発電所・セントラルタワー,public/assets/v6/bg/stage08.webp
+A,回復前後,v6.recovery.stage08.before / v6.recovery.stage08.after,登録済み（画像を置くと自動で切り替わる）,ミラセントラル 回復前・回復後の2枚,Quest6 回復（Recovery6）,文字のみ,1280x720（2枚）,同じ構図で「前」「後」,public/assets/v6/restore/stage08_before.webp / public/assets/v6/restore/stage08_after.webp
+B,戦闘背景,v6.battlebg.stage08,登録済み（画像を置くと自動で切り替わる）,ミラセントラル ボス戦の背景,BattleScreen（bt-bg v6）,グラデーション背景,1280x720,,public/assets/v6/battlebg/stage08.webp
+C,地域紹介,region.stage08,登録済み（画像を置くと自動で切り替わる）,ミラセントラル ワールドマップ地域パネル,WorldMapScreen 右パネル,既存の art-slot が missing のまま（タイトル画像にフォールバック）,768x432,art-slots.json に登録済み,public/assets/regions/stage08.webp
+A,ボス,v6.boss.dusttide,登録済み（画像を置くと自動で切り替わる）,ボス「ダストタイド」立ち絵（透過）,BattleScreen・Quest6 到着（stage04）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,ごみの波のボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い,public/assets/v6/bosses/dusttide.webp
+A,ボス,v6.boss.stopgear,登録済み（画像を置くと自動で切り替わる）,ボス「ストップギア」立ち絵（透過）,BattleScreen・Quest6 到着（stage05）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,止まった歯車のボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い,public/assets/v6/bosses/stopgear.webp
+A,ボス,v6.boss.mistcall,登録済み（画像を置くと自動で切り替わる）,ボス「ミストコール」立ち絵（透過）,BattleScreen・Quest6 到着（stage06）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,霧で連絡を止めるボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い,public/assets/v6/bosses/mistcall.webp
+A,ボス,v6.boss.stormguard,登録済み（画像を置くと自動で切り替わる）,ボス「ストームガード」立ち絵（透過）,BattleScreen・Quest6 到着（stage07）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,嵐のボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い,public/assets/v6/bosses/stormguard.webp
+A,ボス,v6.boss.centralcore,登録済み（画像を置くと自動で切り替わる）,ボス「セントラル・コア」立ち絵（透過）,BattleScreen・Quest6 到着（stage08）,名前入りの円形エンブレム「ボスのイラスト準備中」,1024x1024 透過PNG/WebP,すべてのつながりを止める最終ボス。こわすぎない表情。回復後に元の姿へもどる版もあると良い,public/assets/v6/bosses/centralcore.webp
+B,住民,v6.npc.stage04.beach,登録済み（画像を置くと自動で切り替わる）,浜の清掃ボランティアのナミさん（砂浜）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage04_beach.webp
+B,住民,v6.npc.stage04.river,登録済み（画像を置くと自動で切り替わる）,川の見守り係のセキさん（川の河口）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage04_river.webp
+B,住民,v6.npc.stage04.harbor,登録済み（画像を置くと自動で切り替わる）,漁師のハマさん（船着き場）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage04_harbor.webp
+B,住民,v6.npc.stage04.center,登録済み（画像を置くと自動で切り替わる）,回収センターのリサさん（回収センター）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage04_center.webp
+B,住民,v6.npc.stage04.plaza,登録済み（画像を置くと自動で切り替わる）,祭りの実行委員のコウくん（祭りの広場）,Quest6 調査（stage04）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage04_plaza.webp
+B,住民,v6.npc.stage05.orders,登録済み（画像を置くと自動で切り替わる）,受付のミカさん（注文受付）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage05_orders.webp
+B,住民,v6.npc.stage05.assembly,登録済み（画像を置くと自動で切り替わる）,職人のテツさん（組立ライン）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage05_assembly.webp
+B,住民,v6.npc.stage05.inspect,登録済み（画像を置くと自動で切り替わる）,検品係のユイさん（検品台）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage05_inspect.webp
+B,住民,v6.npc.stage05.packing,登録済み（画像を置くと自動で切り替わる）,出荷係のゴウさん（梱包・出荷場）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage05_packing.webp
+B,住民,v6.npc.stage05.shop,登録済み（画像を置くと自動で切り替わる）,おもちゃ屋のハルさん（町のおもちゃ屋）,Quest6 調査（stage05）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage05_shop.webp
+B,住民,v6.npc.stage06.clinic,登録済み（画像を置くと自動で切り替わる）,看護師のマキさん（島の診療所）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage06_clinic.webp
+B,住民,v6.npc.stage06.port,登録済み（画像を置くと自動で切り替わる）,船長のカジさん（船着き場）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage06_port.webp
+B,住民,v6.npc.stage06.pharmacy,登録済み（画像を置くと自動で切り替わる）,薬剤師のヨシさん（薬と物資の倉庫）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage06_pharmacy.webp
+B,住民,v6.npc.stage06.homes,登録済み（画像を置くと自動で切り替わる）,おじいさんのトクさん（島の家々）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage06_homes.webp
+B,住民,v6.npc.stage06.school,登録済み（画像を置くと自動で切り替わる）,保健の先生のアヤ先生（島の学校）,Quest6 調査（stage06）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage06_school.webp
+B,住民,v6.npc.stage07.office,登録済み（画像を置くと自動で切り替わる）,防災係のオカさん（町役場）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage07_office.webp
+B,住民,v6.npc.stage07.road,登録済み（画像を置くと自動で切り替わる）,工事の人のダイさん（くずれた道）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage07_road.webp
+B,住民,v6.npc.stage07.homes,登録済み（画像を置くと自動で切り替わる）,おばあさんのフミさん（川ぞいの家）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage07_homes.webp
+B,住民,v6.npc.stage07.shelter,登録済み（画像を置くと自動で切り替わる）,避難所係のサトさん（避難所（体育館））,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage07_shelter.webp
+B,住民,v6.npc.stage07.park,登録済み（画像を置くと自動で切り替わる）,小学生のリク（公園）,Quest6 調査（stage07）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage07_park.webp
+B,住民,v6.npc.stage08.market,登録済み（画像を置くと自動で切り替わる）,市場のナナさん（中央市場）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage08_market.webp
+B,住民,v6.npc.stage08.water,登録済み（画像を置くと自動で切り替わる）,浄水場のミズキさん（浄水場）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage08_water.webp
+B,住民,v6.npc.stage08.power,登録済み（画像を置くと自動で切り替わる）,発電所のライさん（発電所）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage08_power.webp
+B,住民,v6.npc.stage08.tower,登録済み（画像を置くと自動で切り替わる）,町長のセンさん（セントラルタワー）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage08_tower.webp
+B,住民,v6.npc.stage08.street,登録済み（画像を置くと自動で切り替わる）,通りがかりのジンさん（大通り）,Quest6 調査（stage08）,名前のみ（顔なし）,512x512 透過,子どもに親しみやすい表情・職業がわかる服装,public/assets/v6/npc/stage08_street.webp
+B,遊びの部品,v6.play.stage04,未登録（画面の改修が必要）,ごみ12種のアイコン（ペットボトル・空きかん・乾電池・古い漁網・ぬれた紙くず・ライター・ボトルのふた・発泡スチロール・先のとがった物・食べ残し ほか）と回収箱3種,Play4Harbor,絵文字,各 128x128 透過,,
+B,遊びの部品,v6.play.stage05,未登録（画面の改修が必要）,おもちゃの部品（外箱・中身・ラベル）と荷物・あて先ラベル,Play5Line,絵文字・文字,各 128x128 透過,,
+B,遊びの部品,v6.play.stage06,未登録（画面の改修が必要）,予約カード・オンライン枠・船の便のアイコン,Play6Clinic,文字カード,各 128x128 透過,,
+B,遊びの部品,v6.play.stage07,未登録（画面の改修が必要）,ハザードマップ（浸水・土砂くずれの重ね図）と町の地図タイル・避難所マーク,Play7Hazard,SVGの四角と色,各 128x128 透過,,
+B,遊びの部品,v6.play.stage08,未登録（画面の改修が必要）,食料・水・電気のつながりジオラマの施設アイコン,Play8Diorama,絵文字・文字,各 128x128 透過,,
+B,ゴールドシティ,v6.gold.bg,登録済み（画像を置くと自動で切り替わる）,ゴールドシティの背景,Gold6Screen,色のみ,1280x720,発展編。お金の分け方（今使う・ためる・長く応援）を学ぶ街,public/assets/v6/bg/gold.webp
+C,ゴールドシティ,v6.gold.icons,未登録（画面の改修が必要）,今使う／ためる／長く応援 の3つのアイコン,Gold6Screen,文字のみ,各 256x256 透過,,
+B,エンディング,v6.ending.bg,登録済み（画像を置くと自動で切り替わる）,全地域回復のエンディング背景,Ending6,グラデーション,1280x720,8地域がつながった世界,public/assets/v6/bg/ending.webp
+C,練習口座,v6.practice.icon,未登録（画面の改修が必要）,練習口座のアイコン（通帳・ブタの貯金箱など）,Practice6 / メニュー,共通アイコン（coin）,256x256 透過,,

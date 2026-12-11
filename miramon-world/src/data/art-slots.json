@@ -7183,7 +7183,7 @@
    "reference": [],
    "fallback": "icon:star",
    "prompt": "(ChatGPT made; adopted as is)",
-   "need": "quality"
+   "need": "required"
   },
   {
    "transparent": false,
@@ -7203,7 +7203,7 @@
    "reference": [],
    "fallback": "icon:star",
    "prompt": "(ChatGPT made; adopted as is)",
-   "need": "quality"
+   "need": "required"
   },
   {
    "transparent": false,
@@ -7223,7 +7223,7 @@
    "reference": [],
    "fallback": "icon:star",
    "prompt": "(ChatGPT made; adopted as is)",
-   "need": "quality"
+   "need": "required"
   },
   {
    "transparent": false,
@@ -10646,6 +10646,1155 @@
    "fallback": "img:assets/monsters/coin.webp",
    "prompt": "Coinmon (official reference) reading newspaper cards with plus and minus marks, a magnifying glass. No text, no numbers, no logos. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.bg.stage04",
+   "name": "v6 背景：トレードポート",
+   "category": "background",
+   "screens": [
+    "トレードポート（到着・調査・回復）"
+   ],
+   "purpose": "地域の探索画面の背景（今は空と地面の色＋「背景イラスト準備中」）",
+   "file": "assets/v6/bg/stage04.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Wide background of a seaside trade port town with a beach, river mouth, fishing pier, recycling center and festival plaza, daytime, room for UI at the bottom. No people in front. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.battlebg.stage04",
+   "name": "v6 ボス戦の背景：トレードポート",
+   "category": "background",
+   "screens": [
+    "ボス戦"
+   ],
+   "purpose": "ボス戦の背景（今はグラデーション）",
+   "file": "assets/v6/battlebg/stage04.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Battle backdrop for a seaside trade port town with a beach, river mouth, fishing pier, recycling center and festival plaza, dramatic sky but child-friendly, empty center stage. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage04.before",
+   "name": "v6 回復前：トレードポート",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage04_before.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a seaside trade port town with a beach, river mouth, fishing pier, recycling center and festival plaza, troubled state before the problem is solved, a little gloomy. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage04.after",
+   "name": "v6 回復後：トレードポート",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage04_after.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a seaside trade port town with a beach, river mouth, fishing pier, recycling center and festival plaza, same composition after the problem is solved, bright and lively. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage04.beach",
+   "name": "v6 住民：浜の清掃ボランティアのナミさん",
+   "category": "character",
+   "screens": [
+    "トレードポート（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage04_beach.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 浜の清掃ボランティアのナミさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage04.river",
+   "name": "v6 住民：川の見守り係のセキさん",
+   "category": "character",
+   "screens": [
+    "トレードポート（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage04_river.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 川の見守り係のセキさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage04.harbor",
+   "name": "v6 住民：漁師のハマさん",
+   "category": "character",
+   "screens": [
+    "トレードポート（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage04_harbor.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 漁師のハマさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage04.center",
+   "name": "v6 住民：回収センターのリサさん",
+   "category": "character",
+   "screens": [
+    "トレードポート（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage04_center.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 回収センターのリサさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage04.plaza",
+   "name": "v6 住民：祭りの実行委員のコウくん",
+   "category": "character",
+   "screens": [
+    "トレードポート（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage04_plaza.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 祭りの実行委員のコウくん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.bg.stage05",
+   "name": "v6 背景：テックシティ・クラフトシティ",
+   "category": "background",
+   "screens": [
+    "テックシティ・クラフトシティ（到着・調査・回復）"
+   ],
+   "purpose": "地域の探索画面の背景（今は空と地面の色＋「背景イラスト準備中」）",
+   "file": "assets/v6/bg/stage05.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Wide background of a craft and technology town with a workshop, assembly line, inspection table and shipping yard, daytime, room for UI at the bottom. No people in front. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.battlebg.stage05",
+   "name": "v6 ボス戦の背景：テックシティ・クラフトシティ",
+   "category": "background",
+   "screens": [
+    "ボス戦"
+   ],
+   "purpose": "ボス戦の背景（今はグラデーション）",
+   "file": "assets/v6/battlebg/stage05.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Battle backdrop for a craft and technology town with a workshop, assembly line, inspection table and shipping yard, dramatic sky but child-friendly, empty center stage. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage05.before",
+   "name": "v6 回復前：テックシティ・クラフトシティ",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage05_before.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a craft and technology town with a workshop, assembly line, inspection table and shipping yard, troubled state before the problem is solved, a little gloomy. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage05.after",
+   "name": "v6 回復後：テックシティ・クラフトシティ",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage05_after.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a craft and technology town with a workshop, assembly line, inspection table and shipping yard, same composition after the problem is solved, bright and lively. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage05.orders",
+   "name": "v6 住民：受付のミカさん",
+   "category": "character",
+   "screens": [
+    "テックシティ・クラフトシティ（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage05_orders.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 受付のミカさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage05.assembly",
+   "name": "v6 住民：職人のテツさん",
+   "category": "character",
+   "screens": [
+    "テックシティ・クラフトシティ（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage05_assembly.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 職人のテツさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage05.inspect",
+   "name": "v6 住民：検品係のユイさん",
+   "category": "character",
+   "screens": [
+    "テックシティ・クラフトシティ（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage05_inspect.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 検品係のユイさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage05.packing",
+   "name": "v6 住民：出荷係のゴウさん",
+   "category": "character",
+   "screens": [
+    "テックシティ・クラフトシティ（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage05_packing.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 出荷係のゴウさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage05.shop",
+   "name": "v6 住民：おもちゃ屋のハルさん",
+   "category": "character",
+   "screens": [
+    "テックシティ・クラフトシティ（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage05_shop.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of おもちゃ屋のハルさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.bg.stage06",
+   "name": "v6 背景：ライフアイランド",
+   "category": "background",
+   "screens": [
+    "ライフアイランド（到着・調査・回復）"
+   ],
+   "purpose": "地域の探索画面の背景（今は空と地面の色＋「背景イラスト準備中」）",
+   "file": "assets/v6/bg/stage06.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Wide background of a small island with a clinic, ferry pier, medicine warehouse, houses and a school, sea all around, daytime, room for UI at the bottom. No people in front. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.battlebg.stage06",
+   "name": "v6 ボス戦の背景：ライフアイランド",
+   "category": "background",
+   "screens": [
+    "ボス戦"
+   ],
+   "purpose": "ボス戦の背景（今はグラデーション）",
+   "file": "assets/v6/battlebg/stage06.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Battle backdrop for a small island with a clinic, ferry pier, medicine warehouse, houses and a school, sea all around, dramatic sky but child-friendly, empty center stage. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage06.before",
+   "name": "v6 回復前：ライフアイランド",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage06_before.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a small island with a clinic, ferry pier, medicine warehouse, houses and a school, sea all around, troubled state before the problem is solved, a little gloomy. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage06.after",
+   "name": "v6 回復後：ライフアイランド",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage06_after.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a small island with a clinic, ferry pier, medicine warehouse, houses and a school, sea all around, same composition after the problem is solved, bright and lively. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage06.clinic",
+   "name": "v6 住民：看護師のマキさん",
+   "category": "character",
+   "screens": [
+    "ライフアイランド（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage06_clinic.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 看護師のマキさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage06.port",
+   "name": "v6 住民：船長のカジさん",
+   "category": "character",
+   "screens": [
+    "ライフアイランド（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage06_port.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 船長のカジさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage06.pharmacy",
+   "name": "v6 住民：薬剤師のヨシさん",
+   "category": "character",
+   "screens": [
+    "ライフアイランド（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage06_pharmacy.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 薬剤師のヨシさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage06.homes",
+   "name": "v6 住民：おじいさんのトクさん",
+   "category": "character",
+   "screens": [
+    "ライフアイランド（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage06_homes.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of おじいさんのトクさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage06.school",
+   "name": "v6 住民：保健の先生のアヤ先生",
+   "category": "character",
+   "screens": [
+    "ライフアイランド（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage06_school.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 保健の先生のアヤ先生 (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.bg.stage07",
+   "name": "v6 背景：リカバリータウン",
+   "category": "background",
+   "screens": [
+    "リカバリータウン（到着・調査・回復）"
+   ],
+   "purpose": "地域の探索画面の背景（今は空と地面の色＋「背景イラスト準備中」）",
+   "file": "assets/v6/bg/stage07.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Wide background of a riverside town after heavy rain: town hall, damaged road, houses by the river, a school gym used as a shelter, a park on high ground, daytime, room for UI at the bottom. No people in front. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.battlebg.stage07",
+   "name": "v6 ボス戦の背景：リカバリータウン",
+   "category": "background",
+   "screens": [
+    "ボス戦"
+   ],
+   "purpose": "ボス戦の背景（今はグラデーション）",
+   "file": "assets/v6/battlebg/stage07.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Battle backdrop for a riverside town after heavy rain: town hall, damaged road, houses by the river, a school gym used as a shelter, a park on high ground, dramatic sky but child-friendly, empty center stage. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage07.before",
+   "name": "v6 回復前：リカバリータウン",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage07_before.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a riverside town after heavy rain: town hall, damaged road, houses by the river, a school gym used as a shelter, a park on high ground, troubled state before the problem is solved, a little gloomy. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage07.after",
+   "name": "v6 回復後：リカバリータウン",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage07_after.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a riverside town after heavy rain: town hall, damaged road, houses by the river, a school gym used as a shelter, a park on high ground, same composition after the problem is solved, bright and lively. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage07.office",
+   "name": "v6 住民：防災係のオカさん",
+   "category": "character",
+   "screens": [
+    "リカバリータウン（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage07_office.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 防災係のオカさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage07.road",
+   "name": "v6 住民：工事の人のダイさん",
+   "category": "character",
+   "screens": [
+    "リカバリータウン（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage07_road.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 工事の人のダイさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage07.homes",
+   "name": "v6 住民：おばあさんのフミさん",
+   "category": "character",
+   "screens": [
+    "リカバリータウン（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage07_homes.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of おばあさんのフミさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage07.shelter",
+   "name": "v6 住民：避難所係のサトさん",
+   "category": "character",
+   "screens": [
+    "リカバリータウン（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage07_shelter.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 避難所係のサトさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage07.park",
+   "name": "v6 住民：小学生のリク",
+   "category": "character",
+   "screens": [
+    "リカバリータウン（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage07_park.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 小学生のリク (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.bg.stage08",
+   "name": "v6 背景：ミラセントラル",
+   "category": "background",
+   "screens": [
+    "ミラセントラル（到着・調査・回復）"
+   ],
+   "purpose": "地域の探索画面の背景（今は空と地面の色＋「背景イラスト準備中」）",
+   "file": "assets/v6/bg/stage08.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Wide background of a central city where food, water and electricity connect: market, water purification plant, power plant, central tower, main street, daytime, room for UI at the bottom. No people in front. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.battlebg.stage08",
+   "name": "v6 ボス戦の背景：ミラセントラル",
+   "category": "background",
+   "screens": [
+    "ボス戦"
+   ],
+   "purpose": "ボス戦の背景（今はグラデーション）",
+   "file": "assets/v6/battlebg/stage08.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Battle backdrop for a central city where food, water and electricity connect: market, water purification plant, power plant, central tower, main street, dramatic sky but child-friendly, empty center stage. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage08.before",
+   "name": "v6 回復前：ミラセントラル",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage08_before.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a central city where food, water and electricity connect: market, water purification plant, power plant, central tower, main street, troubled state before the problem is solved, a little gloomy. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.recovery.stage08.after",
+   "name": "v6 回復後：ミラセントラル",
+   "category": "region",
+   "screens": [
+    "回復（前と後）"
+   ],
+   "purpose": "地域の回復前・回復後（同じ構図の2枚）",
+   "file": "assets/v6/restore/stage08_after.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a central city where food, water and electricity connect: market, water purification plant, power plant, central tower, main street, same composition after the problem is solved, bright and lively. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage08.market",
+   "name": "v6 住民：市場のナナさん",
+   "category": "character",
+   "screens": [
+    "ミラセントラル（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage08_market.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 市場のナナさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage08.water",
+   "name": "v6 住民：浄水場のミズキさん",
+   "category": "character",
+   "screens": [
+    "ミラセントラル（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage08_water.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 浄水場のミズキさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage08.power",
+   "name": "v6 住民：発電所のライさん",
+   "category": "character",
+   "screens": [
+    "ミラセントラル（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage08_power.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 発電所のライさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage08.tower",
+   "name": "v6 住民：町長のセンさん",
+   "category": "character",
+   "screens": [
+    "ミラセントラル（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage08_tower.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 町長のセンさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.npc.stage08.street",
+   "name": "v6 住民：通りがかりのジンさん",
+   "category": "character",
+   "screens": [
+    "ミラセントラル（調査）"
+   ],
+   "purpose": "調査で話を聞く住民の顔（今は名前の文字だけ）",
+   "file": "assets/v6/npc/stage08_street.webp",
+   "size": "512x512",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Friendly bust portrait of 通りがかりのジンさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.boss.dusttide",
+   "name": "v6 ボス：ダストタイド",
+   "category": "boss",
+   "screens": [
+    "ボス戦",
+    "stage04 到着"
+   ],
+   "purpose": "ボスの立ち絵（今は名前入りの円形エンブレム「ボスのイラスト準備中」）",
+   "file": "assets/v6/bosses/dusttide.webp",
+   "size": "1024x1024",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a wave-shaped monster made of floating litter, more mischievous than scary. Full body, transparent background, readable silhouette. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.boss.stopgear",
+   "name": "v6 ボス：ストップギア",
+   "category": "boss",
+   "screens": [
+    "ボス戦",
+    "stage05 到着"
+   ],
+   "purpose": "ボスの立ち絵（今は名前入りの円形エンブレム「ボスのイラスト準備中」）",
+   "file": "assets/v6/bosses/stopgear.webp",
+   "size": "1024x1024",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a monster of stuck gears and a red stop signal, clunky and grumpy. Full body, transparent background, readable silhouette. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.boss.mistcall",
+   "name": "v6 ボス：ミストコール",
+   "category": "boss",
+   "screens": [
+    "ボス戦",
+    "stage06 到着"
+   ],
+   "purpose": "ボスの立ち絵（今は名前入りの円形エンブレム「ボスのイラスト準備中」）",
+   "file": "assets/v6/bosses/mistcall.webp",
+   "size": "1024x1024",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a fog monster that cuts radio waves, with blurry antennas. Full body, transparent background, readable silhouette. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.boss.stormguard",
+   "name": "v6 ボス：ストームガード",
+   "category": "boss",
+   "screens": [
+    "ボス戦",
+    "stage07 到着"
+   ],
+   "purpose": "ボスの立ち絵（今は名前入りの円形エンブレム「ボスのイラスト準備中」）",
+   "file": "assets/v6/bosses/stormguard.webp",
+   "size": "1024x1024",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a storm-cloud guardian with rain and wind, not frightening for children. Full body, transparent background, readable silhouette. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "A",
+   "status": "missing",
+   "id": "v6.boss.centralcore",
+   "name": "v6 ボス：セントラル・コア",
+   "category": "boss",
+   "screens": [
+    "ボス戦",
+    "stage08 到着"
+   ],
+   "purpose": "ボスの立ち絵（今は名前入りの円形エンブレム「ボスのイラスト準備中」）",
+   "file": "assets/v6/bosses/centralcore.webp",
+   "size": "1024x1024",
+   "aspect": "1:1",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "a big glowing core linked to food, water and power cables, final boss. Full body, transparent background, readable silhouette. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.gold.bg",
+   "name": "v6 ゴールドシティの背景",
+   "category": "background",
+   "screens": [
+    "ゴールドシティ"
+   ],
+   "purpose": "お金の分け方を学ぶ街の背景",
+   "file": "assets/v6/bg/gold.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "A bright golden town with a bank, a market and a savings tower, calm and friendly. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v6.ending.bg",
+   "name": "v6 エンディングの背景",
+   "category": "ending",
+   "screens": [
+    "エンディング（第8のあと）"
+   ],
+   "purpose": "8地域がつながった世界",
+   "file": "assets/v6/bg/ending.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "design/v6-20261211/V6_DESIGN.md",
+    "docs/v6/MISSING_ASSETS.csv"
+   ],
+   "fallback": "none",
+   "prompt": "A panoramic world map view where eight regions are connected by roads, rivers and power lines, celebrating. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
   }
  ]
 }

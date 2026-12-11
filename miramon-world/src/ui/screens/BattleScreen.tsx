@@ -3,7 +3,7 @@
 import { TEST_HOOKS } from '../../core/buildFlags';
 import { useEffect, useMemo, useState } from 'react';
 import { bossSupportFor } from '../../core/v5/bossSupport';
-import { Art, hasOfficialArt } from '../components/Art';
+import { Art, artSlot, bgFor, hasOfficialArt } from '../components/Art';
 import { Btn, CloseBtn, MonImg, Panel, useGame } from '../components/common';
 import { Icon } from '../components/Icon';
 import { MONSTER_MAP } from '../../content/monsters';
@@ -233,7 +233,7 @@ export function BattleScreen() {
   const line = mode === 'initial' ? storyScene(stage, 'first_boss')?.line : storyScene(stage, 'rematch')?.line;
   return (
     <div className="bt-screen" data-testid="battle">
-      <div className={`bt-bg ${v6 ? 'v6' : ''}`} style={v6 ? undefined : { backgroundImage: `url(assets/v4/battle_bg/${boss.id}.webp)` }} />
+      <div className={`bt-bg ${v6 && !hasOfficialArt(`v6.battlebg.${boss.stage}`) ? 'v6' : ''}`} style={v6 ? (hasOfficialArt(`v6.battlebg.${boss.stage}`) ? { background: bgFor(`v6.battlebg.${boss.stage}`, '', 0) } : undefined) : { backgroundImage: `url(assets/v4/battle_bg/${boss.id}.webp)` }} />
       <div className="bt-top">
         <div className="bt-bossbar">
           <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontSize: 22 }}>{boss.name}</b><span className="chip">{mode === 'initial' ? (raid ? '襲来：実験室の設備を2ターン守る' : '初戦：バリアあり') : '最終戦：作戦の鍵でバリア解除'}　ターン {st.turn + 1}</span></div>
@@ -257,7 +257,7 @@ export function BattleScreen() {
         <div className="bt-foe">
           <div className="bt-shadow big" />
           {(st.boss.barrier || intro) && <div className={`bt-barrier ${intro ? 'breaking' : ''}`} data-testid={intro ? 'bt-barrier-break' : 'bt-barrier'} />}
-          {v6 ? <div className={`bt-boss bt-emblem ${anim?.hit ? 'hit' : ''}`} data-testid="bt-emblem"><span className="em-k">仮</span><b className="em-n">{boss.name}</b><em className="em-w">ボスのイラスト準備中</em></div> : <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={`assets/v4/bosses/${boss.id}.webp`} alt={boss.name} />}
+          {v6 && hasOfficialArt(`v6.boss.${boss.id}`) ? <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={artSlot(`v6.boss.${boss.id}`)!.file} alt={boss.name} /> : v6 ? <div className={`bt-boss bt-emblem ${anim?.hit ? 'hit' : ''}`} data-testid="bt-emblem"><span className="em-k">仮</span><b className="em-n">{boss.name}</b><em className="em-w">ボスのイラスト準備中</em></div> : <img className={`bt-boss ${anim?.hit ? 'hit' : ''}`} src={`assets/v4/bosses/${boss.id}.webp`} alt={boss.name} />}
           {pops.filter((x) => x.who === 'boss').map((x) => <span key={x.key} className={`bt-pop ${x.kind}`}>{x.text}</span>)}
           {intro && <div className="bt-introtext">作戦の鍵でバリアをこわした！</div>}
         </div>

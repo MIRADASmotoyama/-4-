@@ -1,7 +1,7 @@
 # DESIGN_REQUESTS — ChatGPT に依頼する画面デザイン・不足イラスト
 
 > 役割分担（CLAUDE.md）：画面デザイン・イラストは ChatGPT、実装は Claude Code。Canva による生成は停止中。
-> 最終更新：2026-12-08（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（196件）を参照。
+> 最終更新：2026-12-11（`npm run assets:docs` で再生成）。個別のイラスト素材の詳細指示は **ASSET_REQUESTS.md**（211件）を参照。
 
 ## 1. 画面デザインの依頼
 
@@ -33,21 +33,21 @@
 | 探索の同行 | `mon.ener.3` `mon.seed.3` `mon.dro.2` `mon.dro.3` `mon.friz.3` `mon.gear.2` ほか | 13 |
 | 結果「ミラモンのはたらき」（施設の上に重ねる） | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
 | 計画画面のジオラマ | `sprite.work.tech` `sprite.work.agri` `sprite.work.ener` `sprite.work.logi` `sprite.work.aqua` `sprite.work.seed` ほか | 12 |
-| 仲間ミッション（加入） | `v5.mission.tech.r` `v5.mission.agri.r` `v5.mission.ener.r` `v5.mission.logi.r` `v5.mission.aqua.r` `v5.mission.seed.r` ほか | 12 |
-| 進化ミッション | `v5.mission.tech.e` `v5.mission.agri.e` `v5.mission.ener.e` `v5.mission.logi.e` `v5.mission.aqua.e` `v5.mission.seed.e` ほか | 12 |
 | 探索マップ（同行） | `sprite.mon.tech` `sprite.mon.agri` `sprite.mon.ener` `sprite.mon.logi` `sprite.mon.aqua` `sprite.mon.seed` ほか | 12 |
 | 出会い | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | ミニゲーム | `face.mon.tech` `face.mon.agri` `face.mon.ener` `face.mon.logi` `face.mon.aqua` `face.mon.seed` ほか | 12 |
 | 修理・水路・回路・氷・組立ミニゲーム | `mg.machine` `mg.gear_l` `mg.gear_m` `mg.gear_s` `mg.bolt` `mg.cable` ほか | 10 |
+| ボス戦 | `v6.boss.dusttide` `v6.boss.stopgear` `v6.boss.mistcall` `v6.boss.stormguard` `v6.boss.centralcore` `v6.battlebg.stage04` ほか | 10 |
+| 回復（前と後） | `v6.recovery.stage04.before` `v6.recovery.stage04.after` `v6.recovery.stage05.before` `v6.recovery.stage05.after` `v6.recovery.stage06.before` `v6.recovery.stage06.after` ほか | 10 |
 | ステージ出発 | `bg.greenland.before` `bg.aquavalley.before` `bg.voltmountain.before` `region.stage04` `region.stage05` `region.stage06` ほか | 9 |
-| 探究ミッション（本部） | `v5.s1.site.farm` `v5.s1.site.store` `v5.s1.site.truck` `v5.s1.site.market` `v5.s1.site.home` `v5.s2.lab` ほか | 9 |
 | 事前学習（タイムトラベル） | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
 | 投資のれんしゅう | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
 | ふりかえり：現実の会社 | `tt.navigator` `tt.era1` `tt.era2` `tt.era3` `tt.era4` `tt.company` | 6 |
 | ワールドマップ（地域パネル） | `region.stage04` `region.stage05` `region.stage06` `region.stage07` `region.stage08` `region.bonus` | 6 |
 | 企業図鑑 | `company.kubota` `company.sakata` `company.nichirei_logi` `company.mira_energy` `company.mira_logitech` | 5 |
-| 結果画面 | `bg.greenland.before` `bg.greenland.after` `bg.aquavalley.after` `bg.voltmountain.after` | 4 |
-| 配送センターの解決（相棒ごとの解き方カード） | `scene.prologue.tech` `scene.prologue.ener` `scene.prologue.logi` `scene.prologue.agri` | 4 |
+| トレードポート（調査） | `v6.npc.stage04.beach` `v6.npc.stage04.river` `v6.npc.stage04.harbor` `v6.npc.stage04.center` `v6.npc.stage04.plaza` | 5 |
+| テックシティ・クラフトシティ（調査） | `v6.npc.stage05.orders` `v6.npc.stage05.assembly` `v6.npc.stage05.inspect` `v6.npc.stage05.packing` `v6.npc.stage05.shop` | 5 |
+| ライフアイランド（調査） | `v6.npc.stage06.clinic` `v6.npc.stage06.port` `v6.npc.stage06.pharmacy` `v6.npc.stage06.homes` `v6.npc.stage06.school` | 5 |
 
 ## 3. 優先度Aのイラスト（まず作ってほしいもの）
 
@@ -92,6 +92,16 @@
 - **事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列）** → `public/assets/tt/era3.webp`（1280x720）
 - **事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる）** → `public/assets/tt/era4.webp`（1280x720）
 - **事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし）** → `public/assets/tt/company.webp`（1280x720）
+- **v6 背景：トレードポート** → `public/assets/v6/bg/stage04.webp`（1280x720）
+- **v6 背景：テックシティ・クラフトシティ** → `public/assets/v6/bg/stage05.webp`（1280x720）
+- **v6 背景：ライフアイランド** → `public/assets/v6/bg/stage06.webp`（1280x720）
+- **v6 背景：リカバリータウン** → `public/assets/v6/bg/stage07.webp`（1280x720）
+- **v6 背景：ミラセントラル** → `public/assets/v6/bg/stage08.webp`（1280x720）
+- **v6 ボス：ダストタイド** → `public/assets/v6/bosses/dusttide.webp`（1024x1024・透過）
+- **v6 ボス：ストップギア** → `public/assets/v6/bosses/stopgear.webp`（1024x1024・透過）
+- **v6 ボス：ミストコール** → `public/assets/v6/bosses/mistcall.webp`（1024x1024・透過）
+- **v6 ボス：ストームガード** → `public/assets/v6/bosses/stormguard.webp`（1024x1024・透過）
+- **v6 ボス：セントラル・コア** → `public/assets/v6/bosses/centralcore.webp`（1024x1024・透過）
 
 ## 4. 守ってほしいこと
 - 既存キャラクター（主人公・ミラ博士・NPC・ミラモン12体）の顔・配色・特徴を変えない。参考：`design/source-art/`

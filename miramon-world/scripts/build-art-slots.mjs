@@ -2,6 +2,7 @@
 // Run: node scripts/build-art-slots.mjs  → writes src/data/art-slots.json
 // Each slot: where the final ChatGPT-made image goes, what the UI shows until then (fallback), and the generation prompt.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { addV6Slots } from './art-slots-v6.mjs';
 
 const STYLE = 'Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.';
 const D = 'docs/design/2026-11-30';
@@ -341,8 +342,11 @@ for (const [id, name, fb, desc] of V5Q) add({
   reference: ['design/v5-20261208/SPECS_V5.md'], priority: 'C', fallback: fb, prompt: `${desc}. No text, no numbers, no logos. ${STYLE}`,
 });
 
+// v6: stages 4–8, Gold City, ending (scripts/art-slots-v6.mjs)
+addV6Slots(add, STYLE);
+
 // required for the main flow (screens every player sees) vs. quality-up extras
-const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region']);
+const REQUIRED = new Set(['board-card', 'facility', 'background', 'monster-evolution', 'tech', 'item', 'ending', 'region', 'boss']);
 for (const x of slots) x.need = REQUIRED.has(x.category) && x.priority !== 'C' ? 'required' : 'quality';
 
 writeFileSync(new URL('../src/data/art-slots.json', import.meta.url), JSON.stringify({ schemaVersion: 1, style: STYLE, slots }, null, 1) + '\n');

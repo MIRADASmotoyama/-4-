@@ -23,7 +23,7 @@ const CAT = {
   'board-card': '課題解決ボードのカード絵', 'monster-evolution': 'ミラモン進化形（第2・第3形態）', sprite: '探索用スプライト（歩き・ちびキャラ）', expression: '表情差分',
   character: 'キャラクター追加ポーズ', background: '背景（室内・地域・ビフォーアフター）', facility: '施設イラスト（配置・実行画面）', item: 'アイテム・商品', tech: '技術図鑑・ミラリンク発見',
   ui: '報酬演出', minigame: 'ミニゲーム素材', region: '地域イラスト（ワールドマップ）', company: '企業図鑑',
-  effect: '演出（技術発見・進化・クリア）', ending: 'エンディング', 'work-scene': 'ミラモンの仕事・活躍シーン（12体×3）',
+  effect: '演出（技術発見・進化・クリア）', ending: 'エンディング', 'work-scene': 'ミラモンの仕事・活躍シーン（12体×3）', boss: 'ボス（v6 第4〜8）',
 };
 const PRI = { A: 0, B: 1, C: 2 };
 const isDone = (s) => have.has(s.file) || s.status === 'done';

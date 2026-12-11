@@ -251,3 +251,5 @@
 .pi6 .s6-doms { grid-template-columns: repeat(3, 1fr); }
 .pr6-exp { font-style: normal; font-size: 11px; background: #ffe58a; border-radius: 6px; padding: 0 4px; color: #6b4a00; }
 .g6 .s6-dom:disabled { opacity: .5; }
+.s6-npc { float: left; margin: 0 8px 4px 0; border-radius: 12px; border: 2px solid var(--ink); background: #fff; }
+.s6-ba-art { width: 100%; height: 120px; border-radius: 10px; margin-bottom: 4px; }

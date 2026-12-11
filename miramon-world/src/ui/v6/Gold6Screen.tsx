@@ -1,4 +1,5 @@
 // 発展編 ゴールドシティ：3,000ミラ（練習用）を分ける → 架空ニュースの4日間 → ふり返り。何度でもやり直せる。
+import { bgFor, hasOfficialArt } from '../components/Art';
 import { useState } from 'react';
 import { CloseBtn, MonImg, useGame } from '../components/common';
 import { closeOverlay, saveNow } from '../../core/engine';
@@ -29,7 +30,7 @@ export function Gold6Screen() {
   const sum = split.now + split.save + split.long;
   const sm = goldSummary(gold);
   return (
-    <div className="q6 g6" data-testid="gold6">
+    <div className="q6 g6" data-testid="gold6" style={hasOfficialArt('v6.gold.bg') ? { background: bgFor('v6.gold.bg', '', 0.35) } : undefined}>
       <CloseBtn onClick={() => { saveNow(); closeOverlay(); }} />
       <h2 className="e6-title">発展編 ゴールドシティ</h2>
       <div className="s6-note">練習用の {GOLD_START.toLocaleString()}ミラ を使う体験です。ぼうけんのおさいふとは別。事業はミラモンたちの架空の事業で、実在の会社とは関係ありません。投資しない（長く育てる 0ミラ）のも、ひとつの選び方です。</div>

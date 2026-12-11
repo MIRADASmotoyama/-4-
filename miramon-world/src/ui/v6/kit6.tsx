@@ -1,4 +1,5 @@
 // v6 shared UI bits: Dr. Mira's navigation bubble, the region step bar, Miramon names, a temporary scene (no region art yet).
+import { bgFor, hasOfficialArt } from '../components/Art';
 import type { ReactNode } from 'react';
 import { MONSTER_MAP } from '../../content/monsters';
 import type { MonsterId } from '../../core/types';
@@ -34,11 +35,13 @@ export function StepBar6({ steps, cur, reached, onGo }: { steps: string[]; cur: 
 }
 
 /** Temporary region scene: sky + ground colours from the content; clearly labelled until official art exists. */
-export function Scene6({ sky, ground, children, testId }: { sky: string; ground: string; children?: ReactNode; testId?: string }) {
+/** Region scene: the official background (art slot v6.bg.<stage>) once delivered, else the labelled placeholder colours. */
+export function Scene6({ sky, ground, children, testId, art }: { sky: string; ground: string; children?: ReactNode; testId?: string; art?: string }) {
+  const official = !!art && hasOfficialArt(art);
   return (
-    <div className="m6-scene" style={{ background: sky }} data-testid={testId}>
-      <div className="m6-ground" style={{ background: ground }} />
-      <span className="m6-wip">背景イラスト準備中（仮の色）</span>
+    <div className="m6-scene" style={{ background: official ? bgFor(art!, sky, 0) : sky }} data-testid={testId} data-art={art} data-art-state={official ? 'official' : 'fallback'}>
+      {!official && <div className="m6-ground" style={{ background: ground }} />}
+      {!official && <span className="m6-wip">背景イラスト準備中（仮の色）</span>}
       {children}
     </div>
   );
