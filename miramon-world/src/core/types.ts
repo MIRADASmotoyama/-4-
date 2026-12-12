@@ -93,6 +93,8 @@ export interface SaveData {
   v5?: V5State;
   /** added 2026-12-11 (v6): stages 4–8, the reasoning board / puzzle per region, practice investing. Optional. */
   v6?: V6State;
+  /** added 2026-12-13 (v7): bond (親密度), training games and quizzes, the hero's room. Optional. */
+  bond?: import('./v7/bondSave').BondState;
 }
 
 export type SubmissionStatus = 'draft' | 'pending' | 'needsRevision' | 'approved';

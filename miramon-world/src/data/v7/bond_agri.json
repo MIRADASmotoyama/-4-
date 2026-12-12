@@ -1,0 +1,689 @@
+{
+ "monster": {
+  "id": "agri",
+  "name": "アグリモン",
+  "domain": "農業"
+ },
+ "games": [
+  {
+   "id": "agri-01",
+   "monster": "agri",
+   "title": "畑の水わけ",
+   "type": "allocate",
+   "skill": "限られた資源",
+   "intro": "畑に水を配って作物を守ろう！",
+   "success": "必要な量は作物ごとに違うんだ。",
+   "hint": "一番少ない量と、使ってよい上限に注目。",
+   "cases": [
+    {
+     "id": "agri-01-1",
+     "level": 1,
+     "prompt": "水は10バケツ。全て使い、各畑の必要量以上・上限以下にしよう。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "トマト畑",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "label": "葉物畑",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "豆畑",
+       "lo": 2,
+       "hi": 4
+      }
+     ]
+    },
+    {
+     "id": "agri-01-2",
+     "level": 2,
+     "prompt": "干ばつで水8。苗の畑は3以上。全て使おう。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "苗の畑",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "成長中の畑",
+       "lo": 2,
+       "hi": 3
+      },
+      {
+       "label": "乾燥に強い畑",
+       "lo": 1,
+       "hi": 2
+      }
+     ]
+    }
+   ],
+   "asset": "three crop plots, water bucket, growth states"
+  },
+  {
+   "id": "agri-02",
+   "monster": "agri",
+   "title": "作物のお引っこし",
+   "type": "schedule",
+   "skill": "作物と環境",
+   "intro": "作物が元気に育つ畑を選ぼう。",
+   "success": "光や水など、条件の合う場所を使うんだ。",
+   "hint": "各作物カードの条件を見よう。",
+   "cases": [
+    {
+     "id": "agri-02-1",
+     "level": 1,
+     "prompt": "ゲーム内の作物カードに合う畑へ。各畑2マス。",
+     "bins": [
+      {
+       "label": "日なた",
+       "capacity": 2
+      },
+      {
+       "label": "半日陰",
+       "capacity": 2
+      }
+     ],
+     "items": [
+      {
+       "label": "日なた好きA",
+       "size": 1,
+       "allowed": [
+        "日なた"
+       ]
+      },
+      {
+       "label": "半日陰向けB",
+       "size": 1,
+       "allowed": [
+        "半日陰"
+       ]
+      },
+      {
+       "label": "どちらも育つC",
+       "size": 1,
+       "allowed": [
+        "日なた",
+        "半日陰"
+       ]
+      },
+      {
+       "label": "半日陰向けD",
+       "size": 1,
+       "allowed": [
+        "半日陰"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "agri-02-2",
+     "level": 2,
+     "prompt": "水が多い畑2マス、少ない畑3マス。",
+     "bins": [
+      {
+       "label": "水多め",
+       "capacity": 2
+      },
+      {
+       "label": "水少なめ",
+       "capacity": 3
+      }
+     ],
+     "items": [
+      {
+       "label": "水多め苗",
+       "size": 2,
+       "allowed": [
+        "水多め"
+       ]
+      },
+      {
+       "label": "乾燥向け豆",
+       "size": 1,
+       "allowed": [
+        "水少なめ"
+       ]
+      },
+      {
+       "label": "乾燥向け麦",
+       "size": 2,
+       "allowed": [
+        "水少なめ"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "sunny and shaded farm plots, seedling tiles"
+  },
+  {
+   "id": "agri-03",
+   "monster": "agri",
+   "title": "収穫アップ作戦",
+   "type": "build",
+   "skill": "生産と資源",
+   "intro": "水と人手の両方が足りない畑だ。",
+   "success": "生産には複数の条件が関係するよ。",
+   "hint": "水だけ増やしても、人手の目標が足りなければ失敗。",
+   "cases": [
+    {
+     "id": "agri-03-1",
+     "level": 1,
+     "prompt": "水と作業力を各3以上改善。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "水路",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "農機",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大型水槽",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "水と作業の小改善",
+       "cost": 5,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "水",
+      "作業力"
+     ]
+    },
+    {
+     "id": "agri-03-2",
+     "level": 2,
+     "prompt": "作業力・保存力を各4以上改善。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "農機",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "冷蔵庫",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "作業場拡張",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "共同作業と保冷箱",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "作業力",
+      "保存力"
+     ]
+    }
+   ],
+   "asset": "irrigation channel, farm robot, cold store"
+  },
+  {
+   "id": "agri-04",
+   "monster": "agri",
+   "title": "野菜が育たない謎",
+   "type": "evidence",
+   "skill": "原因の調査",
+   "intro": "畑の様子を見て、必要な調査を選ぼう。",
+   "success": "思い込みではなく証拠で原因を絞ろう。",
+   "hint": "作物の成長に関係する観察を探してね。",
+   "cases": [
+    {
+     "id": "agri-04-1",
+     "level": 1,
+     "prompt": "同じ種類の苗が畑Aだけ元気がない。原因を調べる情報を選ぼう。",
+     "items": [
+      {
+       "label": "畑AとBの水分",
+       "correct": true
+      },
+      {
+       "label": "日光の量",
+       "correct": true
+      },
+      {
+       "label": "葉の状態",
+       "correct": true
+      },
+      {
+       "label": "農家の靴の色",
+       "correct": false
+      },
+      {
+       "label": "市場の音楽",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "agri-04-2",
+     "level": 2,
+     "prompt": "先週から収穫が減った。理由を調べる情報は？",
+     "items": [
+      {
+       "label": "気温の記録",
+       "correct": true
+      },
+      {
+       "label": "水やりの記録",
+       "correct": true
+      },
+      {
+       "label": "病害虫の観察",
+       "correct": true
+      },
+      {
+       "label": "トラックの車体色",
+       "correct": false
+      },
+      {
+       "label": "倉庫の名前",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "wilting plants, field observation cards"
+  },
+  {
+   "id": "agri-05",
+   "monster": "agri",
+   "title": "収穫から食卓へ",
+   "type": "order",
+   "skill": "食料の供給網",
+   "intro": "育てた野菜を無事に届けよう。",
+   "success": "作るだけでなく保管・配送が必要だね。",
+   "hint": "畑からお店へ進む順番。",
+   "cases": [
+    {
+     "id": "agri-05-1",
+     "level": 1,
+     "prompt": "この農場では収穫後に選別、保管、配送する。",
+     "items": [
+      "収穫",
+      "選別",
+      "倉庫で保管",
+      "市場へ配送"
+     ]
+    },
+    {
+     "id": "agri-05-2",
+     "level": 2,
+     "prompt": "注文後に数量を確認し、収穫・箱詰め・引き渡しをする直売所。",
+     "items": [
+      "注文の数量確認",
+      "収穫",
+      "箱詰め",
+      "お客さんに引き渡す"
+     ]
+    }
+   ],
+   "asset": "harvest baskets, packing boxes, market"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "agri-q01",
+   "monster": "agri",
+   "level": 1,
+   "type": "single",
+   "question": "農作物を増やすために最初に調べたいことは？",
+   "options": [
+    "トラックの名前",
+    "農家の服の模様",
+    "水・光・土など育つ条件",
+    "店の看板の色"
+   ],
+   "answer": "水・光・土など育つ条件",
+   "explanation": "育つ条件を調べて不足を見つけよう。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "agri-q02",
+   "monster": "agri",
+   "level": 1,
+   "type": "single",
+   "question": "畑の水が少ないときセンサーは何に役立つ？",
+   "options": [
+    "種を自動で増やす",
+    "必要な水の判断材料",
+    "水そのものを作る",
+    "雨を必ず降らす"
+   ],
+   "answer": "必要な水の判断材料",
+   "explanation": "センサーは測定して判断を助ける。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "agri-q03",
+   "monster": "agri",
+   "level": 1,
+   "type": "single",
+   "question": "たくさん収穫しても店で足りないことがある理由は？",
+   "options": [
+    "保存や配送にも限界がある",
+    "収穫した物は必ず届く",
+    "値段だけで量が増える",
+    "店の色で決まる"
+   ],
+   "answer": "保存や配送にも限界がある",
+   "explanation": "食料は複数の工程を通る。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "agri-q04",
+   "monster": "agri",
+   "level": 1,
+   "type": "single",
+   "question": "農業用の水を使うとき大切なことは？",
+   "options": [
+    "必ず全部使い切る",
+    "水の量を測らない",
+    "いつも同じ量を使う",
+    "他の用途との配分を考える"
+   ],
+   "answer": "他の用途との配分を考える",
+   "explanation": "水は限られた資源。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "agri-q05",
+   "monster": "agri",
+   "level": 2,
+   "type": "single",
+   "question": "収穫量の比較実験で大切なのは？",
+   "options": [
+    "一番良い例だけ記録する",
+    "観察しない",
+    "比べたい条件以外をそろえる",
+    "同時に全条件を変える"
+   ],
+   "answer": "比べたい条件以外をそろえる",
+   "explanation": "どの条件の影響か分かりやすくなる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "agri-q06",
+   "monster": "agri",
+   "level": 2,
+   "type": "single",
+   "question": "農機を導入する目的の一つは？",
+   "options": [
+    "検品を不要にする",
+    "作業の負担を減らす",
+    "作物の水を不要にする",
+    "天気を自由に変える"
+   ],
+   "answer": "作業の負担を減らす",
+   "explanation": "機械が作業を支援する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "agri-q07",
+   "monster": "agri",
+   "level": 2,
+   "type": "number",
+   "question": "畑3枚から各20箱とれた。合計何箱？",
+   "answer": 60,
+   "explanation": "3×20=60箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "agri-q08",
+   "monster": "agri",
+   "level": 2,
+   "type": "number",
+   "question": "80箱収穫し10箱を安全上廃棄。残りは何箱？",
+   "answer": 70,
+   "explanation": "80−10=70箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "agri-q09",
+   "monster": "agri",
+   "level": 2,
+   "type": "number",
+   "question": "水10バケツのうち畑Aに4、Bに3。残りはいくつ？",
+   "answer": 3,
+   "explanation": "10−4−3=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "agri-q10",
+   "monster": "agri",
+   "level": 2,
+   "type": "number",
+   "question": "畑の生産が50箱から70箱に増加。何箱増えた？",
+   "answer": 20,
+   "explanation": "70−50=20箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "agri-q11",
+   "monster": "agri",
+   "level": 3,
+   "type": "multi",
+   "question": "畑Aは水不足、畑Bは十分な水がある。使える水は限られる。妥当な考え方は？（当てはまるものをすべて）",
+   "options": [
+    "水を全部畑Bに使う",
+    "畑Aの必要量を確認する",
+    "畑Bへの追加水を減らすことを検討する",
+    "両方に同じ量を必ず追加する"
+   ],
+   "answer": [
+    "畑Aの必要量を確認する",
+    "畑Bへの追加水を減らすことを検討する"
+   ],
+   "explanation": "不足している場所に必要な分を配る。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "agri-q12",
+   "monster": "agri",
+   "level": 3,
+   "type": "multi",
+   "question": "100箱作り、倉庫は60箱、配送は80箱まで。現在の条件で届く数を増やすためには？（当てはまるものをすべて）",
+   "options": [
+    "倉庫の容量を改善する",
+    "改善後に配送の上限を確認する",
+    "生産だけを120箱にする",
+    "配送だけを100箱にする"
+   ],
+   "answer": [
+    "倉庫の容量を改善する",
+    "改善後に配送の上限を確認する"
+   ],
+   "explanation": "最初の制約は倉庫60。改善後は配送80が制約になる。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "agri-q13",
+   "monster": "agri",
+   "level": 3,
+   "type": "multi",
+   "question": "来年の乾燥に備える方法の候補は？（当てはまるものをすべて）",
+   "options": [
+    "乾燥に適した品種を試験する",
+    "雨が必ず降ると仮定する",
+    "収穫を増やすため水の必要量を無視する",
+    "水を効率的に使う方法を調べる"
+   ],
+   "answer": [
+    "水を効率的に使う方法を調べる",
+    "乾燥に適した品種を試験する"
+   ],
+   "explanation": "水と作物の特徴の両方から備える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "agri-signature-1",
+   "monster": "agri",
+   "level": 1,
+   "water": [
+    6,
+    6,
+    6
+   ],
+   "rain": [
+    0,
+    1,
+    0
+   ],
+   "need": [
+    2,
+    3,
+    1
+   ],
+   "exampleSolution": {
+    "days": [
+     [
+      2,
+      3,
+      1
+     ],
+     [
+      1,
+      2,
+      0
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "exampleFailure": {
+    "days": [
+     [
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "agri-signature-2",
+   "monster": "agri",
+   "level": 2,
+   "water": [
+    6,
+    5,
+    6
+   ],
+   "rain": [
+    0,
+    0,
+    0
+   ],
+   "need": [
+    2,
+    3,
+    1
+   ],
+   "exampleSolution": {
+    "days": [
+     [
+      2,
+      3,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "exampleFailure": {
+    "days": [
+     [
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

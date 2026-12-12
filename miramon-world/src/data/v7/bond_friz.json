@@ -1,0 +1,710 @@
+{
+ "monster": {
+  "id": "friz",
+  "name": "フリズモン",
+  "domain": "保存"
+ },
+ "games": [
+  {
+   "id": "friz-01",
+   "monster": "friz",
+   "title": "冷蔵庫の仕分け",
+   "type": "sort",
+   "skill": "温度表示",
+   "intro": "ラベルを読んで食品を保管しよう！",
+   "success": "食品ごとの表示を守ることが大切。",
+   "hint": "冷凍と冷蔵は違うよ。",
+   "cases": [
+    {
+     "id": "friz-01-1",
+     "level": 1,
+     "prompt": "表示通りの場所へ。",
+     "groups": [
+      "冷蔵",
+      "冷凍",
+      "常温"
+     ],
+     "items": [
+      {
+       "label": "要冷蔵の牛乳",
+       "group": "冷蔵"
+      },
+      {
+       "label": "要冷蔵の豆腐",
+       "group": "冷蔵"
+      },
+      {
+       "label": "要冷凍の食品A",
+       "group": "冷凍"
+      },
+      {
+       "label": "要冷凍の食品B",
+       "group": "冷凍"
+      },
+      {
+       "label": "常温保存表示の缶詰",
+       "group": "常温"
+      },
+      {
+       "label": "常温保存表示の乾物",
+       "group": "常温"
+      }
+     ]
+    },
+    {
+     "id": "friz-01-2",
+     "level": 2,
+     "prompt": "保管表示に従おう。",
+     "groups": [
+      "冷蔵",
+      "冷凍",
+      "常温"
+     ],
+     "items": [
+      {
+       "label": "冷蔵指定の箱A",
+       "group": "冷蔵"
+      },
+      {
+       "label": "冷蔵指定の箱B",
+       "group": "冷蔵"
+      },
+      {
+       "label": "冷凍指定の箱C",
+       "group": "冷凍"
+      },
+      {
+       "label": "常温指定の箱D",
+       "group": "常温"
+      },
+      {
+       "label": "常温指定の箱E",
+       "group": "常温"
+      }
+     ]
+    }
+   ],
+   "asset": "fridge, freezer, pantry, food packages"
+  },
+  {
+   "id": "friz-02",
+   "monster": "friz",
+   "title": "冷蔵倉庫の設計",
+   "type": "schedule",
+   "skill": "温度と容量",
+   "intro": "冷やせる場所は限られているよ。",
+   "success": "必要な温度と容量を同時に守る。",
+   "hint": "冷蔵指定は冷凍庫へ移さない。",
+   "cases": [
+    {
+     "id": "friz-02-1",
+     "level": 1,
+     "prompt": "指定の温度帯へ全部収納。",
+     "bins": [
+      {
+       "label": "冷蔵",
+       "capacity": 5
+      },
+      {
+       "label": "冷凍",
+       "capacity": 4
+      },
+      {
+       "label": "常温",
+       "capacity": 3
+      }
+     ],
+     "items": [
+      {
+       "label": "冷蔵A",
+       "size": 3,
+       "allowed": [
+        "冷蔵"
+       ]
+      },
+      {
+       "label": "冷蔵B",
+       "size": 2,
+       "allowed": [
+        "冷蔵"
+       ]
+      },
+      {
+       "label": "冷凍C",
+       "size": 4,
+       "allowed": [
+        "冷凍"
+       ]
+      },
+      {
+       "label": "常温D",
+       "size": 3,
+       "allowed": [
+        "常温"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "friz-02-2",
+     "level": 2,
+     "prompt": "新しい荷物を収納。",
+     "bins": [
+      {
+       "label": "冷蔵棚A",
+       "capacity": 3
+      },
+      {
+       "label": "冷蔵棚B",
+       "capacity": 4
+      },
+      {
+       "label": "常温棚",
+       "capacity": 3
+      }
+     ],
+     "items": [
+      {
+       "label": "冷蔵箱大",
+       "size": 4,
+       "allowed": [
+        "冷蔵棚A",
+        "冷蔵棚B"
+       ]
+      },
+      {
+       "label": "冷蔵箱小",
+       "size": 3,
+       "allowed": [
+        "冷蔵棚A",
+        "冷蔵棚B"
+       ]
+      },
+      {
+       "label": "常温箱",
+       "size": 3,
+       "allowed": [
+        "常温棚"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "cold room shelves, temperature labels"
+  },
+  {
+   "id": "friz-03",
+   "monster": "friz",
+   "title": "食品ロス救出会議",
+   "type": "evidence",
+   "skill": "安全な食品ロス削減",
+   "intro": "まだ安全な食品をむだにしない方法を考えよう。",
+   "success": "安全性を優先したうえで廃棄を減らす。",
+   "hint": "期限・保存条件・管理者の確認を重視。",
+   "cases": [
+    {
+     "id": "friz-03-1",
+     "level": 1,
+     "prompt": "安全が確認された食品の余りを減らす行動を選ぼう。",
+     "items": [
+      {
+       "label": "需要に合わせて発注",
+       "correct": true
+      },
+      {
+       "label": "期限の近い安全な商品を先に販売",
+       "correct": true
+      },
+      {
+       "label": "保存表示を守る",
+       "correct": true
+      },
+      {
+       "label": "傷んだ食品を冷凍して販売",
+       "correct": false
+      },
+      {
+       "label": "安全確認なしで寄付",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "friz-03-2",
+     "level": 2,
+     "prompt": "冷蔵庫が故障した。店員がまず取る対応は？",
+     "items": [
+      {
+       "label": "管理者に連絡",
+       "correct": true
+      },
+      {
+       "label": "販売を止め温度記録を確認",
+       "correct": true
+      },
+      {
+       "label": "安全確認まで対象品を分ける",
+       "correct": true
+      },
+      {
+       "label": "においだけで販売を再開",
+       "correct": false
+      },
+      {
+       "label": "ラベルを変更して販売",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "food inventory, warning tag, safe sale cards"
+  },
+  {
+   "id": "friz-04",
+   "monster": "friz",
+   "title": "冷やして運ぼう",
+   "type": "route",
+   "skill": "コールドチェーン",
+   "intro": "冷蔵が必要な荷物を届けよう。",
+   "success": "保管から配送まで温度を守る仕組みが必要。",
+   "hint": "指定の冷蔵中継所を必ず通る模型。",
+   "cases": [
+    {
+     "id": "friz-04-1",
+     "level": 1,
+     "prompt": "冷蔵庫から市場へ、保冷便の中継所を通り6以内。",
+     "nodes": [
+      "冷蔵庫",
+      "中継所",
+      "広場",
+      "市場"
+     ],
+     "edges": [
+      {
+       "a": "冷蔵庫",
+       "b": "中継所",
+       "cost": 2
+      },
+      {
+       "a": "中継所",
+       "b": "市場",
+       "cost": 3
+      },
+      {
+       "a": "冷蔵庫",
+       "b": "広場",
+       "cost": 1
+      },
+      {
+       "a": "広場",
+       "b": "市場",
+       "cost": 1
+      }
+     ],
+     "start": "冷蔵庫",
+     "end": "市場",
+     "required": [
+      "中継所"
+     ],
+     "budget": 6
+    },
+    {
+     "id": "friz-04-2",
+     "level": 2,
+     "prompt": "工場から店へ、冷蔵倉庫を通り7以内。",
+     "nodes": [
+      "工場",
+      "冷蔵倉庫",
+      "港",
+      "店"
+     ],
+     "edges": [
+      {
+       "a": "工場",
+       "b": "冷蔵倉庫",
+       "cost": 3
+      },
+      {
+       "a": "冷蔵倉庫",
+       "b": "店",
+       "cost": 3
+      },
+      {
+       "a": "工場",
+       "b": "港",
+       "cost": 1
+      },
+      {
+       "a": "港",
+       "b": "店",
+       "cost": 1
+      }
+     ],
+     "start": "工場",
+     "end": "店",
+     "required": [
+      "冷蔵倉庫"
+     ],
+     "budget": 7
+    }
+   ],
+   "asset": "cold chain map, refrigerated van"
+  },
+  {
+   "id": "friz-05",
+   "monster": "friz",
+   "title": "冷蔵と電気のバランス",
+   "type": "build",
+   "skill": "保存・電力",
+   "intro": "食料を守りながら電力の負担も考えよう。",
+   "success": "保冷設備と効率の改善を組み合わせる。",
+   "hint": "冷蔵能力と省エネ点は別々。",
+   "cases": [
+    {
+     "id": "friz-05-1",
+     "level": 1,
+     "prompt": "冷蔵能力・省エネ点各3。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "小型冷蔵庫",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "断熱改良",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大型冷蔵庫",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "高効率冷蔵設備",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "冷蔵能力",
+      "省エネ"
+     ]
+    },
+    {
+     "id": "friz-05-2",
+     "level": 2,
+     "prompt": "冷蔵能力・非常電源各4。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "冷蔵庫",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "非常電源",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大型冷蔵庫",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "一体設備",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "冷蔵能力",
+      "非常電源"
+     ]
+    }
+   ],
+   "asset": "cold store, insulation, backup battery"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "friz-q01",
+   "monster": "friz",
+   "level": 1,
+   "type": "single",
+   "question": "食品の保存方法は何を確認する？",
+   "options": [
+    "食品の保存表示",
+    "箱の色だけ",
+    "値段だけ",
+    "店名だけ"
+   ],
+   "answer": "食品の保存表示",
+   "explanation": "表示に合った温度で保管しよう。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "friz-q02",
+   "monster": "friz",
+   "level": 1,
+   "type": "single",
+   "question": "コールドチェーンとは？",
+   "options": [
+    "食品を無条件で冷凍すること",
+    "冷蔵庫だけの名前",
+    "道路の長さ",
+    "必要な低温を保ちながら届ける仕組み"
+   ],
+   "answer": "必要な低温を保ちながら届ける仕組み",
+   "explanation": "保管と輸送をつなぐ温度管理。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "friz-q03",
+   "monster": "friz",
+   "level": 1,
+   "type": "single",
+   "question": "傷んで安全でない食品を冷凍すると？",
+   "options": [
+    "期限が無限になる",
+    "品質が必ず元に戻る",
+    "安全になるとは限らない",
+    "必ず安全になる"
+   ],
+   "answer": "安全になるとは限らない",
+   "explanation": "冷凍しても元の安全性が保証されない。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "friz-q04",
+   "monster": "friz",
+   "level": 1,
+   "type": "single",
+   "question": "安全な食品の廃棄を減らすには？",
+   "options": [
+    "常に多く注文する",
+    "需要に合わせて発注する",
+    "安全確認を省く",
+    "保存表示を書き換える"
+   ],
+   "answer": "需要に合わせて発注する",
+   "explanation": "必要な量に合わせる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "friz-q05",
+   "monster": "friz",
+   "level": 2,
+   "type": "single",
+   "question": "冷蔵設備を増やす際に考えることは？",
+   "options": [
+    "容量と電力・費用",
+    "容量だけ",
+    "見た目だけ",
+    "機械名だけ"
+   ],
+   "answer": "容量と電力・費用",
+   "explanation": "運用に必要な資源がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "friz-q06",
+   "monster": "friz",
+   "level": 2,
+   "type": "single",
+   "question": "冷蔵設備が止まった場合は？",
+   "options": [
+    "においだけで販売する",
+    "冷やし直せば必ず販売できる",
+    "記録を消す",
+    "管理者に連絡し安全確認まで販売を止める"
+   ],
+   "answer": "管理者に連絡し安全確認まで販売を止める",
+   "explanation": "専門の管理者による確認が必要。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "friz-q07",
+   "monster": "friz",
+   "level": 2,
+   "type": "number",
+   "question": "冷蔵棚10箱分に6箱ある。空きは？",
+   "answer": 4,
+   "explanation": "10−6=4箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "friz-q08",
+   "monster": "friz",
+   "level": 2,
+   "type": "number",
+   "question": "60箱のうち10箱を安全上除いた。残りは？",
+   "answer": 50,
+   "explanation": "60−10=50箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "friz-q09",
+   "monster": "friz",
+   "level": 2,
+   "type": "number",
+   "question": "冷蔵車2台に5箱ずつ積む。合計は？",
+   "answer": 10,
+   "explanation": "2×5=10箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "friz-q10",
+   "monster": "friz",
+   "level": 2,
+   "type": "number",
+   "question": "冷蔵設備の電力6から省エネで2減った。いくつ？",
+   "answer": 4,
+   "explanation": "6−2=4。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "friz-q11",
+   "monster": "friz",
+   "level": 3,
+   "type": "multi",
+   "question": "冷蔵設備が停止していた記録が見つかった。適切な行動は？（当てはまるものをすべて）",
+   "options": [
+    "見た目だけで安全を決める",
+    "対象品を分ける",
+    "管理者に温度記録を確認してもらう",
+    "冷やし直せば必ず販売できる"
+   ],
+   "answer": [
+    "対象品を分ける",
+    "管理者に温度記録を確認してもらう"
+   ],
+   "explanation": "保存条件の逸脱は専門家の確認が必要。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "friz-q12",
+   "monster": "friz",
+   "level": 3,
+   "type": "multi",
+   "question": "在庫が多く売れ残りが出ている。安全性を保ちながらできる工夫は？（当てはまるものをすべて）",
+   "options": [
+    "注文量を需要に合わせる",
+    "安全が確認された期限の近い品を先に販売する",
+    "安全でない品を冷凍して売る",
+    "期限表示を勝手に変更する"
+   ],
+   "answer": [
+    "注文量を需要に合わせる",
+    "安全が確認された期限の近い品を先に販売する"
+   ],
+   "explanation": "需要管理と安全な販売で廃棄を減らす。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "friz-q13",
+   "monster": "friz",
+   "level": 3,
+   "type": "multi",
+   "question": "冷蔵容量を増やす計画で確認する情報は？（当てはまるものをすべて）",
+   "options": [
+    "電力と運用費",
+    "倉庫の面積だけで決定する",
+    "停電時の備えを無視する",
+    "必要な冷蔵量"
+   ],
+   "answer": [
+    "必要な冷蔵量",
+    "電力と運用費"
+   ],
+   "explanation": "導入後も電力と維持費が必要。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "friz-signature-1",
+   "monster": "friz",
+   "level": 1,
+   "failed": -1,
+   "budget": 4,
+   "exampleSolution": {
+    "cool": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "backup": false
+   },
+   "exampleFailure": {
+    "cool": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "backup": false
+   }
+  },
+  {
+   "id": "friz-signature-2",
+   "monster": "friz",
+   "level": 2,
+   "failed": 1,
+   "budget": 5,
+   "exampleSolution": {
+    "cool": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "backup": true
+   },
+   "exampleFailure": {
+    "cool": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "backup": false
+   }
+  }
+ ]
+}

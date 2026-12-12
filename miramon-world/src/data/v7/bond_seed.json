@@ -1,0 +1,651 @@
+{
+ "monster": {
+  "id": "seed",
+  "name": "シードモン",
+  "domain": "種・品種"
+ },
+ "games": [
+  {
+   "id": "seed-01",
+   "monster": "seed",
+   "title": "種と土地のマッチ",
+   "type": "schedule",
+   "skill": "環境への適応",
+   "intro": "作物カードの特徴を見て植えよう！",
+   "success": "品種ごとに合う環境が違う。",
+   "hint": "模型のカードに書かれた条件を優先。",
+   "cases": [
+    {
+     "id": "seed-01-1",
+     "level": 1,
+     "prompt": "架空の品種カード。乾燥畑3マス、湿潤畑2マス。",
+     "bins": [
+      {
+       "label": "乾燥畑",
+       "capacity": 3
+      },
+      {
+       "label": "湿潤畑",
+       "capacity": 2
+      }
+     ],
+     "items": [
+      {
+       "label": "乾燥向けA",
+       "size": 2,
+       "allowed": [
+        "乾燥畑"
+       ]
+      },
+      {
+       "label": "湿潤向けB",
+       "size": 2,
+       "allowed": [
+        "湿潤畑"
+       ]
+      },
+      {
+       "label": "両方に適応C",
+       "size": 1,
+       "allowed": [
+        "乾燥畑",
+        "湿潤畑"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seed-01-2",
+     "level": 2,
+     "prompt": "寒い畑2、暖かい畑3。",
+     "bins": [
+      {
+       "label": "寒い畑",
+       "capacity": 2
+      },
+      {
+       "label": "暖かい畑",
+       "capacity": 3
+      }
+     ],
+     "items": [
+      {
+       "label": "寒さに強いD",
+       "size": 2,
+       "allowed": [
+        "寒い畑"
+       ]
+      },
+      {
+       "label": "暖地向けE",
+       "size": 2,
+       "allowed": [
+        "暖かい畑"
+       ]
+      },
+      {
+       "label": "広く適応F",
+       "size": 1,
+       "allowed": [
+        "寒い畑",
+        "暖かい畑"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "seed packets, dry wet field tiles"
+  },
+  {
+   "id": "seed-02",
+   "monster": "seed",
+   "title": "リスク分散の畑",
+   "type": "allocate",
+   "skill": "多様性と備え",
+   "intro": "同じ品種だけに頼らず植えよう。",
+   "success": "異なる弱点を持つ品種を組み合わせる方法がある。",
+   "hint": "各品種の最低マスと上限を見よう。",
+   "cases": [
+    {
+     "id": "seed-02-1",
+     "level": 1,
+     "prompt": "畑10マス。乾燥向けと寒さ向けを各3以上植え、全て使う。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "乾燥向け",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "label": "寒さ向け",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "label": "両方向け",
+       "lo": 1,
+       "hi": 4
+      }
+     ]
+    },
+    {
+     "id": "seed-02-2",
+     "level": 2,
+     "prompt": "畑8マス。病気への耐性が異なるAとBを各2以上。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "品種A",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "品種B",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "品種C",
+       "lo": 1,
+       "hi": 3
+      }
+     ]
+    }
+   ],
+   "asset": "planting grid, variety tokens"
+  },
+  {
+   "id": "seed-03",
+   "monster": "seed",
+   "title": "品種比較の実験",
+   "type": "evidence",
+   "skill": "比較実験",
+   "intro": "どの種が環境に合うか調べよう。",
+   "success": "条件をそろえると違いを比較しやすい。",
+   "hint": "比較する条件以外をそろえよう。",
+   "cases": [
+    {
+     "id": "seed-03-1",
+     "level": 1,
+     "prompt": "乾燥への強さを比べる実験。そろえる条件を選ぼう。",
+     "items": [
+      {
+       "label": "土の種類",
+       "correct": true
+      },
+      {
+       "label": "水の量",
+       "correct": true
+      },
+      {
+       "label": "日光の量",
+       "correct": true
+      },
+      {
+       "label": "品種そのもの",
+       "correct": false
+      },
+      {
+       "label": "鉢の名前",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "seed-03-2",
+     "level": 2,
+     "prompt": "同じ品種で水の量の影響を比較する。そろえる条件は？",
+     "items": [
+      {
+       "label": "品種",
+       "correct": true
+      },
+      {
+       "label": "土の種類",
+       "correct": true
+      },
+      {
+       "label": "日光の量",
+       "correct": true
+      },
+      {
+       "label": "水の量",
+       "correct": false
+      },
+      {
+       "label": "ラベルの番号",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "plant trial pots, data labels"
+  },
+  {
+   "id": "seed-04",
+   "monster": "seed",
+   "title": "未来の畑を設計",
+   "type": "build",
+   "skill": "収穫と耐性",
+   "intro": "来年の天気は分からない。両方に備えよう。",
+   "success": "平年の収穫量だけでなく、悪条件も考えよう。",
+   "hint": "晴れと乾燥の目標を別々に確認。",
+   "cases": [
+    {
+     "id": "seed-04-1",
+     "level": 1,
+     "prompt": "平年と乾燥年の収穫点各4以上、種の予算6。",
+     "budget": 6,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "多収品種",
+       "cost": 3,
+       "effects": [
+        5,
+        1
+       ]
+      },
+      {
+       "label": "乾燥向け品種",
+       "cost": 3,
+       "effects": [
+        1,
+        4
+       ]
+      },
+      {
+       "label": "適応型品種",
+       "cost": 6,
+       "effects": [
+        4,
+        4
+       ]
+      },
+      {
+       "label": "多収専用",
+       "cost": 5,
+       "effects": [
+        7,
+        0
+       ]
+      }
+     ],
+     "goalLabels": [
+      "平年",
+      "乾燥年"
+     ]
+    },
+    {
+     "id": "seed-04-2",
+     "level": 2,
+     "prompt": "寒い年と暖かい年で各3以上。予算5。",
+     "budget": 5,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "寒冷向け",
+       "cost": 2,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "温暖向け",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "両方に対応",
+       "cost": 5,
+       "effects": [
+        3,
+        3
+       ]
+      },
+      {
+       "label": "温暖専用",
+       "cost": 4,
+       "effects": [
+        0,
+        5
+       ]
+      }
+     ],
+     "goalLabels": [
+      "寒い年",
+      "暖かい年"
+     ]
+    }
+   ],
+   "asset": "variety selection, forecast cards"
+  },
+  {
+   "id": "seed-05",
+   "monster": "seed",
+   "title": "育種研究ノート",
+   "type": "order",
+   "skill": "観察と世代",
+   "intro": "研究の順番を整理しよう。",
+   "success": "品種改良は観察や選抜を重ねる長い取り組み。",
+   "hint": "この模型では観察して選ぶ順番。",
+   "cases": [
+    {
+     "id": "seed-05-1",
+     "level": 1,
+     "prompt": "研究チームがこの試験で行う順序。",
+     "items": [
+      "目標を決める",
+      "候補を育てる",
+      "特徴を比較する",
+      "次の試験の候補を選ぶ"
+     ]
+    },
+    {
+     "id": "seed-05-2",
+     "level": 2,
+     "prompt": "種を選ぶ前に地域の条件を調べる。",
+     "items": [
+      "地域の環境を調べる",
+      "候補の特徴を確認",
+      "試験栽培",
+      "結果を比較"
+     ]
+    }
+   ],
+   "asset": "seed research notebook, growth stages"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "seed-q01",
+   "monster": "seed",
+   "level": 1,
+   "type": "single",
+   "question": "品種によって異なることの例は？",
+   "options": [
+    "水が一切不要になること",
+    "天気を変える能力",
+    "育ちやすい環境",
+    "植物であること自体"
+   ],
+   "answer": "育ちやすい環境",
+   "explanation": "品種ごとに特徴が異なる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "seed-q02",
+   "monster": "seed",
+   "level": 1,
+   "type": "single",
+   "question": "一種類だけ植えるリスクは？",
+   "options": [
+    "病気が絶対起こらない",
+    "その品種が弱い条件で影響が広がる",
+    "必ず収穫ゼロ",
+    "必ず収穫最大"
+   ],
+   "answer": "その品種が弱い条件で影響が広がる",
+   "explanation": "環境との相性によって結果が変わる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "seed-q03",
+   "monster": "seed",
+   "level": 1,
+   "type": "single",
+   "question": "品種改良とは？",
+   "options": [
+    "望ましい特徴を持つ品種を育成する取り組み",
+    "一晩で全ての植物を変える魔法",
+    "種をただ運ぶこと",
+    "畑の名前を変えること"
+   ],
+   "answer": "望ましい特徴を持つ品種を育成する取り組み",
+   "explanation": "特徴を選ぶなど世代を重ねることがある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "seed-q04",
+   "monster": "seed",
+   "level": 1,
+   "type": "single",
+   "question": "乾燥への強さを比べる条件は？",
+   "options": [
+    "全鉢で水を別々にする",
+    "結果の良い鉢だけ選ぶ",
+    "土を記録しない",
+    "品種以外の水や土をそろえる"
+   ],
+   "answer": "品種以外の水や土をそろえる",
+   "explanation": "条件をそろえて比較する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "seed-q05",
+   "monster": "seed",
+   "level": 2,
+   "type": "single",
+   "question": "新しい品種を地域に導入するときは？",
+   "options": [
+    "値段だけ見る",
+    "観察をしない",
+    "環境や試験結果を確認する",
+    "必ず全品種を交換する"
+   ],
+   "answer": "環境や試験結果を確認する",
+   "explanation": "地域に合うか確かめる必要がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "seed-q06",
+   "monster": "seed",
+   "level": 2,
+   "type": "single",
+   "question": "多様な品種を育てる利点の一つは？",
+   "options": [
+    "全て同じ特徴になる",
+    "違う条件への備えになる場合がある",
+    "必ず利益が最大になる",
+    "水が不要になる"
+   ],
+   "answer": "違う条件への備えになる場合がある",
+   "explanation": "異なる特徴を組み合わせられる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "seed-q07",
+   "monster": "seed",
+   "level": 2,
+   "type": "number",
+   "question": "畑10マスに品種Aを4、Bを3植えた。空きは？",
+   "answer": 3,
+   "explanation": "10−4−3=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "seed-q08",
+   "monster": "seed",
+   "level": 2,
+   "type": "number",
+   "question": "種を1袋5個ずつ4袋用意。何個？",
+   "answer": 20,
+   "explanation": "5×4=20。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "seed-q09",
+   "monster": "seed",
+   "level": 2,
+   "type": "number",
+   "question": "品種Aが8箱、Bが5箱収穫。差は何箱？",
+   "answer": 3,
+   "explanation": "8−5=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "seed-q10",
+   "monster": "seed",
+   "level": 2,
+   "type": "number",
+   "question": "12株の半分を品種Bにした。何株？",
+   "answer": 6,
+   "explanation": "12÷2=6。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "seed-q11",
+   "monster": "seed",
+   "level": 3,
+   "type": "multi",
+   "question": "架空の品種Aは平年4・乾燥1、Bは平年2・乾燥4。畑2マスの結果として正しいものは？（当てはまるものをすべて）",
+   "options": [
+    "Aだけ2つなら乾燥8",
+    "AとBを1つずつで平年6・乾燥5",
+    "Aだけ2つなら乾燥2",
+    "Bだけ2つなら平年8"
+   ],
+   "answer": [
+    "AとBを1つずつで平年6・乾燥5",
+    "Aだけ2つなら乾燥2"
+   ],
+   "explanation": "各天候の値を品種ごとに足す。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "seed-q12",
+   "monster": "seed",
+   "level": 3,
+   "type": "multi",
+   "question": "耐寒性を比べる試験ではどんな記録が必要？（当てはまるものをすべて）",
+   "options": [
+    "同じ低温条件で育てた各品種の結果",
+    "土や水などの試験条件",
+    "温かい畑の結果だけ",
+    "最も育った株だけの写真"
+   ],
+   "answer": [
+    "同じ低温条件で育てた各品種の結果",
+    "土や水などの試験条件"
+   ],
+   "explanation": "条件をそろえた比較と記録が大切。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "seed-q13",
+   "monster": "seed",
+   "level": 3,
+   "type": "multi",
+   "question": "品種を複数用意することについて妥当なのは？（当てはまるものをすべて）",
+   "options": [
+    "地域の環境に合うか試験する",
+    "必ずすべての病気を防げる",
+    "どの組合せでも収穫は同じ",
+    "弱い条件が異なる場合は備えになる"
+   ],
+   "answer": [
+    "弱い条件が異なる場合は備えになる",
+    "地域の環境に合うか試験する"
+   ],
+   "explanation": "品種の特徴とリスクを確認する。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "seed-signature-1",
+   "monster": "seed",
+   "level": 1,
+   "plots": 4,
+   "targets": [
+    8,
+    8,
+    8
+   ],
+   "yields": [
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     2,
+     2,
+     4
+    ]
+   ],
+   "exampleSolution": {
+    "plots": [
+     1,
+     1,
+     2
+    ]
+   },
+   "exampleFailure": {
+    "plots": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "seed-signature-2",
+   "monster": "seed",
+   "level": 2,
+   "plots": 3,
+   "targets": [
+    7,
+    7,
+    7
+   ],
+   "yields": [
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     2,
+     2,
+     4
+    ]
+   ],
+   "exampleSolution": {
+    "plots": [
+     1,
+     1,
+     1
+    ]
+   },
+   "exampleFailure": {
+    "plots": [
+     3,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

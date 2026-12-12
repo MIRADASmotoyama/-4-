@@ -1,0 +1,676 @@
+{
+ "monster": {
+  "id": "tech",
+  "name": "テックモン",
+  "domain": "データ・IT"
+ },
+ "games": [
+  {
+   "id": "tech-01",
+   "monster": "tech",
+   "title": "センサー探偵",
+   "type": "evidence",
+   "skill": "異常と根拠",
+   "intro": "町のセンサーに変な数字が出たよ。記録を調べよう！",
+   "success": "異常な記録と、原因を確かめる情報は別だね。",
+   "hint": "いつもの範囲と比べ、故障か本当の変化かを調べよう。",
+   "cases": [
+    {
+     "id": "tech-01-1",
+     "level": 1,
+     "prompt": "いつもの温度は20〜25度。倉庫の温度が急に上がった理由を調べるのに役立つ記録をすべて選ぼう。",
+     "items": [
+      {
+       "label": "倉庫A:35度",
+       "correct": true
+      },
+      {
+       "label": "冷却機の運転記録",
+       "correct": true
+      },
+      {
+       "label": "別の温度計の測定",
+       "correct": true
+      },
+      {
+       "label": "店員の好きな色",
+       "correct": false
+      },
+      {
+       "label": "去年の花の数",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "tech-01-2",
+     "level": 2,
+     "prompt": "畑Aのセンサーだけ水分0。故障か乾燥かを確かめる記録を選ぼう。",
+     "items": [
+      {
+       "label": "別の測定器の値",
+       "correct": true
+      },
+      {
+       "label": "センサーの接続状態",
+       "correct": true
+      },
+      {
+       "label": "畑Aの土の観察",
+       "correct": true
+      },
+      {
+       "label": "畑Bの看板の色",
+       "correct": false
+      },
+      {
+       "label": "町の人口だけ",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "sensor panel, warehouse thermometer, soil probe"
+  },
+  {
+   "id": "tech-02",
+   "monster": "tech",
+   "title": "データ仕分けラボ",
+   "type": "sort",
+   "skill": "事実・予測・意見",
+   "intro": "調査ノートの情報を種類ごとに整理しよう。",
+   "success": "事実と予測を分ければ、作戦の根拠がはっきりする。",
+   "hint": "測ったこと？ これからの予想？ それとも感想？",
+   "cases": [
+    {
+     "id": "tech-02-1",
+     "level": 1,
+     "prompt": "情報を3種類に分けよう。",
+     "groups": [
+      "事実",
+      "予測",
+      "意見"
+     ],
+     "items": [
+      {
+       "label": "今日の収穫は50箱",
+       "group": "事実"
+      },
+      {
+       "label": "温度計は25度",
+       "group": "事実"
+      },
+      {
+       "label": "明日は雨になりそう",
+       "group": "予測"
+      },
+      {
+       "label": "来月は注文が増えるかも",
+       "group": "予測"
+      },
+      {
+       "label": "この畑が好き",
+       "group": "意見"
+      },
+      {
+       "label": "青い車がかっこいい",
+       "group": "意見"
+      }
+     ]
+    },
+    {
+     "id": "tech-02-2",
+     "level": 2,
+     "prompt": "工場の報告を整理しよう。",
+     "groups": [
+      "事実",
+      "予測",
+      "意見"
+     ],
+     "items": [
+      {
+       "label": "昨日は30個出荷",
+       "group": "事実"
+      },
+      {
+       "label": "検品で3個を除いた",
+       "group": "事実"
+      },
+      {
+       "label": "来週は注文が40個になりそう",
+       "group": "予測"
+      },
+      {
+       "label": "部品が遅れるかも",
+       "group": "予測"
+      },
+      {
+       "label": "新しい機械が好き",
+       "group": "意見"
+      },
+      {
+       "label": "この仕事は面白い",
+       "group": "意見"
+      }
+     ]
+    }
+   ],
+   "asset": "data note cards, calendar, graph"
+  },
+  {
+   "id": "tech-03",
+   "monster": "tech",
+   "title": "ボトルネック研究所",
+   "type": "build",
+   "skill": "処理能力・制約",
+   "intro": "一つの工程だけ速くしても全部は増えないよ。",
+   "success": "一番少ない工程を改善しよう。",
+   "hint": "各工程の目標を同時に満たす設備を探そう。",
+   "cases": [
+    {
+     "id": "tech-03-1",
+     "level": 1,
+     "prompt": "全工程をそれぞれ3以上改善。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "組立センサー",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "検品カメラ",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "高速組立機",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "両工程の調整",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "組立",
+      "検品"
+     ]
+    },
+    {
+     "id": "tech-03-2",
+     "level": 2,
+     "prompt": "入力・処理・出力を各2以上改善。予算7。",
+     "budget": 7,
+     "goals": [
+      2,
+      2,
+      2
+     ],
+     "items": [
+      {
+       "label": "入力自動化",
+       "cost": 2,
+       "effects": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "label": "処理機",
+       "cost": 3,
+       "effects": [
+        0,
+        2,
+        0
+       ]
+      },
+      {
+       "label": "出力整理",
+       "cost": 2,
+       "effects": [
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "label": "入力だけ高速化",
+       "cost": 5,
+       "effects": [
+        5,
+        0,
+        0
+       ]
+      },
+      {
+       "label": "全体の調整",
+       "cost": 7,
+       "effects": [
+        2,
+        2,
+        2
+       ]
+      }
+     ],
+     "goalLabels": [
+      "入力",
+      "処理",
+      "出力"
+     ]
+    }
+   ],
+   "asset": "three-stage assembly line, sensors"
+  },
+  {
+   "id": "tech-04",
+   "monster": "tech",
+   "title": "ログを復元せよ",
+   "type": "order",
+   "skill": "手順と検証",
+   "intro": "バラバラの調査ログを順番に戻そう。",
+   "success": "予想を確かめるには、比較できる記録が必要だ。",
+   "hint": "直す前と後で同じ場所を測るよ。",
+   "cases": [
+    {
+     "id": "tech-04-1",
+     "level": 1,
+     "prompt": "まず現在を測り、原因候補を調べ、修理して、同じ場所を再測定する順番。",
+     "items": [
+      "修理前の値を記録",
+      "原因候補を調査",
+      "修理",
+      "修理後の値を記録"
+     ]
+    },
+    {
+     "id": "tech-04-2",
+     "level": 2,
+     "prompt": "データを集めてから仮説を立て、追加測定で確かめ、結果を共有する。",
+     "items": [
+      "データ収集",
+      "仮説を立てる",
+      "追加測定",
+      "結果を共有"
+     ]
+    }
+   ],
+   "asset": "log strips, measurement terminal"
+  },
+  {
+   "id": "tech-05",
+   "monster": "tech",
+   "title": "通信データ配送",
+   "type": "route",
+   "skill": "ネットワークの経路",
+   "intro": "データを届ける経路を考えよう。",
+   "success": "短い道だけでなく、使える経路を調べよう。",
+   "hint": "必須の中継点を通って予算内で届けてね。",
+   "cases": [
+    {
+     "id": "tech-05-1",
+     "level": 1,
+     "prompt": "AからDへ、Cを経由し、通信コスト4以内。",
+     "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "edges": [
+      {
+       "a": "A",
+       "b": "B",
+       "cost": 1
+      },
+      {
+       "a": "B",
+       "b": "D",
+       "cost": 1
+      },
+      {
+       "a": "A",
+       "b": "C",
+       "cost": 2
+      },
+      {
+       "a": "C",
+       "b": "D",
+       "cost": 2
+      },
+      {
+       "a": "B",
+       "b": "C",
+       "cost": 3
+      }
+     ],
+     "start": "A",
+     "end": "D",
+     "required": [
+      "C"
+     ],
+     "budget": 4
+    },
+    {
+     "id": "tech-05-2",
+     "level": 2,
+     "prompt": "基地から学校へ、検査端末を経由、コスト5以内。",
+     "nodes": [
+      "基地",
+      "塔",
+      "検査端末",
+      "学校",
+      "港"
+     ],
+     "edges": [
+      {
+       "a": "基地",
+       "b": "塔",
+       "cost": 1
+      },
+      {
+       "a": "塔",
+       "b": "検査端末",
+       "cost": 1
+      },
+      {
+       "a": "検査端末",
+       "b": "学校",
+       "cost": 2
+      },
+      {
+       "a": "基地",
+       "b": "港",
+       "cost": 1
+      },
+      {
+       "a": "港",
+       "b": "学校",
+       "cost": 1
+      },
+      {
+       "a": "港",
+       "b": "検査端末",
+       "cost": 5
+      }
+     ],
+     "start": "基地",
+     "end": "学校",
+     "required": [
+      "検査端末"
+     ],
+     "budget": 5
+    }
+   ],
+   "asset": "network nodes, signal packet"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "tech-q01",
+   "monster": "tech",
+   "level": 1,
+   "type": "single",
+   "question": "センサーの数値が急に変わった。最初にすることは？",
+   "options": [
+    "すぐ原因を断定する",
+    "数字を消す",
+    "いつも同じ値に直す",
+    "別の測定方法でも確認する"
+   ],
+   "answer": "別の測定方法でも確認する",
+   "explanation": "測定ミスか実際の変化かを区別する必要がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "tech-q02",
+   "monster": "tech",
+   "level": 1,
+   "type": "single",
+   "question": "「明日は注文が増えそう」は何？",
+   "options": [
+    "確定した売上",
+    "支払った費用",
+    "予測",
+    "測定した事実"
+   ],
+   "answer": "予測",
+   "explanation": "まだ起きていないことの見通しだよ。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "tech-q03",
+   "monster": "tech",
+   "level": 1,
+   "type": "single",
+   "question": "2つの数字が同時に増えたとき、何が分かる？",
+   "options": [
+    "両方とも誤り",
+    "関係がある可能性",
+    "必ず片方が原因",
+    "必ず偶然"
+   ],
+   "answer": "関係がある可能性",
+   "explanation": "同時に変化しただけでは原因は確定しない。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "tech-q04",
+   "monster": "tech",
+   "level": 1,
+   "type": "single",
+   "question": "異常の原因を確かめるには？",
+   "options": [
+    "条件を比べて追加測定",
+    "記録を1つだけ見る",
+    "結論を先に固定する",
+    "都合の悪い値を捨てる"
+   ],
+   "answer": "条件を比べて追加測定",
+   "explanation": "他の原因候補も確認しよう。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "tech-q05",
+   "monster": "tech",
+   "level": 2,
+   "type": "single",
+   "question": "自動化した工程の次が詰まる場合は？",
+   "options": [
+    "前の工程だけさらに速くする",
+    "検査を全部省く",
+    "記録を止める",
+    "全体の流れを調べる"
+   ],
+   "answer": "全体の流れを調べる",
+   "explanation": "全体の能力は詰まる工程に制約される。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "tech-q06",
+   "monster": "tech",
+   "level": 2,
+   "type": "single",
+   "question": "IoTでセンサーの値を送るために必要なのは？",
+   "options": [
+    "温度だけ",
+    "野菜だけ",
+    "測定機器と通信",
+    "貯金箱だけ"
+   ],
+   "answer": "測定機器と通信",
+   "explanation": "測る仕組みと伝える仕組みが必要。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "tech-q07",
+   "monster": "tech",
+   "level": 2,
+   "type": "number",
+   "question": "温度が20度から28度になった。何度上がった？",
+   "answer": 8,
+   "explanation": "28−20=8度。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "tech-q08",
+   "monster": "tech",
+   "level": 2,
+   "type": "number",
+   "question": "4日間の測定が20,22,24,26。最大値は？",
+   "answer": 26,
+   "explanation": "最大の記録を選ぶ。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "tech-q09",
+   "monster": "tech",
+   "level": 2,
+   "type": "number",
+   "question": "組立が毎時8個、検品が毎時5個。途中在庫が増え続けないように完成できる最大数は毎時何個？",
+   "answer": 5,
+   "explanation": "遅い検品工程が上限。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "tech-q10",
+   "monster": "tech",
+   "level": 2,
+   "type": "number",
+   "question": "同じセンサーを3地点に2個ずつ置く。何個必要？",
+   "answer": 6,
+   "explanation": "3×2=6個。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "tech-q11",
+   "monster": "tech",
+   "level": 3,
+   "type": "multi",
+   "question": "畑Aの水分センサーは0、別の測定器は正常。まず妥当な対応をすべて選ぼう。（当てはまるものをすべて）",
+   "options": [
+    "水分不足だと断定する",
+    "センサーの接続を点検してもらう",
+    "同じ場所を再測定する",
+    "畑Aにすぐ大量の水をまく"
+   ],
+   "answer": [
+    "センサーの接続を点検してもらう",
+    "同じ場所を再測定する"
+   ],
+   "explanation": "測定値が一致しないので、センサー異常か実際の変化かを確認する。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "tech-q12",
+   "monster": "tech",
+   "level": 3,
+   "type": "multi",
+   "question": "組立10個/時、検品5個/時、梱包8個/時。完成数を増やすため最初に有効な調査は？（当てはまるものをすべて）",
+   "options": [
+    "検品が遅い理由の調査",
+    "検品の改善後に梱包能力を確認",
+    "組立だけを15個に増やす",
+    "検品の記録をなくす"
+   ],
+   "answer": [
+    "検品が遅い理由の調査",
+    "検品の改善後に梱包能力を確認"
+   ],
+   "explanation": "現状の上限は検品5。次の制約も予測できる。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "tech-q13",
+   "monster": "tech",
+   "level": 3,
+   "type": "multi",
+   "question": "温度と食品廃棄数が同時に増えた。原因を検討するための情報は？（当てはまるものをすべて）",
+   "options": [
+    "廃棄品の理由と保管時間",
+    "温度が原因と確定する",
+    "廃棄数だけで温度を推定する",
+    "冷蔵設備の運転記録"
+   ],
+   "answer": [
+    "冷蔵設備の運転記録",
+    "廃棄品の理由と保管時間"
+   ],
+   "explanation": "相関だけでは原因は確定できない。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "tech-signature-1",
+   "monster": "tech",
+   "level": 1,
+   "observations": {
+    "repeatA": 22,
+    "equipmentA": "正常",
+    "repeatB": 22,
+    "repeatC": 23
+   },
+   "correctRequest": "センサー点検",
+   "exampleSolution": {
+    "probes": [
+     "repeatA",
+     "equipmentA"
+    ],
+    "request": "センサー点検"
+   },
+   "exampleFailure": {
+    "probes": [
+     "repeatB",
+     "repeatC"
+    ],
+    "request": "センサー点検"
+   }
+  },
+  {
+   "id": "tech-signature-2",
+   "monster": "tech",
+   "level": 2,
+   "observations": {
+    "repeatA": 35,
+    "equipmentA": "冷却停止",
+    "repeatB": 22,
+    "repeatC": 23
+   },
+   "correctRequest": "冷却設備点検",
+   "exampleSolution": {
+    "probes": [
+     "repeatA",
+     "equipmentA"
+    ],
+    "request": "冷却設備点検"
+   },
+   "exampleFailure": {
+    "probes": [
+     "repeatA",
+     "equipmentA"
+    ],
+    "request": "センサー点検"
+   }
+  }
+ ]
+}

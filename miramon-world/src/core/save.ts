@@ -9,6 +9,7 @@ import { emptyV5, sanitizeV5 } from './v5/state';
 import { emptyV6, sanitizeV6 } from './v6/state';
 import { syncOpen6 } from './v6/open6';
 import { MIGRATION_FLAG, migrateEarly } from './v6/early';
+import { sanitizeBond } from './v7/bondSave';
 import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
@@ -190,6 +191,10 @@ export function sanitize(raw: unknown): SaveData | null {
   syncOpen6(out);
   // ---- 2026-12-12 v6 final: stages 1–3 on the shared 3-column board + puzzle (once; nothing is lost)
   migrateEarly(out);
+  // ---- 2026-12-13 v7: bond / training games (optional; an older save starts at bond 0, nothing else changes)
+  const bond = sanitizeBond(raw.bond);
+  if (bond) out.bond = bond;
+  else delete out.bond;
   return out;
 }
 

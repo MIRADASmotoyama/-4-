@@ -1,0 +1,659 @@
+{
+ "monster": {
+  "id": "coin",
+  "name": "コインモン",
+  "domain": "金融"
+ },
+ "games": [
+  {
+   "id": "coin-01",
+   "monster": "coin",
+   "title": "夢の貯金箱",
+   "type": "allocate",
+   "skill": "目的別予算",
+   "intro": "今使うお金と未来のお金を考えよう。",
+   "success": "目的に合わせてお金を分けよう。",
+   "hint": "必要な支出と備えの最低額を先に確保。",
+   "cases": [
+    {
+     "id": "coin-01-1",
+     "level": 1,
+     "prompt": "10枚の仮想コイン。必要品4以上、備え2以上。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "必要品",
+       "lo": 4,
+       "hi": 5
+      },
+      {
+       "label": "備え",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "楽しみ",
+       "lo": 1,
+       "hi": 4
+      }
+     ]
+    },
+    {
+     "id": "coin-01-2",
+     "level": 2,
+     "prompt": "8枚。来月の目標用3以上、今の必要品2以上。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "目標の貯金",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "label": "必要品",
+       "lo": 2,
+       "hi": 3
+      },
+      {
+       "label": "自由に使う分",
+       "lo": 0,
+       "hi": 3
+      }
+     ]
+    }
+   ],
+   "asset": "coin stacks, wallet, piggy bank"
+  },
+  {
+   "id": "coin-02",
+   "monster": "coin",
+   "title": "お店の利益探偵",
+   "type": "sort",
+   "skill": "売上・費用",
+   "intro": "お店のお金の流れを調べよう！",
+   "success": "売上から費用を引くと、この模型の利益になる。",
+   "hint": "お店に入るお金か、事業で出ていくお金か。",
+   "cases": [
+    {
+     "id": "coin-02-1",
+     "level": 1,
+     "prompt": "架空の店のお金を分類。",
+     "groups": [
+      "売上",
+      "費用"
+     ],
+     "items": [
+      {
+       "label": "野菜を売った代金",
+       "group": "売上"
+      },
+      {
+       "label": "配送サービスの代金",
+       "group": "売上"
+      },
+      {
+       "label": "仕入代",
+       "group": "費用"
+      },
+      {
+       "label": "店の電気代",
+       "group": "費用"
+      }
+     ]
+    },
+    {
+     "id": "coin-02-2",
+     "level": 2,
+     "prompt": "架空の工場のお金を分類。",
+     "groups": [
+      "売上",
+      "費用"
+     ],
+     "items": [
+      {
+       "label": "製品の販売代金",
+       "group": "売上"
+      },
+      {
+       "label": "修理サービスの代金",
+       "group": "売上"
+      },
+      {
+       "label": "材料代",
+       "group": "費用"
+      },
+      {
+       "label": "機械の維持費",
+       "group": "費用"
+      }
+     ]
+    }
+   ],
+   "asset": "cash register, receipts, goods"
+  },
+  {
+   "id": "coin-03",
+   "monster": "coin",
+   "title": "事業ニュース研究所",
+   "type": "evidence",
+   "skill": "情報の根拠",
+   "intro": "応援したい事業の情報を集めよう。",
+   "success": "人気だけでなく売上・費用・不確実性を見よう。",
+   "hint": "架空事業の判断に関係する情報を選ぼう。",
+   "cases": [
+    {
+     "id": "coin-03-1",
+     "level": 1,
+     "prompt": "冷蔵倉庫事業の今後を考えるのに関係する情報は？",
+     "items": [
+      {
+       "label": "冷凍食品の注文",
+       "correct": true
+      },
+      {
+       "label": "電気代",
+       "correct": true
+      },
+      {
+       "label": "倉庫の稼働率",
+       "correct": true
+      },
+      {
+       "label": "社長の好きな色",
+       "correct": false
+      },
+      {
+       "label": "看板の文字数",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "coin-03-2",
+     "level": 2,
+     "prompt": "配送事業の今後を考える情報は？",
+     "items": [
+      {
+       "label": "荷物の依頼数",
+       "correct": true
+      },
+      {
+       "label": "燃料費",
+       "correct": true
+      },
+      {
+       "label": "車両の稼働状況",
+       "correct": true
+      },
+      {
+       "label": "事務室の壁紙",
+       "correct": false
+      },
+      {
+       "label": "制服の模様",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "fictional business cards, news clips"
+  },
+  {
+   "id": "coin-04",
+   "monster": "coin",
+   "title": "町の予算会議",
+   "type": "build",
+   "skill": "公共予算・優先順位",
+   "intro": "限られた予算で町の必要なことを実現しよう。",
+   "success": "費用と効果を比較することが大切。",
+   "hint": "2つの目標を守り、予算を超えない。",
+   "cases": [
+    {
+     "id": "coin-04-1",
+     "level": 1,
+     "prompt": "水道と防災の改善点各3。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "水道整備",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "備蓄整備",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大きな水槽",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "共同整備",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "水道",
+      "防災"
+     ]
+    },
+    {
+     "id": "coin-04-2",
+     "level": 2,
+     "prompt": "教育と交通の改善点各4。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "学習設備",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "交通設備",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大型学習設備",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "共同施設",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "教育",
+      "交通"
+     ]
+    }
+   ],
+   "asset": "budget board, municipal facility cards"
+  },
+  {
+   "id": "coin-05",
+   "monster": "coin",
+   "title": "資金計画の時間割",
+   "type": "schedule",
+   "skill": "支払期限と資金",
+   "intro": "必要なお金を期限までに用意しよう。",
+   "success": "将来必要な支出を先に計画しよう。",
+   "hint": "今月の支払いは来月に回せない。",
+   "cases": [
+    {
+     "id": "coin-05-1",
+     "level": 1,
+     "prompt": "今月5枚・来月5枚の予算。期限を守って全て支払う。",
+     "bins": [
+      {
+       "label": "今月",
+       "capacity": 5
+      },
+      {
+       "label": "来月",
+       "capacity": 5
+      }
+     ],
+     "items": [
+      {
+       "label": "今月の必要品",
+       "size": 4,
+       "allowed": [
+        "今月"
+       ]
+      },
+      {
+       "label": "来月の教材",
+       "size": 4,
+       "allowed": [
+        "来月"
+       ]
+      },
+      {
+       "label": "いつでも買える品A",
+       "size": 1,
+       "allowed": [
+        "今月",
+        "来月"
+       ]
+      },
+      {
+       "label": "いつでも買える品B",
+       "size": 1,
+       "allowed": [
+        "今月",
+        "来月"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coin-05-2",
+     "level": 2,
+     "prompt": "1週目4枚・2週目4枚・3週目2枚。",
+     "bins": [
+      {
+       "label": "1週目",
+       "capacity": 4
+      },
+      {
+       "label": "2週目",
+       "capacity": 4
+      },
+      {
+       "label": "3週目",
+       "capacity": 2
+      }
+     ],
+     "items": [
+      {
+       "label": "1週目必須",
+       "size": 3,
+       "allowed": [
+        "1週目"
+       ]
+      },
+      {
+       "label": "2週目必須",
+       "size": 4,
+       "allowed": [
+        "2週目"
+       ]
+      },
+      {
+       "label": "3週目必須",
+       "size": 2,
+       "allowed": [
+        "3週目"
+       ]
+      },
+      {
+       "label": "自由な支出",
+       "size": 1,
+       "allowed": [
+        "1週目",
+        "2週目",
+        "3週目"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "calendar, bills, coin chips"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "coin-q01",
+   "monster": "coin",
+   "level": 1,
+   "type": "single",
+   "question": "売上とは？",
+   "options": [
+    "仕入れに払ったお金",
+    "貯金残高",
+    "商品やサービスを売った代金",
+    "利益だけ"
+   ],
+   "answer": "商品やサービスを売った代金",
+   "explanation": "販売による収入。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "coin-q02",
+   "monster": "coin",
+   "level": 1,
+   "type": "single",
+   "question": "この模型の利益は？",
+   "options": [
+    "投資額そのもの",
+    "売上から費用を引いた額",
+    "売上と費用を足した額",
+    "費用だけ"
+   ],
+   "answer": "売上から費用を引いた額",
+   "explanation": "利益は売上だけでは決まらない。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "coin-q03",
+   "monster": "coin",
+   "level": 1,
+   "type": "single",
+   "question": "投資するとどうなる？",
+   "options": [
+    "価値が増えることも減ることもある",
+    "必ず儲かる",
+    "いつも貯金と同じ",
+    "いつでも元本が保証される"
+   ],
+   "answer": "価値が増えることも減ることもある",
+   "explanation": "投資には不確実性がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "coin-q04",
+   "monster": "coin",
+   "level": 1,
+   "type": "single",
+   "question": "応援したい事業を選ぶときは？",
+   "options": [
+    "好きなら必ず儲かると考える",
+    "値上がりだけで判断",
+    "費用は無視する",
+    "事業内容とリスクなども考える"
+   ],
+   "answer": "事業内容とリスクなども考える",
+   "explanation": "共感と投資判断は区別する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "coin-q05",
+   "monster": "coin",
+   "level": 2,
+   "type": "single",
+   "question": "必要なお金の期限が近い場合に大切なのは？",
+   "options": [
+    "期限を考えない",
+    "借金を必ず増やす",
+    "必要額を確保できる方法を考える",
+    "全額を値動きのある投資へ"
+   ],
+   "answer": "必要額を確保できる方法を考える",
+   "explanation": "目的と期限に合わせて管理する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "coin-q06",
+   "monster": "coin",
+   "level": 2,
+   "type": "single",
+   "question": "分散する目的の一つは？",
+   "options": [
+    "費用を必ずゼロにする",
+    "一つの投資先に集中するリスクを抑える",
+    "損失を完全になくす",
+    "利益を保証する"
+   ],
+   "answer": "一つの投資先に集中するリスクを抑える",
+   "explanation": "分散しても損失はあり得る。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "coin-q07",
+   "monster": "coin",
+   "level": 2,
+   "type": "number",
+   "question": "売上100ミラ、費用70ミラ。この模型の利益は？",
+   "answer": 30,
+   "explanation": "100−70=30。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "coin-q08",
+   "monster": "coin",
+   "level": 2,
+   "type": "number",
+   "question": "仮想資金10枚から必要品4枚と貯金3枚。残りは？",
+   "answer": 3,
+   "explanation": "10−4−3=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "coin-q09",
+   "monster": "coin",
+   "level": 2,
+   "type": "number",
+   "question": "架空の投資1000ミラが10%値下がり。評価額はいくら？",
+   "answer": 900,
+   "explanation": "1000−100=900。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "coin-q10",
+   "monster": "coin",
+   "level": 2,
+   "type": "number",
+   "question": "売上が20増え費用が30増えた。利益は何ミラ減る？",
+   "answer": 10,
+   "explanation": "費用の増加が10大きい。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "coin-q11",
+   "monster": "coin",
+   "level": 3,
+   "type": "multi",
+   "question": "架空事業の売上100・費用70。来月は売上120・費用95。正しいのは？（当てはまるものをすべて）",
+   "options": [
+    "費用が増えても利益は必ず増える",
+    "売上は20増えた",
+    "利益は30から25へ減った",
+    "利益は20増えた"
+   ],
+   "answer": [
+    "売上は20増えた",
+    "利益は30から25へ減った"
+   ],
+   "explanation": "売上と費用の両方を計算する。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "coin-q12",
+   "monster": "coin",
+   "level": 3,
+   "type": "multi",
+   "question": "来月必要な600ミラと、自由に使える400ミラがある。投資の練習で考えるべきことは？（当てはまるものをすべて）",
+   "options": [
+    "必要額600の確保を優先する",
+    "投資の評価額が減る場合も考える",
+    "必要額まで全額投資すれば必ず足りる",
+    "応援したい事業なら損失はない"
+   ],
+   "answer": [
+    "必要額600の確保を優先する",
+    "投資の評価額が減る場合も考える"
+   ],
+   "explanation": "目的と期限、損失の可能性を分けて考える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "coin-q13",
+   "monster": "coin",
+   "level": 3,
+   "type": "multi",
+   "question": "架空事業の需要増と原材料費増が報告された。妥当な判断は？（当てはまるものをすべて）",
+   "options": [
+    "価格の予想と結果が違うこともある",
+    "需要増だから値上がり確定",
+    "費用増だから必ず値下がり",
+    "利益が増えるかは増加幅による"
+   ],
+   "answer": [
+    "利益が増えるかは増加幅による",
+    "価格の予想と結果が違うこともある"
+   ],
+   "explanation": "相反する材料から不確実性を考える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "coin-signature-1",
+   "monster": "coin",
+   "level": 1,
+   "stock": 6,
+   "demand": [
+    6,
+    4,
+    2
+   ],
+   "cost": 14,
+   "profitTarget": 4,
+   "soldTarget": 6,
+   "exampleSolution": {
+    "price": 3
+   },
+   "exampleFailure": {
+    "price": 5
+   }
+  },
+  {
+   "id": "coin-signature-2",
+   "monster": "coin",
+   "level": 2,
+   "stock": 6,
+   "demand": [
+    6,
+    5,
+    4
+   ],
+   "cost": 14,
+   "profitTarget": 5,
+   "soldTarget": 4,
+   "exampleSolution": {
+    "price": 4
+   },
+   "exampleFailure": {
+    "price": 3
+   }
+  }
+ ]
+}

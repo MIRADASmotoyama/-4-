@@ -1,0 +1,734 @@
+{
+ "monster": {
+  "id": "ener",
+  "name": "エネルモン",
+  "domain": "エネルギー"
+ },
+ "games": [
+  {
+   "id": "ener-01",
+   "monster": "ener",
+   "title": "電力司令室",
+   "type": "allocate",
+   "skill": "電力配分",
+   "intro": "少ない電気を大切に配ろう！",
+   "success": "全ての施設に必要な電力を考えよう。",
+   "hint": "必須の設備の最低量を先に確保。",
+   "cases": [
+    {
+     "id": "ener-01-1",
+     "level": 1,
+     "prompt": "電力10。病院の必須設備4以上、全て使う。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "病院",
+       "lo": 4,
+       "hi": 5
+      },
+      {
+       "label": "学校",
+       "lo": 2,
+       "hi": 3
+      },
+      {
+       "label": "家庭",
+       "lo": 2,
+       "hi": 4
+      }
+     ]
+    },
+    {
+     "id": "ener-01-2",
+     "level": 2,
+     "prompt": "夜は電力8。全て使い、病院3以上。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "病院",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "家庭",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "通信塔",
+       "lo": 1,
+       "hi": 2
+      }
+     ]
+    }
+   ],
+   "asset": "battery blocks, hospital, house, school"
+  },
+  {
+   "id": "ener-02",
+   "monster": "ener",
+   "title": "発電所を組み立てろ",
+   "type": "build",
+   "skill": "発電の多様性",
+   "intro": "昼と夜の電気を確保しよう。",
+   "success": "天気や時間で発電量は変わる。",
+   "hint": "昼だけでなく夜の目標も見よう。",
+   "cases": [
+    {
+     "id": "ener-02-1",
+     "level": 1,
+     "prompt": "昼・夜に追加電力各3以上。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "太陽光",
+       "cost": 2,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "夜の風力",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "安定電源",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      },
+      {
+       "label": "大きな太陽光",
+       "cost": 5,
+       "effects": [
+        7,
+        0
+       ]
+      }
+     ],
+     "goalLabels": [
+      "昼",
+      "夜"
+     ]
+    },
+    {
+     "id": "ener-02-2",
+     "level": 2,
+     "prompt": "晴れ・くもりの追加供給各4以上。予算7。",
+     "budget": 7,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "太陽光",
+       "cost": 3,
+       "effects": [
+        5,
+        1
+       ]
+      },
+      {
+       "label": "風力",
+       "cost": 4,
+       "effects": [
+        1,
+        3
+       ]
+      },
+      {
+       "label": "安定電源",
+       "cost": 7,
+       "effects": [
+        4,
+        4
+       ]
+      },
+      {
+       "label": "大型太陽光",
+       "cost": 6,
+       "effects": [
+        8,
+        2
+       ]
+      }
+     ],
+     "goalLabels": [
+      "晴れ",
+      "くもり"
+     ]
+    }
+   ],
+   "asset": "solar panel, wind turbine, energy meters"
+  },
+  {
+   "id": "ener-03",
+   "monster": "ener",
+   "title": "昼夜シフト作戦",
+   "type": "schedule",
+   "skill": "需要の時間移動",
+   "intro": "電気が余る時間にできる仕事を移そう。",
+   "success": "使う時刻を変えると不足を減らせる。",
+   "hint": "動かせない仕事と動かせる仕事を分ける。",
+   "cases": [
+    {
+     "id": "ener-03-1",
+     "level": 1,
+     "prompt": "各時間の空き電力は昼5・夜3。全仕事を入れよう。",
+     "bins": [
+      {
+       "label": "昼",
+       "capacity": 5
+      },
+      {
+       "label": "夜",
+       "capacity": 3
+      }
+     ],
+     "items": [
+      {
+       "label": "昼の学校設備",
+       "size": 2,
+       "allowed": [
+        "昼"
+       ]
+      },
+      {
+       "label": "夜の街灯",
+       "size": 3,
+       "allowed": [
+        "夜"
+       ]
+      },
+      {
+       "label": "充電",
+       "size": 3,
+       "allowed": [
+        "昼",
+        "夜"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ener-03-2",
+     "level": 2,
+     "prompt": "朝3・昼5・夕方2。各仕事の指定時間を守ろう。",
+     "bins": [
+      {
+       "label": "朝",
+       "capacity": 3
+      },
+      {
+       "label": "昼",
+       "capacity": 5
+      },
+      {
+       "label": "夕方",
+       "capacity": 2
+      }
+     ],
+     "items": [
+      {
+       "label": "朝の機械",
+       "size": 3,
+       "allowed": [
+        "朝"
+       ]
+      },
+      {
+       "label": "夕方の照明",
+       "size": 2,
+       "allowed": [
+        "夕方"
+       ]
+      },
+      {
+       "label": "洗浄",
+       "size": 2,
+       "allowed": [
+        "朝",
+        "昼"
+       ]
+      },
+      {
+       "label": "蓄電池充電",
+       "size": 3,
+       "allowed": [
+        "昼"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "time slots, energy tokens, load icons"
+  },
+  {
+   "id": "ener-04",
+   "monster": "ener",
+   "title": "停電の原因調査",
+   "type": "evidence",
+   "skill": "発電と送電",
+   "intro": "発電所は動いているのに電気が来ない。",
+   "success": "発電量だけでなく送る仕組みも確認しよう。",
+   "hint": "発電・電線・需要の記録を見てね。",
+   "cases": [
+    {
+     "id": "ener-04-1",
+     "level": 1,
+     "prompt": "発電所は稼働中だが一部の町が停電。確認する情報は？",
+     "items": [
+      {
+       "label": "発電量",
+       "correct": true
+      },
+      {
+       "label": "送電設備の異常記録",
+       "correct": true
+      },
+      {
+       "label": "町の使用量",
+       "correct": true
+      },
+      {
+       "label": "建物の壁の色",
+       "correct": false
+      },
+      {
+       "label": "今日の昼ご飯",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "ener-04-2",
+     "level": 2,
+     "prompt": "夕方だけ電気が不足。計画を改善するための記録は？",
+     "items": [
+      {
+       "label": "時間ごとの需要",
+       "correct": true
+      },
+      {
+       "label": "時間ごとの発電量",
+       "correct": true
+      },
+      {
+       "label": "蓄電残量",
+       "correct": true
+      },
+      {
+       "label": "電力会社の制服の色",
+       "correct": false
+      },
+      {
+       "label": "公園の花の種類",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "power grid dashboard, outage markers"
+  },
+  {
+   "id": "ener-05",
+   "monster": "ener",
+   "title": "電気の道パズル",
+   "type": "route",
+   "skill": "送電経路",
+   "intro": "壊れた道を避けて電気を届けよう。",
+   "success": "つながった設備があって初めて供給できる。",
+   "hint": "必要な変電所を通ろう。",
+   "cases": [
+    {
+     "id": "ener-05-1",
+     "level": 1,
+     "prompt": "発電所から病院へ、変電所を通りコスト5以内。",
+     "nodes": [
+      "発電所",
+      "変電所",
+      "住宅",
+      "病院"
+     ],
+     "edges": [
+      {
+       "a": "発電所",
+       "b": "変電所",
+       "cost": 2
+      },
+      {
+       "a": "変電所",
+       "b": "病院",
+       "cost": 2
+      },
+      {
+       "a": "発電所",
+       "b": "住宅",
+       "cost": 1
+      },
+      {
+       "a": "住宅",
+       "b": "病院",
+       "cost": 1
+      }
+     ],
+     "start": "発電所",
+     "end": "病院",
+     "required": [
+      "変電所"
+     ],
+     "budget": 5
+    },
+    {
+     "id": "ener-05-2",
+     "level": 2,
+     "prompt": "風車から避難所へ、蓄電所を通り5以内。",
+     "nodes": [
+      "風車",
+      "蓄電所",
+      "工場",
+      "避難所"
+     ],
+     "edges": [
+      {
+       "a": "風車",
+       "b": "蓄電所",
+       "cost": 2
+      },
+      {
+       "a": "蓄電所",
+       "b": "避難所",
+       "cost": 3
+      },
+      {
+       "a": "風車",
+       "b": "工場",
+       "cost": 1
+      },
+      {
+       "a": "工場",
+       "b": "避難所",
+       "cost": 1
+      }
+     ],
+     "start": "風車",
+     "end": "避難所",
+     "required": [
+      "蓄電所"
+     ],
+     "budget": 5
+    }
+   ],
+   "asset": "power lines, substation, energy flow"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "ener-q01",
+   "monster": "ener",
+   "level": 1,
+   "type": "single",
+   "question": "太陽光発電量が変わる主な条件は？",
+   "options": [
+    "料金表の文字数",
+    "日射や時間帯",
+    "電線の色",
+    "施設の名前"
+   ],
+   "answer": "日射や時間帯",
+   "explanation": "日射量が発電量に関係する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "ener-q02",
+   "monster": "ener",
+   "level": 1,
+   "type": "single",
+   "question": "蓄電池の役割は？",
+   "options": [
+    "電気エネルギーをためて後で使う",
+    "電気を無限に作る",
+    "天気を変える",
+    "電力需要を必ずゼロにする"
+   ],
+   "answer": "電気エネルギーをためて後で使う",
+   "explanation": "余った電気を後で使う仕組み。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "ener-q03",
+   "monster": "ener",
+   "level": 1,
+   "type": "single",
+   "question": "発電していても停電する理由の一つは？",
+   "options": [
+    "発電所の看板",
+    "電球の名前",
+    "電気を測ったこと",
+    "送電設備の故障"
+   ],
+   "answer": "送電設備の故障",
+   "explanation": "発電と送電は別の仕組み。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "ener-q04",
+   "monster": "ener",
+   "level": 1,
+   "type": "single",
+   "question": "昼に移せる作業を夜から昼へ移す目的は？",
+   "options": [
+    "夜の長さを短くする",
+    "設備の色を変える",
+    "時間帯ごとの電力不足を減らす",
+    "必ず総使用量をゼロにする"
+   ],
+   "answer": "時間帯ごとの電力不足を減らす",
+   "explanation": "需要の時間帯を調整できる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "ener-q05",
+   "monster": "ener",
+   "level": 2,
+   "type": "single",
+   "question": "風力発電で気を付けたいことは？",
+   "options": [
+    "電線がいらない",
+    "風の条件で出力が変わる",
+    "いつも同じ出力",
+    "夜は必ずゼロ"
+   ],
+   "answer": "風の条件で出力が変わる",
+   "explanation": "風の強さや設備の条件に左右される。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "ener-q06",
+   "monster": "ener",
+   "level": 2,
+   "type": "single",
+   "question": "電力計画で重要なことは？",
+   "options": [
+    "発電と需要と蓄電を合わせて見る",
+    "発電量だけ見る",
+    "需要を記録しない",
+    "設備を無限と考える"
+   ],
+   "answer": "発電と需要と蓄電を合わせて見る",
+   "explanation": "必要な時に供給できるかを確認する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "ener-q07",
+   "monster": "ener",
+   "level": 2,
+   "type": "number",
+   "question": "発電10、使用7。損失なしの模型で余りはいくつ？",
+   "answer": 3,
+   "explanation": "10−7=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "ener-q08",
+   "monster": "ener",
+   "level": 2,
+   "type": "number",
+   "question": "必要電力12、供給8。不足はいくつ？",
+   "answer": 4,
+   "explanation": "12−8=4。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "ener-q09",
+   "monster": "ener",
+   "level": 2,
+   "type": "number",
+   "question": "蓄電残量6から2使った。残量は？",
+   "answer": 4,
+   "explanation": "6−2=4。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "ener-q10",
+   "monster": "ener",
+   "level": 2,
+   "type": "number",
+   "question": "昼5、夜3の追加電力。合計はいくつ？",
+   "answer": 8,
+   "explanation": "5+3=8。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "ener-q11",
+   "monster": "ener",
+   "level": 3,
+   "type": "multi",
+   "question": "昼は発電8・需要5、夜は発電4・需要7。容量3の蓄電池がある。成立する行動は？（当てはまるものをすべて）",
+   "options": [
+    "夜の発電だけで全需要を満たす",
+    "昼の余り3をためる",
+    "夜に3を放電する",
+    "昼に4をためる"
+   ],
+   "answer": [
+    "昼の余り3をためる",
+    "夜に3を放電する"
+   ],
+   "explanation": "昼の余りと夜の不足は両方3。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "ener-q12",
+   "monster": "ener",
+   "level": 3,
+   "type": "multi",
+   "question": "朝の電力不足を考えるとき必要な情報は？（当てはまるものをすべて）",
+   "options": [
+    "朝の需要量",
+    "朝の発電と蓄電残量",
+    "昼の発電量だけで確定する",
+    "電力設備の名前だけ"
+   ],
+   "answer": [
+    "朝の需要量",
+    "朝の発電と蓄電残量"
+   ],
+   "explanation": "必要な時間帯の供給と需要を比べる。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "ener-q13",
+   "monster": "ener",
+   "level": 3,
+   "type": "multi",
+   "question": "強風で風車の運転が停止した模型。安全な代替の検討は？（当てはまるものをすべて）",
+   "options": [
+    "動かせる需要を別時間へ移す",
+    "停止した風車の出力を計画に入れる",
+    "必要な電力を記録から消す",
+    "蓄電池の残量を確認する"
+   ],
+   "answer": [
+    "蓄電池の残量を確認する",
+    "動かせる需要を別時間へ移す"
+   ],
+   "explanation": "稼働できる供給と変更可能な需要だけを使う。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "ener-signature-1",
+   "monster": "ener",
+   "level": 1,
+   "generation": [
+    5,
+    8,
+    4
+   ],
+   "demand": [
+    5,
+    5,
+    7
+   ],
+   "capacity": 4,
+   "exampleSolution": {
+    "shift": 0,
+    "actions": [
+     {
+      "charge": 0,
+      "discharge": 0
+     },
+     {
+      "charge": 3,
+      "discharge": 0
+     },
+     {
+      "charge": 0,
+      "discharge": 3
+     }
+    ]
+   },
+   "exampleFailure": {
+    "shift": 0,
+    "actions": [
+     {
+      "charge": 0,
+      "discharge": 0
+     },
+     {
+      "charge": 0,
+      "discharge": 0
+     },
+     {
+      "charge": 0,
+      "discharge": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "ener-signature-2",
+   "monster": "ener",
+   "level": 2,
+   "generation": [
+    5,
+    9,
+    3
+   ],
+   "demand": [
+    5,
+    5,
+    7
+   ],
+   "capacity": 4,
+   "exampleSolution": {
+    "shift": 1,
+    "actions": [
+     {
+      "charge": 0,
+      "discharge": 0
+     },
+     {
+      "charge": 3,
+      "discharge": 0
+     },
+     {
+      "charge": 0,
+      "discharge": 3
+     }
+    ]
+   },
+   "exampleFailure": {
+    "shift": 0,
+    "actions": [
+     {
+      "charge": 0,
+      "discharge": 0
+     },
+     {
+      "charge": 0,
+      "discharge": 0
+     },
+     {
+      "charge": 0,
+      "discharge": 0
+     }
+    ]
+   }
+  }
+ ]
+}

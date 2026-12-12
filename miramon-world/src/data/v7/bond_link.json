@@ -1,0 +1,751 @@
+{
+ "monster": {
+  "id": "link",
+  "name": "リンクモン",
+  "domain": "通信"
+ },
+ "games": [
+  {
+   "id": "link-01",
+   "monster": "link",
+   "title": "アンテナネットワーク",
+   "type": "route",
+   "skill": "通信の中継",
+   "intro": "電波が届かない町をつなごう。",
+   "success": "中継点があれば遠い場所とつながる場合がある。",
+   "hint": "指定の中継点を通る経路を作る。",
+   "cases": [
+    {
+     "id": "link-01-1",
+     "level": 1,
+     "prompt": "本部から学校へ、通信塔を経由し5以内。",
+     "nodes": [
+      "本部",
+      "通信塔",
+      "公園",
+      "学校"
+     ],
+     "edges": [
+      {
+       "a": "本部",
+       "b": "通信塔",
+       "cost": 2
+      },
+      {
+       "a": "通信塔",
+       "b": "学校",
+       "cost": 2
+      },
+      {
+       "a": "本部",
+       "b": "公園",
+       "cost": 1
+      },
+      {
+       "a": "公園",
+       "b": "学校",
+       "cost": 1
+      }
+     ],
+     "start": "本部",
+     "end": "学校",
+     "required": [
+      "通信塔"
+     ],
+     "budget": 5
+    },
+    {
+     "id": "link-01-2",
+     "level": 2,
+     "prompt": "町から島へ、予備塔を経由し6以内。",
+     "nodes": [
+      "町",
+      "予備塔",
+      "港",
+      "島"
+     ],
+     "edges": [
+      {
+       "a": "町",
+       "b": "予備塔",
+       "cost": 3
+      },
+      {
+       "a": "予備塔",
+       "b": "島",
+       "cost": 2
+      },
+      {
+       "a": "町",
+       "b": "港",
+       "cost": 1
+      },
+      {
+       "a": "港",
+       "b": "島",
+       "cost": 1
+      }
+     ],
+     "start": "町",
+     "end": "島",
+     "required": [
+      "予備塔"
+     ],
+     "budget": 6
+    }
+   ],
+   "asset": "antenna towers, network paths"
+  },
+  {
+   "id": "link-02",
+   "monster": "link",
+   "title": "情報の配達先",
+   "type": "sort",
+   "skill": "情報の適切な共有",
+   "intro": "必要な人に必要な情報を届けよう。",
+   "success": "公開情報と個人情報を区別する。",
+   "hint": "個人情報は指定された担当者だけに。",
+   "cases": [
+    {
+     "id": "link-02-1",
+     "level": 1,
+     "prompt": "架空の町の情報を仕分け。",
+     "groups": [
+      "住民向け公開",
+      "指定担当者のみ"
+     ],
+     "items": [
+      {
+       "label": "避難所の場所",
+       "group": "住民向け公開"
+      },
+      {
+       "label": "バスの時刻",
+       "group": "住民向け公開"
+      },
+      {
+       "label": "個人の連絡先",
+       "group": "指定担当者のみ"
+      },
+      {
+       "label": "個人の相談記録",
+       "group": "指定担当者のみ"
+      }
+     ]
+    },
+    {
+     "id": "link-02-2",
+     "level": 2,
+     "prompt": "学校の情報を分けよう。",
+     "groups": [
+      "公開可",
+      "指定担当者のみ"
+     ],
+     "items": [
+      {
+       "label": "公開行事の予定",
+       "group": "公開可"
+      },
+      {
+       "label": "図書館の開館時間",
+       "group": "公開可"
+      },
+      {
+       "label": "児童の住所",
+       "group": "指定担当者のみ"
+      },
+      {
+       "label": "個人の成績記録",
+       "group": "指定担当者のみ"
+      }
+     ]
+    }
+   ],
+   "asset": "message envelopes, public notice, privacy lock"
+  },
+  {
+   "id": "link-03",
+   "monster": "link",
+   "title": "通信時間のやりくり",
+   "type": "schedule",
+   "skill": "容量・優先通信",
+   "intro": "通信回線が混んでいる。指定された順で届けよう。",
+   "success": "回線にも一度に送れる量がある。",
+   "hint": "急ぎの連絡は指定時間に確保。",
+   "cases": [
+    {
+     "id": "link-03-1",
+     "level": 1,
+     "prompt": "今の通信5、次の通信4。期限を守ろう。",
+     "bins": [
+      {
+       "label": "今",
+       "capacity": 5
+      },
+      {
+       "label": "次",
+       "capacity": 4
+      }
+     ],
+     "items": [
+      {
+       "label": "今必要な連絡",
+       "size": 4,
+       "allowed": [
+        "今"
+       ]
+      },
+      {
+       "label": "次の定時報告",
+       "size": 3,
+       "allowed": [
+        "次"
+       ]
+      },
+      {
+       "label": "急がない資料A",
+       "size": 1,
+       "allowed": [
+        "今",
+        "次"
+       ]
+      },
+      {
+       "label": "急がない資料B",
+       "size": 1,
+       "allowed": [
+        "今",
+        "次"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "link-03-2",
+     "level": 2,
+     "prompt": "朝4・昼6。指定の時間に送信。",
+     "bins": [
+      {
+       "label": "朝",
+       "capacity": 4
+      },
+      {
+       "label": "昼",
+       "capacity": 6
+      }
+     ],
+     "items": [
+      {
+       "label": "朝の緊急連絡",
+       "size": 3,
+       "allowed": [
+        "朝"
+       ]
+      },
+      {
+       "label": "昼の報告",
+       "size": 5,
+       "allowed": [
+        "昼"
+       ]
+      },
+      {
+       "label": "資料A",
+       "size": 1,
+       "allowed": [
+        "朝",
+        "昼"
+       ]
+      },
+      {
+       "label": "資料B",
+       "size": 1,
+       "allowed": [
+        "朝",
+        "昼"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "network bandwidth meter, message packets"
+  },
+  {
+   "id": "link-04",
+   "monster": "link",
+   "title": "通信トラブル調査",
+   "type": "evidence",
+   "skill": "障害の切り分け",
+   "intro": "通信が止まった原因を探そう。",
+   "success": "端末・回線・電源など複数の原因がある。",
+   "hint": "つながらない場所とつながる場所を比べよう。",
+   "cases": [
+    {
+     "id": "link-04-1",
+     "level": 1,
+     "prompt": "ある地区だけ通信できない。調べる情報は？",
+     "items": [
+      {
+       "label": "地区の通信設備の稼働",
+       "correct": true
+      },
+      {
+       "label": "電源の記録",
+       "correct": true
+      },
+      {
+       "label": "他地区との接続状況",
+       "correct": true
+      },
+      {
+       "label": "端末の色",
+       "correct": false
+      },
+      {
+       "label": "建物の屋根の形",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "link-04-2",
+     "level": 2,
+     "prompt": "一つの端末だけ通信できない。確認する情報は？",
+     "items": [
+      {
+       "label": "その端末の接続状態",
+       "correct": true
+      },
+      {
+       "label": "同じ場所の別端末の状況",
+       "correct": true
+      },
+      {
+       "label": "端末の電源状態",
+       "correct": true
+      },
+      {
+       "label": "壁の色",
+       "correct": false
+      },
+      {
+       "label": "担当者の趣味",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "signal status panel, device logs"
+  },
+  {
+   "id": "link-05",
+   "monster": "link",
+   "title": "災害に強い通信網",
+   "type": "build",
+   "skill": "予備経路・電源",
+   "intro": "いつもの通信が止まっても連絡できるようにしよう。",
+   "success": "予備の通信方法と電源を用意することが大切。",
+   "hint": "通信と電源の目標は別々。",
+   "cases": [
+    {
+     "id": "link-05-1",
+     "level": 1,
+     "prompt": "予備通信と非常電源各3、予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "予備回線",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "非常電源",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大きな通信塔",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "共同通信設備",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "予備通信",
+      "非常電源"
+     ]
+    },
+    {
+     "id": "link-05-2",
+     "level": 2,
+     "prompt": "通信範囲と予備経路各4、予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "中継設備",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "別経路",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大型アンテナ",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "二重化設備",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "通信範囲",
+      "予備経路"
+     ]
+    }
+   ],
+   "asset": "backup antenna, battery, network lines"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "link-q01",
+   "monster": "link",
+   "level": 1,
+   "type": "single",
+   "question": "通信の中継設備の役割は？",
+   "options": [
+    "情報が届く経路を支援する",
+    "電気を無限に作る",
+    "情報を必ず正しくする",
+    "個人情報を公開する"
+   ],
+   "answer": "情報が届く経路を支援する",
+   "explanation": "接続を助ける設備。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "link-q02",
+   "monster": "link",
+   "level": 1,
+   "type": "single",
+   "question": "個人の住所を共有する場合は？",
+   "options": [
+    "誰にでも公開する",
+    "全員に転送する",
+    "掲示板に貼る",
+    "必要な指定担当者に限定する"
+   ],
+   "answer": "必要な指定担当者に限定する",
+   "explanation": "個人情報を適切に扱う。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "link-q03",
+   "monster": "link",
+   "level": 1,
+   "type": "single",
+   "question": "通信回線の容量とは？",
+   "options": [
+    "建物の高さだけ",
+    "メッセージの正しさ",
+    "一定時間に送れる情報量",
+    "端末の色"
+   ],
+   "answer": "一定時間に送れる情報量",
+   "explanation": "送信できる量には制約がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "link-q04",
+   "monster": "link",
+   "level": 1,
+   "type": "single",
+   "question": "災害時の通信への備えの例は？",
+   "options": [
+    "電源を全部なくす",
+    "予備経路や非常電源を準備",
+    "一つの経路だけに頼る",
+    "連絡先を消す"
+   ],
+   "answer": "予備経路や非常電源を準備",
+   "explanation": "通信が止まる場合に備える。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "link-q05",
+   "monster": "link",
+   "level": 2,
+   "type": "single",
+   "question": "情報が届いたか確認するには？",
+   "options": [
+    "受信確認を取る",
+    "送っただけで必ず届いたと判断",
+    "内容を消す",
+    "宛先を見ない"
+   ],
+   "answer": "受信確認を取る",
+   "explanation": "受信側の確認が役立つ。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "link-q06",
+   "monster": "link",
+   "level": 2,
+   "type": "single",
+   "question": "通信障害を調べる際は？",
+   "options": [
+    "原因を一つに決めつける",
+    "全ての機材を無断交換",
+    "記録を削除",
+    "端末や回線や電源を確認する"
+   ],
+   "answer": "端末や回線や電源を確認する",
+   "explanation": "原因候補を切り分ける。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "link-q07",
+   "monster": "link",
+   "level": 2,
+   "type": "number",
+   "question": "容量10の回線で6送った。空きは？",
+   "answer": 4,
+   "explanation": "10−6=4。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "link-q08",
+   "monster": "link",
+   "level": 2,
+   "type": "number",
+   "question": "3地区へ各2件の連絡。計何件？",
+   "answer": 6,
+   "explanation": "3×2=6件。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "link-q09",
+   "monster": "link",
+   "level": 2,
+   "type": "number",
+   "question": "通信経路のコスト2,3,1。合計は？",
+   "answer": 6,
+   "explanation": "2+3+1=6。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "link-q10",
+   "monster": "link",
+   "level": 2,
+   "type": "number",
+   "question": "5端末中2端末が通信不可。通信可能は？",
+   "answer": 3,
+   "explanation": "5−2=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "link-q11",
+   "monster": "link",
+   "level": 3,
+   "type": "multi",
+   "question": "本部から診療所まで2つの独立した通信経路がある。妥当な考え方は？（当てはまるものをすべて）",
+   "options": [
+    "確認せず届いたと判断する",
+    "一方が切れた場合に他方が使えるか確認する",
+    "非常電源も確認する",
+    "経路が2つあれば停電でも必ず通信できる"
+   ],
+   "answer": [
+    "一方が切れた場合に他方が使えるか確認する",
+    "非常電源も確認する"
+   ],
+   "explanation": "予備経路と電源の両方が大切。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "link-q12",
+   "monster": "link",
+   "level": 3,
+   "type": "multi",
+   "question": "公開の避難所案内と個人の相談記録を送る。適切な共有は？（当てはまるものをすべて）",
+   "options": [
+    "避難所案内は住民に知らせる",
+    "相談記録は必要な指定担当者のみに送る",
+    "両方を全住民に公開",
+    "個人情報を公開掲示板に貼る"
+   ],
+   "answer": [
+    "避難所案内は住民に知らせる",
+    "相談記録は必要な指定担当者のみに送る"
+   ],
+   "explanation": "情報の種類に応じた宛先が必要。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "link-q13",
+   "monster": "link",
+   "level": 3,
+   "type": "multi",
+   "question": "通信容量5で、今必要な連絡4と急がない資料2がある。妥当な対応は？（当てはまるものをすべて）",
+   "options": [
+    "資料を次の送信機会に回す",
+    "合計6を容量5に無理に入れる",
+    "必要な連絡を勝手に消す",
+    "今必要な連絡を先に送る"
+   ],
+   "answer": [
+    "今必要な連絡を先に送る",
+    "資料を次の送信機会に回す"
+   ],
+   "explanation": "限られた容量を期限に合わせて使う。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "link-signature-1",
+   "monster": "link",
+   "level": 1,
+   "budget": 5,
+   "protect": [
+    "C"
+   ],
+   "edges": [
+    [
+     "H",
+     "A"
+    ],
+    [
+     "A",
+     "S"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "H",
+     "B"
+    ],
+    [
+     "B",
+     "S"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "exampleSolution": {
+    "lines": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "exampleFailure": {
+    "lines": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "link-signature-2",
+   "monster": "link",
+   "level": 2,
+   "budget": 6,
+   "protect": [
+    "S",
+    "C"
+   ],
+   "edges": [
+    [
+     "H",
+     "A"
+    ],
+    [
+     "A",
+     "S"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "H",
+     "B"
+    ],
+    [
+     "B",
+     "S"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "exampleSolution": {
+    "lines": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "exampleFailure": {
+    "lines": [
+     0,
+     1,
+     2
+    ]
+   }
+  }
+ ]
+}

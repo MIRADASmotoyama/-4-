@@ -1,0 +1,839 @@
+{
+ "monster": {
+  "id": "cure",
+  "name": "キュアモン",
+  "domain": "医療支援"
+ },
+ "games": [
+  {
+   "id": "cure-01",
+   "monster": "cure",
+   "title": "支援物資の配達",
+   "type": "schedule",
+   "skill": "指定物資の配送",
+   "intro": "医療スタッフの指定に従って物資を積もう。",
+   "success": "医療判断は専門家に任せ、指定された条件を守る。",
+   "hint": "医薬品の選択や投薬量を決めるゲームではないよ。",
+   "cases": [
+    {
+     "id": "cure-01-1",
+     "level": 1,
+     "prompt": "担当者指定の物資を運ぶ。各車の容量5。",
+     "bins": [
+      {
+       "label": "保冷便",
+       "capacity": 5
+      },
+      {
+       "label": "普通便",
+       "capacity": 5
+      }
+     ],
+     "items": [
+      {
+       "label": "保冷指定の箱",
+       "size": 4,
+       "allowed": [
+        "保冷便"
+       ]
+      },
+      {
+       "label": "衛生用品",
+       "size": 3,
+       "allowed": [
+        "普通便",
+        "保冷便"
+       ]
+      },
+      {
+       "label": "飲料水",
+       "size": 2,
+       "allowed": [
+        "普通便",
+        "保冷便"
+       ]
+      },
+      {
+       "label": "保冷指定の小箱",
+       "size": 1,
+       "allowed": [
+        "保冷便"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cure-01-2",
+     "level": 2,
+     "prompt": "島Aの便4・島Bの便5。宛先を守る。",
+     "bins": [
+      {
+       "label": "島A便",
+       "capacity": 4
+      },
+      {
+       "label": "島B便",
+       "capacity": 5
+      }
+     ],
+     "items": [
+      {
+       "label": "Aの水",
+       "size": 3,
+       "allowed": [
+        "島A便"
+       ]
+      },
+      {
+       "label": "Aの衛生用品",
+       "size": 1,
+       "allowed": [
+        "島A便"
+       ]
+      },
+      {
+       "label": "Bの毛布",
+       "size": 3,
+       "allowed": [
+        "島B便"
+       ]
+      },
+      {
+       "label": "Bの水",
+       "size": 2,
+       "allowed": [
+        "島B便"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "medical supply cartons, ferry cargo"
+  },
+  {
+   "id": "cure-02",
+   "monster": "cure",
+   "title": "離島支援ルート",
+   "type": "route",
+   "skill": "アクセスと交通",
+   "intro": "指定された支援物資を島へ届けよう。",
+   "success": "速さだけでなく必要な中継や安全な経路を守ろう。",
+   "hint": "使える航路だけを選ぶ。",
+   "cases": [
+    {
+     "id": "cure-02-1",
+     "level": 1,
+     "prompt": "港から診療所へ、物資中継所を通り6以内。",
+     "nodes": [
+      "港",
+      "中継所",
+      "観光島",
+      "診療所"
+     ],
+     "edges": [
+      {
+       "a": "港",
+       "b": "中継所",
+       "cost": 2
+      },
+      {
+       "a": "中継所",
+       "b": "診療所",
+       "cost": 3
+      },
+      {
+       "a": "港",
+       "b": "観光島",
+       "cost": 1
+      },
+      {
+       "a": "観光島",
+       "b": "診療所",
+       "cost": 1
+      }
+     ],
+     "start": "港",
+     "end": "診療所",
+     "required": [
+      "中継所"
+     ],
+     "budget": 6
+    },
+    {
+     "id": "cure-02-2",
+     "level": 2,
+     "prompt": "基地から離島へ、指定の港を通り7以内。",
+     "nodes": [
+      "基地",
+      "指定港",
+      "小島",
+      "離島"
+     ],
+     "edges": [
+      {
+       "a": "基地",
+       "b": "指定港",
+       "cost": 3
+      },
+      {
+       "a": "指定港",
+       "b": "離島",
+       "cost": 3
+      },
+      {
+       "a": "基地",
+       "b": "小島",
+       "cost": 1
+      },
+      {
+       "a": "小島",
+       "b": "離島",
+       "cost": 2
+      }
+     ],
+     "start": "基地",
+     "end": "離島",
+     "required": [
+      "指定港"
+     ],
+     "budget": 7
+    }
+   ],
+   "asset": "island map, safe ferry route"
+  },
+  {
+   "id": "cure-03",
+   "monster": "cure",
+   "title": "病院の電気を守れ",
+   "type": "allocate",
+   "skill": "必須設備の確保",
+   "intro": "医療スタッフが指定した電力を配ろう。",
+   "success": "必須設備を優先し、限られた電力を分けよう。",
+   "hint": "必要量は架空のゲーム設定。",
+   "cases": [
+    {
+     "id": "cure-03-1",
+     "level": 1,
+     "prompt": "非常電力10。スタッフ指定の範囲を全て満たす。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "必須設備A",
+       "lo": 4,
+       "hi": 5
+      },
+      {
+       "label": "必須設備B",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "連絡設備",
+       "lo": 1,
+       "hi": 3
+      }
+     ]
+    },
+    {
+     "id": "cure-03-2",
+     "level": 2,
+     "prompt": "非常電力8。指定された設備を守ろう。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "必須設備A",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "必須設備B",
+       "lo": 2,
+       "hi": 3
+      },
+      {
+       "label": "連絡設備",
+       "lo": 1,
+       "hi": 3
+      }
+     ]
+    }
+   ],
+   "asset": "hospital power panel, battery blocks"
+  },
+  {
+   "id": "cure-04",
+   "monster": "cure",
+   "title": "医療アクセス調査",
+   "type": "evidence",
+   "skill": "地域の課題",
+   "intro": "診療所まで遠い住民がいるよ。",
+   "success": "医療へのアクセスには交通や通信も関係する。",
+   "hint": "個人の病名を当てるのではなく地域の環境を調べる。",
+   "cases": [
+    {
+     "id": "cure-04-1",
+     "level": 1,
+     "prompt": "診療所への通いやすさを調べる情報は？",
+     "items": [
+      {
+       "label": "移動にかかる時間",
+       "correct": true
+      },
+      {
+       "label": "交通便の時刻",
+       "correct": true
+      },
+      {
+       "label": "利用可能な診療時間",
+       "correct": true
+      },
+      {
+       "label": "病院の壁の色",
+       "correct": false
+      },
+      {
+       "label": "住民の好きな食べ物",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "cure-04-2",
+     "level": 2,
+     "prompt": "遠隔相談を行う地域の設備を調べる情報は？",
+     "items": [
+      {
+       "label": "通信の利用状況",
+       "correct": true
+      },
+      {
+       "label": "相談できる場所",
+       "correct": true
+      },
+      {
+       "label": "医療機関の対応条件",
+       "correct": true
+      },
+      {
+       "label": "住民の服装",
+       "correct": false
+      },
+      {
+       "label": "端末のケースの色",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "clinic access map, ferry timetable, communication"
+  },
+  {
+   "id": "cure-05",
+   "monster": "cure",
+   "title": "島の支援拠点づくり",
+   "type": "build",
+   "skill": "複数の支援手段",
+   "intro": "交通と連絡の両方を改善しよう。",
+   "success": "オンライン相談と移動支援は役割が違う。",
+   "hint": "通信・交通の目標を両方確保。",
+   "cases": [
+    {
+     "id": "cure-05-1",
+     "level": 1,
+     "prompt": "交通と連絡を各3改善。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "支援便",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "連絡拠点",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大型船",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "共同支援所",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "交通",
+      "連絡"
+     ]
+    },
+    {
+     "id": "cure-05-2",
+     "level": 2,
+     "prompt": "物資と非常電力を各4改善。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "物資倉庫",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "非常電源",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大型倉庫",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "共同支援設備",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "物資",
+      "非常電力"
+     ]
+    }
+   ],
+   "asset": "clinic, communication station, supply store"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "cure-q01",
+   "monster": "cure",
+   "level": 1,
+   "type": "single",
+   "question": "医療物資の配送で大切なのは？",
+   "options": [
+    "見た目だけで判断",
+    "担当者が指定した宛先と条件",
+    "自分で薬の量を決める",
+    "どの箱でも開けて混ぜる"
+   ],
+   "answer": "担当者が指定した宛先と条件",
+   "explanation": "医療判断は専門家に任せる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "cure-q02",
+   "monster": "cure",
+   "level": 1,
+   "type": "single",
+   "question": "離島で医療へのアクセスを改善する例は？",
+   "options": [
+    "交通や通信を整備する",
+    "移動手段を減らす",
+    "連絡方法をなくす",
+    "診療時間を隠す"
+   ],
+   "answer": "交通や通信を整備する",
+   "explanation": "必要な支援につながりやすくなる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "cure-q03",
+   "monster": "cure",
+   "level": 1,
+   "type": "single",
+   "question": "遠隔医療に必要な条件の一つは？",
+   "options": [
+    "いつでも無条件に診療可",
+    "医師が不要",
+    "全ての治療が遠隔で可能",
+    "医療者の判断と通信環境"
+   ],
+   "answer": "医療者の判断と通信環境",
+   "explanation": "適した場面と限界がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "cure-q04",
+   "monster": "cure",
+   "level": 1,
+   "type": "single",
+   "question": "停電に備える病院の設備の例は？",
+   "options": [
+    "受付の飾り",
+    "駐車場の色",
+    "非常用電源",
+    "広告看板だけ"
+   ],
+   "answer": "非常用電源",
+   "explanation": "重要な設備への給電に備える。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "cure-q05",
+   "monster": "cure",
+   "level": 2,
+   "type": "single",
+   "question": "支援物資の必要量は？",
+   "options": [
+    "箱の色で決める",
+    "担当者の指定を確認する",
+    "全員に必ず同じ数",
+    "子どもが薬の量を決める"
+   ],
+   "answer": "担当者の指定を確認する",
+   "explanation": "必要に応じて担当者が計画する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "cure-q06",
+   "monster": "cure",
+   "level": 2,
+   "type": "single",
+   "question": "地域の診療所までの移動を調べる情報は？",
+   "options": [
+    "距離・交通便・時間",
+    "診療所の壁の色",
+    "医療者の好きな歌",
+    "看板の文字数"
+   ],
+   "answer": "距離・交通便・時間",
+   "explanation": "アクセスの条件を確認する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "cure-q07",
+   "monster": "cure",
+   "level": 2,
+   "type": "number",
+   "question": "水5箱、衛生用品3箱。合計は？",
+   "answer": 8,
+   "explanation": "5+3=8箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "cure-q08",
+   "monster": "cure",
+   "level": 2,
+   "type": "number",
+   "question": "指定物資10箱のうち6箱を届けた。残りは？",
+   "answer": 4,
+   "explanation": "10−6=4箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "cure-q09",
+   "monster": "cure",
+   "level": 2,
+   "type": "number",
+   "question": "非常電力10のうち指定設備に7使う。残りは？",
+   "answer": 3,
+   "explanation": "10−7=3。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "cure-q10",
+   "monster": "cure",
+   "level": 2,
+   "type": "number",
+   "question": "片道3分の模型の航路。往復は何分？",
+   "answer": 6,
+   "explanation": "3+3=6分。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "cure-q11",
+   "monster": "cure",
+   "level": 3,
+   "type": "multi",
+   "question": "医療者指定の支援箱は保冷便で島Bへ運ぶ。適切な準備は？（当てはまるものをすべて）",
+   "options": [
+    "普通便で温度管理なしに運ぶ",
+    "保冷指定を守る",
+    "期限までに届く航路を確認する",
+    "自分で箱の薬を変更する"
+   ],
+   "answer": [
+    "保冷指定を守る",
+    "期限までに届く航路を確認する"
+   ],
+   "explanation": "医療者の指示を守り、物流条件を確保する。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "cure-q12",
+   "monster": "cure",
+   "level": 3,
+   "type": "multi",
+   "question": "島の診療所までの交通便が少ない。改善案の候補は？（当てはまるものをすべて）",
+   "options": [
+    "安全な移動手段を検討する",
+    "医療機関が適切と判断する遠隔相談の環境を調べる",
+    "すべての診療を遠隔に限定",
+    "交通手段は医療と無関係と決める"
+   ],
+   "answer": [
+    "安全な移動手段を検討する",
+    "医療機関が適切と判断する遠隔相談の環境を調べる"
+   ],
+   "explanation": "移動・通信の両面からアクセスを支える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "cure-q13",
+   "monster": "cure",
+   "level": 3,
+   "type": "multi",
+   "question": "病院の非常電源の計画に必要な情報は？（当てはまるものをすべて）",
+   "options": [
+    "非常電源の供給可能量と時間",
+    "子どもが患者の治療優先度を決める",
+    "発電量を無限と仮定する",
+    "担当者指定の必須設備の使用量"
+   ],
+   "answer": [
+    "担当者指定の必須設備の使用量",
+    "非常電源の供給可能量と時間"
+   ],
+   "explanation": "専門家の計画に従い、電力の制約を考える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "cure-signature-1",
+   "monster": "cure",
+   "level": 1,
+   "start": "港",
+   "vehicles": [
+    {
+     "capacity": 3,
+     "cold": false
+    },
+    {
+     "capacity": 2,
+     "cold": true
+    }
+   ],
+   "loads": [
+    {
+     "id": "water",
+     "size": 2,
+     "to": "島A",
+     "cold": false,
+     "deadline": 2
+    },
+    {
+     "id": "hygiene",
+     "size": 1,
+     "to": "島A",
+     "cold": false,
+     "deadline": 2
+    },
+    {
+     "id": "cold",
+     "size": 2,
+     "to": "島B",
+     "cold": true,
+     "deadline": 4
+    }
+   ],
+   "edges": [
+    [
+     "港",
+     "島A",
+     2
+    ],
+    [
+     "島A",
+     "島B",
+     2
+    ],
+    [
+     "港",
+     "島B",
+     3
+    ]
+   ],
+   "exampleSolution": {
+    "vehicles": [
+     {
+      "cargo": [
+       "water",
+       "hygiene"
+      ],
+      "path": [
+       "港",
+       "島A"
+      ]
+     },
+     {
+      "cargo": [
+       "cold"
+      ],
+      "path": [
+       "港",
+       "島B"
+      ]
+     }
+    ]
+   },
+   "exampleFailure": {
+    "vehicles": [
+     {
+      "cargo": [
+       "cold"
+      ],
+      "path": [
+       "港",
+       "島A",
+       "島B"
+      ]
+     },
+     {
+      "cargo": [
+       "water",
+       "hygiene"
+      ],
+      "path": [
+       "港",
+       "島A"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cure-signature-2",
+   "monster": "cure",
+   "level": 2,
+   "start": "港",
+   "vehicles": [
+    {
+     "capacity": 3,
+     "cold": false
+    },
+    {
+     "capacity": 2,
+     "cold": true
+    }
+   ],
+   "loads": [
+    {
+     "id": "water",
+     "size": 2,
+     "to": "島A",
+     "cold": false,
+     "deadline": 2
+    },
+    {
+     "id": "hygiene",
+     "size": 1,
+     "to": "島A",
+     "cold": false,
+     "deadline": 2
+    },
+    {
+     "id": "cold",
+     "size": 2,
+     "to": "島B",
+     "cold": true,
+     "deadline": 4
+    }
+   ],
+   "edges": [
+    [
+     "港",
+     "島A",
+     2
+    ],
+    [
+     "島A",
+     "島B",
+     2
+    ]
+   ],
+   "exampleSolution": {
+    "vehicles": [
+     {
+      "cargo": [
+       "water",
+       "hygiene"
+      ],
+      "path": [
+       "港",
+       "島A"
+      ]
+     },
+     {
+      "cargo": [
+       "cold"
+      ],
+      "path": [
+       "港",
+       "島A",
+       "島B"
+      ]
+     }
+    ]
+   },
+   "exampleFailure": {
+    "vehicles": [
+     {
+      "cargo": [
+       "cold"
+      ],
+      "path": [
+       "港",
+       "島A",
+       "島B"
+      ]
+     },
+     {
+      "cargo": [
+       "water",
+       "hygiene"
+      ],
+      "path": [
+       "港",
+       "島A"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

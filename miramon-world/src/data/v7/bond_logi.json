@@ -1,0 +1,853 @@
+{
+ "monster": {
+  "id": "logi",
+  "name": "ロジモン",
+  "domain": "物流"
+ },
+ "games": [
+  {
+   "id": "logi-01",
+   "monster": "logi",
+   "title": "トラック積み込み隊",
+   "type": "schedule",
+   "skill": "積載量・温度条件",
+   "intro": "荷物をぴったり積んで出発しよう。",
+   "success": "容量と荷物の条件を両方守ろう。",
+   "hint": "冷蔵が必要な荷物は冷蔵車へ。",
+   "cases": [
+    {
+     "id": "logi-01-1",
+     "level": 1,
+     "prompt": "全ての荷物を積む。冷蔵指定のものは冷蔵車だけ。",
+     "bins": [
+      {
+       "label": "冷蔵車",
+       "capacity": 5
+      },
+      {
+       "label": "普通車",
+       "capacity": 5
+      }
+     ],
+     "items": [
+      {
+       "label": "冷蔵指定の野菜",
+       "size": 3,
+       "allowed": [
+        "冷蔵車"
+       ]
+      },
+      {
+       "label": "冷蔵指定の食品",
+       "size": 2,
+       "allowed": [
+        "冷蔵車"
+       ]
+      },
+      {
+       "label": "本",
+       "size": 3,
+       "allowed": [
+        "普通車",
+        "冷蔵車"
+       ]
+      },
+      {
+       "label": "文具",
+       "size": 2,
+       "allowed": [
+        "普通車",
+        "冷蔵車"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "logi-01-2",
+     "level": 2,
+     "prompt": "2台の容量に合うように積もう。",
+     "bins": [
+      {
+       "label": "小型車",
+       "capacity": 4
+      },
+      {
+       "label": "大型車",
+       "capacity": 6
+      }
+     ],
+     "items": [
+      {
+       "label": "大型専用の家具",
+       "size": 5,
+       "allowed": [
+        "大型車"
+       ]
+      },
+      {
+       "label": "箱A",
+       "size": 3,
+       "allowed": [
+        "小型車",
+        "大型車"
+       ]
+      },
+      {
+       "label": "箱B",
+       "size": 1,
+       "allowed": [
+        "小型車",
+        "大型車"
+       ]
+      },
+      {
+       "label": "箱C",
+       "size": 1,
+       "allowed": [
+        "小型車",
+        "大型車"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "truck cargo bays, boxes, cold cargo"
+  },
+  {
+   "id": "logi-02",
+   "monster": "logi",
+   "title": "最短だけじゃない配送",
+   "type": "route",
+   "skill": "経路・期限",
+   "intro": "通行止めを避けて届けよう。",
+   "success": "条件を満たす道を選ぶことが大切。",
+   "hint": "立ち寄り先を忘れず、道の時間を足そう。",
+   "cases": [
+    {
+     "id": "logi-02-1",
+     "level": 1,
+     "prompt": "倉庫から市場へ、冷蔵所を経由し6分以内。",
+     "nodes": [
+      "倉庫",
+      "冷蔵所",
+      "公園",
+      "市場"
+     ],
+     "edges": [
+      {
+       "a": "倉庫",
+       "b": "冷蔵所",
+       "cost": 2
+      },
+      {
+       "a": "冷蔵所",
+       "b": "市場",
+       "cost": 3
+      },
+      {
+       "a": "倉庫",
+       "b": "公園",
+       "cost": 1
+      },
+      {
+       "a": "公園",
+       "b": "市場",
+       "cost": 1
+      }
+     ],
+     "start": "倉庫",
+     "end": "市場",
+     "required": [
+      "冷蔵所"
+     ],
+     "budget": 6
+    },
+    {
+     "id": "logi-02-2",
+     "level": 2,
+     "prompt": "港から病院へ、積替所を経由し7分以内。",
+     "nodes": [
+      "港",
+      "積替所",
+      "商店",
+      "病院",
+      "学校"
+     ],
+     "edges": [
+      {
+       "a": "港",
+       "b": "積替所",
+       "cost": 3
+      },
+      {
+       "a": "積替所",
+       "b": "病院",
+       "cost": 3
+      },
+      {
+       "a": "港",
+       "b": "商店",
+       "cost": 1
+      },
+      {
+       "a": "商店",
+       "b": "学校",
+       "cost": 1
+      },
+      {
+       "a": "学校",
+       "b": "病院",
+       "cost": 2
+      },
+      {
+       "a": "商店",
+       "b": "積替所",
+       "cost": 6
+      }
+     ],
+     "start": "港",
+     "end": "病院",
+     "required": [
+      "積替所"
+     ],
+     "budget": 7
+    }
+   ],
+   "asset": "road network, truck, stops"
+  },
+  {
+   "id": "logi-03",
+   "monster": "logi",
+   "title": "荷物の優先会議",
+   "type": "sort",
+   "skill": "配送条件",
+   "intro": "荷物の札を見て配送の優先度を決めよう。",
+   "success": "期限と保管条件を確認して順番を考えよう。",
+   "hint": "今日必着か、明日でもよいか。",
+   "cases": [
+    {
+     "id": "logi-03-1",
+     "level": 1,
+     "prompt": "送り主の指定どおり分けよう。",
+     "groups": [
+      "今日必着",
+      "明日でよい"
+     ],
+     "items": [
+      {
+       "label": "今日までの教材",
+       "group": "今日必着"
+      },
+      {
+       "label": "今日指定の冷蔵箱",
+       "group": "今日必着"
+      },
+      {
+       "label": "明日指定の本",
+       "group": "明日でよい"
+      },
+      {
+       "label": "明日指定の文具",
+       "group": "明日でよい"
+      }
+     ]
+    },
+    {
+     "id": "logi-03-2",
+     "level": 2,
+     "prompt": "荷物の温度指定を守ろう。",
+     "groups": [
+      "冷蔵指定",
+      "常温指定"
+     ],
+     "items": [
+      {
+       "label": "冷蔵表示の食品",
+       "group": "冷蔵指定"
+      },
+      {
+       "label": "冷蔵指定の検査用試料",
+       "group": "冷蔵指定"
+      },
+      {
+       "label": "常温表示の文具",
+       "group": "常温指定"
+      },
+      {
+       "label": "常温指定の乾いた布",
+       "group": "常温指定"
+      }
+     ]
+    }
+   ],
+   "asset": "shipping tags, shelves, delivery bins"
+  },
+  {
+   "id": "logi-04",
+   "monster": "logi",
+   "title": "倉庫の容量設計",
+   "type": "allocate",
+   "skill": "在庫・空き容量",
+   "intro": "荷物の置き場所を決めよう。",
+   "success": "すべて収めながら必要なスペースを守る。",
+   "hint": "必要量と上限を合わせて見よう。",
+   "cases": [
+    {
+     "id": "logi-04-1",
+     "level": 1,
+     "prompt": "荷物10箱を収納。冷蔵が必要な4箱分以上を冷蔵棚に確保。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "冷蔵棚",
+       "lo": 4,
+       "hi": 5
+      },
+      {
+       "label": "普通棚A",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "普通棚B",
+       "lo": 1,
+       "hi": 4
+      }
+     ]
+    },
+    {
+     "id": "logi-04-2",
+     "level": 2,
+     "prompt": "物資12箱。明日の発送用を5箱以上まとめよう。",
+     "total": 12,
+     "rows": [
+      {
+       "label": "発送用",
+       "lo": 5,
+       "hi": 6
+      },
+      {
+       "label": "備蓄用",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "予備棚",
+       "lo": 2,
+       "hi": 4
+      }
+     ]
+    }
+   ],
+   "asset": "storage shelves, parcel tiles"
+  },
+  {
+   "id": "logi-05",
+   "monster": "logi",
+   "title": "配送センター復旧",
+   "type": "build",
+   "skill": "物流の制約",
+   "intro": "荷物はあるのに届かない！",
+   "success": "倉庫と輸送の両方を改善しよう。",
+   "hint": "必要な2つの目標を予算内で達成。",
+   "cases": [
+    {
+     "id": "logi-05-1",
+     "level": 1,
+     "prompt": "保管と配送を各3以上改善。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "棚",
+       "cost": 2,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "車",
+       "cost": 4,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大きな棚",
+       "cost": 5,
+       "effects": [
+        6,
+        0
+       ]
+      },
+      {
+       "label": "共同倉庫便",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "保管",
+      "配送"
+     ]
+    },
+    {
+     "id": "logi-05-2",
+     "level": 2,
+     "prompt": "冷蔵と運搬を各4以上。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "保冷容器",
+       "cost": 3,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "車両",
+       "cost": 5,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "冷蔵車",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      },
+      {
+       "label": "常温倉庫",
+       "cost": 3,
+       "effects": [
+        0,
+        0
+       ]
+      }
+     ],
+     "goalLabels": [
+      "冷蔵",
+      "運搬"
+     ]
+    }
+   ],
+   "asset": "warehouse, truck upgrades, cold containers"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "logi-q01",
+   "monster": "logi",
+   "level": 1,
+   "type": "single",
+   "question": "配送計画で同時に見ることは？",
+   "options": [
+    "容量・期限・保管条件",
+    "車の色だけ",
+    "運転手の名前だけ",
+    "距離だけ"
+   ],
+   "answer": "容量・期限・保管条件",
+   "explanation": "荷物に合った条件を守る必要がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "logi-q02",
+   "monster": "logi",
+   "level": 1,
+   "type": "single",
+   "question": "冷蔵指定の荷物に適する車は？",
+   "options": [
+    "一番大きい常温車",
+    "色が青いだけの車",
+    "一番古い車",
+    "指定温度を維持できる車"
+   ],
+   "answer": "指定温度を維持できる車",
+   "explanation": "温度管理を満たす車が必要。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "logi-q03",
+   "monster": "logi",
+   "level": 1,
+   "type": "single",
+   "question": "在庫とは？",
+   "options": [
+    "車の走行距離",
+    "道路の幅",
+    "保管している商品や物資",
+    "これからの売上予測"
+   ],
+   "answer": "保管している商品や物資",
+   "explanation": "保管中の物の量。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "logi-q04",
+   "monster": "logi",
+   "level": 1,
+   "type": "single",
+   "question": "配送先までの最短経路が使えない場合は？",
+   "options": [
+    "地図を捨てる",
+    "通行可能な別経路を調べる",
+    "通行止めを無視する",
+    "必ず配送を中止する"
+   ],
+   "answer": "通行可能な別経路を調べる",
+   "explanation": "安全な経路の再計画が必要。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "logi-q05",
+   "monster": "logi",
+   "level": 2,
+   "type": "single",
+   "question": "倉庫の役割は？",
+   "options": [
+    "商品を保管し出荷につなげる",
+    "商品を無限に作る",
+    "注文を必ず増やす",
+    "道路の距離を変える"
+   ],
+   "answer": "商品を保管し出荷につなげる",
+   "explanation": "供給と需要の間をつなぐ。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "logi-q06",
+   "monster": "logi",
+   "level": 2,
+   "type": "single",
+   "question": "食料を無駄なく届けるには？",
+   "options": [
+    "全品同じ日に出す",
+    "在庫を記録しない",
+    "保管条件を無視する",
+    "期限と需要を把握する"
+   ],
+   "answer": "期限と需要を把握する",
+   "explanation": "食品の安全と需要に合った配送を行う。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "logi-q07",
+   "monster": "logi",
+   "level": 2,
+   "type": "number",
+   "question": "容量10箱の車に7箱。残り何箱積める？",
+   "answer": 3,
+   "explanation": "10−7=3箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "logi-q08",
+   "monster": "logi",
+   "level": 2,
+   "type": "number",
+   "question": "4箱ずつ3店舗に届ける。必要数は？",
+   "answer": 12,
+   "explanation": "4×3=12箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "logi-q09",
+   "monster": "logi",
+   "level": 2,
+   "type": "number",
+   "question": "経路の3区間が2分,3分,4分。計何分？",
+   "answer": 9,
+   "explanation": "2+3+4=9分。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "logi-q10",
+   "monster": "logi",
+   "level": 2,
+   "type": "number",
+   "question": "在庫30箱から12箱出荷。残りは？",
+   "answer": 18,
+   "explanation": "30−12=18箱。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "logi-q11",
+   "monster": "logi",
+   "level": 3,
+   "type": "multi",
+   "question": "容量5の冷蔵車と容量5の普通車。冷蔵指定3箱＋2箱、常温3箱＋2箱。成立する条件は？（当てはまるものをすべて）",
+   "options": [
+    "冷蔵車に冷蔵5箱と常温2箱を積む",
+    "冷蔵指定5箱を冷蔵車へ",
+    "常温5箱を普通車へ",
+    "冷蔵指定の2箱を普通車へ"
+   ],
+   "answer": [
+    "冷蔵指定5箱を冷蔵車へ",
+    "常温5箱を普通車へ"
+   ],
+   "explanation": "温度条件と容量を同時に守る。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "logi-q12",
+   "monster": "logi",
+   "level": 3,
+   "type": "multi",
+   "question": "店Aは今日必着、店Bは明日必着。Aへの道路が通行止め。必要な行動は？（当てはまるものをすべて）",
+   "options": [
+    "安全な別経路の時間を確認する",
+    "遅れる可能性を連絡する",
+    "通行止めを無視する",
+    "期限を勝手に明日へ変更する"
+   ],
+   "answer": [
+    "安全な別経路の時間を確認する",
+    "遅れる可能性を連絡する"
+   ],
+   "explanation": "安全な再計画と情報共有が必要。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "logi-q13",
+   "monster": "logi",
+   "level": 3,
+   "type": "multi",
+   "question": "配送が遅れる原因を調べる記録は？（当てはまるものをすべて）",
+   "options": [
+    "道路ごとの移動時間",
+    "到着時刻だけで原因を決める",
+    "車の台数だけで原因を確定",
+    "積み込み終了時刻"
+   ],
+   "answer": [
+    "積み込み終了時刻",
+    "道路ごとの移動時間"
+   ],
+   "explanation": "工程別に時間を見て原因候補を絞る。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "logi-signature-1",
+   "monster": "logi",
+   "level": 1,
+   "start": "倉庫",
+   "vehicles": [
+    {
+     "capacity": 4,
+     "cold": true
+    },
+    {
+     "capacity": 4,
+     "cold": false
+    }
+   ],
+   "loads": [
+    {
+     "id": "coldA",
+     "size": 2,
+     "to": "店A",
+     "cold": true,
+     "deadline": 4
+    },
+    {
+     "id": "normalA",
+     "size": 2,
+     "to": "店A",
+     "cold": false,
+     "deadline": 4
+    },
+    {
+     "id": "normalB",
+     "size": 4,
+     "to": "病院",
+     "cold": false,
+     "deadline": 5
+    }
+   ],
+   "edges": [
+    [
+     "倉庫",
+     "店A",
+     2
+    ],
+    [
+     "店A",
+     "病院",
+     3
+    ],
+    [
+     "倉庫",
+     "病院",
+     4
+    ]
+   ],
+   "exampleSolution": {
+    "vehicles": [
+     {
+      "cargo": [
+       "coldA",
+       "normalA"
+      ],
+      "path": [
+       "倉庫",
+       "店A"
+      ]
+     },
+     {
+      "cargo": [
+       "normalB"
+      ],
+      "path": [
+       "倉庫",
+       "病院"
+      ]
+     }
+    ]
+   },
+   "exampleFailure": {
+    "vehicles": [
+     {
+      "cargo": [
+       "normalB"
+      ],
+      "path": [
+       "倉庫",
+       "店A",
+       "病院"
+      ]
+     },
+     {
+      "cargo": [
+       "coldA",
+       "normalA"
+      ],
+      "path": [
+       "倉庫",
+       "店A"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "logi-signature-2",
+   "monster": "logi",
+   "level": 2,
+   "start": "倉庫",
+   "vehicles": [
+    {
+     "capacity": 4,
+     "cold": true
+    },
+    {
+     "capacity": 4,
+     "cold": false
+    }
+   ],
+   "loads": [
+    {
+     "id": "coldA",
+     "size": 2,
+     "to": "店A",
+     "cold": true,
+     "deadline": 4
+    },
+    {
+     "id": "normalA",
+     "size": 2,
+     "to": "店A",
+     "cold": false,
+     "deadline": 4
+    },
+    {
+     "id": "normalB",
+     "size": 4,
+     "to": "病院",
+     "cold": false,
+     "deadline": 5
+    }
+   ],
+   "edges": [
+    [
+     "倉庫",
+     "店A",
+     2
+    ],
+    [
+     "店A",
+     "病院",
+     3
+    ]
+   ],
+   "exampleSolution": {
+    "vehicles": [
+     {
+      "cargo": [
+       "coldA",
+       "normalA"
+      ],
+      "path": [
+       "倉庫",
+       "店A"
+      ]
+     },
+     {
+      "cargo": [
+       "normalB"
+      ],
+      "path": [
+       "倉庫",
+       "店A",
+       "病院"
+      ]
+     }
+    ]
+   },
+   "exampleFailure": {
+    "vehicles": [
+     {
+      "cargo": [
+       "normalB"
+      ],
+      "path": [
+       "倉庫",
+       "店A",
+       "病院"
+      ]
+     },
+     {
+      "cargo": [
+       "coldA",
+       "normalA"
+      ],
+      "path": [
+       "倉庫",
+       "店A"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
