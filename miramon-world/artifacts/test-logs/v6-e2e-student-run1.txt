@@ -1,0 +1,52 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 agri でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+[2/4] [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 logi でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  1) [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 logi でタイトルから第3ステージのエンディングまで（デバッグAPIなし） 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      237 |   // back at HQ: 「作戦の鍵でボスに挑む」
+      238 |   await go(page, r, hq, '作戦の鍵でボスに挑む');
+    > 239 |   expect(await talkUntil(page, r, '[data-testid=dialogue] .choices', 40)).toBe(true);
+          |                                                                           ^
+      240 |   await page.locator('[data-testid^=choice-]', { hasText: /決戦|ボスに挑む/ }).first().click(); r.ops++;
+      241 |   await expect(page.locator('[data-testid=party-key]')).toBeVisible();
+      242 |   await click(page, r, '[data-testid=btn-party-go]');
+        at region (/home/user/-4-/miramon-world/tests/e2e/normal-play.spec.ts:239:75)
+        at /home/user/-4-/miramon-world/tests/e2e/normal-play.spec.ts:330:7
+
+    Error Context: test-results/normal-play-通常プレイ：相棒-logi-でタイトルから第3ステージのエンディングまで（デバッグAPIなし）-student/error-context.md
+
+
+[3/4] [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 tech でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  2) [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 tech でタイトルから第3ステージのエンディングまで（デバッグAPIなし） 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      237 |   // back at HQ: 「作戦の鍵でボスに挑む」
+      238 |   await go(page, r, hq, '作戦の鍵でボスに挑む');
+    > 239 |   expect(await talkUntil(page, r, '[data-testid=dialogue] .choices', 40)).toBe(true);
+          |                                                                           ^
+      240 |   await page.locator('[data-testid^=choice-]', { hasText: /決戦|ボスに挑む/ }).first().click(); r.ops++;
+      241 |   await expect(page.locator('[data-testid=party-key]')).toBeVisible();
+      242 |   await click(page, r, '[data-testid=btn-party-go]');
+        at region (/home/user/-4-/miramon-world/tests/e2e/normal-play.spec.ts:239:75)
+        at /home/user/-4-/miramon-world/tests/e2e/normal-play.spec.ts:330:7
+
+    Error Context: test-results/normal-play-通常プレイ：相棒-tech-でタイトルから第3ステージのエンディングまで（デバッグAPIなし）-student/error-context.md
+
+
+[4/4] [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 ener でタイトルから第3ステージのエンディングまで（デバッグAPIなし）
+  2 failed
+    [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 logi でタイトルから第3ステージのエンディングまで（デバッグAPIなし） 
+    [student] › tests/e2e/normal-play.spec.ts:267:3 › 通常プレイ：相棒 tech でタイトルから第3ステージのエンディングまで（デバッグAPIなし） 
+  2 passed (41.8m)
+EXIT 1
