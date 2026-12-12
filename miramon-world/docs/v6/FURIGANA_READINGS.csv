@@ -55,7 +55,7 @@
 一緒,{一緒|いっしょ},2,,kuromoji
 一切,{一切|いっさい},1,,kuromoji
 一致,{一致|いっち},4,,kuromoji
-一度,{一度|いちど},47,,kuromoji
+一度,{一度|いちど},49,,kuromoji
 一日中,{一日中|いちにちじゅう},1,,kuromoji
 一般,{一般|いっぱん},7,,kuromoji
 一番,{一番|いちばん},4,,kuromoji
@@ -67,7 +67,7 @@
 員,{員|いん},0.09,,kuromoji
 因果,{因果|いんが},2,,kuromoji
 引い,{引|ひ}い,3,,kuromoji
-引き,{引|び}き,1,,kuromoji
+引き,{引|び}き,2,{引|ひ}き,kuromoji
 引っ,{引|ひ}っ,0.03,,kuromoji
 引っぱっ,{引|ひ}っぱっ,1,,kuromoji
 引っぱる,{引|ひ}っぱる,1,,kuromoji
@@ -193,7 +193,7 @@
 会計,{会計|かいけい},1,,kuromoji
 会社,{会社|かいしゃ},49,,kuromoji
 解け,{解|と}け,1,,kuromoji
-解決,{解決|かいけつ},126,,kuromoji
+解決,{解決|かいけつ},130,,kuromoji
 解除,{解除|かいじょ},2,,kuromoji
 解析,{解析|かいせき},1,,kuromoji
 解説,{解説|かいせつ},3,,kuromoji
@@ -363,7 +363,7 @@
 規模,{規模|きぼ},2,,kuromoji
 記載,{記載|きさい},5,,kuromoji
 記述,{記述|きじゅつ},5,,kuromoji
-記録,{記録|きろく},141,,kuromoji
+記録,{記録|きろく},144,,kuromoji
 起き,{起|お}き,28,,kuromoji
 起きる,{起|お}きる,7,,kuromoji
 起こり,{起|お}こり,1,,kuromoji
@@ -476,14 +476,14 @@
 軽減,{軽減|けいげん},1,,kuromoji
 欠か,{欠|か}か,2,,kuromoji
 欠け,{欠|か}け,1,,kuromoji
-決まっ,{決|き}まっ,16,,kuromoji
+決まっ,{決|き}まっ,18,,kuromoji
 決まり,{決|き}まり,4,,kuromoji
 決まる,{決|き}まる,6,,kuromoji
-決め,{決|き}め,29,,kuromoji
+決め,{決|き}め,31,,kuromoji
 決めつけ,{決|き}めつけ,1,,kuromoji
 決めつける,{決|き}めつける,1,,kuromoji
 決めよ,{決|き}めよ,23,,kuromoji
-決める,{決|き}める,40,,kuromoji
+決める,{決|き}める,41,,kuromoji
 決済,{決済|けっさい},4,,kuromoji
 決戦,{決戦|けっせん},6,,kuromoji
 決定,{決定|けってい},3,,kuromoji
@@ -505,7 +505,7 @@
 犬,{犬|いぬ},1,,kuromoji
 研究,{研究|けんきゅう},60,,kuromoji
 研究所,{研究所|けんきゅうじょ},46,,kuromoji
-見,{見|み},77,,kuromoji
+見,{見|み},78,,kuromoji
 見え,{見|み}え,15,,kuromoji
 見える,{見|み}える,8,,kuromoji
 見かけ,{見|み}かけ,2,,kuromoji
@@ -519,7 +519,7 @@
 見つける,{見|み}つける,18,,kuromoji
 見のがし,{見|み}のがし,1,,kuromoji
 見よ,{見|み}よ,16,,kuromoji
-見る,{見|み}る,59,,kuromoji
+見る,{見|み}る,60,,kuromoji
 見れ,{見|み}れ,3,,kuromoji
 見回っ,{見回|みまわ}っ,1,,kuromoji
 見回り,{見回|みまわ}り,27,,kuromoji
@@ -561,7 +561,7 @@
 現金,{現金|げんきん},8,,kuromoji
 現実,{現実|げんじつ},40,,kuromoji
 現状,{現状|げんじょう},6,,kuromoji
-現地,{現地|げんち},13,,kuromoji
+現地,{現地|げんち},14,,kuromoji
 言う,{言|い}う,4,,kuromoji
 言える,{言|い}える,2,,kuromoji
 言っ,{言|い}っ,7,,kuromoji
@@ -687,7 +687,7 @@
 腰,{腰|こし},1,,kuromoji
 骨組み,{骨組|ほねぐ}み,2,,kuromoji
 込み,{込|こ}み,0.01,,kuromoji
-今,{今|いま},83,,kuromoji
+今,{今|いま},84,,kuromoji
 今回,{今回|こんかい},8,,kuromoji
 今度,{今度|こんど},1,,kuromoji
 今日,{今日|きょう},11,,kuromoji
@@ -737,7 +737,7 @@
 作れる,{作|つく}れる,4,,kuromoji
 作業,{作業|さぎょう},38,,kuromoji
 作成,{作成|さくせい},3,,kuromoji
-作戦,{作戦|さくせん},140,,kuromoji
+作戦,{作戦|さくせん},146,,kuromoji
 作付け,{作付|さくづ}け,2,,kuromoji
 作物,{作物|さくもつ},109,,kuromoji
 柵,{柵|しがらみ},3,,kuromoji
@@ -760,7 +760,7 @@
 残ら,{残|のこ}ら,1,,kuromoji
 残り,{残|のこ}り,7,,kuromoji
 残る,{残|のこ}る,18,,kuromoji
-仕事,{仕事|しごと},136,,kuromoji
+仕事,{仕事|しごと},139,,kuromoji
 仕組み,{仕組|しく}み,30,,kuromoji
 仕入れ,{仕入|しい}れ,7,,kuromoji
 仕入れ値,{仕入|しい}れ{値|ね},7,,kuromoji
@@ -850,7 +850,7 @@
 時刻,{時刻|じこく},6,,kuromoji
 時代,{時代|じだい},27,,kuromoji
 時点,{時点|じてん},7,,kuromoji
-次,{次|つぎ},56,,kuromoji
+次,{次|つぎ},59,,kuromoji
 次々,{次々|つぎつぎ},1,,kuromoji
 次に,{次|つぎ}に,11,,kuromoji
 次回,{次回|じかい},1,,kuromoji
@@ -863,7 +863,7 @@
 自治体,{自治体|じちたい},2,,kuromoji
 自然,{自然|しぜん},43,,kuromoji
 自宅,{自宅|じたく},1,,kuromoji
-自動,{自動|じどう},58,,kuromoji
+自動,{自動|じどう},59,,kuromoji
 自分,{自分|じぶん},34,,kuromoji
 自由,{自由|じゆう},14,,kuromoji
 式,{式|しき},0.01,,kuromoji
@@ -1088,7 +1088,7 @@
 少なめ,{少|すく}なめ,2,,kuromoji
 床,{床|ゆか},1,,kuromoji
 承認,{承認|しょうにん},2,,kuromoji
-消え,{消|き}え,10,,kuromoji
+消え,{消|き}え,11,,kuromoji
 消える,{消|き}える,3,,kuromoji
 消し,{消|け}し,6,,kuromoji
 消す,{消|け}す,13,,kuromoji
@@ -1179,12 +1179,12 @@
 診断,{診断|しんだん},4,,kuromoji
 診療,{診療|しんりょう},20,,kuromoji
 身,{身|み},1,,kuromoji
-進む,{進|すす}む,2,,kuromoji
-進め,{進|すす}め,8,,kuromoji
+進む,{進|すす}む,3,,kuromoji
+進め,{進|すす}め,9,,kuromoji
 進めよ,{進|すす}めよ,1,,kuromoji
 進める,{進|すす}める,6,,kuromoji
 進め方,{進|すす}め{方|かた},1,,kuromoji
-進ん,{進|すす}ん,4,,kuromoji
+進ん,{進|すす}ん,5,,kuromoji
 進化,{進化|しんか},49,,kuromoji
 進行,{進行|しんこう},3,,kuromoji
 進捗,{進捗|しんちょく},1,,kuromoji
@@ -1199,7 +1199,7 @@
 図,{図|ず},2.0699999999999985,,kuromoji
 図鑑,{図鑑|ずかん},20,,kuromoji
 推奨,{推奨|すいしょう},15,,kuromoji
-推理,{推理|すいり},8,,kuromoji
+推理,{推理|すいり},11,,kuromoji
 水,{水|みず},859.38,{水|すい},kuromoji
 水あたり,{水|みず}あたり,1,,kuromoji
 水がめ,{水|みず}がめ,2,,kuromoji
@@ -1210,7 +1210,7 @@
 水質,{水質|すいしつ},20,,kuromoji
 水車,{水車|すいしゃ},6,,kuromoji
 水晶,{水晶|すいしょう},8,,kuromoji
-水道,{水道|すいどう},93,,kuromoji
+水道,{水道|すいどう},94,,kuromoji
 水道局,{水道局|すいどうきょく},1,,kuromoji
 水不足,{水不足|みずぶそく},7,,kuromoji
 水分,{水分|すいぶん},10,,kuromoji
@@ -1304,7 +1304,7 @@
 節水,{節水|せっすい},3,,kuromoji
 節電,{節電|せつでん},4,,kuromoji
 節約,{節約|せつやく},9,,kuromoji
-説明,{説明|せつめい},50,,kuromoji
+説明,{説明|せつめい},52,,kuromoji
 雪,{雪|ゆき},5,,kuromoji
 雪山,{雪山|ゆきやま},1,,kuromoji
 絶好調,{絶好調|ぜっこうちょう},1,,kuromoji
@@ -1335,7 +1335,7 @@
 選択,{選択|せんたく},4,,kuromoji
 選択肢,{選択肢|せんたくし},1,,kuromoji
 鮮度,{鮮度|せんど},1,,kuromoji
-前,{前|まえ},99,,kuromoji
+前,{前|まえ},101,,kuromoji
 前もって,{前|まえ}もって,1,,kuromoji
 前回,{前回|ぜんかい},2,,kuromoji
 前後,{前後|ぜんご},3,,kuromoji
@@ -1354,6 +1354,7 @@
 組み立てよ,{組|く}み{立|た}てよ,2,,kuromoji
 組み立てる,{組|く}み{立|た}てる,6,,kuromoji
 組む,{組|く}む,1,,kuromoji
+組め,{組|く}め,1,,kuromoji
 組立,{組立|くみたて},10,,kuromoji
 倉庫,{倉庫|そうこ},93,,kuromoji
 想像,{想像|そうぞう},4,,kuromoji
@@ -1422,7 +1423,7 @@
 孫,{孫|まご},1,,kuromoji
 損益,{損益|そんえき},1,,kuromoji
 損失,{損失|そんしつ},5,,kuromoji
-村,{村|むら},66.02,,kuromoji
+村,{村|むら},67.02,,kuromoji
 村長,{村長|そんちょう},6,,kuromoji
 他,{他|た},5,,kuromoji
 他者,{他者|たしゃ},1,,kuromoji
@@ -1528,7 +1529,7 @@
 知ろ,{知|し}ろ,1,,kuromoji
 知識,{知識|ちしき},9,,kuromoji
 地,{地|ち},0.03,,kuromoji
-地域,{地域|ちいき},83,,kuromoji
+地域,{地域|ちいき},87,,kuromoji
 地下,{地下|ちか},2,,kuromoji
 地球,{地球|ちきゅう},1,,kuromoji
 地区,{地区|ちく},8,,kuromoji
@@ -1561,7 +1562,7 @@
 中継,{中継|ちゅうけい},2,,kuromoji
 中心,{中心|ちゅうしん},2,,kuromoji
 中身,{中身|なかみ},1,,kuromoji
-仲間,{仲間|なかま},73,,kuromoji
+仲間,{仲間|なかま},74,,kuromoji
 仲間入り,{仲間入|なかまい}り,1,,kuromoji
 昼,{昼|ひる},116,,kuromoji
 昼寝,{昼寝|ひるね},1,,kuromoji
@@ -1583,7 +1584,7 @@
 調べよ,{調|しら}べよ,6,,kuromoji
 調べる,{調|しら}べる,22,,kuromoji
 調べれ,{調|しら}べれ,1,,kuromoji
-調査,{調査|ちょうさ},56,,kuromoji
+調査,{調査|ちょうさ},57,,kuromoji
 調整,{調整|ちょうせい},28,,kuromoji
 調達,{調達|ちょうたつ},1,,kuromoji
 長,{長|なが},2,,kuromoji
@@ -1595,8 +1596,8 @@
 長所,{長所|ちょうしょ},2,,kuromoji
 鳥,{鳥|とり},1,,kuromoji
 直さ,{直|なお}さ,3,,kuromoji
-直し,{直|なお}し,26,,kuromoji
-直す,{直|なお}す,42,,kuromoji
+直し,{直|なお}し,27,,kuromoji
+直す,{直|なお}す,43,,kuromoji
 直せ,{直|なお}せ,3,,kuromoji
 直せる,{直|なお}せる,6,,kuromoji
 直そ,{直|なお}そ,3,,kuromoji
@@ -1843,7 +1844,7 @@
 売却,{売却|ばいきゃく},2,,kuromoji
 売上,{売上|うりあげ},15,,kuromoji
 売買,{売買|ばいばい},1,,kuromoji
-博士,{博士|はかせ},49,,kuromoji
+博士,{博士|はかせ},52,,kuromoji
 白い,{白|しろ}い,1,,kuromoji
 白桃,{白桃|はくとう},1,,kuromoji
 麦,{麦|むぎ},1,,kuromoji
@@ -1862,7 +1863,7 @@
 半分,{半分|はんぶん},25,,kuromoji
 反する,{反|はん}する,1,,kuromoji
 板,{板|ばん},0.03,,kuromoji
-版,{版|ばん},14.069999999999999,,kuromoji
+版,{版|ばん},16.07,,kuromoji
 班,{班|はん},6,,kuromoji
 販売,{販売|はんばい},4,,kuromoji
 範囲,{範囲|はんい},7,,kuromoji
@@ -1900,7 +1901,7 @@
 描い,{描|えが}い,7,,kuromoji
 描画,{描画|びょうが},1,,kuromoji
 病,{病|びょう},0.04,,kuromoji
-病院,{病院|びょういん},76,,kuromoji
+病院,{病院|びょういん},77,,kuromoji
 病気,{病気|びょうき},45,,kuromoji
 病原,{病原|びょうげん},1,,kuromoji
 苗,{苗|なえ},13,,kuromoji
@@ -2111,7 +2112,7 @@
 目指す,{目指|めざ}す,11,,kuromoji
 目盛り,{目盛|めも}り,1,,kuromoji
 目的,{目的|もくてき},14,,kuromoji
-目標,{目標|もくひょう},46,,kuromoji
+目標,{目標|もくひょう},47,,kuromoji
 目立た,{目立|めだ}た,1,,kuromoji
 目立つ,{目立|めだ}つ,1,,kuromoji
 戻す,{戻|もど}す,4,,kuromoji
@@ -2182,7 +2183,7 @@
 抑制,{抑制|よくせい},1,,kuromoji
 翼,{翼|つばさ},1,,kuromoji
 来,{来|き},27,{来|こ},kuromoji
-来よ,{来|こ}よ,1,,kuromoji
+来よ,{来|こ}よ,2,,kuromoji
 来る,{来|く}る,7,,kuromoji
 来週,{来週|らいしゅう},3,,kuromoji
 頼み,{頼|たの}み,1,,kuromoji
@@ -2257,7 +2258,7 @@
 練習,{練習|れんしゅう},27,,kuromoji
 連携,{連携|れんけい},18,,kuromoji
 連鎖,{連鎖|れんさ},1,,kuromoji
-連絡,{連絡|れんらく},10,,kuromoji
+連絡,{連絡|れんらく},11,,kuromoji
 路,{路|ろ},0.01,,kuromoji
 労働省,{労働省|ろうどうしょう},2,,kuromoji
 漏れ,{漏|も}れ,3,,kuromoji
@@ -2413,6 +2414,8 @@
 所変え,{所|しょ}{変|か}え,,,context
 何か所,{何|なん}か{所|しょ},,,context
 何所,{何|なん}{所|しょ},,,context
+引きつい,{引|ひ}きつい,,,context
+から引き,から{引|ひ}き,,,context
 分け方,{分|わ}け{方|かた},,,context
 応援中,{応援|おうえん}{中|ちゅう},,,context
 数え方,{数|かぞ}え{方|かた},,,context
