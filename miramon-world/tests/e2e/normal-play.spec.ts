@@ -44,7 +44,11 @@ async function talk(page: Page, r: Run, max = 80) {
 async function talkUntil(page: Page, r: Run, sel: string, max = 80) {
   for (let i = 0; i < max; i++) {
     if (await has(page, sel)) return true;
-    if (await has(page, '[data-testid=dialogue] .choices')) { await click(page, r, '[data-testid=choice-0]'); await page.waitForTimeout(150); continue; }
+    if (await has(page, '[data-testid=dialogue] .choices')) {
+      // the choices can appear between the two checks: when they are what we wait for, never answer them
+      if (await has(page, sel)) return true;
+      await click(page, r, '[data-testid=choice-0]'); await page.waitForTimeout(150); continue;
+    }
     const box = page.locator('[data-testid=dialogue] .box');
     if (await box.count()) { await box.click().catch(() => {}); r.ops++; }
     await page.waitForTimeout(200);
