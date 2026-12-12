@@ -66,17 +66,41 @@ function substitute(text: string): string {
 export { substitute };
 
 export function openScreen(screen: ScreenId, params: Record<string, unknown> = {}) {
-  const overlayScreens: ScreenId[] = ['lab', 'zukan', 'shop', 'bag', 'menu', 'settings', 'notebook', 'encounter', 'board', 'placement', 'minigame', 'worldmap', 'starter', 'story', 'stageIntro', 'reward', 'ending', 'discovery', 'mission', 'inquiry', 'requests', 'battle', 'party', 'board5', 'afterClear', 'invest', 'learning', 'quiz', 'companions', 'worksheet', 'quest5', 'spmission', 'links5', 'research5', 'vines51', 'quest6', 'gold6', 'practice6'];
+  const overlayScreens: ScreenId[] = ['lab', 'zukan', 'shop', 'bag', 'menu', 'settings', 'notebook', 'encounter', 'board', 'placement', 'minigame', 'worldmap', 'starter', 'story', 'stageIntro', 'reward', 'ending', 'discovery', 'mission', 'inquiry', 'requests', 'battle', 'party', 'board5', 'afterClear', 'invest', 'learning', 'quiz', 'companions', 'worksheet', 'quest5', 'spmission', 'links5', 'research5', 'vines51', 'quest6', 'gold6', 'practice6', 'room', 'train'];
   if (overlayScreens.includes(screen)) {
     store.setUi({ overlay: screen, overlayParams: params, busy: true });
   } else {
-    store.setUi({ screen, params, overlay: null, busy: screen !== 'explore' });
+    store.setUi({ screen, params, overlay: null, busy: screen !== 'explore', roomReturn: false });
   }
 }
 
 export function closeOverlay() {
-  store.setUi({ overlay: null, overlayParams: {}, busy: !!store.get().ui.dialogue });
+  // v7: a screen opened from the hero's room (zukan, bag, notebook, training...) closes back into the room
+  const ui = store.get().ui;
+  if (ui.roomReturn && ui.overlay !== 'room' && ui.screen === 'explore') {
+    store.setUi({ overlay: 'room', overlayParams: {}, busy: true });
+    return;
+  }
+  store.setUi({ overlay: null, overlayParams: {}, busy: !!ui.dialogue, roomReturn: false });
   bus.emit('refreshWorld', {});
+}
+
+/** v7: the hero's room (inside the house). Opening it keeps the map and position; leaving returns to the same spot. */
+export function openRoom() {
+  store.setUi({ roomReturn: true });
+  openScreen('room');
+}
+
+/** v7: open a screen from the room (closing it goes back to the room) */
+export function openFromRoom(screen: ScreenId, params: Record<string, unknown> = {}) {
+  store.setUi({ roomReturn: true });
+  openScreen(screen, params);
+}
+
+/** v7: leave the room for the adventure (same map and position as before) */
+export function leaveRoom() {
+  store.setUi({ roomReturn: false });
+  closeOverlay();
 }
 
 export function startDialogue(id: string) {

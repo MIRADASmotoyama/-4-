@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Btn, HeroImg, Panel, useGame } from '../components/common';
-import { closeOverlay, openScreen, saveNow, toast } from '../../core/engine';
+import { closeOverlay, openRoom, openScreen, saveNow, toast } from '../../core/engine';
 import { playerLevel, v4r } from '../../core/v4';
 import { loadSave, deleteSave, newSave } from '../../core/save';
 import { store } from '../../core/store';
@@ -25,6 +25,7 @@ export function MenuScreen() {
           </div>
           {/* 2026-12-07 menu: 冒険ノート / 仲間・進化 / ミラリンク / 図鑑 / 装備・アイテム / ショップ / 投資 / 学習記録 / 授業ワークシート / 設定 (no jobs) */}
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
+            <Btn icon="home" variant="gold" onClick={() => { if (s.flags['p.starter']) openRoom(); else toast('相棒と出会ったら、自分の部屋が使えるようになるよ'); }} testId="menu-room">部屋に帰る</Btn>
             <Btn icon="quest" onClick={() => openScreen('notebook')} testId="menu-notebook">冒険ノート</Btn>
             <Btn icon="monster" onClick={() => openScreen('lab', { tab: 'evo' })} testId="menu-companions">仲間・進化</Btn>
             <Btn icon="link" onClick={() => openScreen('lab', { tab: 'link' })} testId="menu-link">ミラリンク</Btn>

@@ -37,6 +37,8 @@ import { Quest5Screen } from './ui/v5/Quest5Screen';
 import { Quest6Screen } from './ui/v6/Quest6Screen';
 import { Gold6Screen } from './ui/v6/Gold6Screen';
 import { Practice6Screen } from './ui/v6/Practice6';
+import { RoomScreen } from './ui/v7/RoomScreen';
+import { TrainScreen } from './ui/v7/TrainScreen';
 import { SpMissionScreen } from './ui/v5/SpMissionScreen';
 import { Links5Screen } from './ui/v5/Links5Screen';
 import { Research5Screen } from './ui/v5/Research5Screen';
@@ -132,6 +134,8 @@ function Overlay() {
     case 'quest6': return <Quest6Screen key={`${String(g.ui.overlayParams.stage)}-${g.ui.overlayParams.ending ? 'e' : 'q'}`} />;
     case 'gold6': return <Gold6Screen />;
     case 'practice6': return <Practice6Screen />;
+    case 'room': return <RoomScreen />;
+    case 'train': return <TrainScreen key={String(g.ui.overlayParams.mon)} />;
     case 'afterClear': return <AfterClearScreen />;
     case 'invest': return <InvestScreen />;
     case 'learning': return <LearningScreen />;

@@ -25,6 +25,8 @@ export interface UiState {
   navList?: { id: string; label: string; kind: string }[];
   /** v4.1: true while the hero walks with the 行き先 button */
   navWalking?: boolean;
+  /** v7: true while the hero's room is the base of the open screens (closing one goes back to the room) */
+  roomReturn?: boolean;
 }
 
 export interface GameState {

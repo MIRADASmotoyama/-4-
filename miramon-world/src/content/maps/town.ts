@@ -92,7 +92,7 @@ export const TOWN: MapDef = {
       { when: { flag: 'p.starter', not: true }, actions: [{ type: 'open', screen: 'story', params: { kind: 'lab' } }, { type: 'dialogue', id: 'lab_intro' }] },
       { actions: [{ type: 'open', screen: 'lab' }] },
     ] },
-    { id: 'door_house', kind: 'door', x: 560, y: 806, r: 60, label: '家に入る', talk: [{ dialogue: 'house_door' }] },
+    { id: 'door_house', kind: 'door', x: 560, y: 806, r: 60, label: '家に入る', talk: [{ when: { flag: 'p.starter' }, actions: [{ type: 'open', screen: 'room' }] }, { dialogue: 'house_door' }] },
     { id: 'door_shop', kind: 'door', x: 1920, y: 828, r: 70, label: 'ミラマートに入る', talk: [
       { when: { flag: 'p.cleared', not: true }, dialogue: 'shop_door_prologue' },
       { actions: [{ type: 'open', screen: 'shop' }] },

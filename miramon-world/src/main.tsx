@@ -11,6 +11,7 @@ import './styles/v5.css';
 import './styles/v51.css';
 import './styles/v6.css';
 import './styles/v6final.css';
+import './styles/v7.css';
 import { App } from './App';
 
 async function boot() {
