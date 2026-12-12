@@ -1,0 +1,20 @@
+
+Running 13 tests using 1 worker
+
+[1/13] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage04: whole region
+[2/13] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage05: whole region
+[3/13] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage06: whole region
+[4/13] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage07: whole region
+[5/13] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage08: whole region
+[6/13] [pc] › tests/e2e/v6-ipad.spec.ts:23:1 › iPad: practice account and Gold City
+[7/13] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage04: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[8/13] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage05: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[9/13] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage06: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[10/13] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage07: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[11/13] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage08: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[12/13] [pc] › tests/e2e/v6-regions.spec.ts:30:1 › world map: stage03 cleared opens 4–7 in any order; 8 opens after all four; old saves keep their progress
+[13/13] [pc] › tests/e2e/v6-regions.spec.ts:44:1 › Gold City: split 3,000 (not investing is allowed), 4 news days, again
+  Slow test file: [pc] › tests/e2e/v6-ipad.spec.ts (9.4m)
+  Slow test file: [pc] › tests/e2e/v6-regions.spec.ts (7.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  13 passed (16.6m)

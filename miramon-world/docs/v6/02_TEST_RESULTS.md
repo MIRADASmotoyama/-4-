@@ -2,7 +2,7 @@
 
 ## v6 final（2026-12-12）のテスト結果
 
-すべて PC の Chromium（Playwright）で実行。**実機 iPad・児童による試遊はしていない**（iPad は 1024×768・タッチありの再現のみ）。ログは `artifacts/test-logs/v6final-*`（ZIP では Part3 の `logs/`）。
+すべて PC の Chromium（Playwright）で実行。**実機 iPad・児童による試遊はしていない**（iPad は 1024×768・タッチありの再現のみ）。ログは `artifacts/test-logs/v6final-*`（ZIP では 4_test_results の `logs/`、前回分は `logs/v6_previous/`）。
 
 | 種類 | 結果 | ログ |
 |---|---|---|
@@ -11,7 +11,7 @@
 | **通常プレイ（生徒用ビルド・デバッグ API なし）：相棒4種でタイトル→第8地域のエンディング** | **4 / 4 成功**（agri 29.9分・logi 28.3分・tech 28.8分・ener 28.9分）。第4〜7の順番を相棒ごとに変え（agri 4→5→6→7、logi 7→6→5→4、tech 5→7→4→6、ener 6→4→7→5）、ワールドマップから行く。解決パズルの解き方も相棒ごとに変えた（agri・ener 協力あり、logi 協力なし、tech 1つの原因に2体） | `v6final-student-{agri,logi,tech,ener}.txt`・`normal_play_*.json` |
 | E2E：v6 final（v6final.spec、7件） | 7 成功（30件をまとめて実行：30 成功・20.2分） | `v6final-e2e-v6core.txt` |
 | E2E：第1〜3ステージ（v5-quest、16件）・第4〜8ステージ（v6-regions、7件） | 23 成功（v5-quest 16・v6-regions 7。第1〜3も新しい3列ボードと解決パズルを通る） | `v6final-e2e-v6core.txt` |
-| E2E：既存の機能（board・game・intake・invest-biz・next1206・playthrough・redesign・v41-*・v5-screens・v6-invest・v6-ipad・v6-peek・worksheet、49件） | 47 成功・2 失敗→直して成功。失敗は v41-battle（PC・iPad）の「味方3体が重ならない」：v6 final で味方を斜めに並べた（指定の配置）ため、味方1と3の枠が上下に 8px 重なっていた。味方の枠を 104×94px・絵を 82px にして重なりをなくし、テストも横位置だけでなく四角形どうしの重なりで確かめるように直した → 2 成功。そのあと v6-regions・v6-ipad をそのビルドで再実行（__BATTLEFIX__）、通常プレイも作り直した生徒用ビルドで tech を再実行（__TECHFINAL__） | `v6final-e2e-pc-rest-part1.txt`・`v6final-e2e-pc-rest-part2.txt` |
+| E2E：既存の機能（board・game・intake・invest-biz・next1206・playthrough・redesign・v41-*・v5-screens・v6-invest・v6-ipad・v6-peek・worksheet、49件） | 47 成功・2 失敗→直して成功。失敗は v41-battle（PC・iPad）の「味方3体が重ならない」：v6 final で味方を斜めに並べた（指定の配置）ため、味方1と3の枠が上下に 8px 重なっていた。味方の枠を 104×94px・絵を 82px にして重なりをなくし、テストも横位置だけでなく四角形どうしの重なりで確かめるように直した → 2 成功。そのあと v6-regions・v6-ipad をそのビルドで再実行（13 成功・`v6final-e2e-battlefix-regions-ipad.txt`）、通常プレイも作り直した生徒用ビルドで tech を再実行（成功 24.2分・`v6final-student-tech-afterbattlefix.txt`。4相棒の通しはこの1行の CSS 変更の前の生徒用ビルドで実行（ゲームの進み方は同じ）） | `v6final-e2e-pc-rest-part1.txt`・`v6final-e2e-pc-rest-part2.txt` |
 | 正式原画が変わっていないか | 365 / 365 一致（v5.1 の最終コミット 17bc70c と比較。`public/assets` の差分なし） | `v6final-official-art-sha.txt` |
 | 生徒用ビルドにデバッグ API が入っていないか | 入っていない（`dist/assets/*.js` に `__MW` なし）。`dist` は通常プレイに使ったビルドとファイルが完全に一致 | — |
 

@@ -12,9 +12,9 @@ cd "$(dirname "$0")/.."
 D=${1:-$(date +%Y%m%d)}
 BASE=${BASE:-17bc70c}
 V=design/v6-20261211; R=docs/v6
-OUT=artifacts/release/v6-$D; mkdir -p "$OUT"; rm -f "$OUT"/*.zip
+OUT=artifacts/release/v6final-$D; mkdir -p "$OUT"; rm -f "$OUT"/*.zip
 T=$(mktemp -d)
-N="MIRAMON_v6"
+N="MIRAMON_v6final"
 P1="$T/${N}_1_status_$D"; P2="$T/${N}_2_screens_$D"; P3="$T/${N}_3_asset_ledger_$D"; P4="$T/${N}_4_test_results_$D"; P5="$T/${N}_5_unfinished_$D"
 mkdir -p "$P1"/diff "$P2" "$P3"/past_unfinished_assets "$P4"/logs "$P5"
 
@@ -65,21 +65,23 @@ EOF
 cp $R/MISSING_ASSETS.csv "$P3/"
 cp -r $R/missing_assets "$P3/" 2>/dev/null || true
 cp $R/MISSING_ASSETS_v6_59.csv scripts/build-missing-v6.mjs "$P3/" 2>/dev/null || true
-cp artifacts/test-logs/v6-official-art-sha.txt "$P3/" 2>/dev/null || true
+cp artifacts/test-logs/v6-official-art-sha.txt artifacts/test-logs/v6final-official-art-sha.txt "$P3/" 2>/dev/null || true
 cp ASSET_REQUESTS.md DESIGN_REQUESTS.md "$P3/past_unfinished_assets/"
 cp docs/asset-requests/missing.csv "$P3/past_unfinished_assets/art_slots_missing_all.csv"
 cat > "$P3/README.md" <<'EOF'
 # 素材台帳
 - MISSING_ASSETS.csv：最終完成に必要な絵の一覧（v6 final・148件）。正式な保存先・サイズ・形式・用途・画像生成指示つき。歩行マップ（地面・タイル・建物・小物）、到着イベント、ボス、住民、ミニゲーム、パズル、エンディング、ゴールドシティを含む。
 - missing_assets/：同じ内容を地域ごとに分けたもの（1ファイル30KB程度）。MISSING_ASSETS_v6_59.csv は前回（59件）の版。
-- v6-official-art-sha.txt：既存の正式原画（328点＋v5.1 の37点）が v5.1 の最終コミットから変わっていないことの照合結果。
+- v6final-official-art-sha.txt（v6 final）・v6-official-art-sha.txt（前回）：既存の正式原画（328点＋v5.1 の37点）が v5.1 の最終コミットから変わっていないことの照合結果。
 - past_unfinished_assets/：v5.1 以前からの素材依頼（今回の一覧とは別）。
 - 今回、新しい画像は作っていません（画像生成は停止中）。
 EOF
 
 # ---- 4 test results
 cp $R/02_TEST_RESULTS.md "$P4/"
-cp artifacts/test-logs/v6-*.txt artifacts/test-logs/v6-*.json "$P4/logs/" 2>/dev/null || true
+mkdir -p "$P4/logs/v6_previous"
+cp artifacts/test-logs/v6final-*.txt artifacts/test-logs/normal_play_*.json "$P4/logs/" 2>/dev/null || true
+cp artifacts/test-logs/v6-*.txt artifacts/test-logs/v6-*.json "$P4/logs/v6_previous/" 2>/dev/null || true
 
 # ---- 5 unfinished
 cp $R/03_UNFINISHED.md "$P5/"

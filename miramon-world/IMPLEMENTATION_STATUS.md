@@ -16,6 +16,7 @@
 - 旧セーブ移行：読みこみ時に1回、移行前を `save/v1.before-v6final` に保存。鍵がある地域は自動でつなぎ（やり直し可）、ない地域はボードから。仲間・お金・進化・投資は維持。
 - ボスの配置・編成（単体 `v6-teams`）、ミラ博士の3吹き出しナビ、第4〜8の発展ミッション、ミラモンによる日本の技術・会社紹介（出典は未再確認と表示）、ふりがなの行間。
 - `docs/v6/MISSING_ASSETS.csv` 148件（地域別 `missing_assets/`）。`npm run lan` で同じ Wi-Fi の iPad から試遊。
+- 引き渡し ZIP：`bash scripts/make-handoff-v6.sh` → `artifacts/release/v6final-<日付>/`（7つ、各 30MB 未満、push なし）。
 - 未実装：第4〜8・ゴールドシティの歩くマップ（正式画像待ち）。保留：旧 HQ Work 02・講師の正式認証。結果は `docs/v6/02_TEST_RESULTS.md`。
 
 ## 2026-12-11 v6 改修（パック MIRAMON_v6・全ステージ設計）
