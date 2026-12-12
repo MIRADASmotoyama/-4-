@@ -1,0 +1,57 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [pc] › tests/e2e/v6-invest.spec.ts:11:1 › after stage 1: the first investment is required (buy → news → reflection), then the practice account
+  1) [pc] › tests/e2e/v6-invest.spec.ts:11:1 › after stage 1: the first investment is required (buy → news → reflection), then the practice account 
+
+    TimeoutError: page.click: Timeout 8000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=tut-next]')
+        - locator resolved to <button disabled type="button" class="btn gold" data-testid="tut-next">つぎへ</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        13 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      15 |   await page.evaluate(() => (window as unknown as W).__MW.openScreen('afterClear', { stage: 'stage01' }));
+      16 |   for (let i = 0; i < 40 && !(await page.getByTestId('first6').isVisible()); i++) {
+    > 17 |     if (await page.getByTestId('tut-next').isVisible()) await page.click('[data-testid=tut-next]');
+         |                                                                    ^
+      18 |     else await page.click('[data-testid=ac-next]');
+      19 |   }
+      20 |   await expect(page.getByTestId('first6')).toBeVisible();
+        at /home/user/-4-/miramon-world/tests/e2e/v6-invest.spec.ts:17:68
+
+    Error Context: test-results/v6-invest-after-stage-1-th-39f90-n-then-the-practice-account-pc/error-context.md
+
+
+[2/14] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage04: whole region
+[3/14] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage05: whole region
+[4/14] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage06: whole region
+[5/14] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage07: whole region
+[6/14] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage08: whole region
+[7/14] [pc] › tests/e2e/v6-ipad.spec.ts:23:1 › iPad: practice account and Gold City
+[8/14] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage04: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[9/14] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage05: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[10/14] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage06: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[11/14] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage07: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[12/14] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage08: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[13/14] [pc] › tests/e2e/v6-regions.spec.ts:30:1 › world map: stage03 cleared opens 4–7 in any order; 8 opens after all four; old saves keep their progress
+[14/14] [pc] › tests/e2e/v6-regions.spec.ts:44:1 › Gold City: split 3,000 (not investing is allowed), 4 news days, again
+  Slow test file: [pc] › tests/e2e/v6-ipad.spec.ts (6.6m)
+  Slow test file: [pc] › tests/e2e/v6-regions.spec.ts (5.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [pc] › tests/e2e/v6-invest.spec.ts:11:1 › after stage 1: the first investment is required (buy → news → reflection), then the practice account 
+  13 passed (12.6m)
+EXIT 1
