@@ -14,7 +14,7 @@ export const STAGE05: Stage6 = {
     { id: 'assembly', label: '組立ライン', x: 36, y: 66, who: '職人のテツさん', line: '人が少なくて、組み立てがいそがしい。でもいちばん詰まっているのは、この先の検品なんだ。', cards: ['f_staff', 'c_assembly'] },
     { id: 'inspect', label: '検品台', x: 58, y: 40, who: '検品係のユイさん', line: '1つずつ目で確かめているから時間がかかる。急いで検品を飛ばしたら、こわれた箱が届いちゃったの。', cards: ['f_inspect', 'f_broken', 'c_inspect'] },
     { id: 'packing', label: '梱包・出荷場', x: 80, y: 66, who: '出荷係のゴウさん', line: '検品が終わった箱がまとめて来るから、梱包の順番待ちができる。どの箱をどのトラックに乗せるかも毎回まよう。', cards: ['f_pack', 'c_pack'] },
-    { id: 'shop', label: '町のおもちゃ屋', x: 88, y: 24, who: 'おもちゃ屋のハルさん', line: '「機械が全部やってくれるから人はいらない」って聞いたけど、本当？ 届くのがおそいと、お客さんががっかりするよ。', cards: ['c_robot', 'i_trust'] },
+    { id: 'shop', label: '町のおもちゃ屋', x: 88, y: 24, who: 'おもちゃ屋に機械を届ける整備係のハルさん', line: '「機械が全部やってくれるから人はいらない」って聞いたけど、本当？ 届くのがおそいと、お客さんががっかりするよ。', cards: ['c_robot', 'i_trust'] },
   ],
   board: {
     stageId: 'stage05',

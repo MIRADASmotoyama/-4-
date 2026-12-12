@@ -1,7 +1,7 @@
 # ASSET_REQUESTS — 画像素材の依頼一覧（ChatGPT 用）
 
 > このファイルは `npm run assets:docs` で **自動生成** されます（元データ：`scripts/build-art-slots.mjs` → `src/data/art-slots.json`）。直接編集しないでください。
-> 最終更新：2026-12-11　／　登録スロット **536件**：取得済み **325件**・未作成 **211件**（優先度A 51・B 113・C 47）
+> 最終更新：2026-12-12　／　登録スロット **683件**：取得済み **514件**・未作成 **169件**（優先度A 43・B 79・C 47）
 
 ## 使い方
 1. ChatGPT に「参考画像」（`design/source-art/`。キャラクター一覧シート・ミラモン一覧シート・各キャラ単体画像）と、下の **ChatGPT への指示** をそのまま渡して生成します。
@@ -43,17 +43,36 @@
 | `public/assets/v4/restore/` | 6枚 |
 | `public/assets/v5/` | 13枚 |
 | `public/assets/v5/mission/` | 24枚 |
+| `public/assets/v6/bg/` | 4枚 |
+| `public/assets/v6/bosses/` | 5枚 |
+| `public/assets/v6/npc/` | 25枚 |
+| `public/assets/v6/restore/` | 8枚 |
+| `public/assets/v7/bond/backdrops/` | 12枚 |
+| `public/assets/v7/bond/props/aqua/` | 12枚 |
+| `public/assets/v7/bond/props/coin/` | 12枚 |
+| `public/assets/v7/bond/props/cure_link/` | 12枚 |
+| `public/assets/v7/bond/props/dro/` | 12枚 |
+| `public/assets/v7/bond/props/energy/` | 12枚 |
+| `public/assets/v7/bond/props/farm_seed/` | 12枚 |
+| `public/assets/v7/bond/props/gear/` | 12枚 |
+| `public/assets/v7/bond/props/logi_friz/` | 12枚 |
+| `public/assets/v7/bond/props/tech/` | 12枚 |
+| `public/assets/v7/events/` | 2枚 |
+| `public/assets/v7/facility/` | 12枚 |
+| `public/assets/v7/home/` | 1枚 |
+| `public/assets/v7/scene/` | 4枚 |
+| `public/assets/v7/tech/` | 8枚 |
 | `public/assets/work/` | 1枚 |
 
 ### 2026-11-30 ChatGPT 素材パックの取り込み結果
 
-- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 51 枠。
+- 候補 305 枚（Batch 239・03 66）から **107 枠を新規に充足**（Batch 92・03 15）。未使用の候補 198 枚。2026-12-02：アクアバレー施設 4 点（わき水・水道管・貯水タンク・村）を採用し、第2ステージの「水の流れ」ジオラマに配置。優先度Aの残り 43 枠。
 - 進化形：第2形態 7（テックギア＋2026-12-02 正式原画準拠の6体：アグリード・ボルティア・ロジダッシュ・アクアリオ・シードリア・フリザード、比較図 `docs/asset-import/2026-12-02_evolution01_comparison.jpg`）、第3形態 4（テック・アグリ・ロジ・アクア）。未制作：第2形態 dro・gear・coin・cure・link、第3形態 ener・seed・dro・friz・gear・coin・cure・link。
 - 割当の一覧：`docs/asset-requests/import_2026-11-30.md`（元データ `docs/asset-import/*.csv`）
 
 ---
 
-## 2. 不足している素材（211件：必須 70・追加 141）
+## 2. 不足している素材（169件：必須 53・追加 116）
 
 - 次に作るものの一覧（グループ別・必須/追加・枚数・サイズ・保存先・参考）：`docs/asset-requests/production_plan.md`
 - 全枠の登録一覧（反映済み＋不足）：`docs/asset-requests/registry.csv`・`docs/asset-requests/registry.json`（ファイル名・保存先・解像度・縦横比・透過・指示文）
@@ -67,18 +86,17 @@
 | ミラモン進化形（第2・第3形態） | 13（0/13/0） | `docs/asset-requests/monster-evolution.md` |
 | 探索用スプライト（歩き・ちびキャラ） | 26（1/13/12） | `docs/asset-requests/sprite.md` |
 | 表情差分 | 25（0/0/25） | `docs/asset-requests/expression.md` |
-| キャラクター追加ポーズ | 26（0/26/0） | `docs/asset-requests/character.md` |
-| 背景（室内・地域・ビフォーアフター） | 22（15/7/0） | `docs/asset-requests/background.md` |
+| キャラクター追加ポーズ | 1（0/1/0） | `docs/asset-requests/character.md` |
+| 背景（室内・地域・ビフォーアフター） | 19（12/7/0） | `docs/asset-requests/background.md` |
 | 施設イラスト（配置・実行画面） | 3（3/0/0） | `docs/asset-requests/facility.md` |
 | アイテム・商品 | 2（0/2/0） | `docs/asset-requests/item.md` |
 | 報酬演出 | 5（0/5/0） | `docs/asset-requests/ui.md` |
 | ミニゲーム素材 | 10（1/9/0） | `docs/asset-requests/minigame.md` |
-| 地域イラスト（ワールドマップ） | 16（0/10/6） | `docs/asset-requests/region.md` |
+| 地域イラスト（ワールドマップ） | 8（0/2/6） | `docs/asset-requests/region.md` |
 | 企業図鑑 | 5（0/5/0） | `docs/asset-requests/company.md` |
 | 演出（技術発見・進化・クリア） | 3（0/3/0） | `docs/asset-requests/effect.md` |
-| エンディング | 3（1/2/0） | `docs/asset-requests/ending.md` |
+| エンディング | 2（1/1/0） | `docs/asset-requests/ending.md` |
 | ミラモンの仕事・活躍シーン（12体×3） | 29（12/13/4） | `docs/asset-requests/work-scene.md` |
-| ボス（v6 第4〜8） | 5（5/0/0） | `docs/asset-requests/boss.md` |
 
 ### 優先度A（まず作ってほしいもの）
 
@@ -125,16 +143,8 @@
 | `tt.era3` | 事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列） | `public/assets/tt/era3.webp` | 1280x720 |
 | `tt.era4` | 事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる） | `public/assets/tt/era4.webp` | 1280x720 |
 | `tt.company` | 事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし） | `public/assets/tt/company.webp` | 1280x720 |
-| `v6.bg.stage04` | v6 背景：トレードポート | `public/assets/v6/bg/stage04.webp` | 1280x720 |
-| `v6.bg.stage05` | v6 背景：テックシティ・クラフトシティ | `public/assets/v6/bg/stage05.webp` | 1280x720 |
-| `v6.bg.stage06` | v6 背景：ライフアイランド | `public/assets/v6/bg/stage06.webp` | 1280x720 |
 | `v6.bg.stage07` | v6 背景：リカバリータウン | `public/assets/v6/bg/stage07.webp` | 1280x720 |
 | `v6.bg.stage08` | v6 背景：ミラセントラル | `public/assets/v6/bg/stage08.webp` | 1280x720 |
-| `v6.boss.dusttide` | v6 ボス：ダストタイド | `public/assets/v6/bosses/dusttide.webp` | 1024x1024・透過 |
-| `v6.boss.stopgear` | v6 ボス：ストップギア | `public/assets/v6/bosses/stopgear.webp` | 1024x1024・透過 |
-| `v6.boss.mistcall` | v6 ボス：ミストコール | `public/assets/v6/bosses/mistcall.webp` | 1024x1024・透過 |
-| `v6.boss.stormguard` | v6 ボス：ストームガード | `public/assets/v6/bosses/stormguard.webp` | 1024x1024・透過 |
-| `v6.boss.centralcore` | v6 ボス：セントラル・コア | `public/assets/v6/bosses/centralcore.webp` | 1024x1024・透過 |
 
 ---
 

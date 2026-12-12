@@ -14,8 +14,8 @@ export const STAGE06: Stage6 = {
     { id: 'clinic', label: '島の診療所', x: 30, y: 46, who: '看護師のマキさん', line: '1日に10件の予約があるけど、先生は1人。お医者さんが「オンラインでも大丈夫」と決めた人もいるけど、通信が切れやすいの。', cards: ['f_appt', 'f_net', 'c_comm'] },
     { id: 'port', label: '船着き場', x: 70, y: 70, who: '船長のカジさん', line: '本土の病院へ行く船は1日1便。お医者さんが「対面が必要」とした人を、決まった時間に送り届けたいんだ。', cards: ['f_ferry', 'c_move'] },
     { id: 'pharmacy', label: '薬と物資の倉庫', x: 76, y: 28, who: '薬剤師のヨシさん', line: '冷やして保存する薬もある。停電したら困るし、物資が足りない日もある。', cards: ['f_cold', 'c_supply'] },
-    { id: 'homes', label: '島の家々', x: 14, y: 72, who: 'おじいさんのトクさん', line: '足が悪くて港まで行くのが大変。オンラインの診察も、使い方がわからなくてね。', cards: ['f_elder', 'i_untreated'] },
-    { id: 'school', label: '島の学校', x: 50, y: 20, who: '保健の先生のアヤ先生', line: '「体調が悪くても、自分で決めて家で休めばいい」って言う人もいるけど……専門の人に相談することが大切だよ。', cards: ['c_selfcare', 'i_worse'] },
+    { id: 'homes', label: '島の家々', x: 14, y: 72, who: '島の通信係のトクさん', line: '家々を回っていると、足が悪くて港まで行くのが大変だっていうお年寄りが多いんだ。オンラインの診察も、使い方がわからないって。', cards: ['f_elder', 'i_untreated'] },
+    { id: 'school', label: '島の学校', x: 50, y: 20, who: '保健室のアヤ先生', line: '「体調が悪くても、自分で決めて家で休めばいい」って言う人もいるけど……専門の人に相談することが大切だよ。', cards: ['c_selfcare', 'i_worse'] },
   ],
   board: {
     stageId: 'stage06',

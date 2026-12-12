@@ -10828,7 +10828,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage04.plaza",
-   "name": "v6 住民：祭りの実行委員のコウくん",
+   "name": "v6 住民：祭りの実行委員のコウさん",
    "category": "character",
    "screens": [
     "トレードポート（調査）"
@@ -10842,7 +10842,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of 祭りの実行委員のコウくん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of 祭りの実行委員のコウさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11026,7 +11026,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage05.shop",
-   "name": "v6 住民：おもちゃ屋のハルさん",
+   "name": "v6 住民：おもちゃ屋に機械を届ける整備係のハルさん",
    "category": "character",
    "screens": [
     "テックシティ・クラフトシティ（調査）"
@@ -11040,7 +11040,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of おもちゃ屋のハルさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of おもちゃ屋に機械を届ける整備係のハルさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11202,7 +11202,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage06.homes",
-   "name": "v6 住民：おじいさんのトクさん",
+   "name": "v6 住民：島の通信係のトクさん",
    "category": "character",
    "screens": [
     "ライフアイランド（調査）"
@@ -11216,7 +11216,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of おじいさんのトクさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of 島の通信係のトクさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11224,7 +11224,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage06.school",
-   "name": "v6 住民：保健の先生のアヤ先生",
+   "name": "v6 住民：保健室のアヤ先生",
    "category": "character",
    "screens": [
     "ライフアイランド（調査）"
@@ -11238,7 +11238,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of 保健の先生のアヤ先生 (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of 保健室のアヤ先生 (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11378,7 +11378,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage07.homes",
-   "name": "v6 住民：おばあさんのフミさん",
+   "name": "v6 住民：地域の支援係のフミさん",
    "category": "character",
    "screens": [
     "リカバリータウン（調査）"
@@ -11392,7 +11392,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of おばあさんのフミさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of 地域の支援係のフミさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11422,7 +11422,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage07.park",
-   "name": "v6 住民：小学生のリク",
+   "name": "v6 住民：地図を作る中学生のリク",
    "category": "character",
    "screens": [
     "リカバリータウン（調査）"
@@ -11436,7 +11436,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of 小学生のリク (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of 地図を作る中学生のリク (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11532,7 +11532,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage08.market",
-   "name": "v6 住民：市場のナナさん",
+   "name": "v6 住民：市場のナオさん",
    "category": "character",
    "screens": [
     "ミラセントラル（調査）"
@@ -11546,7 +11546,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of 市場のナナさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of 市場のナオさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11598,7 +11598,7 @@
    "priority": "B",
    "status": "missing",
    "id": "v6.npc.stage08.tower",
-   "name": "v6 住民：町長のセンさん",
+   "name": "v6 住民：タワーの記録係のセンさん",
    "category": "character",
    "screens": [
     "ミラセントラル（調査）"
@@ -11612,7 +11612,7 @@
     "docs/v6/MISSING_ASSETS.csv"
    ],
    "fallback": "none",
-   "prompt": "Friendly bust portrait of 町長のセンさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "prompt": "Friendly bust portrait of タワーの記録係のセンさん (Japanese town resident; clothes show the job), transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "quality"
   },
   {
@@ -11794,6 +11794,3248 @@
    ],
    "fallback": "none",
    "prompt": "A panoramic world map view where eight regions are connected by roads, rivers and power lines, celebrating. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "A",
+   "status": "missing",
+   "id": "v7.room.bg",
+   "name": "v7 主人公の部屋",
+   "category": "background",
+   "screens": [
+    "主人公の部屋（拠点）"
+   ],
+   "purpose": "拠点の部屋。机・本棚・宝箱・地図・ベッドなどをタップして使う",
+   "file": "assets/v7/home/hero_room.webp",
+   "size": "1672x941",
+   "aspect": "16:9",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Cozy adventurer's bedroom with a desk and tablet, bookshelf, treasure chest, glowing device, world map on the wall, bed, cushion and a big empty carpet in the middle. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.tech",
+   "name": "v7 専門ゲームの背景：テックモン",
+   "category": "background",
+   "screens": [
+    "テックモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/tech.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for テックモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.agri",
+   "name": "v7 専門ゲームの背景：アグリモン",
+   "category": "background",
+   "screens": [
+    "アグリモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/agri.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for アグリモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.ener",
+   "name": "v7 専門ゲームの背景：エネルモン",
+   "category": "background",
+   "screens": [
+    "エネルモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/ener.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for エネルモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.logi",
+   "name": "v7 専門ゲームの背景：ロジモン",
+   "category": "background",
+   "screens": [
+    "ロジモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/logi.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for ロジモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.aqua",
+   "name": "v7 専門ゲームの背景：アクアモン",
+   "category": "background",
+   "screens": [
+    "アクアモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/aqua.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for アクアモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.seed",
+   "name": "v7 専門ゲームの背景：シードモン",
+   "category": "background",
+   "screens": [
+    "シードモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/seed.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for シードモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.dro",
+   "name": "v7 専門ゲームの背景：ドロモン",
+   "category": "background",
+   "screens": [
+    "ドロモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/dro.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for ドロモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.friz",
+   "name": "v7 専門ゲームの背景：フリズモン",
+   "category": "background",
+   "screens": [
+    "フリズモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/friz.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for フリズモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.gear",
+   "name": "v7 専門ゲームの背景：ギアモン",
+   "category": "background",
+   "screens": [
+    "ギアモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/gear.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for ギアモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.coin",
+   "name": "v7 専門ゲームの背景：コインモン",
+   "category": "background",
+   "screens": [
+    "コインモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/coin.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for コインモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.cure",
+   "name": "v7 専門ゲームの背景：キュアモン",
+   "category": "background",
+   "screens": [
+    "キュアモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/cure.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for キュアモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.bond.backdrop.link",
+   "name": "v7 専門ゲームの背景：リンクモン",
+   "category": "background",
+   "screens": [
+    "リンクモンの専門ゲーム"
+   ],
+   "purpose": "専門ゲームの盤面の後ろに薄く置く背景",
+   "file": "assets/v7/bond/backdrops/link.webp",
+   "size": "640x480",
+   "aspect": "4:3",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Soft background for リンクモン's workplace. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.barrel",
+   "name": "v7 専門ゲームの部品：aqua/barrel",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/barrel.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: barrel, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.direction_sign",
+   "name": "v7 専門ゲームの部品：aqua/direction_sign",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/direction_sign.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: direction sign, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.filter_unit",
+   "name": "v7 専門ゲームの部品：aqua/filter_unit",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/filter_unit.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: filter unit, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.floodgate",
+   "name": "v7 専門ゲームの部品：aqua/floodgate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/floodgate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: floodgate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.pipe_elbow",
+   "name": "v7 専門ゲームの部品：aqua/pipe_elbow",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/pipe_elbow.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: pipe elbow, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.pipe_straight",
+   "name": "v7 専門ゲームの部品：aqua/pipe_straight",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/pipe_straight.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: pipe straight, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.puddle",
+   "name": "v7 専門ゲームの部品：aqua/puddle",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/puddle.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: puddle, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.pump",
+   "name": "v7 専門ゲームの部品：aqua/pump",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/pump.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: pump, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.reservoir",
+   "name": "v7 専門ゲームの部品：aqua/reservoir",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/reservoir.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: reservoir, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.valve",
+   "name": "v7 専門ゲームの部品：aqua/valve",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/valve.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: valve, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.water_canister",
+   "name": "v7 専門ゲームの部品：aqua/water_canister",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/water_canister.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: water canister, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.aqua.water_meter",
+   "name": "v7 専門ゲームの部品：aqua/water_meter",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/aqua/water_meter.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: water meter, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.calculator",
+   "name": "v7 専門ゲームの部品：coin/calculator",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/calculator.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: calculator, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.certificate",
+   "name": "v7 専門ゲームの部品：coin/certificate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/certificate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: certificate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.coin_bag",
+   "name": "v7 専門ゲームの部品：coin/coin_bag",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/coin_bag.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: coin bag, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.coins",
+   "name": "v7 専門ゲームの部品：coin/coins",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/coins.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: coins, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.gauge",
+   "name": "v7 専門ゲームの部品：coin/gauge",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/gauge.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: gauge, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.gem_badge",
+   "name": "v7 専門ゲームの部品：coin/gem_badge",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/gem_badge.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: gem badge, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.ledger",
+   "name": "v7 専門ゲームの部品：coin/ledger",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/ledger.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: ledger, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.market_chart",
+   "name": "v7 専門ゲームの部品：coin/market_chart",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/market_chart.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: market chart, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.piggy_bank",
+   "name": "v7 専門ゲームの部品：coin/piggy_bank",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/piggy_bank.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: piggy bank, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.savings_jar",
+   "name": "v7 専門ゲームの部品：coin/savings_jar",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/savings_jar.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: savings jar, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.shop_badge",
+   "name": "v7 専門ゲームの部品：coin/shop_badge",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/shop_badge.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: shop badge, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.coin.wallet",
+   "name": "v7 専門ゲームの部品：coin/wallet",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/coin/wallet.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: wallet, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.cable_reel",
+   "name": "v7 専門ゲームの部品：cure_link/cable_reel",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/cable_reel.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: cable reel, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.communication_tower",
+   "name": "v7 専門ゲームの部品：cure_link/communication_tower",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/communication_tower.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: communication tower, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.medical_box",
+   "name": "v7 専門ゲームの部品：cure_link/medical_box",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/medical_box.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: medical box, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.medical_kit",
+   "name": "v7 専門ゲームの部品：cure_link/medical_kit",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/medical_kit.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: medical kit, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.network_hub",
+   "name": "v7 専門ゲームの部品：cure_link/network_hub",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/network_hub.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: network hub, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.network_tablet",
+   "name": "v7 専門ゲームの部品：cure_link/network_tablet",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/network_tablet.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: network tablet, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.portable_power",
+   "name": "v7 専門ゲームの部品：cure_link/portable_power",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/portable_power.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: portable power, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.radio",
+   "name": "v7 専門ゲームの部品：cure_link/radio",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/radio.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: radio, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.relay",
+   "name": "v7 専門ゲームの部品：cure_link/relay",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/relay.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: relay, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.satellite",
+   "name": "v7 専門ゲームの部品：cure_link/satellite",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/satellite.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: satellite, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.stretcher",
+   "name": "v7 専門ゲームの部品：cure_link/stretcher",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/stretcher.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: stretcher, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.cure_link.supply_bag",
+   "name": "v7 専門ゲームの部品：cure_link/supply_bag",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/cure_link/supply_bag.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: supply bag, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.antenna",
+   "name": "v7 専門ゲームの部品：dro/antenna",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/antenna.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: antenna, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.battery",
+   "name": "v7 専門ゲームの部品：dro/battery",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/battery.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: battery, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.beacon",
+   "name": "v7 専門ゲームの部品：dro/beacon",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/beacon.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: beacon, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.camera",
+   "name": "v7 専門ゲームの部品：dro/camera",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/camera.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: camera, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.drone",
+   "name": "v7 専門ゲームの部品：dro/drone",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/drone.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: drone, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.drone_hangar",
+   "name": "v7 専門ゲームの部品：dro/drone_hangar",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/drone_hangar.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: drone hangar, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.landing_pad",
+   "name": "v7 専門ゲームの部品：dro/landing_pad",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/landing_pad.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: landing pad, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.map_board",
+   "name": "v7 専門ゲームの部品：dro/map_board",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/map_board.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: map board, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.photo_marker",
+   "name": "v7 専門ゲームの部品：dro/photo_marker",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/photo_marker.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: photo marker, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.rover",
+   "name": "v7 専門ゲームの部品：dro/rover",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/rover.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: rover, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.spotlight",
+   "name": "v7 専門ゲームの部品：dro/spotlight",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/spotlight.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: spotlight, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.dro.weather_station",
+   "name": "v7 専門ゲームの部品：dro/weather_station",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/dro/weather_station.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: weather station, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.battery",
+   "name": "v7 専門ゲームの部品：energy/battery",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/battery.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: battery, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.battery_rack",
+   "name": "v7 専門ゲームの部品：energy/battery_rack",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/battery_rack.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: battery rack, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.cable",
+   "name": "v7 専門ゲームの部品：energy/cable",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/cable.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: cable, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.charging_pad",
+   "name": "v7 専門ゲームの部品：energy/charging_pad",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/charging_pad.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: charging pad, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.energy_core",
+   "name": "v7 専門ゲームの部品：energy/energy_core",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/energy_core.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: energy core, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.generator",
+   "name": "v7 専門ゲームの部品：energy/generator",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/generator.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: generator, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.lamp",
+   "name": "v7 専門ゲームの部品：energy/lamp",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/lamp.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: lamp, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.power_meter",
+   "name": "v7 専門ゲームの部品：energy/power_meter",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/power_meter.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: power meter, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.power_station",
+   "name": "v7 専門ゲームの部品：energy/power_station",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/power_station.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: power station, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.solar_panel",
+   "name": "v7 専門ゲームの部品：energy/solar_panel",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/solar_panel.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: solar panel, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.transformer",
+   "name": "v7 専門ゲームの部品：energy/transformer",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/transformer.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: transformer, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.energy.wind_turbine",
+   "name": "v7 専門ゲームの部品：energy/wind_turbine",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/energy/wind_turbine.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: wind turbine, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.compost",
+   "name": "v7 専門ゲームの部品：farm_seed/compost",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/compost.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: compost, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.greenhouse",
+   "name": "v7 専門ゲームの部品：farm_seed/greenhouse",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/greenhouse.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: greenhouse, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.harvest_basket",
+   "name": "v7 専門ゲームの部品：farm_seed/harvest_basket",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/harvest_basket.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: harvest basket, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.irrigation_hose",
+   "name": "v7 専門ゲームの部品：farm_seed/irrigation_hose",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/irrigation_hose.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: irrigation hose, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.medals",
+   "name": "v7 専門ゲームの部品：farm_seed/medals",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/medals.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: medals, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.seed_packets",
+   "name": "v7 専門ゲームの部品：farm_seed/seed_packets",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/seed_packets.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: seed packets, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.seed_tray",
+   "name": "v7 専門ゲームの部品：farm_seed/seed_tray",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/seed_tray.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: seed tray, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.seedling",
+   "name": "v7 専門ゲームの部品：farm_seed/seedling",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/seedling.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: seedling, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.soil_plot",
+   "name": "v7 専門ゲームの部品：farm_seed/soil_plot",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/soil_plot.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: soil plot, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.vegetable_crate",
+   "name": "v7 専門ゲームの部品：farm_seed/vegetable_crate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/vegetable_crate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: vegetable crate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.watering_can",
+   "name": "v7 専門ゲームの部品：farm_seed/watering_can",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/watering_can.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: watering can, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.farm_seed.weather_sign",
+   "name": "v7 専門ゲームの部品：farm_seed/weather_sign",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/farm_seed/weather_sign.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: weather sign, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.control_console",
+   "name": "v7 専門ゲームの部品：gear/control_console",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/control_console.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: control console, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.conveyor",
+   "name": "v7 専門ゲームの部品：gear/conveyor",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/conveyor.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: conveyor, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.gear_set",
+   "name": "v7 専門ゲームの部品：gear/gear_set",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/gear_set.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: gear set, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.lever",
+   "name": "v7 専門ゲームの部品：gear/lever",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/lever.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: lever, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.pressure_gauge",
+   "name": "v7 専門ゲームの部品：gear/pressure_gauge",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/pressure_gauge.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: pressure gauge, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.processing_unit",
+   "name": "v7 専門ゲームの部品：gear/processing_unit",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/processing_unit.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: processing unit, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.robot_arm",
+   "name": "v7 専門ゲームの部品：gear/robot_arm",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/robot_arm.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: robot arm, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.safety_barrier",
+   "name": "v7 専門ゲームの部品：gear/safety_barrier",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/safety_barrier.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: safety barrier, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.spare_parts",
+   "name": "v7 専門ゲームの部品：gear/spare_parts",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/spare_parts.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: spare parts, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.tool_case",
+   "name": "v7 専門ゲームの部品：gear/tool_case",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/tool_case.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: tool case, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.work_station",
+   "name": "v7 専門ゲームの部品：gear/work_station",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/work_station.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: work station, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.gear.wrench",
+   "name": "v7 専門ゲームの部品：gear/wrench",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/gear/wrench.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: wrench, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.cooler",
+   "name": "v7 専門ゲームの部品：logi_friz/cooler",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/cooler.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: cooler, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.destination_tag",
+   "name": "v7 専門ゲームの部品：logi_friz/destination_tag",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/destination_tag.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: destination tag, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.finish_gate",
+   "name": "v7 専門ゲームの部品：logi_friz/finish_gate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/finish_gate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: finish gate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.frozen_crate",
+   "name": "v7 専門ゲームの部品：logi_friz/frozen_crate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/frozen_crate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: frozen crate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.ice_pack_crate",
+   "name": "v7 専門ゲームの部品：logi_friz/ice_pack_crate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/ice_pack_crate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: ice pack crate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.loading_ramp",
+   "name": "v7 専門ゲームの部品：logi_friz/loading_ramp",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/loading_ramp.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: loading ramp, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.pallet_jack",
+   "name": "v7 専門ゲームの部品：logi_friz/pallet_jack",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/pallet_jack.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: pallet jack, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.refrigerated_truck",
+   "name": "v7 専門ゲームの部品：logi_friz/refrigerated_truck",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/refrigerated_truck.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: refrigerated truck, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.route_sign",
+   "name": "v7 専門ゲームの部品：logi_friz/route_sign",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/route_sign.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: route sign, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.storage_shelf",
+   "name": "v7 専門ゲームの部品：logi_friz/storage_shelf",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/storage_shelf.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: storage shelf, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.traffic_cone",
+   "name": "v7 専門ゲームの部品：logi_friz/traffic_cone",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/traffic_cone.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: traffic cone, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.logi_friz.wooden_crate",
+   "name": "v7 専門ゲームの部品：logi_friz/wooden_crate",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/logi_friz/wooden_crate.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: wooden crate, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.cable_unit",
+   "name": "v7 専門ゲームの部品：tech/cable_unit",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/cable_unit.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: cable unit, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.chip",
+   "name": "v7 専門ゲームの部品：tech/chip",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/chip.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: chip, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.dish",
+   "name": "v7 専門ゲームの部品：tech/dish",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/dish.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: dish, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.energy_cells",
+   "name": "v7 専門ゲームの部品：tech/energy_cells",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/energy_cells.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: energy cells, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.monitor",
+   "name": "v7 専門ゲームの部品：tech/monitor",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/monitor.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: monitor, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.router",
+   "name": "v7 専門ゲームの部品：tech/router",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/router.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: router, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.scanner",
+   "name": "v7 専門ゲームの部品：tech/scanner",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/scanner.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: scanner, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.sensor_active",
+   "name": "v7 専門ゲームの部品：tech/sensor_active",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/sensor_active.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: sensor active, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.sensor_damaged",
+   "name": "v7 専門ゲームの部品：tech/sensor_damaged",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/sensor_damaged.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: sensor damaged, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.sensor_normal",
+   "name": "v7 専門ゲームの部品：tech/sensor_normal",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/sensor_normal.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: sensor normal, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.server",
+   "name": "v7 専門ゲームの部品：tech/server",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/server.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: server, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.bond.prop.tech.toolkit",
+   "name": "v7 専門ゲームの部品：tech/toolkit",
+   "category": "prop",
+   "screens": [
+    "専門ゲーム"
+   ],
+   "purpose": "ゲームの盤面に置く部品（透過）",
+   "file": "assets/v7/bond/props/tech/toolkit.webp",
+   "size": "256x256",
+   "aspect": "1:1",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Game piece: toolkit, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.farm",
+   "name": "v7 施設：農場",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/farm.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 農場 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.water_plant",
+   "name": "v7 施設：浄水場",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/water_plant.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 浄水場 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.power_plant",
+   "name": "v7 施設：発電所",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/power_plant.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 発電所 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.factory_line",
+   "name": "v7 施設：工場",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/factory_line.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 工場 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.recycling_center",
+   "name": "v7 施設：リサイクルセンター",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/recycling_center.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric リサイクルセンター building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.hospital",
+   "name": "v7 施設：病院",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/hospital.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 病院 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.telecom",
+   "name": "v7 施設：通信局",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/telecom.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 通信局 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.research",
+   "name": "v7 施設：研究所",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/research.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 研究所 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.bank",
+   "name": "v7 施設：銀行",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/bank.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 銀行 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.warehouse",
+   "name": "v7 施設：倉庫",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/warehouse.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 倉庫 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.greenhouse",
+   "name": "v7 施設：温室",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/greenhouse.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 温室 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": true,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.facility.office",
+   "name": "v7 施設：事務所",
+   "category": "building",
+   "screens": [
+    "第4〜8地域・ゴールドシティの歩くマップ"
+   ],
+   "purpose": "歩くマップの建物（小さい絵。原寸〜1.3倍で表示）",
+   "file": "assets/v7/facility/office.webp",
+   "size": "約130x75（高精細版 512px が望ましい）",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Isometric 事務所 building, transparent background. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.smart_farm",
+   "name": "v7 技術カード：スマート農業",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/smart_farm.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of スマート農業 technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.water_treatment",
+   "name": "v7 技術カード：水処理",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/water_treatment.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of 水処理 technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.robots",
+   "name": "v7 技術カード：ロボット",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/robots.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of ロボット technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.recycle",
+   "name": "v7 技術カード：リサイクル",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/recycle.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of リサイクル technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.medical",
+   "name": "v7 技術カード：医療機器",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/medical.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of 医療機器 technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.weather",
+   "name": "v7 技術カード：気象観測",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/weather.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of 気象観測 technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.port",
+   "name": "v7 技術カード：港の物流",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/port.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of 港の物流 technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.tech.future_transit",
+   "name": "v7 技術カード：未来の交通",
+   "category": "tech",
+   "screens": [
+    "ミラモンの話（日本の技術）",
+    "技術図鑑"
+   ],
+   "purpose": "日本の技術の紹介に添える小さい絵（企業の写真ではない）",
+   "file": "assets/v7/tech/future_transit.webp",
+   "size": "約150x96",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small illustration of 未来の交通 technology. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.scene.s7_before",
+   "name": "v7 場面カード：s7_before",
+   "category": "region",
+   "screens": [
+    "回復（前と後）の小さい絵"
+   ],
+   "purpose": "回復の前と後の小さい場面カード",
+   "file": "assets/v7/scene/s7_before.webp",
+   "size": "約190x135",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small scene card. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.scene.s7_after",
+   "name": "v7 場面カード：s7_after",
+   "category": "region",
+   "screens": [
+    "回復（前と後）の小さい絵"
+   ],
+   "purpose": "回復の前と後の小さい場面カード",
+   "file": "assets/v7/scene/s7_after.webp",
+   "size": "約190x135",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small scene card. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.scene.s8_before",
+   "name": "v7 場面カード：s8_before",
+   "category": "region",
+   "screens": [
+    "回復（前と後）の小さい絵"
+   ],
+   "purpose": "回復の前と後の小さい場面カード",
+   "file": "assets/v7/scene/s8_before.webp",
+   "size": "約190x135",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small scene card. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "C",
+   "status": "missing",
+   "id": "v7.scene.s8_after",
+   "name": "v7 場面カード：s8_after",
+   "category": "region",
+   "screens": [
+    "回復（前と後）の小さい絵"
+   ],
+   "purpose": "回復の前と後の小さい場面カード",
+   "file": "assets/v7/scene/s8_after.webp",
+   "size": "約190x135",
+   "aspect": "自由",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "Small scene card. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "quality"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.event.stage04",
+   "name": "v7 イベント：よみがえった港",
+   "category": "region",
+   "screens": [
+    "第4地域のミラモンの話"
+   ],
+   "purpose": "回復した港の大きな絵",
+   "file": "assets/v7/events/stage04_port.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "A rebuilt port with a recycling center. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+   "need": "required"
+  },
+  {
+   "transparent": false,
+   "priority": "B",
+   "status": "missing",
+   "id": "v7.event.stage08",
+   "name": "v7 イベント：100年後の町",
+   "category": "ending",
+   "screens": [
+    "エンディング"
+   ],
+   "purpose": "100年後の町の大きな絵",
+   "file": "assets/v7/events/stage08_future.webp",
+   "size": "1280x720",
+   "aspect": "16:9",
+   "reference": [
+    "docs/v7/00_DESIGN_DECISIONS.md",
+    "docs/v7/ASSET_ADOPTION.csv"
+   ],
+   "fallback": "none",
+   "prompt": "A green future town 100 years later. Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
    "need": "required"
   }
  ]

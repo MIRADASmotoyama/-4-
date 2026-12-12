@@ -14,7 +14,7 @@ export const STAGE04: Stage6 = {
     { id: 'river', label: '川の河口', x: 12, y: 34, who: '川の見守り係のセキさん', line: '雨のあとは、川から袋やボトルがどっと流れてくるんだ。町の道ばたのごみが、雨で運ばれるみたい。', cards: ['f_rain', 'c_outflow'] },
     { id: 'harbor', label: '船着き場', x: 52, y: 52, who: '漁師のハマさん', line: '回収の船は1そうだけ。沖のごみまでは手が回らない。網にごみがかかって、魚がとれない日もある。', cards: ['f_boat', 'c_collect', 'i_fish'] },
     { id: 'center', label: '回収センター', x: 78, y: 30, who: '回収センターのリサさん', line: 'ごみが分けられないまま運ばれてくるから、資源にもどせない。山になる一方なの。電池やスプレー缶がまざっていると危ないから、係の人が別にあつかうよ。', cards: ['f_pile', 'c_sort', 'i_waste'] },
-    { id: 'plaza', label: '祭りの広場', x: 84, y: 74, who: '祭りの実行委員のコウくん', line: '回収箱はいつもいっぱい。「ごみは海の向こうから来るんだって」ってうわさも聞いたよ。浜に人が来なくなって、お祭りのお客さんも減ったんだ。', cards: ['f_bins', 'c_overseas', 'i_visitors'] },
+    { id: 'plaza', label: '祭りの広場', x: 84, y: 74, who: '祭りの実行委員のコウさん', line: '回収箱はいつもいっぱい。「ごみは海の向こうから来るんだって」ってうわさも聞いたよ。浜に人が来なくなって、お祭りのお客さんも減ったんだ。', cards: ['f_bins', 'c_overseas', 'i_visitors'] },
   ],
   board: {
     stageId: 'stage04',

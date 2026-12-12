@@ -15,11 +15,11 @@ const BOSSES = [
   ['centralcore', 'セントラル・コア', 'stage08', 'a big glowing core linked to food, water and power cables, final boss'],
 ];
 const NPCS = {
-  stage04: [['beach', '浜の清掃ボランティアのナミさん'], ['river', '川の見守り係のセキさん'], ['harbor', '漁師のハマさん'], ['center', '回収センターのリサさん'], ['plaza', '祭りの実行委員のコウくん']],
-  stage05: [['orders', '受付のミカさん'], ['assembly', '職人のテツさん'], ['inspect', '検品係のユイさん'], ['packing', '出荷係のゴウさん'], ['shop', 'おもちゃ屋のハルさん']],
-  stage06: [['clinic', '看護師のマキさん'], ['port', '船長のカジさん'], ['pharmacy', '薬剤師のヨシさん'], ['homes', 'おじいさんのトクさん'], ['school', '保健の先生のアヤ先生']],
-  stage07: [['office', '防災係のオカさん'], ['road', '工事の人のダイさん'], ['homes', 'おばあさんのフミさん'], ['shelter', '避難所係のサトさん'], ['park', '小学生のリク']],
-  stage08: [['market', '市場のナナさん'], ['water', '浄水場のミズキさん'], ['power', '発電所のライさん'], ['tower', '町長のセンさん'], ['street', '通りがかりのジンさん']],
+  stage04: [['beach', '浜の清掃ボランティアのナミさん'], ['river', '川の見守り係のセキさん'], ['harbor', '漁師のハマさん'], ['center', '回収センターのリサさん'], ['plaza', '祭りの実行委員のコウさん']],
+  stage05: [['orders', '受付のミカさん'], ['assembly', '職人のテツさん'], ['inspect', '検品係のユイさん'], ['packing', '出荷係のゴウさん'], ['shop', 'おもちゃ屋に機械を届ける整備係のハルさん']],
+  stage06: [['clinic', '看護師のマキさん'], ['port', '船長のカジさん'], ['pharmacy', '薬剤師のヨシさん'], ['homes', '島の通信係のトクさん'], ['school', '保健室のアヤ先生']],
+  stage07: [['office', '防災係のオカさん'], ['road', '工事の人のダイさん'], ['homes', '地域の支援係のフミさん'], ['shelter', '避難所係のサトさん'], ['park', '地図を作る中学生のリク']],
+  stage08: [['market', '市場のナオさん'], ['water', '浄水場のミズキさん'], ['power', '発電所のライさん'], ['tower', 'タワーの記録係のセンさん'], ['street', '通りがかりのジンさん']],
 };
 const REF = ['design/v6-20261211/V6_DESIGN.md', 'docs/v6/MISSING_ASSETS.csv'];
 

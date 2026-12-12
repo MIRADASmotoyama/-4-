@@ -13,9 +13,9 @@ export const STAGE07: Stage6 = {
   spots: [
     { id: 'office', label: '町役場', x: 50, y: 22, who: '防災係のオカさん', line: '川の近くに、避難が必要な家が10世帯あるの。でも、どの道が安全か、まだ全部は確かめられていない。', cards: ['f_homes', 'c_route'] },
     { id: 'road', label: 'くずれた道', x: 22, y: 62, who: '工事の人のダイさん', line: 'この道は土がくずれて通れない。危ない場所がどこにあるか、地図にまとめておけるといいんだが。', cards: ['f_road', 'i_danger'] },
-    { id: 'homes', label: '川ぞいの家', x: 76, y: 70, who: 'おばあさんのフミさん', line: '避難の連絡がスピーカーだけで、雨の音で聞こえなかったの。歩くのもゆっくりだから、手伝いがほしいわ。', cards: ['f_alert', 'f_slow', 'c_evac'] },
+    { id: 'homes', label: '川ぞいの家', x: 76, y: 70, who: '地域の支援係のフミさん', line: '川ぞいのおばあさんは、避難の連絡がスピーカーだけで、雨の音で聞こえなかったんだって。歩くのもゆっくりだから、手伝う人がほしいって。', cards: ['f_alert', 'f_slow', 'c_evac'] },
     { id: 'shelter', label: '避難所（体育館）', x: 80, y: 30, who: '避難所係のサトさん', line: '電気が止まると、明かりもスマホの充電もできない。水や毛布の数も足りるか心配。', cards: ['f_power', 'c_shelter'] },
-    { id: 'park', label: '公園', x: 14, y: 26, who: '小学生のリク', line: '「うちは高い所だから、避難なんていらない」って言う人もいるよ。本当かな？', cards: ['c_nothing', 'i_stuck'] },
+    { id: 'park', label: '公園', x: 14, y: 26, who: '地図を作る中学生のリク', line: '「うちは高い所だから、避難なんていらない」って言う人もいるよ。本当かな？', cards: ['c_nothing', 'i_stuck'] },
   ],
   board: {
     stageId: 'stage07',

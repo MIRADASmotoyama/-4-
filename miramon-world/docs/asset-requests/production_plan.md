@@ -1,4 +1,4 @@
-# 制作計画（ChatGPT で次に作る素材）— 2026-12-11
+# 制作計画（ChatGPT で次に作る素材）— 2026-12-12
 
 > 自動生成（`npm run assets:docs`）。詳細な指示は各カテゴリのファイル、全件は `registry.csv` / `registry.json`。
 > **必須**＝本編で必ず通る画面に出る素材、**追加**＝完成度を高める素材（なくても進行できる）。
@@ -10,7 +10,7 @@
 | 各ステージの施設・設備 | 3（3/0） | public/assets/facilities/ | 768x768 | 3/4見下ろし・既存の建物と同じ画風・透過 | part2b の buildings と facilities |
 | 課題解決ボードの不足イラスト | 12（12/0） | public/assets/cards/ | 512x384 / 512x512 / 256x256 | カード用アイコン・読みやすい単純な構図 | docs/design/2026-11-30/01_problem_board.png と取り込み済みカード |
 | 室内背景（自宅・研究所・ミラリンク装置・ショップ） | 1（1/0） | public/assets/bg/ | 1920x1080 | 1920×1080・UIを置く余白・キャラなし | part3 の 03_letter / 05_starter / 17_miralink / 19_shop |
-| ワールドマップ・地域イラスト | 17（11/6） | public/assets/bg/ public/assets/v6/restore/ public/assets/regions/ | 1920x1080 / 1280x720 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
+| ワールドマップ・地域イラスト | 9（3/6） | public/assets/bg/ public/assets/v6/restore/ public/assets/regions/ | 1920x1080 / 1280x720 / 768x432 | 文字なしのイラスト地図・地域ごとの一枚絵 | part3 の 04_worldmap |
 | 解決前後の世界（背景） | 6（6/0） | public/assets/bg/ | 1920x1080 | 1920×1080・解決前と後で同じ構図 | part3 の 13_s1_restored など |
 | 主人公・NPC・ミラモンの歩行スプライト | 26（0/26） | public/assets/sprites/ | 各 360px高 / 各コマ 256x320 × 4方向 × 4コマ / 512x512 | 4方向×4コマのシート・2.5頭身・同じ縮尺 | part2b の boy_front/back/side と characters_sheet.png |
 | 表情差分（NPC・主人公・ミラモン） | 25（0/25） | public/assets/faces/ | 4コマ 512x512（シート 2048x512） / 3コマ 512x640 / 4コマ 512x640 | バストアップ・喜/困/驚(/考) | part2b の characters |
@@ -18,8 +18,8 @@
 | アイテム・報酬 | 7（2/5） | public/assets/items/ public/assets/ui/ | 256x256 / 1024x512 / 1600x1000 | 256px アイコン・透過 | part2b の items |
 | 技術・企業 | 5（0/5） | public/assets/companies/ | 768x432 | 技術の様子が分かる一枚絵（実在企業はロゴ・人物・商品なし） | part3 の zukan 技術・企業タブ |
 | 技術発見・進化・クリアの演出 | 3（0/3） | public/assets/fx/ | 1024x1024 / 1920x1080 | 透過オーバーレイ | part3 の 17_miralink・18_evolution・03_reward |
-| エンディング画像 | 3（3/0） | public/assets/ending/ public/assets/v6/bg/ | 1920x1080 / 1600x1000 / 1280x720 | 一枚絵・修了証の台紙 | part3 の 40_ending_1〜5 |
-| キャラクター追加ポーズ | 26（0/26） | public/assets/chars/ public/assets/v6/npc/ | 768x768 / 512x512 | 透過・既存キャラと同じ画風 | part2b |
+| エンディング画像 | 2（2/0） | public/assets/ending/ | 1920x1080 / 1600x1000 | 一枚絵・修了証の台紙 | part3 の 40_ending_1〜5 |
+| キャラクター追加ポーズ | 1（0/1） | public/assets/chars/ | 768x768 | 透過・既存キャラと同じ画風 | part2b |
 
 ## グループ別の不足一覧
 
@@ -79,21 +79,13 @@
 |---|---|---|---|---|---|
 | 必須 | A | `bg.lab` | ミラモン研究所（室内） | `public/assets/bg/lab.jpg` | 1920x1080 |
 
-### ワールドマップ・地域イラスト（17）
+### ワールドマップ・地域イラスト（9）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 必須 | A | `bg.worldmap` | ワールドマップ（イラスト地図） | `public/assets/bg/worldmap.jpg` | 1920x1080 |
-| 必須 | B | `v6.recovery.stage04.before` | v6 回復前：トレードポート | `public/assets/v6/restore/stage04_before.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage04.after` | v6 回復後：トレードポート | `public/assets/v6/restore/stage04_after.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage05.before` | v6 回復前：テックシティ・クラフトシティ | `public/assets/v6/restore/stage05_before.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage05.after` | v6 回復後：テックシティ・クラフトシティ | `public/assets/v6/restore/stage05_after.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage06.before` | v6 回復前：ライフアイランド | `public/assets/v6/restore/stage06_before.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage06.after` | v6 回復後：ライフアイランド | `public/assets/v6/restore/stage06_after.webp` | 1280x720 |
 | 必須 | B | `v6.recovery.stage07.before` | v6 回復前：リカバリータウン | `public/assets/v6/restore/stage07_before.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage07.after` | v6 回復後：リカバリータウン | `public/assets/v6/restore/stage07_after.webp` | 1280x720 |
 | 必須 | B | `v6.recovery.stage08.before` | v6 回復前：ミラセントラル | `public/assets/v6/restore/stage08_before.webp` | 1280x720 |
-| 必須 | B | `v6.recovery.stage08.after` | v6 回復後：ミラセントラル | `public/assets/v6/restore/stage08_after.webp` | 1280x720 |
 | 追加 | C | `region.stage04` | 地域イラスト：トレードポート | `public/assets/regions/stage04.webp` | 768x432 |
 | 追加 | C | `region.stage05` | 地域イラスト：テックシティ・クラフトシティ | `public/assets/regions/stage05.webp` | 768x432 |
 | 追加 | C | `region.stage06` | 地域イラスト：ライフアイランド | `public/assets/regions/stage06.webp` | 768x432 |
@@ -218,41 +210,15 @@
 | 追加 | B | `fx.evolve` | 進化の演出（光の柱） | `public/assets/fx/evolve.webp` | 1024x1024・透過 |
 | 追加 | B | `fx.clear` | クエストクリアの演出（紙吹雪・リボン） | `public/assets/fx/clear.webp` | 1920x1080・透過 |
 
-### エンディング画像（3）
+### エンディング画像（2）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 必須 | A | `ending.illust` | エンディングの一枚絵（主人公と仲間たち） | `public/assets/ending/ending_main.jpg` | 1920x1080 |
 | 必須 | B | `ending.certificate` | 冒険修了証の台紙（飾り枠） | `public/assets/ending/certificate_frame.webp` | 1600x1000・透過 |
-| 必須 | B | `v6.ending.bg` | v6 エンディングの背景 | `public/assets/v6/bg/ending.webp` | 1280x720 |
 
-### キャラクター追加ポーズ（26）
+### キャラクター追加ポーズ（1）
 
 | 区分 | 優先 | ID | 名前 | 保存先 | サイズ・透過 |
 |---|---|---|---|---|---|
 | 追加 | B | `char.tech.guide` | テックモン 案内ポーズ（本を読む・タブレット・指さし） | `public/assets/chars/tech_guide_{book|tablet|point}.webp` | 768x768・透過 |
-| 追加 | B | `v6.npc.stage04.beach` | v6 住民：浜の清掃ボランティアのナミさん | `public/assets/v6/npc/stage04_beach.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage04.river` | v6 住民：川の見守り係のセキさん | `public/assets/v6/npc/stage04_river.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage04.harbor` | v6 住民：漁師のハマさん | `public/assets/v6/npc/stage04_harbor.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage04.center` | v6 住民：回収センターのリサさん | `public/assets/v6/npc/stage04_center.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage04.plaza` | v6 住民：祭りの実行委員のコウくん | `public/assets/v6/npc/stage04_plaza.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage05.orders` | v6 住民：受付のミカさん | `public/assets/v6/npc/stage05_orders.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage05.assembly` | v6 住民：職人のテツさん | `public/assets/v6/npc/stage05_assembly.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage05.inspect` | v6 住民：検品係のユイさん | `public/assets/v6/npc/stage05_inspect.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage05.packing` | v6 住民：出荷係のゴウさん | `public/assets/v6/npc/stage05_packing.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage05.shop` | v6 住民：おもちゃ屋のハルさん | `public/assets/v6/npc/stage05_shop.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage06.clinic` | v6 住民：看護師のマキさん | `public/assets/v6/npc/stage06_clinic.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage06.port` | v6 住民：船長のカジさん | `public/assets/v6/npc/stage06_port.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage06.pharmacy` | v6 住民：薬剤師のヨシさん | `public/assets/v6/npc/stage06_pharmacy.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage06.homes` | v6 住民：おじいさんのトクさん | `public/assets/v6/npc/stage06_homes.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage06.school` | v6 住民：保健の先生のアヤ先生 | `public/assets/v6/npc/stage06_school.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage07.office` | v6 住民：防災係のオカさん | `public/assets/v6/npc/stage07_office.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage07.road` | v6 住民：工事の人のダイさん | `public/assets/v6/npc/stage07_road.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage07.homes` | v6 住民：おばあさんのフミさん | `public/assets/v6/npc/stage07_homes.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage07.shelter` | v6 住民：避難所係のサトさん | `public/assets/v6/npc/stage07_shelter.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage07.park` | v6 住民：小学生のリク | `public/assets/v6/npc/stage07_park.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage08.market` | v6 住民：市場のナナさん | `public/assets/v6/npc/stage08_market.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage08.water` | v6 住民：浄水場のミズキさん | `public/assets/v6/npc/stage08_water.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage08.power` | v6 住民：発電所のライさん | `public/assets/v6/npc/stage08_power.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage08.tower` | v6 住民：町長のセンさん | `public/assets/v6/npc/stage08_tower.webp` | 512x512・透過 |
-| 追加 | B | `v6.npc.stage08.street` | v6 住民：通りがかりのジンさん | `public/assets/v6/npc/stage08_street.webp` | 512x512・透過 |
