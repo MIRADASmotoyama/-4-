@@ -38,12 +38,16 @@ for f in sorted(glob.glob(f'{base}/**/*.png', recursive=True)):
     rel = os.path.relpath(f, base)
     if rel.startswith('peek'): continue
     q(f, os.path.join(out, rel))
+# stages 1–3: the normal play of the student build (no debug API), one partner per file name prefix
+for f in sorted(glob.glob('artifacts/screenshots/normal/*_stage0[123]_*.png') + glob.glob('artifacts/screenshots/normal/*_ending.png')):
+    q(f, os.path.join(out, 'stage01-03_normal_play', os.path.basename(f)))
 PY
 cp artifacts/test-logs/v6-ipad-small-targets.json "$P2/" 2>/dev/null || true
 cat > "$P2/README.md" <<EOF
 # 画面（$D）
 - stage04〜stage08 = PC 1280x720 で地域を最初から最後まで遊んだ画面（01 到着 → 02 ボス登場 → 初遭遇 → 調査 → 推理ボード → 仲間 → 地域の遊び → 解決パズル → 作戦 → ボス戦 → 回復 → 実社会の学び → 応援）。
 - ipad/ = iPad 相当 1024x768・タッチ（**PC の Chromium で再現したもの。実機 iPad では未検証**）。v6-ipad-small-targets.json は 44 CSS px 未満の押せる部品の一覧。
+- stage01-03_normal_play/ = 生徒用ビルドでタイトルから第3ステージのエンディングまで遊んだ画面（相棒4種、デバッグ API なし）。
 - invest/ = ミラ博士との初めての投資（第1ステージのあと・必須）と練習口座。gold_* = ゴールドシティ。worldmap_* = ワールドマップ。
 - 背景・ボス・住民の絵はすべて仮（「準備中」と表示）。不足画像は 3 の MISSING_ASSETS.csv。
 - 256色に減色して容量を抑えています（元の PNG はリポジトリの artifacts/screenshots/v6/）。
