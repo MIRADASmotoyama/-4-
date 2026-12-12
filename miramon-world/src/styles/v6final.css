@@ -59,11 +59,11 @@
    キャラの箱（体力・影・画像）の中心で置く。2体・1体のときは中央寄せ。 */
 .bt-screen .bt-field { top: 236px; bottom: 218px; }
 .bt-screen .bt-allies { left: 0; right: 0; width: 100%; }
-.bt-screen .bt-ally { width: 112px; height: 104px; transform: translate(-50%, -50%); bottom: auto; justify-content: flex-start; }
-.bt-screen .bt-ally img, .bt-screen .bt-ally[data-pos="1"] img, .bt-screen .bt-ally[data-pos="2"] img { width: 92px; height: 92px; }
+.bt-screen .bt-ally { width: 104px; height: 94px; transform: translate(-50%, -50%); bottom: auto; justify-content: flex-start; }
+.bt-screen .bt-ally img, .bt-screen .bt-ally[data-pos="1"] img, .bt-screen .bt-ally[data-pos="2"] img { width: 82px; height: 82px; }
 /* 体力の小さなバーは足元（影の上）に：上の味方の頭と重ならない */
-.bt-screen .bt-ally .bt-minihp { top: auto; bottom: -2px; width: 92px; height: 10px; border-width: 2px; }
-.bt-screen .bt-ally .bt-shadow { width: 100px; bottom: 2px; }
+.bt-screen .bt-ally .bt-minihp { top: auto; bottom: -2px; width: 86px; height: 10px; border-width: 2px; }
+.bt-screen .bt-ally .bt-shadow { width: 90px; bottom: 2px; }
 .bt-screen .bt-ally[data-pos="0"] { left: 20%; top: 40%; bottom: auto; z-index: 2; }
 .bt-screen .bt-ally[data-pos="1"] { left: 38%; top: 55%; bottom: auto; z-index: 3; }
 .bt-screen .bt-ally[data-pos="2"] { left: 24%; top: 76%; bottom: auto; z-index: 4; }

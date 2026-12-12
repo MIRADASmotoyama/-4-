@@ -30,8 +30,9 @@ for (const [dev, W, H] of [['pc', 1280, 720], ['ipad', 1024, 768]] as const) {
     const boxes = await page.$$eval('[data-testid^=bt-ally-]', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }));
     expect(boxes.length).toBe(3);
     for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
-      const [ax, , aw] = boxes[i], [bx] = boxes[j];
-      expect(ax + aw <= bx + 1 || bx + boxes[j][2] <= ax + 1).toBe(true);
+      // v6 final: allies stand staggered (x 20/38/24%, y 40/55/76%), so check the rectangles, not only x
+      const [ax, ay, aw, ah] = boxes[i], [bx, by, bw, bh] = boxes[j];
+      expect(ax + aw <= bx + 1 || bx + bw <= ax + 1 || ay + ah <= by + 1 || by + bh <= ay + 1).toBe(true);
     }
     for (const [x, y, w, h] of boxes) expect(x >= 0 && y >= 0 && x + w <= W && y + h <= H).toBe(true);
     // v5: guess the boss's next move first; then hint panel → auto, then cancel one choice
