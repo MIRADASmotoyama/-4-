@@ -37,7 +37,7 @@ export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { sh
   const st = STAGES6[id];
   const S = async (n: string) => {
     if (opts.shots !== false) await shot(page, dir, n);
-    if (opts.small) { const sm = await smallTargets(page); if (sm.length) opts.small[`${dir}/${n}`] = sm; }
+    if (opts.small) opts.small[`${dir}/${n}`] = await smallTargets(page); // every checked screen is listed (an empty list = none under 44px)
   };
   // world map → region
   await page.evaluate(() => (window as unknown as W).__MW.openScreen('worldmap', {}));
