@@ -7,7 +7,18 @@
 - 技術：Phaser 4.2.1 / React 19.3 / TypeScript 7 / Vite 8.4 / Vitest 5 / Playwright 1.65（ロックファイル `package-lock.json`）
 - 起動：`cd miramon-world && npm install && npm run dev` → http://localhost:5173
 
-## 2026-12-11 v6 改修（パック MIRAMON_v6・全ステージ設計）— 最新
+## 2026-12-12 v6 final（パック MIRAMON_v6_最終化）— 最新
+
+ローカルコミットのみ（2c16605 → 85e7591 → df2181d → 以降）。**push・デプロイ・外部公開はしていない。**
+報告：`docs/v6/01_IMPLEMENTATION_REPORT.md` の「0. v6 final」、判断：`docs/v6/04_SPEC_DECISIONS.md`、試遊：`docs/v6/05_IPAD_LAN_PLAY.md`。
+- 全8地域の推理ボードを3列（事実→原因→影響、となりの列だけ）に統一。第1〜3は既存の調査記録を事実カードに使う。
+- 解決パズル：1つの原因に主担当＋協力2体、進化・ミラリンクで解き方と結果が変わる（どれも無しでも全地域クリア可）。
+- 旧セーブ移行：読みこみ時に1回、移行前を `save/v1.before-v6final` に保存。鍵がある地域は自動でつなぎ（やり直し可）、ない地域はボードから。仲間・お金・進化・投資は維持。
+- ボスの配置・編成（単体 `v6-teams`）、ミラ博士の3吹き出しナビ、第4〜8の発展ミッション、ミラモンによる日本の技術・会社紹介（出典は未再確認と表示）、ふりがなの行間。
+- `docs/v6/MISSING_ASSETS.csv` 148件（地域別 `missing_assets/`）。`npm run lan` で同じ Wi-Fi の iPad から試遊。
+- 未実装：第4〜8・ゴールドシティの歩くマップ（正式画像待ち）。保留：旧 HQ Work 02・講師の正式認証。結果は `docs/v6/02_TEST_RESULTS.md`。
+
+## 2026-12-11 v6 改修（パック MIRAMON_v6・全ステージ設計）
 
 ローカルコミットのみ（98b86af → a4a10ff → df6c5e0 → 以降）。**push・デプロイ・外部公開はしていない。**
 設計：`design/v6-20261211/V6_DESIGN.md`。報告：`docs/v6/`（01 改修報告／02 テスト結果／03 まだ終わっていないこと／MISSING_ASSETS.csv）。

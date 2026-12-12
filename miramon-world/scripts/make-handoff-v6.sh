@@ -20,6 +20,8 @@ mkdir -p "$P1"/diff "$P2" "$P3"/past_unfinished_assets "$P4"/logs "$P5"
 
 # ---- 1 status
 cp $R/01_IMPLEMENTATION_REPORT.md $V/V6_DESIGN.md IMPLEMENTATION_STATUS.md CLAUDE.md "$P1/"
+# v6 final: spec decisions, iPad LAN play (instructions + script)
+cp $R/04_SPEC_DECISIONS.md $R/05_IPAD_LAN_PLAY.md scripts/lan-play.mjs "$P1/" 2>/dev/null || true
 git log --format='%h %ad %s' --date=short "$BASE"..HEAD > "$P1/diff/COMMITS.txt"
 git diff --stat "$BASE"..HEAD -- . ':(exclude)public' ':(exclude)artifacts' > "$P1/diff/DIFF_STAT.txt"
 git status --short > "$P1/diff/GIT_STATUS_AT_ZIP.txt"
@@ -37,17 +39,23 @@ base = 'artifacts/screenshots/v6'
 for f in sorted(glob.glob(f'{base}/**/*.png', recursive=True)):
     rel = os.path.relpath(f, base)
     if rel.startswith('peek'): continue
+    if rel.startswith('normal_'): rel = os.path.join('stage04-08_normal_play', rel)
     q(f, os.path.join(out, rel))
 # stages 1–3: the normal play of the student build (no debug API), one partner per file name prefix
-for f in sorted(glob.glob('artifacts/screenshots/normal/*_stage0[123]_*.png') + glob.glob('artifacts/screenshots/normal/*_ending.png')):
+for f in sorted(glob.glob('artifacts/screenshots/normal/*_stage0[123]_*.png') + glob.glob('artifacts/screenshots/normal/*_ending*.png')):
     q(f, os.path.join(out, 'stage01-03_normal_play', os.path.basename(f)))
+# v6 final: patterns / migration / advanced missions / 3-column board of stages 1–3
+for f in sorted(glob.glob('artifacts/screenshots/v6final/*.png') + glob.glob('artifacts/screenshots/v5/pc/s1-board3*.png')):
+    q(f, os.path.join(out, 'v6final', os.path.basename(f)))
 PY
 cp artifacts/test-logs/v6-ipad-small-targets.json "$P2/" 2>/dev/null || true
 cat > "$P2/README.md" <<EOF
 # 画面（$D）
 - stage04〜stage08 = PC 1280x720 で地域を最初から最後まで遊んだ画面（01 到着 → 02 ボス登場 → 初遭遇 → 調査 → 推理ボード → 仲間 → 地域の遊び → 解決パズル → 作戦 → ボス戦 → 回復 → 実社会の学び → 応援）。
 - ipad/ = iPad 相当 1024x768・タッチ（**PC の Chromium で再現したもの。実機 iPad では未検証**）。v6-ipad-small-targets.json は 44 CSS px 未満の押せる部品の一覧。
-- stage01-03_normal_play/ = 生徒用ビルドでタイトルから第3ステージのエンディングまで遊んだ画面（相棒4種、デバッグ API なし）。
+- stage01-03_normal_play/ = 生徒用ビルドでタイトルから遊んだ画面（相棒4種、デバッグ API なし）。*_ending8.png は第8地域のあとのエンディング。
+- stage04-08_normal_play/ = 同じ通常プレイの第4〜8地域（相棒ごとに最初の地域と第8地域）。
+- v6final/ = 第1地域の3列ボード、同じ課題の別の解き方（plain／helpers／two-on-one）、ミラリンクと進化、旧セーブの移行、第4地域の発展ミッション。
 - invest/ = ミラ博士との初めての投資（第1ステージのあと・必須）と練習口座。gold_* = ゴールドシティ。worldmap_* = ワールドマップ。
 - 背景・ボス・住民の絵はすべて仮（「準備中」と表示）。不足画像は 3 の MISSING_ASSETS.csv。
 - 256色に減色して容量を抑えています（元の PNG はリポジトリの artifacts/screenshots/v6/）。
@@ -55,12 +63,15 @@ EOF
 
 # ---- 3 asset ledger
 cp $R/MISSING_ASSETS.csv "$P3/"
+cp -r $R/missing_assets "$P3/" 2>/dev/null || true
+cp $R/MISSING_ASSETS_v6_59.csv scripts/build-missing-v6.mjs "$P3/" 2>/dev/null || true
 cp artifacts/test-logs/v6-official-art-sha.txt "$P3/" 2>/dev/null || true
 cp ASSET_REQUESTS.md DESIGN_REQUESTS.md "$P3/past_unfinished_assets/"
 cp docs/asset-requests/missing.csv "$P3/past_unfinished_assets/art_slots_missing_all.csv"
 cat > "$P3/README.md" <<'EOF'
 # 素材台帳
-- MISSING_ASSETS.csv：v6（第4〜8・ゴールドシティ・エンディング・練習口座）で足りない絵の具体的な一覧（優先度・使う画面・いまの代わりの表示・推奨サイズ）。
+- MISSING_ASSETS.csv：最終完成に必要な絵の一覧（v6 final・148件）。正式な保存先・サイズ・形式・用途・画像生成指示つき。歩行マップ（地面・タイル・建物・小物）、到着イベント、ボス、住民、ミニゲーム、パズル、エンディング、ゴールドシティを含む。
+- missing_assets/：同じ内容を地域ごとに分けたもの（1ファイル30KB程度）。MISSING_ASSETS_v6_59.csv は前回（59件）の版。
 - v6-official-art-sha.txt：既存の正式原画（328点＋v5.1 の37点）が v5.1 の最終コミットから変わっていないことの照合結果。
 - past_unfinished_assets/：v5.1 以前からの素材依頼（今回の一覧とは別）。
 - 今回、新しい画像は作っていません（画像生成は停止中）。

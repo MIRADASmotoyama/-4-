@@ -22,7 +22,7 @@ export default defineConfig({
     // screen/feature specs: test build (dist-e2e, has the window.__MW test hooks)
     { name: 'pc', testIgnore: /normal-play\.spec/, use: { viewport: { width: 1280, height: 720 } } },
     // v4.1 normal play: the STUDENT build (dist, no test hooks) — only clicks and keys, no state injection
-    { name: 'student', testMatch: /normal-play\.spec/, use: { baseURL: 'http://127.0.0.1:4175', viewport: { width: 1280, height: 720 } } },
+    { name: 'student', testMatch: /normal-play\.spec/, use: { baseURL: process.env.STUDENT_URL ?? 'http://127.0.0.1:4175', viewport: { width: 1280, height: 720 } } },
   ],
   webServer: [
     {
