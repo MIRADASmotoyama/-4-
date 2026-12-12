@@ -39,7 +39,7 @@ export function pickPlan(stage: string, owned: string[], pattern: Pattern = 'hel
 }
 
 /** Place the plan (main slots, then helpers), predict, run, choose the reason and decide. Returns the plan. */
-export async function playPuzzle6(page: Page, stage: string, owned: string[], pattern: Pattern = 'helpers', shot?: (n: string) => Promise<void>) {
+export async function playPuzzle6(page: Page, stage: string, owned: string[], pattern: Pattern = 'helpers', shot?: (n: string) => Promise<void>, otherDay = false) {
   await page.waitForSelector('[data-testid=puzzle6]');
   if (await has(page, '[data-testid=mira-nav-ok]')) await tap(page, 'mira-nav-ok');
   const plan = pickPlan(stage, owned, pattern);
@@ -52,6 +52,7 @@ export async function playPuzzle6(page: Page, stage: string, owned: string[], pa
   for (const [slot, list] of Object.entries(plan.helpers)) for (let j = 0; j < list.length; j++) { await tap(page, `p6-piece-${list[j]}`); await tap(page, `p6-help-${slot}-${j}`); }
   await tap(page, 'p6-pred-yes'); await tap(page, 'p6-run');
   await page.waitForSelector('[data-testid=p6-result][data-success="1"]', { timeout: 8000 });
+  if (otherDay) await tap(page, 'p6-variant');
   await shot?.('puzzle6');
   await page.locator('[data-testid^=p6-reason-]').first().click();
   await tap(page, 'p6-approve');

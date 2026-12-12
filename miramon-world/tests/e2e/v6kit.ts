@@ -6,6 +6,7 @@ import { MODEL } from '../../src/core/v6/sim';
 import { reachablePlans } from '../../src/core/v6/puzzle';
 import { V6_TEAMS } from '../../src/core/v6/bosses6';
 import { BOXES, CARDS, GROUPS, ITEMS, danger } from '../../src/ui/v6/plays/data6';
+import { playPuzzle6, type Pattern } from './v6final';
 
 /** A save where stages 1–3 are cleared (4–7 open on load); `cleared6` = v6 regions already cleared. */
 export function save6(ids: string[], cleared6: string[] = [], extra: Record<string, unknown> = {}) {
@@ -33,14 +34,16 @@ export async function smallTargets(page: Page) {
   });
 }
 
-export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { shots?: boolean; plan?: number; small?: Record<string, string[]> } = {}) {
+/** opts.owned: the Miramon the player has (the student build has no __MW: the test tracks them; returned with this region's recruits).
+ *  opts.fromMap: the world map is already open (normal play). opts.pattern: solve the puzzle with that pattern (helpers etc.). */
+export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { shots?: boolean; plan?: number; small?: Record<string, string[]>; owned?: string[]; fromMap?: boolean; pattern?: Pattern } = {}) {
   const st = STAGES6[id];
   const S = async (n: string) => {
     if (opts.shots !== false) await shot(page, dir, n);
     if (opts.small) opts.small[`${dir}/${n}`] = await smallTargets(page); // every checked screen is listed (an empty list = none under 44px)
   };
   // world map → region
-  await page.evaluate(() => (window as unknown as W).__MW.openScreen('worldmap', {}));
+  if (!opts.fromMap) await page.evaluate(() => (window as unknown as W).__MW.openScreen('worldmap', {}));
   await page.click(`[data-testid=wm-${id}]`);
   await page.click('[data-testid=btn-wm-go]');
   await expect(page.getByTestId('quest6')).toBeVisible();
@@ -84,22 +87,25 @@ export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { sh
   await S('07_play');
   await page.click('[data-testid=play-done]');
   // puzzle: a plan the player can make, prediction, run, other day, reason, decide
-  const owned = Object.keys(await page.evaluate(() => (window as unknown as W).__MW.store.get().save.monsters));
-  const plans = reachablePlans(st.key, owned);
-  const plan = plans[(opts.plan ?? 0) % plans.length];
-  MODEL[st.key].slots.forEach(() => undefined);
-  for (const [i, o] of plan.entries()) {
-    const slot = MODEL[st.key].slots[i].id;
-    await page.click(`[data-testid=p6-piece-${o.monster === 'resident' ? o.id : o.monster}]`);
-    await page.click(`[data-testid=p6-slot-${slot}]`);
+  const owned = opts.owned ? [...new Set([...opts.owned, ...st.recruits.map((r) => r.monster)])] : Object.keys(await page.evaluate(() => (window as unknown as W).__MW.store.get().save.monsters));
+  if (opts.pattern) {
+    await playPuzzle6(page, id, owned, opts.pattern, (n) => S(`08_${n}`), true);
+  } else {
+    const plans = reachablePlans(st.key, owned);
+    const plan = plans[(opts.plan ?? 0) % plans.length];
+    for (const [i, o] of plan.entries()) {
+      const slot = MODEL[st.key].slots[i].id;
+      await page.click(`[data-testid=p6-piece-${o.monster === 'resident' ? o.id : o.monster}]`);
+      await page.click(`[data-testid=p6-slot-${slot}]`);
+    }
+    await page.click('[data-testid=p6-pred-yes]');
+    await page.click('[data-testid=p6-run]');
+    await expect(page.getByTestId('p6-result')).toHaveAttribute('data-success', '1');
+    await page.click('[data-testid=p6-variant]');
+    await page.click(`[data-testid=p6-reason-${st.board.nodes.find((n) => n.column === 'fact')!.id}]`);
+    await S('08_puzzle');
+    await page.click('[data-testid=p6-approve]');
   }
-  await page.click('[data-testid=p6-pred-yes]');
-  await page.click('[data-testid=p6-run]');
-  await expect(page.getByTestId('p6-result')).toHaveAttribute('data-success', '1');
-  await page.click('[data-testid=p6-variant]');
-  await page.click(`[data-testid=p6-reason-${st.board.nodes.find((n) => n.column === 'fact')!.id}]`);
-  await S('08_puzzle');
-  await page.click('[data-testid=p6-approve]');
   // battle briefing → party → final battle (objective → guard breaks → finish)
   await expect(page.getByTestId('s6-brief')).toBeVisible();
   await S('09_brief');
@@ -133,6 +139,7 @@ export async function playRegion(page: Page, id: V6StageId, dir = id, opts: { sh
   if (await page.getByTestId('s6-buy').isEnabled()) await page.click('[data-testid=s6-buy]');
   await S('15_support');
   await page.click('[data-testid=s6-finish]');
+  return owned;
 }
 
 export async function solvePlay(page: Page, id: V6StageId) {

@@ -1,7 +1,7 @@
 // v6 final: 最終完成に必要な画像素材の一覧（docs/v6/MISSING_ASSETS.csv）を作る。
 // 既存の59件（v6 の差し込み枠）＋ 第4〜8地域とゴールドシティの歩行マップ・建物・地形・施設・到着イベント・解決パズル・ミニゲーム・エンディング。
 // 実行：node scripts/build-missing-v6.mjs（docs/v6/MISSING_ASSETS.csv を上書き。旧版は docs/v6/MISSING_ASSETS_v6_59.csv に残す）
-import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, copyFileSync, mkdirSync } from 'node:fs';
 
 const OUT = 'docs/v6/MISSING_ASSETS.csv';
 const OLD = 'docs/v6/MISSING_ASSETS_v6_59.csv';
@@ -15,12 +15,12 @@ const rows = [];
 const add = (r) => rows.push({ status: '未制作', pack: '', ...r });
 
 // ---- 既存59件（v6 の差し込み枠：登録済み／未登録）
-const oldCsv = readFileSync(OLD, 'utf8').replace(/^﻿/, '').trim().split('\n').slice(1);
+const oldCsv = readFileSync(OLD, 'utf8').replace(/^﻿/, '').trim().split(/\r?\n/).slice(1);
 const parse = (line) => { const out = []; let cur = '', q = false; for (const ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
 const BOSS = { dusttide: 'S4 ダストタイド：青緑・灰の波と岩の巨人、容器と網、橙のコア。ギミック演出は流入・回収・分別の3か所', stopgear: 'S5 ストップギア：藍・黄土の機械巨人、歯車と信号灯。組立・検品・出荷の信号', mistcall: 'S6 ミストコール：淡紫・水色の霧と結晶の巨人。通信・移動・物資の封印', stormguard: 'S7 ストームガード：濃紺・灰青の岩と雲の巨人、盾。危険路の閉鎖と安全ルート', centralcore: 'S8 セントラル・コア：深青・紫・金、3つの資源リングを持つ制御結晶。食料・水・電力の3領域' };
 for (const line of oldCsv) {
   const [pri, kind, id, slot, what, screen, now, size, memo, path] = parse(line);
-  const stage = (id.match(/stage0\d/) || [/gold/.test(id) ? 'gold' : /ending/.test(id) ? 'ending' : 'all'])[0];
+  const stage = (id.match(/stage0\d/) || screen.match(/stage0\d/) || [/gold/.test(id) ? 'gold' : /ending/.test(id) ? 'ending' : 'all'])[0];
   let prompt = `${what}。${memo ? memo + '。' : ''}${STYLE}`;
   let fmt = /透過/.test(size) ? 'PNG（透過）→ WebP' : 'WebP（PNG 可）';
   if (kind === 'ボス') { const b = id.split('.').pop(); prompt = `${BOSS[b] ?? what}。全身、左前方を向く 3/4、${TR}768×768 以上。${STYLE}`; fmt = 'PNG（透過）→ WebP'; }
@@ -81,5 +81,10 @@ const order = { A: 0, B: 1, C: 2 };
 rows.sort((a, b) => (order[a.pri] ?? 9) - (order[b.pri] ?? 9));
 const lines = [COLS.join(','), ...rows.map((r, i) => [i + 1, r.pri, r.kind, r.stage, r.id, r.path, r.size, r.fmt, r.use, r.now, r.status, r.pack, r.prompt, r.memo, r.origin ?? 'v6 final で追加'].map(esc).join(','))];
 writeFileSync(OUT, '﻿' + lines.join('\n') + '\n');
+// 30KB ルール：地域ごとにも分けて書き出す（中身は MISSING_ASSETS.csv と同じ）
+mkdirSync('docs/v6/missing_assets', { recursive: true });
+const groups = {};
+rows.forEach((r, i) => { (groups[r.stage] ??= []).push([i + 1, r]); });
+for (const [g, list] of Object.entries(groups)) writeFileSync(`docs/v6/missing_assets/${g}.csv`, '\uFEFF' + [COLS.join(','), ...list.map(([n, r]) => [n, r.pri, r.kind, r.stage, r.id, r.path, r.size, r.fmt, r.use, r.now, r.status, r.pack, r.prompt, r.memo, r.origin ?? 'v6 final で追加'].map(esc).join(','))].join('\n') + '\n');
 const by = {}; for (const r of rows) by[r.kind] = (by[r.kind] ?? 0) + 1;
 console.log(`${rows.length} rows →`, OUT); console.log(by);

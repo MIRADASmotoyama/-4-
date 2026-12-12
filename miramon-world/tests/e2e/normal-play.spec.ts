@@ -5,9 +5,14 @@
 // v5：仲間は得意分野ミッション、本部は探究ミッション（仮説→調べる→予想と理由→実行）。作戦は画面に出るルールから考える
 // （テストではゲームのルールモジュールで計算＝ルールを理解したプレイヤーの代わり。答えをデバッグAPIから読むことはしない）。
 // 仲間は各地のミニゲーム・クイズ・課題解決バトルで加入させる。ログ：artifacts/test-logs/normal_play_<相棒>.json
+// v6 final：第3ステージのエンディングのあと、ワールドゲートから第4〜7地域（相棒ごとにちがう順番）→第8地域→エンディングまで。
+// 解決パズルは相棒ごとにちがう解き方（協力なし／協力あり／1つの原因に2体の協力）。
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { playMission, playQuest1, playQuest2, playQuest3 } from './v5';
+import { playRegion } from './v6kit';
+import type { Pattern } from './v6final';
+import type { V6StageId } from '../../src/content/v6';
 
 const LOG_DIR = 'artifacts/test-logs';
 const SHOT_DIR = 'artifacts/screenshots/normal';
@@ -258,6 +263,17 @@ async function region(page: Page, r: Run, stage: string, hq: string, people: str
   await talk(page, r);
 }
 
+/** Walk to the world gate of whatever map the player is on (the exit listed in the 行き先 menu). */
+async function toWorldMap(page: Page, r: Run) {
+  await expect(page.locator('[data-testid=btn-nav]')).toBeVisible({ timeout: 15000 });
+  await click(page, r, '[data-testid=btn-nav]');
+  const exit = page.locator('[data-testid=nav-item-vm_exit], [data-testid=nav-item-av_exit], [data-testid=nav-item-gl_exit], [data-testid=nav-item-door_gate]').first();
+  const id = (await exit.getAttribute('data-testid', { timeout: 5000 }))!.replace('nav-item-', '');
+  await click(page, r, '[data-testid=btn-nav]'); // close the menu; go() opens it again
+  await go(page, r, id, 'ワールドゲートへ');
+  expect(await talkUntil(page, r, '[data-testid=worldmap]', 30)).toBe(true);
+}
+
 async function travel(page: Page, r: Run, exit: string, stage: string) {
   await go(page, r, exit, 'ワールドゲートへ');
   expect(await talkUntil(page, r, '[data-testid=worldmap]', 30)).toBe(true);
@@ -268,8 +284,8 @@ async function travel(page: Page, r: Run, exit: string, stage: string) {
 }
 
 for (const starter of ['agri', 'logi', 'tech', 'ener']) {
-  test(`通常プレイ：相棒 ${starter} でタイトルから第3ステージのエンディングまで（デバッグAPIなし）`, async ({ page }) => {
-    test.setTimeout(2_400_000);
+  test(`通常プレイ：相棒 ${starter} でタイトルから第8地域のエンディングまで（デバッグAPIなし）`, async ({ page }) => {
+    test.setTimeout(3_600_000);
     mkdirSync(LOG_DIR, { recursive: true });
     mkdirSync(SHOT_DIR, { recursive: true });
     const r = new Run(starter);
@@ -356,6 +372,24 @@ for (const starter of ['agri', 'logi', 'tech', 'ener']) {
       // after the ending the world is still playable
       await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(400); await page.keyboard.up('ArrowLeft'); r.ops++;
       await expect(page.locator('[data-testid=btn-menu]')).toBeVisible();
+      save();
+      // ---------------- stages 4–7 (any order: each starter takes a different order) → stage 8 → the ending
+      const ORDER: Record<string, V6StageId[]> = { agri: ['stage04', 'stage05', 'stage06', 'stage07'], logi: ['stage07', 'stage06', 'stage05', 'stage04'], tech: ['stage05', 'stage07', 'stage04', 'stage06'], ener: ['stage06', 'stage04', 'stage07', 'stage05'] };
+      const PATTERN: Record<string, Pattern> = { agri: 'helpers', logi: 'plain', tech: 'two-on-one', ener: 'helpers' };
+      let owned = Object.keys(r.recruits);
+      for (const id of [...ORDER[starter], 'stage08' as V6StageId]) {
+        const t0 = Date.now();
+        await toWorldMap(page, r);
+        const before = new Set(owned);
+        owned = await playRegion(page, id, `normal_${starter}/${id}`, { fromMap: true, owned, pattern: PATTERN[starter], shots: id === 'stage08' || id === ORDER[starter][0] });
+        for (const m of owned) if (!before.has(m)) r.recruits[m] = `${id}：得意分野のクイズでなかまに`;
+        r.ops += 120;
+        r.log(`${id} クリア`, `到着→初戦（ギミック観察）→調査→推理ボード→なかま→地域の仕事→解決パズル（${PATTERN[starter]}）→ボス戦→復興→ミラモンの話→応援（${Math.round((Date.now() - t0) / 1000)}秒）`);
+        if (id !== 'stage08') { await page.waitForTimeout(600); await talk(page, r); }
+      }
+      await expect(page.getByTestId('ending6')).toBeVisible({ timeout: 15000 });
+      await page.screenshot({ path: `${SHOT_DIR}/${starter}_ending8.png` });
+      r.log('エンディング', '第8地域クリア（全地域）');
       expect(errors).toEqual([]);
     } finally {
       clearInterval(watch);

@@ -20,6 +20,7 @@ import { Play6Clinic } from './plays/Play6Clinic';
 import { Play7Hazard } from './plays/Play7Hazard';
 import { Play8Diorama } from './plays/Play8Diorama';
 import { Ending6 } from './Ending6';
+import { Advanced6 } from './Advanced6';
 import type { SaveData } from '../../core/types';
 
 const UI_STEPS: V6Step[] = ['arrive', 'field', 'board', 'recruit', 'play', 'puzzle', 'battle', 'recovery', 'story', 'invest'];
@@ -59,6 +60,7 @@ export function Quest6Screen() {
         {cur === 'board' && <Board3View def={st.board} found={prog.found} edges={prog.edges} onEdges={(e) => set((s) => { region6(s, id).edges = e; })} onDone={() => go('recruit')} />}
         {cur === 'recruit' && <Recruit6 st={st} owned={owned} onRecruit={(m) => { set((s) => recruit6(s, id, m)); toast('なかまになった！'); }} onNext={() => go('play')} />}
         {cur === 'play' && <Play done={stepIndex(prog.step) > stepIndex('play')} onDone={(r) => { set((s) => { region6(s, id).play = r; }); go('puzzle'); }} />}
+        {cur === 'puzzle' && prog.step === 'done' && <Advanced6 stage={id} prog={prog} />}
         {cur === 'puzzle' && (
           <Puzzle6 st={st} owned={owned} placed={prog.placed} helpers={prog.helpers ?? {}} forms={c6.forms} links={c6.links} runs={prog.runs} found={prog.found}
             approved={!!prog.approved && !editedAfterApprove6(g.save, id, prog.placed, prog.helpers ?? {})}
@@ -69,7 +71,7 @@ export function Quest6Screen() {
             })}
             onHelpers={(h) => set((s) => { const r = region6(s, id); r.helpers = Object.fromEntries(Object.entries(h).filter(([, l]) => l.length)); unapprove(s); })}
             onRun={(run) => set((s) => { const r = region6(s, id); r.runs = [...r.runs.slice(-29), run]; })}
-            onApprove={(reason) => { let ok = false; set((s) => { const r = region6(s, id); ok = approvePlan6(s, id, r.placed, reason, r.helpers ?? {}); }); if (ok) { toast('作戦の鍵を手に入れた！'); setCur('battle'); } }} />
+            onApprove={(reason) => { let ok = false; set((s) => { const r = region6(s, id); ok = approvePlan6(s, id, r.placed, reason, r.helpers ?? {}); }); if (!ok) return; if (prog.step === 'done') { toast('新しい作戦を記録した（クリアはそのまま）'); return; } toast('作戦の鍵を手に入れた！'); setCur('battle'); }} />
         )}
         {cur === 'battle' && <Brief6 st={st} onGo={() => openScreen('party', { stage: id, mode: 'final' })} />}
         {cur === 'recovery' && <Recovery6 st={st} prog={prog} onNext={() => go('story')} />}
@@ -78,6 +80,7 @@ export function Quest6Screen() {
           <Support6 st={st} save={g.save} story={prog.story}
             onBuy={(d) => { let e: string | null = null; set((s) => { e = practiceBuy(s, d, 1000); }); return e; }}
             onReset={() => set((s) => { practiceReset(s); })}
+            done={prog.step === 'done'} onAdvanced={() => setCur('puzzle')}
             onFinish={() => {
               set((s) => clear6(s, id));
               sfx('fanfare');

@@ -173,7 +173,7 @@ export function Story6({ st, saved, onSave }: { st: Stage6; saved?: RegionProg['
   );
 }
 
-export function Support6({ st, save, story, onBuy, onReset, onFinish }: { st: Stage6; save: SaveData; story?: RegionProg['story']; onBuy: (d: string) => string | null; onReset: () => void; onFinish: () => void }) {
+export function Support6({ st, save, story, onBuy, onReset, onFinish, done, onAdvanced }: { st: Stage6; save: SaveData; story?: RegionProg['story']; onBuy: (d: string) => string | null; onReset: () => void; onFinish: () => void; done?: boolean; onAdvanced?: () => void }) {
   const [msg, setMsg] = useState('');
   const d = story ? DOMAIN_MAP[story.support] : null;
   const p = save.v6?.practice;
@@ -186,6 +186,7 @@ export function Support6({ st, save, story, onBuy, onReset, onFinish }: { st: St
       {d && <button type="button" className="btn gold" disabled={cash < 1000} onClick={() => { const e = onBuy(d.id); setMsg(e ?? `${d.name}に1,000ミラ投資した！ 投資の経験が記録された（進化やミラリンクの条件になる。利益は条件にならない）。`); }} data-testid="s6-buy">1,000ミラで応援する</button>}
       {cash < 1000 && canReset(save) && <button type="button" className="btn" onClick={onReset} data-testid="s6-reset">練習口座を3,000ミラにもどす</button>}
       {msg && <div className="s6-msg" data-testid="s6-buy-msg">{msg}</div>}
+      {done && onAdvanced && <button type="button" className="btn" onClick={onAdvanced} data-testid="s6-advanced">発展ミッション（任意）：別の解き方をためす</button>}
       <button type="button" className="btn gold" onClick={onFinish} data-testid="s6-finish">{st.id === 'stage08' ? '冒険のさいごへ' : `${st.name}をクリアする`}</button>
     </div>
   );
