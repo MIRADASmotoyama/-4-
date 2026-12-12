@@ -13,10 +13,7 @@ test('after stage 1: the first investment is required (buy → news → reflecti
   let s = await get(page);
   expect(s.stages.bonus ?? 'locked').toBe('locked'); // Gold City waits for the first investment
   await page.evaluate(() => (window as unknown as W).__MW.openScreen('afterClear', { stage: 'stage01' }));
-  for (let i = 0; i < 40 && !(await page.getByTestId('first6').isVisible()); i++) {
-    if (await page.getByTestId('tut-next').isVisible()) await page.click('[data-testid=tut-next]');
-    else await page.click('[data-testid=ac-next]');
-  }
+  await finishAfterClear(page, 0, '[data-testid=first6]'); // summary → company → seed → tutorial, then stop at the first investment
   await expect(page.getByTestId('first6')).toBeVisible();
   await expect(page.getByTestId('ac-next')).toHaveCount(0); // cannot skip
   await expect(page.getByTestId('first6-buy')).toBeDisabled();

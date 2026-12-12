@@ -177,10 +177,11 @@ export async function fightBattle(page: Page, maxTurns = 40) {
 }
 
 /** Walk through the after-clear steps (summary → news → reason quiz → professor → companies → [seed + tutorial] → invest → [dream]). */
-export async function finishAfterClear(page: Page, invest = 0) {
+export async function finishAfterClear(page: Page, invest = 0, stopAt?: string) {
   let picked = false;
   for (let i = 0; i < 100; i++) {
     if (!(await page.locator('[data-testid=after-clear]').count())) return true;
+    if (stopAt && (await page.locator(stopAt).count())) return true;
     if (await page.locator('[data-testid=quiz]').count()) { await answerQuiz(page, 6, 0); continue; }
     if (await page.locator('[data-testid=prelearn]').count()) { await stepPrelearn(page); continue; }
     if (!picked && (await page.locator(`[data-testid=tut-amt-${invest}]`).count())) { await page.click(`[data-testid=tut-amt-${invest}]`); picked = true; if (invest) await page.locator('[data-testid^=tut-model-]').first().click(); }
