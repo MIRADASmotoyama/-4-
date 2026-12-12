@@ -1,16 +1,28 @@
 {
  "starter": "ener",
  "build": "student (dist/, no window.__MW)",
- "seconds": 21,
- "operations": 29,
- "wrongTries": 0,
+ "seconds": 80,
+ "operations": 115,
+ "wrongTries": 3,
  "hintsUsed": 0,
- "recruits": {},
+ "recruits": {
+  "ener": "相棒（診断のあと自分でえらぶ）"
+ },
  "events": [
   {
    "t": 21,
    "step": "行き先：door_lab",
    "how": "博士に会う"
+  },
+  {
+   "t": 68,
+   "step": "行き先：clerk",
+   "how": "町の異変を聞く"
+  },
+  {
+   "t": 80,
+   "step": "行き先：farmer_town",
+   "how": "町の異変を聞く"
   }
  ],
  "errors": []
