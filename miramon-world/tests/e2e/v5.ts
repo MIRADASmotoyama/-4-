@@ -6,6 +6,7 @@ import { S1_CARDS, s1Evaluate, s1Simulate, s1Valid } from '../../src/core/v5/s1'
 import { S1_TRANSFER } from '../../src/core/v5/s1field';
 import { S2_CARDS, s2Evaluate, s2Simulate, s2Valid } from '../../src/core/v5/s2';
 import { S3_CARDS, s3Evaluate, s3Simulate, s3Valid, BLOCKS, type Facility } from '../../src/core/v5/s3';
+import { playBoard3, playPuzzle6, type Pattern } from './v6final';
 import { MISSION_MAP, checkStep, type Answer, type Step } from '../../src/core/v5/missions';
 import { MISSION_SIMS, simGrid, simInit } from '../../src/core/v5/missionSims';
 
@@ -62,7 +63,7 @@ export function transferFixS1(plan: string[], owned: string[], links: string[] =
 export const S1_PLAYER_ARROWS: [string, string, string][] = [['rain', 'water', 'd_water'], ['water', 'grow', 'd_water'], ['labor', 'grow', 'd_farm'], ['grow', 'few', 'd_farm'], ['cold', 'spoil', 'd_cold'], ['spoil', 'few', 'd_cold'], ['ugly', 'few', 'd_shelf']];
 
 /** Stage 1 quest from the first screen to the key (field → board → line → result → transfer day). Returns the plan used. */
-export async function playQuest1(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>) {
+export async function playQuest1(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>, pattern: Pattern = 'helpers') {
   await page.waitForSelector('[data-testid=quest5][data-stage=stage01]');
   await tap(page, 's1-hypo-farm'); await shot?.('s1-0-mystery'); await tap(page, 'q5-next');
   for (const site of ['market', 'farm', 'store', 'truck', 'home']) {
@@ -75,9 +76,10 @@ export async function playQuest1(page: Page, owned: string[], links: string[] = 
     await tap(page, 's1-back-map');
   }
   await shot?.('s1-1-field'); await tap(page, 'q5-next');
-  for (const [a, b, ev] of S1_PLAYER_ARROWS) { await tap(page, `s1-node-${a}`); await tap(page, `s1-node-${b}`); await tap(page, `s1-ev-${ev}`); await tap(page, 's1-conf-sure'); }
-  await tap(page, 's1-verify');
-  await tap(page, 's1-after-many'); await shot?.('s1-2-board'); await tap(page, 'q5-next');
+  // v6 final: the 3-column board, then the multi-Miramon puzzle (the same screens as stages 4–8)
+  await playBoard3(page, 'stage01', async () => { await shot?.('s1-2-board'); });
+  await playPuzzle6(page, 'stage01', owned, pattern, async () => { await shot?.('s1-2b-puzzle'); });
+  await page.waitForSelector('[data-testid=s1-plan], [data-testid^=s1-card-]');
   const plan = planS1(owned, links);
   if (!plan) throw new Error(`no stage-1 plan for ${owned.join(',')}`);
   for (const id of plan) await tap(page, `s1-card-${id}`);
@@ -122,10 +124,10 @@ export function transferFixS2(plan: string[], owned: string[], links: string[] =
 }
 
 /** Stage 2 quest: village → lab → (raid, when the region is new) → pipe canvas → result → dry week → key. */
-export async function playQuest2(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>, onRaid?: () => Promise<void>) {
+export async function playQuest2(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>, onRaid?: () => Promise<void>, pattern: Pattern = 'helpers') {
   await page.waitForSelector('[data-testid=quest5][data-stage=stage02]');
   if (await page.locator('[data-testid=s2-village]').count()) {
-    await tap(page, 's2-spot-tap'); await tap(page, 's2-spot-pipe');
+    await tap(page, 's2-spot-tap'); await tap(page, 's2-spot-pipe'); await tap(page, 's2-spot-river'); await tap(page, 's2-spot-spring');
     await tap(page, 's2-hypo-quality'); await shot?.('s2-0-village'); await tap(page, 'q5-next');
     for (const s of ['river', 'spring', 'rain']) { await tap(page, `s2-sample-${s}`); await page.waitForSelector(`[data-testid=s2-sample-${s}].done`); }
     // first the given (wrong) order: the filter clogs in the beaker; then put しずめる first
@@ -141,6 +143,10 @@ export async function playQuest2(page: Page, owned: string[], links: string[] = 
       await onRaid();
       await page.waitForSelector('[data-testid=quest5][data-stage=stage02]', { timeout: 20000 });
     }
+  }
+  if (await page.locator('[data-testid=board3]').count()) {
+    await playBoard3(page, 'stage02', async () => { await shot?.('s2-1b-board'); });
+    await playPuzzle6(page, 'stage02', owned, pattern, async () => { await shot?.('s2-1c-puzzle'); });
   }
   const plan = planS2(owned, links);
   if (!plan) throw new Error(`no stage-2 plan for ${owned.join(',')}`);
@@ -178,13 +184,15 @@ export function transferFixS3(plan: string[], owned: string[], links: string[] =
 }
 
 /** Stage 3 quest: hospital call → meters → control room → plan → step through the day → rainy day → key. */
-export async function playQuest3(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>) {
+export async function playQuest3(page: Page, owned: string[], links: string[] = [], shot?: (n: string) => Promise<void>, pattern: Pattern = 'helpers') {
   await page.waitForSelector('[data-testid=quest5][data-stage=stage03]');
   for (const s of ['hospital', 'plant', 'homes', 'factory']) await tap(page, `s3-spot-${s}`);
   await tap(page, 's3-hypo-time'); await shot?.('s3-0-call'); await tap(page, 'q5-next');
   const real = { morning: 50, day: 65, evening: 65, night: 40 } as Record<string, number>;
   for (const b of BLOCKS) { await tap(page, `s3-fc-${b}-plus`); const v = Number(await page.locator(`[data-testid=s3-fc-${b}-value]`).textContent()); for (let i = 0; i < Math.round((real[b] - v) / 5) && i < 20; i++) await tap(page, `s3-fc-${b}-${real[b] > v ? 'plus' : 'minus'}`); }
   await tap(page, 's3-fc-check'); await shot?.('s3-1-control'); await tap(page, 'q5-next');
+  await playBoard3(page, 'stage03', async () => { await shot?.('s3-1b-board'); });
+  await playPuzzle6(page, 'stage03', owned, pattern, async () => { await shot?.('s3-1c-puzzle'); });
   const plan = planS3(owned, links);
   if (!plan) throw new Error(`no stage-3 plan for ${owned.join(',')}`);
   for (const id of plan) await tap(page, `s3-card-${id}`);

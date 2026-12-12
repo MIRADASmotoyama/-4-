@@ -11,6 +11,7 @@ import { MonImg } from '../components/common';
 import { Art, hasOfficialArt } from '../components/Art';
 import type { MonsterId, SaveData } from '../../core/types';
 import { Mira, Scene6, monLabel } from './kit6';
+import { RealJapan6 } from './RealJapan6';
 
 export function Arrive6({ st, onFight }: { st: Stage6; onFight: () => void }) {
   const [i, setI] = useState(0);
@@ -158,6 +159,7 @@ export function Story6({ st, saved, onSave }: { st: Stage6; saved?: RegionProg['
         <div className="s6-line"><p data-testid="s6-story-line">{st.story.lines[i]}</p><button type="button" className="btn gold" onClick={() => { sfx('click'); setI(i + 1); }} data-testid="s6-story-next">つぎへ</button></div>
       ) : (
         <>
+          <RealJapan6 id={st.id} />
           <div className="s6-src" data-testid="s6-src">出典：{st.story.sources.map((s) => <span key={s.url}>{s.org}「{s.title}」<code data-noruby>{s.url}</code>（{s.checked}）</span>)}</div>
           <div className="s6-q"><b>どこが良いと思った？</b>{LIKED.map((x) => <button type="button" key={x.id} className={`q5-pick ${liked === x.id ? 'sel' : ''}`} onClick={() => setLiked(x.id)} data-testid={`s6-liked-${x.id}`}>{x.label}</button>)}</div>
           <div className="s6-q"><b>どうしてそう思った？</b>{WHY.map((x) => <button type="button" key={x} className={`q5-pick ${why === x ? 'sel' : ''}`} onClick={() => setWhy(x)} data-testid={`s6-why-${WHY.indexOf(x)}`}>{x}</button>)}</div>

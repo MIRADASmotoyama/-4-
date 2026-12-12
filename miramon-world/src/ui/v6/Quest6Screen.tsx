@@ -12,7 +12,8 @@ import { practiceBuy, practiceReset } from '../../core/v6/finance6';
 import { Board3View } from './Board3View';
 import { Puzzle6 } from './Puzzle6';
 import { Arrive6, Brief6, Field6, Recovery6, Recruit6, Story6, Support6 } from './Steps6';
-import { StepBar6 } from './kit6';
+import { MiraNav, StepBar6 } from './kit6';
+import { nav6 } from '../../content/v6/nav6';
 import { Play4Harbor } from './plays/Play4Harbor';
 import { Play5Line } from './plays/Play5Line';
 import { Play6Clinic } from './plays/Play6Clinic';
@@ -42,6 +43,7 @@ export function Quest6Screen() {
     if (r.approved && editedAfterApprove6(s, id, r.placed, r.helpers ?? {}) && stepIndex(r.step) <= stepIndex('battle')) { r.approved = undefined; r.step = 'puzzle'; toast('作戦を変えたので、作戦の鍵は使えなくなった。もう一度決めよう'); }
   };
   const Play = PLAYS[id];
+  const nav = nav6(id, cur);
   if (prog.step === 'done' && id === 'stage08' && g.ui.overlayParams.ending) return <Ending6 />;
   return (
     <div className="q6" data-testid="quest6" data-stage={id}>
@@ -51,6 +53,7 @@ export function Quest6Screen() {
       </div>
       <CloseBtn onClick={() => { saveNow(); closeOverlay(); }} />
       <div className="q6-body" data-testid="q6-body">
+        {nav && <MiraNav key={`${id}:${cur}`} id={`${id}:${cur}`} steps={nav} />}
         {cur === 'arrive' && <Arrive6 st={st} onFight={() => { set((s) => arrive6(s, id)); openScreen('battle', { stage: id, mode: 'initial' }); }} />}
         {cur === 'field' && <Field6 st={st} prog={prog} onVisit={(sp) => set((s) => visitSpot(s, id, sp))} onNext={() => go('board')} />}
         {cur === 'board' && <Board3View def={st.board} found={prog.found} edges={prog.edges} onEdges={(e) => set((s) => { region6(s, id).edges = e; })} onDone={() => go('recruit')} />}

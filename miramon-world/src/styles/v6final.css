@@ -31,3 +31,40 @@
 .mnav-open img { width: 36px; height: 36px; object-fit: contain; }
 .early-missing { background: #fff6d6; border: 3px dashed #f08c00; border-radius: 14px; padding: 6px 10px; font-weight: 800; line-height: 1.9; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .early-migrated { background: #e2f7d9; border: 3px solid #2f9e44; border-radius: 14px; padding: 6px 10px; font-weight: 800; line-height: 1.9; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* ふりがなの重なり対策（v6 final）：読みは漢字の上に絵で描くので、行の間が 1.5 未満だと上の行に重なる。
+   ふりがなを含む要素だけ行間を広げる（ふりがなOFF・漢字のない文は今のまま）。 */
+:where(.opt-txt, .bcard, .zf, .zcard .zn, .ztech .zd, .wf-val, .z-filter .z-count, .bt-act, .party-card .pc-sub, .q5-prompt, .b3-card, .battle-text, .quiz-q, .pr-talk .bubble, .pr-list ul, .fail-story, .know-card .know-line, .v51-say, .v51-note, .v51-bubble, .coin-say, .quiz-explain, .q5-pick, .q5-muted, .p6-slot, .p6-piece, .p6-help):has(ruby[data-r]) { line-height: 1.65; }
+.no-ruby :where(.b3-card, .q5-prompt, .bt-act):has(ruby[data-r]) { line-height: 1.35; }
+.b3-card:has(ruby[data-r]) { font-size: 13px; padding-top: 6px; }
+
+/* real Japan card (stages 4–8) */
+.rj6 { display: grid; gap: 8px; margin: 6px 0; }
+.rj6-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rj6-voice { display: flex; gap: 8px; align-items: flex-start; background: #fffbe8; border: 2px solid #1d3a6e; border-radius: 12px; padding: 6px 8px; }
+.rj6-voice img { width: 48px; height: 48px; object-fit: contain; flex: none; }
+.rj6-voice p { margin: 0; font-size: 14px; line-height: 1.7; }
+.rj6-voice b { display: block; font-size: 12px; color: #1d3a6e; }
+.rj6-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rj6-card { background: #fff; border: 2px solid #9cc3ea; border-radius: 10px; padding: 6px 10px; }
+.rj6-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.75; }
+.rj6-limit { color: #7a4b00; }
+.rj6-q { background: #e8f4ff; border-radius: 10px; padding: 6px 10px; font-size: 14px; line-height: 1.7; }
+.rj6-q b { margin-right: 8px; }
+.rj6-src { font-size: 11px; color: #456; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.rj6-src small { flex-basis: 100%; }
+@media (max-width: 1100px) { .rj6-voices, .rj6-cards { grid-template-columns: 1fr; } }
+
+/* v6 final: ボス戦の配置（MULTI_PUZZLE.md）— 戦闘領域の幅の左8〜48%に味方（中心 x=20/38/24%、y=40/55/76%）、右55〜94%にボス。
+   キャラの箱（影＋画像）の中心で置く。2体・1体のときは中央寄せ（x=28%）。 */
+.bt-screen .bt-allies { left: 0; width: 100%; right: 0; }
+.bt-screen .bt-ally { width: 136px; height: 146px; transform: translate(-50%, -50%); bottom: auto; }
+.bt-screen .bt-ally img, .bt-screen .bt-ally[data-pos="1"] img, .bt-screen .bt-ally[data-pos="2"] img { width: 118px; height: 118px; }
+.bt-screen .bt-ally[data-pos="0"] { left: 20%; top: 40%; bottom: auto; z-index: 2; }
+.bt-screen .bt-ally[data-pos="1"] { left: 38%; top: 55%; bottom: auto; z-index: 3; }
+.bt-screen .bt-ally[data-pos="2"] { left: 24%; top: 76%; bottom: auto; z-index: 4; }
+.bt-screen .bt-allies:has(> .bt-ally:only-child) .bt-ally { left: 28%; top: 58%; }
+.bt-screen .bt-allies:has(> .bt-ally:nth-child(2):last-child) .bt-ally[data-pos="0"] { left: 22%; top: 46%; }
+.bt-screen .bt-allies:has(> .bt-ally:nth-child(2):last-child) .bt-ally[data-pos="1"] { left: 34%; top: 70%; }
+.bt-screen .bt-ally.lunge { animation: none; }
+.bt-screen .bt-ally.lunge img { animation: bt-lunge .55s ease-out; }
+.bt-screen .bt-foe { left: 55%; right: 6%; width: auto; }
