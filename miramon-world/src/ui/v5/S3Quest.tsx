@@ -13,15 +13,16 @@ import type { Attempt } from '../../core/v5/attempts';
 import { Hint5, Msg, RegionLinkCards, Stepper } from './common5';
 import { AttemptLog } from './AttemptLog';
 import { giveKey, QuestShell, recordAttempt, useQuest } from './questKit';
+import { EarlyBoard, EarlyPuzzle } from '../v6/Early6';
 import { CardTray3, S3Plan, S3Result, Timeline, cardLabel3 } from './S3Day';
 
-const LABELS = ['病院からの連絡', '制御室', '計画', '1日を動かす', '雨で風のない日', '発展（任意）'];
+const LABELS = ['病院からの連絡', '制御室', '推理ボード', '解決パズル', '計画', '1日を動かす', '雨で風のない日', '発展（任意）'];
 const HYPOS = [{ id: 'more', label: '発電所をふやせば解決' }, { id: 'time', label: '時間によって足りなさがちがう' }, { id: 'waste', label: 'むだづかいが多い' }];
 
 export function S3Quest() {
   const { g, q, set, reach } = useQuest('stage03');
   const hasKey = !!g.save.v4?.approved?.stage03;
-  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 5 : Math.min(q.phase, 4));
+  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 7 : Math.min(q.phase, 6));
   const go = (n: number) => { sfx('click'); reach(n); setCur(n); };
   const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
   const addFound = (ids: string[]) => set((x) => { for (const id of ids) if (!x.found.includes(id)) x.found.push(id); });
@@ -32,11 +33,13 @@ export function S3Quest() {
     <QuestShell stage="stage03" title="あしたの電気を読め" labels={LABELS} cur={cur} reached={q.phase} onGo={setCur}>
       {cur === 0 && <Call found={q.found} hypo={q.hypo} onFound={addFound} onHypo={(h) => set((x) => { x.hypo = h; })} onNext={() => go(1)} />}
       {cur === 1 && <Control forecast={q.forecast ?? {}} onForecast={(f) => set((x) => { x.forecast = f; })} onNext={() => { addFound(['y_use', 'y_forecast']); store.setSave((s) => { s.flags['s3.board'] = true; }); go(2); }} />}
-      {cur === 2 && <S3Plan {...planProps} weather={S3_MAIN} onRan={() => go(3)} />}
-      {cur === 3 && <S3Result key={q.runs.length} plan={q.plan} order={order} weather={S3_MAIN} run={q.runs.filter((r) => !r.scenario || r.scenario === S3_MAIN).slice(-1)[0]} history={history} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(2)} onNext={() => go(4)} nextLabel="次へ：雨で風のない日でもためす" />}
-      {cur === 4 && <S3Transfer {...planProps} transfer={q.transfer} history={history} hasKey={hasKey} onSave={(t) => set((x) => { x.transfer = t; })}
-        onKey={() => { reach(5); const ev = s3Evaluate(q.plan, order, S3_MAIN); giveKey('stage03', q.plan, { 足りない電気: ev.day.short, 費用: ev.day.cost }, { order: order.join(','), transfer: q.transfer?.after ?? 0 }); }} />}
-      {cur === 5 && <Advanced3 {...planProps} runs={q.runs} cleared={q.advanced} onClear={(w) => set((x) => { if (!x.advanced.includes(w)) x.advanced.push(w); })} history={history} />}
+      {cur === 2 && <EarlyBoard id="stage03" backLabel="病院からの連絡（メーター）にもどる" onBack={() => setCur(0)} onDone={() => go(3)} />}
+      {cur === 3 && <EarlyPuzzle id="stage03" hasKey={hasKey} onDone={() => go(4)} />}
+      {cur === 4 && <S3Plan {...planProps} weather={S3_MAIN} onRan={() => go(5)} />}
+      {cur === 5 && <S3Result key={q.runs.length} plan={q.plan} order={order} weather={S3_MAIN} run={q.runs.filter((r) => !r.scenario || r.scenario === S3_MAIN).slice(-1)[0]} history={history} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(4)} onNext={() => go(6)} nextLabel="次へ：雨で風のない日でもためす" />}
+      {cur === 6 && <S3Transfer {...planProps} transfer={q.transfer} history={history} hasKey={hasKey} onSave={(t) => set((x) => { x.transfer = t; })}
+        onKey={() => { reach(7); const ev = s3Evaluate(q.plan, order, S3_MAIN); giveKey('stage03', q.plan, { 足りない電気: ev.day.short, 費用: ev.day.cost }, { order: order.join(','), transfer: q.transfer?.after ?? 0 }); }} />}
+      {cur === 7 && <Advanced3 {...planProps} runs={q.runs} cleared={q.advanced} onClear={(w) => set((x) => { if (!x.advanced.includes(w)) x.advanced.push(w); })} history={history} />}
     </QuestShell>
   );
 }

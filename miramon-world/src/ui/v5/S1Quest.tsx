@@ -1,5 +1,6 @@
 // v5.1 第1ステージ「消えた食料のなぞ」— 現地調査の探偵ゲーム ＋ 動く物流ライン。
-// 市場の異変 → 地図の5地点を自由順で調査 → 推理ボード（矢印ごとに根拠→検証）→ 物流ラインで作戦・実行 → 結果 → 別の日（転用）→ 鍵。
+// 市場の異変 → 地図の5地点を自由順で調査 → 推理ボード（v6 final：事実→原因→影響の3列）→ 解決パズル（1つの原因に複数のミラモン）
+// → 物流ラインで作戦・実行 → 結果 → 別の日（転用）→ 鍵。
 import { useState } from 'react';
 import { Btn } from '../components/common';
 import { Art } from '../components/Art';
@@ -12,16 +13,17 @@ import { AFTER_PROBLEMS, S1_FUTURE_GOAL } from '../../core/v5/regionlinks';
 import { Hint5, Msg, RegionLinkCards } from './common5';
 import { giveKey, QuestShell, useQuest } from './questKit';
 import { S1Field } from './S1Field';
-import { HYPOS, S1Reason } from './S1Reason';
+import { HYPOS } from './S1Reason';
+import { EarlyBoard, EarlyPuzzle } from '../v6/Early6';
 import { FlowLine } from './FlowLine';
 import { S1Plan, S1Result, S1Transfer, marksOf } from './S1Plan';
 
-const LABELS = ['市場の異変', '現地調査', '推理ボード', '物流ライン', '結果', '別の日', '発展（任意）'];
+const LABELS = ['市場の異変', '現地調査', '推理ボード', '解決パズル', '物流ライン', '結果', '別の日', '発展（任意）'];
 
 export function S1Quest() {
   const { g, q, set, reach } = useQuest('stage01');
   const hasKey = g.save.v4?.regions?.stage01 === 'planApproved' || !!g.save.v4?.approved?.stage01;
-  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 6 : Math.min(q.phase, 5));
+  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 7 : Math.min(q.phase, 6));
   const [fieldAt, setFieldAt] = useState<SiteId | undefined>(undefined);
   const go = (n: number) => { sfx('click'); reach(n); setCur(n); };
   const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
@@ -32,16 +34,15 @@ export function S1Quest() {
       {cur === 0 && <Mystery hypo={q.hypo} onHypo={(h) => set((x) => { x.hypo = h; })} onNext={() => go(1)} />}
       {cur === 1 && <S1Field key={fieldAt ?? 'map'} start={fieldAt} talked={q.talked} found={q.found} visitOrder={q.visitOrder ?? []} firstWhy={q.firstWhy}
         onVisit={(s) => add('visitOrder', s)} onWhy={(w) => set((x) => { x.firstWhy = w; })} onTalk={(t) => add('talked', t)} onFind={(d) => add('found', d)} onNext={() => { setFieldAt(undefined); go(2); }} />}
-      {cur === 2 && <S1Reason found={q.found} talked={q.talked} arrows={q.arrows} settled={q.settled} hypo={q.hypo} hypoAfter={q.hypoAfter} checks={q.checks ?? 0}
-        onArrows={(a) => set((x) => { x.arrows = a; })} onSettle={(c) => set((x) => { if (!x.settled.includes(c)) x.settled.push(c); })} onHypoAfter={(h) => set((x) => { x.hypoAfter = h; })}
-        onCheck={() => set((x) => { x.checks = (x.checks ?? 0) + 1; })} onField={(s) => { setFieldAt(s); setCur(1); }}
-        onNext={() => { set((x) => { if (!x.discoveries.includes('food:many-causes')) x.discoveries.push('food:many-causes'); }); store.setSave((sv) => { sv.flags['s1.board'] = true; }); go(3); }} />}
-      {cur === 3 && <S1Plan owned={owned} links={g.save.techs} found={q.found} plan={q.plan} runs={q.runs.length} onPlan={(p) => set((x) => { x.plan = p; })} onRan={() => go(4)} />}
-      {cur === 4 && <S1Result plan={q.plan} lastRun={q.runs[q.runs.length - 1]} history={history} owned={owned} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(3)} passed={q.passed} onNext={() => go(5)} />}
-      {cur === 5 && <S1Transfer plan={q.plan} owned={owned} links={g.save.techs} transfer={q.transfer} history={history} hasKey={hasKey}
+      {cur === 2 && <EarlyBoard id="stage01" backLabel="現地調査にもどる" onBack={() => { setFieldAt(undefined); setCur(1); }}
+        onDone={() => { set((x) => { if (!x.discoveries.includes('food:many-causes')) x.discoveries.push('food:many-causes'); }); store.setSave((sv) => { sv.flags['s1.board'] = true; }); go(3); }} />}
+      {cur === 3 && <EarlyPuzzle id="stage01" hasKey={hasKey} onDone={() => go(4)} />}
+      {cur === 4 && <S1Plan owned={owned} links={g.save.techs} found={q.found} plan={q.plan} runs={q.runs.length} onPlan={(p) => set((x) => { x.plan = p; })} onRan={() => go(5)} />}
+      {cur === 5 && <S1Result plan={q.plan} lastRun={q.runs[q.runs.length - 1]} history={history} owned={owned} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(4)} passed={q.passed} onNext={() => go(6)} />}
+      {cur === 6 && <S1Transfer plan={q.plan} owned={owned} links={g.save.techs} transfer={q.transfer} history={history} hasKey={hasKey}
         onSave={(t) => set((x) => { x.transfer = t; })}
-        onKey={() => { reach(6); const ev = s1Evaluate(q.plan); giveKey('stage01', q.plan, { 食べられる量: ev.flow.eaten, 費用: ev.flow.cost }, { transfer: q.transfer?.after ?? 0 }); }} />}
-      {cur === 6 && <Future1 plan={q.plan} cleared={q.advanced.includes('future')} onClear={() => set((x) => { if (!x.advanced.includes('future')) x.advanced.push('future'); })} onEdit={() => setCur(3)} />}
+        onKey={() => { reach(7); const ev = s1Evaluate(q.plan); giveKey('stage01', q.plan, { 食べられる量: ev.flow.eaten, 費用: ev.flow.cost }, { transfer: q.transfer?.after ?? 0 }); }} />}
+      {cur === 7 && <Future1 plan={q.plan} cleared={q.advanced.includes('future')} onClear={() => set((x) => { if (!x.advanced.includes('future')) x.advanced.push('future'); })} onEdit={() => setCur(4)} />}
     </QuestShell>
   );
 }

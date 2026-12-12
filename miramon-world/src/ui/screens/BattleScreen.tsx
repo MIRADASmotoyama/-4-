@@ -130,7 +130,7 @@ export function BattleScreen() {
   const party = given.length ? given : [g.save.partner, g.save.companion, ...ownedIds()].filter((x, i, a): x is MonsterId => !!x && !g.save.monsters[x]?.borrowed && a.indexOf(x) === i).slice(0, PARTY_MAX);
   // v5: the weakness is already known when the region investigation reached the planning step
   const v6 = isV6Stage(stage);
-  const weakKnown = v6 ? stepIndex(region6r(g.save, stage).step) >= stepIndex('puzzle') : (g.save.v5?.quests?.[stage]?.phase ?? 0) >= 3;
+  const weakKnown = v6 ? stepIndex(region6r(g.save, stage).step) >= stepIndex('puzzle') : (g.save.v5?.quests?.[stage]?.phase ?? 0) >= 4 /* v6 final: the region's own game step */;
   // v5.1: the region investigation (needed for the key) lets the child see the boss's next move without a forced guess
   const foresight = !g.save.flags['v51.legacy'];
   const support = v6 ? (mode === 'final' ? support6(g.save, stage) : null) : foresight && mode === 'final' ? bossSupportFor(stage, g.save.v5?.quests?.[stage]?.plan ?? []) : null;

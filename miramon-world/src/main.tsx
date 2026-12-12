@@ -10,6 +10,7 @@ import './styles/v4.css';
 import './styles/v5.css';
 import './styles/v51.css';
 import './styles/v6.css';
+import './styles/v6final.css';
 import { App } from './App';
 
 async function boot() {

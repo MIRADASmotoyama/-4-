@@ -1,0 +1,33 @@
+/* v6 final (2026-12-12): several Miramon on one cause — main slot + 2 helper sockets, helper chips, links, contributions. */
+.p6-cause { display: flex; flex-direction: column; gap: 6px; border-radius: 18px; padding: 4px; background: rgba(255, 255, 255, .55); }
+.p6-cause .p6-slot { min-height: 118px; }
+.p6-role { margin-left: 6px; font-size: 12px; background: #2a5bd7; color: #fff; border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
+.p6-helps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.p6-help { min-height: 56px; display: flex; align-items: center; gap: 4px; border: 3px dashed #7a86a8; border-radius: 14px; background: #fff; padding: 4px 6px; font-weight: 800; font-size: 14px; text-align: left; line-height: 1.7; cursor: pointer; }
+.p6-help.filled { border-style: solid; border-color: var(--ink); background: #fff6d6; }
+.p6-help.fit { box-shadow: 0 0 0 4px #8fdc6a; }
+.p6-help.nofit { opacity: .5; }
+.p6-help img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.p6-help em { display: block; font-style: normal; font-size: 12px; }
+.p6-evo { display: inline-block; margin-left: 4px; font-style: normal; font-size: 11px; background: #7a3cf0; color: #fff; border-radius: 6px; padding: 0 5px; }
+.p6-links { display: flex; flex-direction: column; gap: 3px; }
+.p6-link { font-size: 13px; font-weight: 800; border-radius: 8px; padding: 2px 6px; line-height: 1.7; background: #eef1f8; color: #4a5470; }
+.p6-link.active { background: #fff1b8; color: #6b4a00; border: 2px solid #f5a800; }
+.p6-cap { font-size: 12px; color: #4a5470; font-weight: 700; line-height: 1.7; }
+.p6-chips { font-weight: 900; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.p6-chips i { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--ink); background: #fff; display: inline-block; transform: rotate(45deg); margin: 0 4px; }
+.p6-chips i.u { background: #8fdc6a; }
+.p6-contrib { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.p6-contrib span { background: #fff; border: 2px solid #2f9e44; border-radius: 10px; padding: 1px 8px; font-size: 14px; line-height: 1.8; }
+.p6-contrib span.capped { border-color: #f08c00; }
+.p6-piece small { line-height: 1.7; }
+/* ミラ博士のナビ（目的 → 操作 → 見るところ） */
+.mnav { display: flex; gap: 8px; align-items: flex-start; background: #eaf6ff; border: 3px solid var(--ink); border-radius: 16px; padding: 6px 8px; }
+.mnav > img { width: 56px; height: 56px; object-fit: contain; flex: none; background: #fff; border: 3px solid var(--ink); border-radius: 50%; }
+.mnav ol { flex: 1; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.mnav li.m6-bubble { font-size: 16px; padding: 4px 10px; line-height: 1.9; }
+.mnav .btn { flex: none; align-self: center; min-height: 44px; }
+.mnav-open { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; border: 2px solid var(--ink); border-radius: 22px; background: #fff; font-weight: 900; padding: 2px 12px 2px 4px; cursor: pointer; }
+.mnav-open img { width: 36px; height: 36px; object-fit: contain; }
+.early-missing { background: #fff6d6; border: 3px dashed #f08c00; border-radius: 14px; padding: 6px 10px; font-weight: 800; line-height: 1.9; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.early-migrated { background: #e2f7d9; border: 3px solid #2f9e44; border-radius: 14px; padding: 6px 10px; font-weight: 800; line-height: 1.9; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

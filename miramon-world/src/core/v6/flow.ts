@@ -5,7 +5,9 @@ import { addMonster } from '../engine';
 import { advance6, once6, region6, region6r, v6, v6r, type V6Step } from './state';
 import { STAGES6, V6_STAGE_IDS, type V6StageId } from '../../content/v6';
 import { checkBoard } from './board3';
-import { checkPlan, runPlan, type Placed } from './puzzle';
+import { keyOf } from './sim';
+import { checkPlan, type Placed } from './puzzle';
+import { runMulti, type Ctx, type Helpers } from './multi';
 
 export { MID4, syncOpen6 } from './open6';
 import { syncOpen6 } from './open6';
@@ -40,22 +42,32 @@ export function recruit6(s: SaveData, id: V6StageId, monster: string) {
 
 export const owned6 = (save: SaveData) => Object.entries(save.monsters).filter(([, m]) => m && !m.borrowed).map(([k]) => k);
 
+/** What the puzzle may use: own Miramon (not borrowed), their forms (evolution) and the unlocked Mira-Links. */
+export function ctx6(save: SaveData): Ctx {
+  const forms = Object.fromEntries(Object.entries(save.monsters).filter(([, m]) => m && !m.borrowed).map(([k, m]) => [k, m!.form]));
+  return { owned: owned6(save), forms, links: save.techs };
+}
+
 /** Approve the plan: it must succeed on the normal day, a reason is required; the variant result is recorded (not required). */
-export function approvePlan6(s: SaveData, id: V6StageId, placed: Placed, reason: string): boolean {
-  const st = STAGES6[id];
-  const res = runPlan(st.key, placed, owned6(s));
+export function approvePlan6(s: SaveData, id: string, placed: Placed, reason: string, helpers: Helpers = {}): boolean {
+  const k = keyOf(id);
+  const res = runMulti(k, placed, helpers, ctx6(s));
   if (!res || !res.success || !reason) return false;
-  const v = runPlan(st.key, placed, owned6(s), true);
+  const v = runMulti(k, placed, helpers, ctx6(s), true);
   const r = region6(s, id);
-  r.approved = { placed: Object.fromEntries(Object.entries(placed).filter(([, x]) => !!x)) as Record<string, string>, reason, at: Date.now(), variantOk: !!v?.success };
-  advance6(s, id, 'battle');
+  const hs = Object.fromEntries(Object.entries(helpers).filter(([, l]) => l.length));
+  r.approved = { placed: Object.fromEntries(Object.entries(placed).filter(([, x]) => !!x)) as Record<string, string>, reason, at: Date.now(), variantOk: !!v?.success, ...(Object.keys(hs).length ? { helpers: hs } : {}) };
+  if (V6_STAGE_IDS.includes(id as V6StageId)) advance6(s, id, 'battle');
   return true;
 }
-/** Editing the placement after approval removes the key (like the old regions). */
-export function editedAfterApprove6(save: SaveData, id: V6StageId, placed: Placed): boolean {
+/** Editing the placement (main or helpers) after approval removes the key (like the old regions). */
+export function editedAfterApprove6(save: SaveData, id: string, placed: Placed, helpers?: Helpers): boolean {
   const a = region6r(save, id).approved;
   if (!a) return false;
-  return Object.keys({ ...a.placed, ...placed }).some((k) => a.placed[k] !== placed[k]);
+  if (Object.keys({ ...a.placed, ...placed }).some((k) => a.placed[k] !== placed[k])) return true;
+  if (!helpers) return false;
+  const norm = (h: Helpers) => JSON.stringify(Object.entries(h).filter(([, l]) => l.length).sort());
+  return norm(a.helpers ?? {}) !== norm(helpers);
 }
 export const hasKey6 = (save: SaveData, id: string) => !!region6r(save, id).approved;
 
@@ -65,7 +77,8 @@ export function support6(save: SaveData, id: string): { label: string; text: str
   const a = region6r(save, id).approved;
   if (!st || !a) return null;
   const nodes = [...new Set(Object.keys(a.placed).map((slot) => st.supportNode[slot]).filter(Boolean))];
-  return nodes.length ? { label: '作戦で整えたしくみを動かす', text: '作戦で配置したしくみが、ボスの守りを1つずつゆるめる（仲間がいない役割は、しくみが全部カバーする）', nodes, from: Object.values(a.placed) } : null;
+  const helpers = Object.values(a.helpers ?? {}).flat();
+  return nodes.length ? { label: '作戦で整えたしくみを動かす', text: `作戦で配置したしくみが、ボスの守りを1つずつゆるめる（仲間がいない役割は、しくみが全部カバーする）${helpers.length ? '。協力したミラモンは施設を支えている' : ''}`, nodes, from: [...Object.values(a.placed), ...helpers] } : null;
 }
 
 /** Final battle won → recovery (once). */

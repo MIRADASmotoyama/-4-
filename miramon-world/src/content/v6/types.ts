@@ -42,3 +42,6 @@ export interface Stage6 {
   /** related business domains for "which business would you support?" */
   domains: string[];
 }
+
+/** what the shared puzzle screen needs from a region (stages 1–8) */
+export type PuzzleStage = Pick<Stage6, 'key' | 'board' | 'slotCause' | 'units' | 'metrics'>;

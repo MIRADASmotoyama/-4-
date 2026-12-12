@@ -1,9 +1,10 @@
 // v6 shared UI bits: Dr. Mira's navigation bubble, the region step bar, Miramon names, a temporary scene (no region art yet).
 import { bgFor, hasOfficialArt } from '../components/Art';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MONSTER_MAP } from '../../content/monsters';
 import type { MonsterId } from '../../core/types';
-import { MonImg } from '../components/common';
+import { MonImg, useGame } from '../components/common';
+import { store } from '../../core/store';
 
 export const monLabel = (id: string) => (MONSTER_MAP as Record<string, { name: string }>)[id]?.name ?? id;
 
@@ -47,4 +48,27 @@ export function Scene6({ sky, ground, children, testId, art }: { sky: string; gr
   );
 }
 
-export const fmtVal = (v: number | number[], unit: string) => (Array.isArray(v) ? `+${v[0]}${unit}（電力 −${v[1]}${unit}）` : `+${v}${unit}`);
+/** effect of a plan card / helper: s3 = electricity per time of day (朝・昼・夕方・夜), s8 = [gain, electricity it uses] */
+export function fmtVal(v: number | number[], unit: string): string {
+  if (!Array.isArray(v)) return `+${v}${unit}`;
+  if (v.length === 4) return ['朝', '昼', '夕方', '夜'].map((t, i) => `${t}+${v[i]}`).join(' ');
+  return `+${v[0]}${unit}${v[1] ? `（電気を${v[1]}使う）` : ''}`;
+}
+
+/**
+ * ミラ博士のナビ（v6 final）：はじめての画面で「目的 → 操作 → 見るところ」を3つまでの吹き出しで。
+ * 「わかった」で たたむ（セーブに記録）。たたんだ後も「?」で いつでも開ける。
+ */
+export function MiraNav({ id, steps, testId = 'mira-nav' }: { id: string; steps: string[]; testId?: string }) {
+  const g = useGame();
+  const seen = !!g.save.flags[`nav:${id}`];
+  const [open, setOpen] = useState(!seen);
+  if (!open) return <button type="button" className="mnav-open" onClick={() => setOpen(true)} data-testid={`${testId}-open`} aria-label="ミラ博士の説明をもう一度見る"><img src="assets/chars/dr_mira.webp" alt="" />？ 説明</button>;
+  return (
+    <div className="mnav" data-testid={testId} data-nav={id}>
+      <img src="assets/chars/dr_mira.webp" alt="ミラ博士" />
+      <ol>{steps.slice(0, 3).map((s, i) => <li key={i} className="m6-bubble" data-testid={`${testId}-${i}`}>{s}</li>)}</ol>
+      <button type="button" className="btn" onClick={() => { setOpen(false); store.setSave((s) => { s.flags[`nav:${id}`] = true; }); }} data-testid={`${testId}-ok`}>わかった</button>
+    </div>
+  );
+}

@@ -7,7 +7,7 @@ export type V6Region = (typeof V6_REGIONS)[number];
 export const V6_STEPS = ['arrive', 'encounter', 'field', 'board', 'recruit', 'play', 'puzzle', 'battle', 'recovery', 'story', 'invest', 'done'] as const;
 export type V6Step = (typeof V6_STEPS)[number];
 
-export interface PuzzleRun { at: number; placed: Record<string, string>; success: boolean; variant: boolean; predicted?: string; metrics: Record<string, unknown> }
+export interface PuzzleRun { at: number; placed: Record<string, string>; success: boolean; variant: boolean; predicted?: string; metrics: Record<string, unknown>; helpers?: Record<string, string[]>; added?: number }
 export interface RegionProg {
   step: V6Step;
   /** spots investigated (ids) and the board cards they unlocked (node ids) */
@@ -19,8 +19,12 @@ export interface RegionProg {
   play?: Record<string, unknown>;
   /** solution puzzle: current placement, runs (prediction recorded before each run), the approved plan + reason */
   placed: Record<string, string>;
+  /** v6 final: helpers per cause (up to 2 per cause, 2 in the region) */
+  helpers?: Record<string, string[]>;
   runs: PuzzleRun[];
-  approved?: { placed: Record<string, string>; reason: string; at: number; variantOk: boolean };
+  approved?: { placed: Record<string, string>; reason: string; at: number; variantOk: boolean; helpers?: Record<string, string[]> };
+  /** v6 final (stages 1–3): the board was rebuilt from an older save (auto-filled from the records; can be redone) */
+  migrated?: boolean;
   /** what the child thought after the region (the Miramon's story → which business to support and why) */
   story?: { liked: string; why: string; support: string };
 }

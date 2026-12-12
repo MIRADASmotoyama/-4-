@@ -15,9 +15,10 @@ import { Hint5, Msg, RegionLinkCards, Stepper } from './common5';
 import { AttemptLog } from './AttemptLog';
 import { giveKey, QuestShell, recordAttempt, useQuest } from './questKit';
 import { S2Lab } from './S2Lab';
+import { EarlyBoard, EarlyPuzzle } from '../v6/Early6';
 import { NetCanvas, S2Design, S2Result, cardLabel2, connIds } from './S2Net';
 
-const LABELS = ['村の水道', '水の実験室', '水の道の設計', '結果', '雨が降らない週', '発展（任意）'];
+const LABELS = ['村の水道', '水の実験室', '推理ボード', '解決パズル', '水の道の設計', '結果', '雨が降らない週', '発展（任意）'];
 const HYPOS = [
   { id: 'amount', label: '川の水の量が足りない' },
   { id: 'quality', label: '水がにごっていて飲めない' },
@@ -27,14 +28,14 @@ const HYPOS = [
 const VILLAGE_SPOTS = [
   { id: 'tap', label: '村の蛇口', x: 30, y: 62, find: 'x_tap', text: '蛇口をひねると、茶色い水がちょろちょろ出るだけ。' },
   { id: 'pipe', label: '古い水道管', x: 52, y: 80, find: 'x_leak', text: '古い管のつなぎ目から、水がしみ出している。送った水の半分が、とちゅうでもれているらしい。' },
-  { id: 'river', label: '川', x: 78, y: 40, text: '川には水がたっぷり。でも茶色くにごっている。' },
-  { id: 'spring', label: 'わき水', x: 14, y: 34, text: '岩のすき間から、すきとおった水が少しずつわいている。' },
+  { id: 'river', label: '川', x: 78, y: 40, find: 'x_river', text: '川には水がたっぷり。でも茶色くにごっている。' },
+  { id: 'spring', label: 'わき水', x: 14, y: 34, find: 'x_spring', text: '岩のすき間から、すきとおった水が少しずつわいている。' },
 ];
 
 export function S2Quest() {
   const { g, q, set, reach } = useQuest('stage02');
   const hasKey = !!g.save.v4?.approved?.stage02;
-  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 5 : Math.min(q.phase, 4));
+  const [cur, setCur] = useState(g.ui.overlayParams.adv && hasKey && q.plan.length ? 7 : Math.min(q.phase, 6));
   const go = (n: number) => { sfx('click'); reach(n); setCur(n); };
   const owned = (id: string) => !!g.save.monsters[id as MonsterId] && !g.save.monsters[id as MonsterId]!.borrowed;
   const addFound = (ids: string[]) => set((x) => { for (const id of ids) if (!x.found.includes(id)) x.found.push(id); });
@@ -60,12 +61,14 @@ export function S2Quest() {
     <QuestShell stage="stage02" title="水の道をつくれ" labels={LABELS} cur={cur} reached={q.phase} onGo={setCur}>
       {cur === 0 && <Village found={q.found} hypo={q.hypo} onFound={addFound} onHypo={(h) => set((x) => { x.hypo = h; })} onNext={() => go(1)} />}
       {cur === 1 && <S2Lab found={q.found} tried={q.experiment ?? []} onFound={addFound} onTry={(o) => set((x) => { x.experiment = [...(x.experiment ?? []), o].slice(-6); })} onNext={afterLab} />}
-      {cur === 2 && <S2Design {...designProps} onRan={() => go(3)} />}
-      {cur === 3 && <S2Result plan={q.plan} conn={conn} order={order} run={normalRuns.slice(-1)[0]} history={history} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(2)} onNext={() => go(4)} />}
-      {cur === 4 && <S2Transfer plan={q.plan} conn={conn} order={order} owned={owned} links={g.save.techs} transfer={q.transfer} history={history} hasKey={hasKey}
+      {cur === 2 && <EarlyBoard id="stage02" backLabel="村の水道にもどる" onBack={() => setCur(0)} onDone={() => go(3)} />}
+      {cur === 3 && <EarlyPuzzle id="stage02" hasKey={hasKey} onDone={() => go(4)} />}
+      {cur === 4 && <S2Design {...designProps} onRan={() => go(5)} />}
+      {cur === 5 && <S2Result plan={q.plan} conn={conn} order={order} run={normalRuns.slice(-1)[0]} history={history} priority={q.priority} onPriority={(a) => set((x) => { x.priority = a; })} onRetry={() => setCur(4)} onNext={() => go(6)} />}
+      {cur === 6 && <S2Transfer plan={q.plan} conn={conn} order={order} owned={owned} links={g.save.techs} transfer={q.transfer} history={history} hasKey={hasKey}
         onSave={(t) => set((x) => { x.transfer = t; })}
-        onKey={() => { reach(5); const ev = s2Evaluate(q.plan, order); giveKey('stage02', q.plan, { 家庭の水: ev.flow.homes, 全体: ev.flow.served, 費用: ev.flow.cost }, { order, transfer: q.transfer?.after ?? 0 }); }} />}
-      {cur === 5 && <Advanced2 {...designProps} cleared={q.advanced} onClear={(sc) => set((x) => { if (!x.advanced.includes(sc)) x.advanced.push(sc); if (!x.discoveries.includes(`water:${sc}`)) x.discoveries.push(`water:${sc}`); })} />}
+        onKey={() => { reach(7); const ev = s2Evaluate(q.plan, order); giveKey('stage02', q.plan, { 家庭の水: ev.flow.homes, 全体: ev.flow.served, 費用: ev.flow.cost }, { order, transfer: q.transfer?.after ?? 0 }); }} />}
+      {cur === 7 && <Advanced2 {...designProps} cleared={q.advanced} onClear={(sc) => set((x) => { if (!x.advanced.includes(sc)) x.advanced.push(sc); if (!x.discoveries.includes(`water:${sc}`)) x.discoveries.push(`water:${sc}`); })} />}
     </QuestShell>
   );
 }

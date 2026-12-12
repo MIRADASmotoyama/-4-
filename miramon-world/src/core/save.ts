@@ -8,10 +8,13 @@ import { emptyV4, sanitizeV4 } from './v4';
 import { emptyV5, sanitizeV5 } from './v5/state';
 import { emptyV6, sanitizeV6 } from './v6/state';
 import { syncOpen6 } from './v6/open6';
+import { MIGRATION_FLAG, migrateEarly } from './v6/early';
 import { LINK_ALIASES } from '../content/pack';
 
 export const SAVE_KEY = 'miramon-world/save/v1';
 export const BACKUP_KEY = 'miramon-world/save/v1.bak';
+/** the raw save as it was before the v6-final migration (written once, never overwritten) */
+export const PRE_V6F_KEY = 'miramon-world/save/v1.before-v6final';
 export const SETTINGS_KEY = 'miramon-world/settings/v1';
 export const CURRENT_VERSION = 1;
 export const START_MIRA = 200; // provisional spec value
@@ -46,7 +49,7 @@ export function newSave(): SaveData {
     seen: [],
     techs: [],
     clues: [],
-    flags: {},
+    flags: { [MIGRATION_FLAG]: true }, // made with v6 final: stages 1–3 already use the new steps
     stages: { prologue: 'open', stage01: 'locked', stage02: 'locked', stage03: 'locked' },
     stageBest: {},
     mira: START_MIRA,
@@ -185,6 +188,8 @@ export function sanitize(raw: unknown): SaveData | null {
   else delete out.v6;
   // regions 4–8 open from the progress already made (stage03 cleared → 4–7 open); never closes anything
   syncOpen6(out);
+  // ---- 2026-12-12 v6 final: stages 1–3 on the shared 3-column board + puzzle (once; nothing is lost)
+  migrateEarly(out);
   return out;
 }
 
@@ -222,10 +227,23 @@ export function loadSave(storage: KVStorage | null = defaultStorage()): LoadResu
     }
   };
   const m = parse(main);
+  if (m && main) backupBeforeMigration(storage, main);
   if (m) return { status: 'ok', save: m };
   const b = parse(bak);
   if (b) return { status: 'recovered', save: b };
   return { status: 'corrupt' };
+}
+
+/** Keep a copy of a save made before v6 final (only once; the migration itself never changes the stored copy). */
+function backupBeforeMigration(storage: KVStorage, main: string) {
+  try {
+    if (storage.getItem(PRE_V6F_KEY)) return;
+    const raw = JSON.parse(main) as { flags?: Record<string, unknown> };
+    if (raw?.flags?.[MIGRATION_FLAG]) return;
+    storage.setItem(PRE_V6F_KEY, main);
+  } catch {
+    /* a broken save is handled by the caller */
+  }
 }
 
 export function hasSave(storage: KVStorage | null = defaultStorage()): boolean {

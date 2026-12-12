@@ -7,7 +7,7 @@ import { store } from '../../core/store';
 import { sfx } from '../../core/audio';
 import { stage6, type V6StageId } from '../../content/v6';
 import { advance6, region6, region6r, stepIndex, type V6Step } from '../../core/v6/state';
-import { approvePlan6, arrive6, clear6, editedAfterApprove6, owned6, recruit6, saveStory6, visitSpot } from '../../core/v6/flow';
+import { approvePlan6, arrive6, clear6, ctx6, editedAfterApprove6, owned6, recruit6, saveStory6, visitSpot } from '../../core/v6/flow';
 import { practiceBuy, practiceReset } from '../../core/v6/finance6';
 import { Board3View } from './Board3View';
 import { Puzzle6 } from './Puzzle6';
@@ -19,6 +19,7 @@ import { Play6Clinic } from './plays/Play6Clinic';
 import { Play7Hazard } from './plays/Play7Hazard';
 import { Play8Diorama } from './plays/Play8Diorama';
 import { Ending6 } from './Ending6';
+import type { SaveData } from '../../core/types';
 
 const UI_STEPS: V6Step[] = ['arrive', 'field', 'board', 'recruit', 'play', 'puzzle', 'battle', 'recovery', 'story', 'invest'];
 const PLAYS = { stage04: Play4Harbor, stage05: Play5Line, stage06: Play6Clinic, stage07: Play7Hazard, stage08: Play8Diorama } as const;
@@ -34,6 +35,12 @@ export function Quest6Screen() {
   const set = (f: Parameters<typeof store.setSave>[0]) => { store.setSave(f); saveNow(); };
   const go = (to: V6Step) => { sfx('click'); set((s) => advance6(s, id, to)); setCur(to); };
   const owned = owned6(g.save);
+  const c6 = ctx6(g.save);
+  /** changing the plan after approval removes the key (before the battle is won) */
+  const unapprove = (s: SaveData) => {
+    const r = region6(s, id);
+    if (r.approved && editedAfterApprove6(s, id, r.placed, r.helpers ?? {}) && stepIndex(r.step) <= stepIndex('battle')) { r.approved = undefined; r.step = 'puzzle'; toast('作戦を変えたので、作戦の鍵は使えなくなった。もう一度決めよう'); }
+  };
   const Play = PLAYS[id];
   if (prog.step === 'done' && id === 'stage08' && g.ui.overlayParams.ending) return <Ending6 />;
   return (
@@ -50,14 +57,16 @@ export function Quest6Screen() {
         {cur === 'recruit' && <Recruit6 st={st} owned={owned} onRecruit={(m) => { set((s) => recruit6(s, id, m)); toast('なかまになった！'); }} onNext={() => go('play')} />}
         {cur === 'play' && <Play done={stepIndex(prog.step) > stepIndex('play')} onDone={(r) => { set((s) => { region6(s, id).play = r; }); go('puzzle'); }} />}
         {cur === 'puzzle' && (
-          <Puzzle6 st={st} owned={owned} placed={prog.placed} runs={prog.runs} found={prog.found} approved={!!prog.approved && !editedAfterApprove6(g.save, id, prog.placed)}
+          <Puzzle6 st={st} owned={owned} placed={prog.placed} helpers={prog.helpers ?? {}} forms={c6.forms} links={c6.links} runs={prog.runs} found={prog.found}
+            approved={!!prog.approved && !editedAfterApprove6(g.save, id, prog.placed, prog.helpers ?? {})}
             onPlaced={(p) => set((s) => {
               const r = region6(s, id);
               r.placed = Object.fromEntries(Object.entries(p).filter(([, v]) => !!v)) as Record<string, string>;
-              if (r.approved && editedAfterApprove6(s, id, r.placed) && stepIndex(r.step) <= stepIndex('battle')) { r.approved = undefined; r.step = 'puzzle'; toast('作戦を変えたので、作戦の鍵は使えなくなった。もう一度決めよう'); }
+              unapprove(s);
             })}
+            onHelpers={(h) => set((s) => { const r = region6(s, id); r.helpers = Object.fromEntries(Object.entries(h).filter(([, l]) => l.length)); unapprove(s); })}
             onRun={(run) => set((s) => { const r = region6(s, id); r.runs = [...r.runs.slice(-29), run]; })}
-            onApprove={(reason) => { let ok = false; set((s) => { ok = approvePlan6(s, id, region6(s, id).placed, reason); }); if (ok) { toast('作戦の鍵を手に入れた！'); setCur('battle'); } }} />
+            onApprove={(reason) => { let ok = false; set((s) => { const r = region6(s, id); ok = approvePlan6(s, id, r.placed, reason, r.helpers ?? {}); }); if (ok) { toast('作戦の鍵を手に入れた！'); setCur('battle'); } }} />
         )}
         {cur === 'battle' && <Brief6 st={st} onGo={() => openScreen('party', { stage: id, mode: 'final' })} />}
         {cur === 'recovery' && <Recovery6 st={st} prog={prog} onNext={() => go('story')} />}
