@@ -20,7 +20,7 @@ export function Board7(p: BoardProps) {
 
 /** how to play, shown before the board (one line per engine) */
 export const HOW7: Record<GameType, string> = {
-  sort: 'カードをタップしてえらび、入れたい箱をタップしよう。',
+  sort: 'カードをタップしてえらび、入れたい箱をタップしよう。箱の中のカードをタップすると外せるよ。',
   schedule: '品物をタップしてえらび、置く場所をタップ。場所には入る量の上限があるよ。',
   order: 'はじめにすることから順番にタップしよう。まちがえたら「一つもどす」。',
   evidence: '役に立つと思うカードを全部タップしよう。もう一度タップで外せるよ。',
@@ -46,7 +46,7 @@ function SortBoard({ c, v, set, seed, marks }: BoardProps) {
         {k.groups.map((g, gi) => (
           <div key={g} className={`b7-bin ${sel !== null ? 'target' : ''}`} data-testid={`b7-bin-${gi}`} role="button" tabIndex={0} onClick={() => put(g)} onKeyDown={(e) => { if (e.key === 'Enter') put(g); }}>
             <b>{g}</b>
-            {order.filter((i) => a[i] === g).map((i) => <button key={i} type="button" className={`b7-card small ${correct ? (correct[i] ? 'good' : 'bad') : ''}`} data-testid={`b7-placed-${i}`} onClick={(e) => { e.stopPropagation(); const n = [...a]; n[i] = null; set(n); }}>{k.items[i].label}</button>)}
+            {order.filter((i) => a[i] === g).map((i) => <button key={i} type="button" className={`b7-card small ${correct ? (correct[i] ? 'good' : 'bad') : ''}`} data-testid={`b7-placed-${i}`} onClick={(e) => { e.stopPropagation(); if (sel !== null) { put(g); return; } const n = [...a]; n[i] = null; set(n); }}>{k.items[i].label}</button>)}
           </div>
         ))}
       </div>
@@ -76,7 +76,7 @@ function ScheduleBoard({ c, v, set, seed, marks }: BoardProps) {
           <div key={b.label} className={`b7-bin ${sel !== null ? 'target' : ''} ${loads[bi] > b.capacity ? 'over' : ''}`} data-testid={`b7-bin-${bi}`} role="button" tabIndex={0} onClick={() => put(b.label)} onKeyDown={(e) => { if (e.key === 'Enter') put(b.label); }}>
             <b>{b.label}</b>
             <div className="b7-meter"><i style={{ width: `${Math.min(100, (loads[bi] / b.capacity) * 100)}%` }} /><span>{loads[bi]} / {b.capacity}</span></div>
-            {order.filter((i) => a[i] === b.label).map((i) => <button key={i} type="button" className={`b7-card small ${allowed ? (allowed[i] ? 'good' : 'bad') : ''}`} data-testid={`b7-placed-${i}`} onClick={(e) => { e.stopPropagation(); const n = [...a]; n[i] = null; set(n); }}>{k.items[i].label}（{k.items[i].size}）</button>)}
+            {order.filter((i) => a[i] === b.label).map((i) => <button key={i} type="button" className={`b7-card small ${allowed ? (allowed[i] ? 'good' : 'bad') : ''}`} data-testid={`b7-placed-${i}`} onClick={(e) => { e.stopPropagation(); if (sel !== null) { put(b.label); return; } const n = [...a]; n[i] = null; set(n); }}>{k.items[i].label}（{k.items[i].size}）</button>)}
           </div>
         ))}
       </div>

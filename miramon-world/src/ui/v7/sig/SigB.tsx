@@ -155,7 +155,7 @@ function DroPlay({ c, plan, set }: PlayProps) {
 const dro: SigModule = {
   rules: (c) => [`${c.required.map((k: string) => SPOT[k]).join('と')}を撮影して、基地に帰ろう。`, '1マス動くと電池1、撮影も電池1。上下左右に1マスずつ。飛行禁止のマスには入れない。', c.pad ? `とちゅうの充電パッドで1回だけ +${c.charge} できる（電池は最大${c.battery}）。` : 'ゆるされた場所だけを飛ぶよ。'],
   init: () => ({ actions: [] }),
-  complete: (c, p) => { const s = droState(c, p.actions); return p.actions.length > 0 && (s.key === '0,0' || s.battery <= 0); },
+  complete: (_c, p) => p.actions.length > 0,
   Play: DroPlay,
   hint: (c, p) => {
     const s = droState(c, p.actions);

@@ -24,6 +24,7 @@ async function skipGuide(page: Page) {
 }
 
 test.describe.configure({ timeout: 300_000 });
+test.use({ actionTimeout: 15_000 });
 
 test('部屋：初回の案内 → 相棒と最初のゲーム → 親密度と経験値 → 部屋 → 冒険の同じ場所へ（二重報酬なし）', async ({ page }) => {
   await boot(page, townSave(['tech', 'agri']));
@@ -89,7 +90,9 @@ test('部屋：すべての入口（家具10か所＋上のボタン）が開き
   const expectOpen: Record<string, string> = { desk: 'room-desk', shelf: 'zukan', back: 'room-keepsakes', board: 'notebook', chest: 'bag', device: 'lab', map: 'room-depart', bed: 'room-bed', cushion: 'room-cushion', carpet: 'room-carpet' };
   for (const [spot, id] of Object.entries(expectOpen)) {
     for (const how of ['spot', 'btn']) {
-      await page.click(T(`room-${how}-${spot}`));
+      // the carpet area is shared with the monsters standing on it: tap its free corner
+      if (how === 'spot' && spot === 'carpet') await page.getByTestId('room-spot-carpet').click({ position: { x: 20, y: 20 } });
+      else await page.click(T(`room-${how}-${spot}`));
       const u = await ui(page);
       if (id.startsWith('room-')) {
         await expect(page.getByTestId(id)).toBeVisible();
@@ -154,7 +157,7 @@ for (const mon of ALL) {
     await expect(page.getByTestId('r7-retry')).toBeVisible();
     await expect(page.getByTestId('r7-retry')).toContainText('ヒント');
     await page.screenshot({ path: `${SHOTS}/sig_${mon}_fail.png` });
-    await page.click(T('sig7-reset'));
+    await page.click(T('sig7-retry')); await page.click(T('sig7-reset'));
     await playSig(page, c1, c1.exampleSolution);
     await expect(page.getByTestId('r7-success')).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/sig_${mon}_success.png` });
