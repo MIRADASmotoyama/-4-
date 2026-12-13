@@ -1,0 +1,180 @@
+{
+ "STYLE": "Anime cel-shading, clean dark navy (#1d2b53) outlines, bright saturated colors, cheerful kids adventure-game style matching MIRAMON WORLD (references/01_title_preferred, docs/design/2026-11-30). No text, no letters, no logos.",
+ "prompts": [
+  {
+   "id": "work.aqua.stage01",
+   "file": "public/assets/work/aqua_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Aquamon guiding a stream of water from a reservoir along a stone irrigation channel toward green farm fields. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.aqua.stage02",
+   "file": "public/assets/work/aqua_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Aquamon pouring muddy river water into a filtration tank, clear water flowing out the other side. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.aqua.stage03",
+   "file": "public/assets/work/aqua_stage03.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Aquamon directing a river current to spin a small hydroelectric water wheel. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.seed.stage01",
+   "file": "public/assets/work/seed_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Seedmon planting drought-resistant seedlings in a dry field, the sprouts growing strong. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.tech.stage01",
+   "file": "public/assets/work/tech_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Techmon holding a tablet showing crop charts while directing an automated farm machine. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.tech.stage02",
+   "file": "public/assets/work/tech_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Techmon operating a water purifier control panel, checking water-quality gauges. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.tech.stage03",
+   "file": "public/assets/work/tech_stage03.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Techmon managing a large battery bank and a smart power control screen. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.dro.stage01",
+   "file": "public/assets/work/dro_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Dromon flying over farm fields scanning the crops with a light beam. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.dro.stage02",
+   "file": "public/assets/work/dro_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Dromon flying along a water pipeline spotting a small leak. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.dro.mission",
+   "file": "public/assets/work/dro_mission.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Dromon carrying a small cooled medicine box over a narrow mountain path. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.friz.stage01",
+   "file": "public/assets/work/friz_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Frizmon cooling a vegetable storage room with frosty air, crates staying fresh. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.friz.mission",
+   "file": "public/assets/work/friz_mission.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Frizmon keeping a medicine cooler box cold with a gentle frosty breath. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.ener.stage01",
+   "file": "public/assets/work/ener_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Enermon sending electricity through a cable to a storage refrigerator. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.ener.stage03",
+   "file": "public/assets/work/ener_stage03.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Enermon in front of solar panels at noon, sunlight turning into sparks of power. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.logi.stage01",
+   "file": "public/assets/work/logi_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Logimon loading vegetable crates onto a delivery truck heading to a market, a route map nearby. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.logi.stage02",
+   "file": "public/assets/work/logi_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Logimon laying out a pipeline route toward a village. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.logi.mission",
+   "file": "public/assets/work/logi_mission.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Logimon carrying a medicine box along a winding mountain road to a village. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.link.stage01",
+   "file": "public/assets/work/link_stage01.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Linkmon connecting a farm, a warehouse and a market with glowing signal lines. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.link.stage02",
+   "file": "public/assets/work/link_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Linkmon collecting signals from pipe sensors and sending an alert. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.link.stage03",
+   "file": "public/assets/work/link_stage03.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Linkmon sending messages to houses and linking neighborhood batteries. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.cure.stage02",
+   "file": "public/assets/work/cure_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Curemon testing a water sample with a test tube, removing germs. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.cure.mission",
+   "file": "public/assets/work/cure_mission.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Curemon gently checking a villager's health and handing over medicine. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.gear.stage02",
+   "file": "public/assets/work/gear_stage02.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Gearmon repairing a broken water pipe with a wrench, the leak stopping. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.gear.stage03",
+   "file": "public/assets/work/gear_stage03.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Gearmon assembling a wind turbine and attaching its blades. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  },
+  {
+   "id": "work.coin.stage03",
+   "file": "public/assets/work/coin_stage03.webp",
+   "size": "1600x900",
+   "transparent": false,
+   "prompt": "Work scene for a kids' educational game: Coinmon holding a budget plan chart showing reduced power use and cost. Keep the monster's official design, colors and proportions exactly as the reference art. Soft simple background, readable at small size. [STYLE]"
+  }
+ ]
+}

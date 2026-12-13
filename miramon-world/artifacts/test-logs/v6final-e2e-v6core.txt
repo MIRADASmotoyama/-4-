@@ -1,0 +1,37 @@
+
+Running 30 tests using 1 worker
+
+[1/30] [pc] › tests/e2e/v5-quest.spec.ts:12:1 › 第1ステージ v5.1：現地調査→推理ボード（根拠つき検証）→物流ライン→結果→別の日（転用）→鍵
+[2/30] [pc] › tests/e2e/v5-quest.spec.ts:50:1 › 第1ステージ v5.1：到着するとグラントルの「つる」イベント（戦闘画面ではない）→ほどくと地図にもどる
+[3/30] [pc] › tests/e2e/v5-quest.spec.ts:72:1 › 推理ボード（第1ステージも3列）：となりの列だけ・うわさは記録と合わない・未調査の記録は現地へもどれる
+[4/30] [pc] › tests/e2e/v5-quest.spec.ts:100:1 › 第1ステージ：生産だけをふやす作戦では解決しない（あたえられた予算内）
+[5/30] [pc] › tests/e2e/v5-quest.spec.ts:115:1 › 第2ステージ v5.1：村の蛇口→実験室（検査・ビーカー）→水の道キャンバス→結果→雨が降らない週→鍵→発展
+[6/30] [pc] › tests/e2e/v5-quest.spec.ts:131:1 › 第2ステージ v5.1：家庭を畑・工場用の線につなぐと、流せるが「検査していない水」として失敗が見える
+[7/30] [pc] › tests/e2e/v5-quest.spec.ts:147:1 › 第3ステージ v5.1：病院からの連絡→メーター→制御室→計画→時間ごとに動かす→雨で風のない日→鍵→発展
+[8/30] [pc] › tests/e2e/v5-quest.spec.ts:161:1 › 第3ステージ v5.1：時間を進めるまで結果は見えない。病院を最後にすると病院が停電する
+[9/30] [pc] › tests/e2e/v5-quest.spec.ts:176:1 › なかまミッション：クイズではなく得意分野を使う。まちがえても説明が出てやり直せる
+[10/30] [pc] › tests/e2e/v5-quest.spec.ts:193:1 › ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録
+[11/30] [pc] › tests/e2e/v5-quest.spec.ts:222:1 › 投資 v5.1：同じ事業によい知らせと心配な知らせ→カードを分けてつなぐ→分からないこと→幅で予想→一部だけ→判断の質（損益とは別）
+[12/30] [pc] › tests/e2e/v5-quest.spec.ts:257:1 › 投資（v5.1以前のセーブ）：調べて理由を記録するまで買えない。投資しない判断も記録できる
+[13/30] [pc] › tests/e2e/v5-quest.spec.ts:279:1 › ボス戦 v5.1：調査ずみなら予告が最初から見える（予想は強制しない）・作戦の設備で支援・専門の仕事で勝つ
+[14/30] [pc] › tests/e2e/v5-quest.spec.ts:314:1 › ボス戦（v5.1以前のセーブ）：予想してから予告を見る。予想しないで見ることもできる
+[15/30] [pc] › tests/e2e/v5-quest.spec.ts:327:1 › 古いセーブ（v5の記録なし）でも読みこめて、探究ミッションを始められる
+[16/30] [pc] › tests/e2e/v5-quest.spec.ts:347:3 › iPad（1024×768） › 探究ミッションのボタンは実寸 44px 以上・はみ出しなし
+[17/30] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage04: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[18/30] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage05: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[19/30] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage06: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[20/30] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage07: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[21/30] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage08: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[22/30] [pc] › tests/e2e/v6-regions.spec.ts:30:1 › world map: stage03 cleared opens 4–7 in any order; 8 opens after all four; old saves keep their progress
+[23/30] [pc] › tests/e2e/v6-regions.spec.ts:44:1 › Gold City: split 3,000 (not investing is allowed), 4 news days, again
+[24/30] [pc] › tests/e2e/v6final.spec.ts:18:3 › 第1地域：同じ課題を別の解き方（plain）でも解決できる（3列ボード → 解決パズル）
+[25/30] [pc] › tests/e2e/v6final.spec.ts:18:3 › 第1地域：同じ課題を別の解き方（helpers）でも解決できる（3列ボード → 解決パズル）
+[26/30] [pc] › tests/e2e/v6final.spec.ts:18:3 › 第1地域：同じ課題を別の解き方（two-on-one）でも解決できる（3列ボード → 解決パズル）
+[27/30] [pc] › tests/e2e/v6final.spec.ts:36:1 › パズル：同じ原因の主担当と協力でミラリンクが光る（未解放は理由つきで☆）・進化したミラモンは印がつく
+[28/30] [pc] › tests/e2e/v6final.spec.ts:63:1 › 古いセーブ（v6 final 以前）：鍵を持つ地域は仲間・お金・作戦を残して新しいボードへ移る。移行前のセーブは別に保存される
+[29/30] [pc] › tests/e2e/v6final.spec.ts:88:1 › 古いセーブ：鍵のない地域はボードからやり直す（集めた記録・仲間は残る）。2回目の読み込みでは移行しない
+[30/30] [pc] › tests/e2e/v6final.spec.ts:105:1 › 第4地域クリア後：発展ミッション（任意）— 協力2体・別の日・別の主担当で達成、報酬は1回だけ。クリアはそのまま
+  Slow test file: [pc] › tests/e2e/v5-quest.spec.ts (8.4m)
+  Slow test file: [pc] › tests/e2e/v6-regions.spec.ts (8.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  30 passed (20.2m)

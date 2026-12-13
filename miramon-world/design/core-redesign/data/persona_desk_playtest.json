@@ -1,0 +1,131 @@
+{
+ "kind": "机上プレイテスト（ルールで動く仮想プレイヤー）。児童のプレイテストではない",
+ "A_読むのが苦手": {
+  "policy": "各枠の一番左を選ぶ・サポート/カードなし",
+  "stage01": {
+   "key": "water=aqua farm=agri storage=friz delivery=logi support=-",
+   "success": false,
+   "out": 100,
+   "env": 83,
+   "cost": 135,
+   "failType": "budget",
+   "stars": "3/2/1"
+  },
+  "stage02": {
+   "key": "purifier=aqua pipe=gear monitor=link source=- route=A",
+   "success": false,
+   "out": 95,
+   "env": 76,
+   "cost": 95,
+   "failType": "env",
+   "stars": "2/1/3"
+  },
+  "stage03": {
+   "key": "gen=ener+aqua storage=tech saving=link",
+   "success": true,
+   "out": 100,
+   "env": 85,
+   "cost": 115,
+   "failType": "",
+   "stars": "2/2/2"
+  }
+ },
+ "B_最適化が好き": {
+  "policy": "最安の成功を探す",
+  "stage01": {
+   "key": "water=aqua farm=agri storage=- delivery=link support=coin +friz-logi",
+   "success": true,
+   "out": 90,
+   "env": 88,
+   "cost": 90,
+   "failType": "",
+   "stars": "2/3/3"
+  },
+  "stage02": {
+   "key": "purifier=tech pipe=- monitor=- source=seed route=A +agri-aqua",
+   "success": true,
+   "out": 90,
+   "env": 82,
+   "cost": 70,
+   "failType": "",
+   "stars": "2/2/3"
+  },
+  "stage03": {
+   "key": "gen=-+old:thermal storage=friz saving=tech +ener-tech",
+   "success": true,
+   "out": 104,
+   "env": 80,
+   "cost": 75,
+   "failType": "",
+   "stars": "2/2/3"
+  }
+ },
+ "C_全部のせ": {
+  "policy": "全枠＋サポート＋カード",
+  "stage01": {
+   "key": "water=aqua farm=tech storage=friz delivery=logi support=cure +agri-aqua",
+   "success": false,
+   "out": 100,
+   "env": 87,
+   "cost": 155,
+   "failType": "budget",
+   "stars": "3/2/1"
+  },
+  "stage02": {
+   "key": "purifier=aqua pipe=gear monitor=link source=seed route=B +agri-aqua",
+   "success": false,
+   "out": 100,
+   "env": 89,
+   "cost": 135,
+   "failType": "budget",
+   "stars": "3/3/1"
+  },
+  "stage03": {
+   "key": "gen=aqua+gear storage=tech saving=link +aqua-ener+ener-tech",
+   "success": false,
+   "out": 134,
+   "env": 84,
+   "cost": 150,
+   "failType": "budget",
+   "stars": "3/2/1"
+  }
+ },
+ "D_自然が好き": {
+  "policy": "各枠で環境がいちばん良い子",
+  "stage01": {
+   "key": "water=seed farm=tech storage=link delivery=dro support=cure",
+   "success": false,
+   "out": 72,
+   "env": 95,
+   "cost": 115,
+   "failType": "amount",
+   "stars": "1/3/2"
+  },
+  "stage02": {
+   "key": "purifier=cure pipe=logi monitor=link source=seed route=B",
+   "success": true,
+   "out": 93,
+   "env": 92,
+   "cost": 120,
+   "failType": "",
+   "stars": "2/3/2"
+  },
+  "stage03": {
+   "key": "gen=ener+gear storage=friz saving=tech",
+   "success": true,
+   "out": 111,
+   "env": 91,
+   "cost": 100,
+   "failType": "",
+   "stars": "3/3/3"
+  }
+ },
+ "E_時間が少ない": {
+  "policy": "全枠を埋めたプランを3回だけ当てずっぽうで試す",
+  "successAtLeastOncePct": {
+   "stage01": 32.1,
+   "stage02": 76.1,
+   "stage03": 77.6
+  }
+ }
+}

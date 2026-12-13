@@ -1,0 +1,5 @@
+id,target_path,slot
+stage02.spring,public/assets/facilities/spring.webp,fac.spring
+stage02.pipe,public/assets/facilities/pipe.webp,fac.pipe
+stage02.tank,public/assets/facilities/tank.webp,fac.tank
+stage02.village,public/assets/facilities/village.webp,fac.village

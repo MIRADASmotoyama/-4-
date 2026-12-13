@@ -1,0 +1,86 @@
+[
+  {
+    "stage": "stage01",
+    "id": "food.compare",
+    "prompt": "作物を多く育てられたけど、倉庫に入りきらない。何から改善する？",
+    "options": [
+      "保存・配送の能力も調べる",
+      "何も確認せず生産だけ増やす",
+      "市場の需要を無視する"
+    ],
+    "answerIndex": 0,
+    "explanation": "食料は生産、保存、配送がつながって初めて必要な人に届く。",
+    "art": "assets/additions/board/storage_problem.webp",
+    "writePrompt": "生産を増やす方法と食品ロスを減らす方法の違いを考え、誰にどんな影響があるか書こう。"
+  },
+  {
+    "stage": "stage01",
+    "id": "food.tradeoff",
+    "prompt": "冷蔵設備を増やすと何も考えなくてよくなる？",
+    "options": [
+      "電気や維持費も必要になる",
+      "電気は一切使わない",
+      "必ず全て売り切れる"
+    ],
+    "answerIndex": 0,
+    "explanation": "食品の保存は役立つが電力や費用も必要になる。",
+    "art": "assets/additions/board/storage_solution.webp",
+    "writePrompt": "食品ロスと電気代をどちらも考えるなら、どんな工夫ができる？"
+  },
+  {
+    "stage": "stage02",
+    "id": "water.loss",
+    "prompt": "浄水場では100Lきれいな水を作った。途中の管で30L漏れた。届く水は？",
+    "options": [
+      "100L",
+      "70L",
+      "130L"
+    ],
+    "answerIndex": 1,
+    "explanation": "100−30＝70L。浄水と水を届ける設備の両方が大切。",
+    "art": "assets/additions/board/leak.webp",
+    "writePrompt": "水をきれいにするだけでは不十分な理由を説明しよう。"
+  },
+  {
+    "stage": "stage02",
+    "id": "water.tradeoff",
+    "prompt": "使える水が少ないとき、どんな考えが役立つ？",
+    "options": [
+      "水源が増えるまで全員で使う量を増やす",
+      "設備の改善と節水を組み合わせる",
+      "漏水を確認せず水を作り続ける"
+    ],
+    "answerIndex": 1,
+    "explanation": "供給を増やす工夫と、必要な水の量を見直す工夫の両方が役立つ。",
+    "art": "assets/additions/board/water_supply.webp",
+    "writePrompt": "水が不足したとき、家庭と農家ができることを一つずつ考えよう。"
+  },
+  {
+    "stage": "stage03",
+    "id": "power.balance",
+    "prompt": "昼に余った電気があるが、夜は足りない。どう備える？",
+    "options": [
+      "昼の発電量だけを記録する",
+      "夜は太陽光で発電する",
+      "昼の余剰を蓄える、別の電源を組み合わせるなどを考える"
+    ],
+    "answerIndex": 2,
+    "explanation": "電力は時間ごとに供給と需要を合わせることが大切。",
+    "art": "assets/additions/board/storage.webp",
+    "writePrompt": "昼と夜の違いを使って、電力不足を解決する案を説明しよう。"
+  },
+  {
+    "stage": "stage03",
+    "id": "power.tradeoff",
+    "prompt": "発電所を増やす以外に、電力不足を減らす方法は？",
+    "options": [
+      "使う時間を工夫する",
+      "余った電気を捨て続ける",
+      "全員が同じ時間に多く使う"
+    ],
+    "answerIndex": 0,
+    "explanation": "節電や使う時間をずらすことも供給不足への対策になる。",
+    "art": "assets/additions/board/save_energy.webp",
+    "writePrompt": "電気を作る会社、届ける会社、使う人の協力について説明しよう。"
+  }
+]

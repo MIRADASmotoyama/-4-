@@ -1,0 +1,27 @@
+{
+  "report": [
+    {
+      "dev": "pc",
+      "allies": 3,
+      "overlapRatioSum": 0,
+      "overflowingElements": 0
+    },
+    {
+      "dev": "pc",
+      "linkTipShown": true,
+      "result": "shown"
+    },
+    {
+      "dev": "ipad",
+      "allies": 3,
+      "overlapRatioSum": 0,
+      "overflowingElements": 0
+    },
+    {
+      "dev": "ipad",
+      "linkTipShown": true,
+      "result": "shown"
+    }
+  ],
+  "errors": []
+}

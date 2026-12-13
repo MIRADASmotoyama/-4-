@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "agri-aqua",
+      "monsters": [
+        "agri",
+        "aqua"
+      ],
+      "name": "灌漑",
+      "description": "水を農地へ供給する"
+    },
+    {
+      "id": "agri-tech",
+      "monsters": [
+        "agri",
+        "tech"
+      ],
+      "name": "スマート農業",
+      "description": "データ・自動化を活用する"
+    },
+    {
+      "id": "aqua-ener",
+      "monsters": [
+        "aqua",
+        "ener"
+      ],
+      "name": "水力発電",
+      "description": "水の流れから電気を得る"
+    },
+    {
+      "id": "ener-tech",
+      "monsters": [
+        "tech",
+        "ener"
+      ],
+      "name": "スマートグリッド",
+      "description": "電力需要と供給をデータで管理する"
+    },
+    {
+      "id": "ener-friz",
+      "monsters": [
+        "ener",
+        "friz"
+      ],
+      "name": "冷蔵・冷凍設備",
+      "description": "電力で食品などを冷やす"
+    },
+    {
+      "id": "friz-logi",
+      "monsters": [
+        "logi",
+        "friz"
+      ],
+      "name": "コールドチェーン",
+      "description": "適切な温度で保管・輸送する"
+    },
+    {
+      "id": "cure-link",
+      "monsters": [
+        "cure",
+        "link"
+      ],
+      "name": "遠隔医療",
+      "description": "離れた地域の診療を通信で支援する"
+    },
+    {
+      "id": "cure-logi",
+      "monsters": [
+        "logi",
+        "cure"
+      ],
+      "name": "医療物資輸送",
+      "description": "必要な医療物資を届ける"
+    },
+    {
+      "id": "link-tech",
+      "monsters": [
+        "tech",
+        "link"
+      ],
+      "name": "IoTネットワーク",
+      "description": "機器を通信でつなぐ"
+    },
+    {
+      "id": "gear-tech",
+      "monsters": [
+        "tech",
+        "gear"
+      ],
+      "name": "工場の自動化",
+      "description": "機械と制御技術で作業を効率化する"
+    },
+    {
+      "id": "agri-seed",
+      "monsters": [
+        "agri",
+        "seed"
+      ],
+      "name": "品種改良を活かした農業",
+      "description": "環境に合う作物を選んで育てる",
+      "addedIn": "2026-12-07 pack (new recipe)"
+    },
+    {
+      "id": "dro-gear",
+      "monsters": [
+        "dro",
+        "gear"
+      ],
+      "name": "設備点検",
+      "description": "空から設備の異常を見つけて直す",
+      "addedIn": "2026-12-07 pack (new recipe)"
+    },
+    {
+      "id": "coin-tech",
+      "monsters": [
+        "coin",
+        "tech"
+      ],
+      "name": "フィンテック",
+      "description": "お金の管理をデジタル技術で便利にする",
+      "addedIn": "2026-12-07 pack (new recipe)"
+    }
+  ]
+}

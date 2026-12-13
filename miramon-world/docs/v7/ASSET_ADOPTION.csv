@@ -1,0 +1,215 @@
+﻿パックのファイル,枠ID,保存先（public/assets/）,採否,用途・理由,サイズ,sha256（先頭16）
+assets/v6/bosses/s4_boss.webp,v6.boss.dusttide,v6/bosses/dusttide.webp,採用,ボス戦・到着のボス立ち絵,1024x1024→1024x1024,dc9939ecb4d83d1b
+assets/v6/bosses/s5_boss.webp,v6.boss.stopgear,v6/bosses/stopgear.webp,採用,ボス戦・到着のボス立ち絵,1024x1024→1024x1024,d4ec37e3c245eb71
+assets/v6/bosses/s6_boss.webp,v6.boss.mistcall,v6/bosses/mistcall.webp,採用,ボス戦・到着のボス立ち絵,1024x1024→1024x1024,ee9f756e6c58db4d
+assets/v6/bosses/s7_boss.webp,v6.boss.stormguard,v6/bosses/stormguard.webp,採用,ボス戦・到着のボス立ち絵,1024x1024→1024x1024,3b4c5f650486e423
+assets/v6/bosses/s8_boss.webp,v6.boss.centralcore,v6/bosses/centralcore.webp,採用,ボス戦・到着のボス立ち絵,1024x1024→1024x1024,c684bf684ae18174
+assets/v6/npc/s4_03.webp,v6.npc.stage04.beach,v6/npc/stage04_beach.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,142155293ebe99bd
+assets/v6/npc/s4_01.webp,v6.npc.stage04.river,v6/npc/stage04_river.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,db29bdd70ff70797
+assets/v6/npc/s4_04.webp,v6.npc.stage04.harbor,v6/npc/stage04_harbor.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,cfbd81aec968486d
+assets/v6/npc/s4_05.webp,v6.npc.stage04.center,v6/npc/stage04_center.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,2902b63a7e4d5902
+assets/v6/npc/s4_02.webp,v6.npc.stage04.plaza,v6/npc/stage04_plaza.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,77282b04692f211d
+assets/v6/npc/s5_01.webp,v6.npc.stage05.orders,v6/npc/stage05_orders.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,824ba73155b566f7
+assets/v6/npc/s5_02.webp,v6.npc.stage05.assembly,v6/npc/stage05_assembly.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,8f78b3ed9193cc4e
+assets/v6/npc/s5_03.webp,v6.npc.stage05.inspect,v6/npc/stage05_inspect.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,30c00e250d331076
+assets/v6/npc/s5_04.webp,v6.npc.stage05.packing,v6/npc/stage05_packing.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,7818e5e34bf20c1f
+assets/v6/npc/s5_05.webp,v6.npc.stage05.shop,v6/npc/stage05_shop.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,26f9874efebf18f5
+assets/v6/npc/s6_01.webp,v6.npc.stage06.clinic,v6/npc/stage06_clinic.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,e861ddd4bb39d1d7
+assets/v6/npc/s6_03.webp,v6.npc.stage06.port,v6/npc/stage06_port.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,87a5d21cbfd1bfd7
+assets/v6/npc/s6_05.webp,v6.npc.stage06.pharmacy,v6/npc/stage06_pharmacy.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,b6f024e9654323b5
+assets/v6/npc/s6_04.webp,v6.npc.stage06.homes,v6/npc/stage06_homes.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,cdeab0a63b0649a7
+assets/v6/npc/s6_02.webp,v6.npc.stage06.school,v6/npc/stage06_school.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,676c7ee1a28e61b2
+assets/v6/npc/s7_01.webp,v6.npc.stage07.office,v6/npc/stage07_office.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,b9c9f13300f89a19
+assets/v6/npc/s7_03.webp,v6.npc.stage07.road,v6/npc/stage07_road.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,ee70fb86e6b81f44
+assets/v6/npc/s7_04.webp,v6.npc.stage07.homes,v6/npc/stage07_homes.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,1782dfe2dbc829aa
+assets/v6/npc/s7_05.webp,v6.npc.stage07.shelter,v6/npc/stage07_shelter.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,bb546e6a919ac1ba
+assets/v6/npc/s7_02.webp,v6.npc.stage07.park,v6/npc/stage07_park.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,386221392716af4b
+assets/v6/npc/s8_01.webp,v6.npc.stage08.market,v6/npc/stage08_market.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,c6dc2468f831e703
+assets/v6/npc/s8_02.webp,v6.npc.stage08.water,v6/npc/stage08_water.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,166e245807d240fa
+assets/v6/npc/s8_03.webp,v6.npc.stage08.power,v6/npc/stage08_power.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,44492bdeb6e480bf
+assets/v6/npc/s8_04.webp,v6.npc.stage08.tower,v6/npc/stage08_tower.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,775888ac8eb6acaf
+assets/v6/npc/s8_05.webp,v6.npc.stage08.street,v6/npc/stage08_street.webp,採用,調査・会話の住民の顔（上半身）（384px（枠の 512px には拡大しない））,384x384→384x384,462148c8446e0cda
+assets/v6/backgrounds/s4_before.webp,v6.recovery.stage04.before,v6/restore/stage04_before.webp,採用,回復の前と後（元は約768×341のセルを拡大した候補。高精細版が必要（MISSING に残す））,1280x720→1280x720,ec014e225add1fe5
+assets/v6/backgrounds/s4_after.webp,v6.recovery.stage04.after,v6/restore/stage04_after.webp,採用,回復の前と後（元は約768×341のセルを拡大した候補。高精細版が必要（MISSING に残す））,1280x720→1280x720,aadd26ec0496df90
+assets/v6/backgrounds/s4_before.webp,v6.bg.stage04,v6/bg/stage04.webp,採用,地域の画面の背景（回復前と同じ絵）（拡大した候補。高精細版が必要）,1280x720→1280x720,ec014e225add1fe5
+assets/v6/backgrounds/s5_before.webp,v6.recovery.stage05.before,v6/restore/stage05_before.webp,採用,回復の前と後（元は約768×341のセルを拡大した候補。高精細版が必要（MISSING に残す））,1280x720→1280x720,ae5dcbc08026ffa1
+assets/v6/backgrounds/s5_after.webp,v6.recovery.stage05.after,v6/restore/stage05_after.webp,採用,回復の前と後（元は約768×341のセルを拡大した候補。高精細版が必要（MISSING に残す））,1280x720→1280x720,b1357a1037c916d5
+assets/v6/backgrounds/s5_before.webp,v6.bg.stage05,v6/bg/stage05.webp,採用,地域の画面の背景（回復前と同じ絵）（拡大した候補。高精細版が必要）,1280x720→1280x720,ae5dcbc08026ffa1
+assets/v6/backgrounds/s6_before.webp,v6.recovery.stage06.before,v6/restore/stage06_before.webp,採用,回復の前と後（元は約768×341のセルを拡大した候補。高精細版が必要（MISSING に残す））,1280x720→1280x720,ef5f1def479cd915
+assets/v6/backgrounds/s6_after.webp,v6.recovery.stage06.after,v6/restore/stage06_after.webp,採用,回復の前と後（元は約768×341のセルを拡大した候補。高精細版が必要（MISSING に残す））,1280x720→1280x720,cd7312cb9ce42df1
+assets/v6/backgrounds/s6_before.webp,v6.bg.stage06,v6/bg/stage06.webp,採用,地域の画面の背景（回復前と同じ絵）（拡大した候補。高精細版が必要）,1280x720→1280x720,ef5f1def479cd915
+assets/v6/backgrounds/s7_disaster_preparedness_event.webp,v6.recovery.stage07.after,v6/restore/stage07_after.webp,採用,回復後（防災の備えができた町）,1672x941→1279x720,bb1324b5f8c8dda1
+assets/v6/backgrounds/s8_innovation_city.webp,v6.recovery.stage08.after,v6/restore/stage08_after.webp,採用,回復後（つながった町）,1672x941→1279x720,ebde848e7e48bb1f
+assets/v6/backgrounds/ending_world.webp,v6.ending.bg,v6/bg/ending.webp,採用,エンディングの背景,1672x941→1279x720,8fa49b137f8da305
+assets/v6/backgrounds/s4_port_rebuilt.webp,v7.event.stage04,v7/events/stage04_port.webp,採用,第4地域のミラモンの話（よみがえった港）,1672x941→1279x720,b05de97cbfc80126
+assets/v6/backgrounds/s8_green_future.webp,v7.event.stage08,v7/events/stage08_future.webp,採用,エンディング（100年後の町）,1672x941→1279x720,9972309495220b2e
+assets/v6/facility_art/farm.webp,v7.facility.farm,v7/facility/farm.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,137x76→137x76,193e8d8f4a4f6cff
+assets/v6/facility_art/water_plant.webp,v7.facility.water_plant,v7/facility/water_plant.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,143x72→143x72,9ee26aae09d01397
+assets/v6/facility_art/power_plant.webp,v7.facility.power_plant,v7/facility/power_plant.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,129x76→129x76,21f9d09e0a18f1c9
+assets/v6/facility_art/factory_line.webp,v7.facility.factory_line,v7/facility/factory_line.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,142x70→142x70,5298f3ad877943bf
+assets/v6/facility_art/recycling_center.webp,v7.facility.recycling_center,v7/facility/recycling_center.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,128x70→128x70,3cf586488963f380
+assets/v6/facility_art/hospital.webp,v7.facility.hospital,v7/facility/hospital.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,128x72→128x72,5a9bb96bbcffbfb8
+assets/v6/facility_art/telecom.webp,v7.facility.telecom,v7/facility/telecom.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,132x73→132x73,ebcba41563532f95
+assets/v6/facility_art/research.webp,v7.facility.research,v7/facility/research.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,105x72→105x72,e8ad83f763fdcdd1
+assets/v6/facility_art/bank.webp,v7.facility.bank,v7/facility/bank.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,96x76→96x76,73a4b70646da91ea
+assets/v6/facility_art/warehouse.webp,v7.facility.warehouse,v7/facility/warehouse.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,91x74→91x74,30a14cfe30eab97d
+assets/v6/facility_art/greenhouse.webp,v7.facility.greenhouse,v7/facility/greenhouse.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,95x72→95x72,1ebd1a74e38ada37
+assets/v6/facility_art/office.webp,v7.facility.office,v7/facility/office.webp,採用,歩くマップの建物（原寸〜1.3倍まで）,100x72→100x72,88751597feee3fad
+assets/v6/technology_cards/smart_farm.webp,v7.tech.smart_farm,v7/tech/smart_farm.webp,採用,日本の技術の紹介カード（小さい絵）,161x96→161x96,587fc7b4fa62a6b3
+assets/v6/technology_cards/water_treatment.webp,v7.tech.water_treatment,v7/tech/water_treatment.webp,採用,日本の技術の紹介カード（小さい絵）,177x96→177x96,044773270c39f02a
+assets/v6/technology_cards/robots.webp,v7.tech.robots,v7/tech/robots.webp,採用,日本の技術の紹介カード（小さい絵）,144x96→144x96,f1f553538b0e0a5f
+assets/v6/technology_cards/recycle.webp,v7.tech.recycle,v7/tech/recycle.webp,採用,日本の技術の紹介カード（小さい絵）,152x96→152x96,fe19e5b0af987f16
+assets/v6/technology_cards/medical.webp,v7.tech.medical,v7/tech/medical.webp,採用,日本の技術の紹介カード（小さい絵）,137x96→137x96,440da6e0b00dc1a4
+assets/v6/technology_cards/weather.webp,v7.tech.weather,v7/tech/weather.webp,採用,日本の技術の紹介カード（小さい絵）,137x96→137x96,5e1b322032a10d7a
+assets/v6/technology_cards/port.webp,v7.tech.port,v7/tech/port.webp,採用,日本の技術の紹介カード（小さい絵）,130x96→130x96,b23e4b66c49e4ce6
+assets/v6/technology_cards/future_transit.webp,v7.tech.future_transit,v7/tech/future_transit.webp,採用,日本の技術の紹介カード（小さい絵）,116x96→116x96,c822695a70b9f568
+assets/v6/scene_cards/s7_before.webp,v7.scene.s7_before,v7/scene/s7_before.webp,採用,回復のふり返りカード（小さい絵のまま）,186x134→186x134,03acc94d76519960
+assets/v6/scene_cards/s7_after.webp,v7.scene.s7_after,v7/scene/s7_after.webp,採用,回復のふり返りカード（小さい絵のまま）,186x137→186x137,0cf6c924dd814cf1
+assets/v6/scene_cards/s8_before.webp,v7.scene.s8_before,v7/scene/s8_before.webp,採用,回復のふり返りカード（小さい絵のまま）,194x134→194x134,724a1cceb1a3cfe5
+assets/v6/scene_cards/s8_after.webp,v7.scene.s8_after,v7/scene/s8_after.webp,採用,回復のふり返りカード（小さい絵のまま）,194x137→194x137,5955d6d4e7a37805
+assets/v6/scene_cards/s4_arena.webp,,,不採用,約250×160の小型候補。ボス戦の全画面背景には引き伸ばしになるため使わない（高精細版を依頼）,,
+assets/v6/scene_cards/s5_arena.webp,,,不採用,約250×160の小型候補。ボス戦の全画面背景には引き伸ばしになるため使わない（高精細版を依頼）,,
+assets/v6/scene_cards/s6_arena.webp,,,不採用,約250×160の小型候補。ボス戦の全画面背景には引き伸ばしになるため使わない（高精細版を依頼）,,
+assets/v6/scene_cards/s7_arena.webp,,,不採用,約250×160の小型候補。ボス戦の全画面背景には引き伸ばしになるため使わない（高精細版を依頼）,,
+assets/v6/scene_cards/s8_arena.webp,,,不採用,約250×160の小型候補。ボス戦の全画面背景には引き伸ばしになるため使わない（高精細版を依頼）,,
+assets/v6/scene_cards/gold_arena.webp,,,不採用,約250×160の小型候補。ボス戦の全画面背景には引き伸ばしになるため使わない（高精細版を依頼）,,
+assets/v6/maps/s4_ground.webp,,,不採用,地面と道の図（機能用）。歩くマップは第1〜3と同じ描画で作り、配置だけ layouts を使った,,
+assets/v6/maps/s4_objects.webp,,,不採用,施設アイコンの合成レイヤー。施設は facility_art を個別に置いた,,
+assets/v6/maps/s4_preview.webp,,,不採用,確認用の画像,,
+assets/v6/maps/s5_ground.webp,,,不採用,地面と道の図（機能用）。歩くマップは第1〜3と同じ描画で作り、配置だけ layouts を使った,,
+assets/v6/maps/s5_objects.webp,,,不採用,施設アイコンの合成レイヤー。施設は facility_art を個別に置いた,,
+assets/v6/maps/s5_preview.webp,,,不採用,確認用の画像,,
+assets/v6/maps/s6_ground.webp,,,不採用,地面と道の図（機能用）。歩くマップは第1〜3と同じ描画で作り、配置だけ layouts を使った,,
+assets/v6/maps/s6_objects.webp,,,不採用,施設アイコンの合成レイヤー。施設は facility_art を個別に置いた,,
+assets/v6/maps/s6_preview.webp,,,不採用,確認用の画像,,
+assets/v6/maps/s7_ground.webp,,,不採用,地面と道の図（機能用）。歩くマップは第1〜3と同じ描画で作り、配置だけ layouts を使った,,
+assets/v6/maps/s7_objects.webp,,,不採用,施設アイコンの合成レイヤー。施設は facility_art を個別に置いた,,
+assets/v6/maps/s7_preview.webp,,,不採用,確認用の画像,,
+assets/v6/maps/s8_ground.webp,,,不採用,地面と道の図（機能用）。歩くマップは第1〜3と同じ描画で作り、配置だけ layouts を使った,,
+assets/v6/maps/s8_objects.webp,,,不採用,施設アイコンの合成レイヤー。施設は facility_art を個別に置いた,,
+assets/v6/maps/s8_preview.webp,,,不採用,確認用の画像,,
+assets/v6/maps/gold_ground.webp,,,不採用,地面と道の図（機能用）。歩くマップは第1〜3と同じ描画で作り、配置だけ layouts を使った,,
+assets/v6/maps/gold_objects.webp,,,不採用,施設アイコンの合成レイヤー。施設は facility_art を個別に置いた,,
+assets/v6/maps/gold_preview.webp,,,不採用,確認用の画像,,
+assets/v6/props/*.svg,,,不採用,機能部品のベクター（25点）。ゲームの盤面はコードで描き、配管・地図などは育成ゲームの部品（Part3）を使ったため今回は未使用,,
+assets/v6/home/hero_room.webp,v7.room.bg,v7/home/hero_room.webp,採用,主人公の部屋（拠点）,1672x941→1672x941,b842e42f109ba21a
+assets/v6/bond/backdrops/agri.webp,v7.bond.backdrop.agri,v7/bond/backdrops/agri.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,d1d37e7fd9d033b7
+assets/v6/bond/backdrops/aqua.webp,v7.bond.backdrop.aqua,v7/bond/backdrops/aqua.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,d2b7db75e93dfd67
+assets/v6/bond/backdrops/coin.webp,v7.bond.backdrop.coin,v7/bond/backdrops/coin.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,2410daa4f12d2522
+assets/v6/bond/backdrops/cure.webp,v7.bond.backdrop.cure,v7/bond/backdrops/cure.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,0540d303e79d4de1
+assets/v6/bond/backdrops/dro.webp,v7.bond.backdrop.dro,v7/bond/backdrops/dro.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,c179010b8d45af1f
+assets/v6/bond/backdrops/ener.webp,v7.bond.backdrop.ener,v7/bond/backdrops/ener.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,15281099e3db2e4f
+assets/v6/bond/backdrops/friz.webp,v7.bond.backdrop.friz,v7/bond/backdrops/friz.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,4a71f9bc1ca70903
+assets/v6/bond/backdrops/gear.webp,v7.bond.backdrop.gear,v7/bond/backdrops/gear.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,153c13760839b479
+assets/v6/bond/backdrops/link.webp,v7.bond.backdrop.link,v7/bond/backdrops/link.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,471a6ba816026d77
+assets/v6/bond/backdrops/logi.webp,v7.bond.backdrop.logi,v7/bond/backdrops/logi.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,0df4bc771c7381f1
+assets/v6/bond/backdrops/seed.webp,v7.bond.backdrop.seed,v7/bond/backdrops/seed.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,bd98b6916d5220c7
+assets/v6/bond/backdrops/tech.webp,v7.bond.backdrop.tech,v7/bond/backdrops/tech.webp,採用,専門ゲームの背景（盤面の後ろ）,640x480→640x480,c179010b8d45af1f
+assets/v6/bond/props/aqua/barrel.webp,v7.bond.prop.aqua.barrel,v7/bond/props/aqua/barrel.webp,採用,専門ゲームの部品,255x313→209x256,a0e622967544ae85
+assets/v6/bond/props/aqua/direction_sign.webp,v7.bond.prop.aqua.direction_sign,v7/bond/props/aqua/direction_sign.webp,採用,専門ゲームの部品,326x212→256x166,ca8f521453a94d55
+assets/v6/bond/props/aqua/filter_unit.webp,v7.bond.prop.aqua.filter_unit,v7/bond/props/aqua/filter_unit.webp,採用,専門ゲームの部品,365x301→256x211,391ebb866e71a7e4
+assets/v6/bond/props/aqua/floodgate.webp,v7.bond.prop.aqua.floodgate,v7/bond/props/aqua/floodgate.webp,採用,専門ゲームの部品,387x314→256x208,8e78ed976f7710d9
+assets/v6/bond/props/aqua/pipe_elbow.webp,v7.bond.prop.aqua.pipe_elbow,v7/bond/props/aqua/pipe_elbow.webp,採用,専門ゲームの部品,243x247→243x247,c63bc274561b9043
+assets/v6/bond/props/aqua/pipe_straight.webp,v7.bond.prop.aqua.pipe_straight,v7/bond/props/aqua/pipe_straight.webp,採用,専門ゲームの部品,304x151→256x127,d7883b0ca9a968f0
+assets/v6/bond/props/aqua/puddle.webp,v7.bond.prop.aqua.puddle,v7/bond/props/aqua/puddle.webp,採用,専門ゲームの部品,297x201→256x173,b0c1efddf18af25b
+assets/v6/bond/props/aqua/pump.webp,v7.bond.prop.aqua.pump,v7/bond/props/aqua/pump.webp,採用,専門ゲームの部品,322x309→256x246,37f741cab87d680d
+assets/v6/bond/props/aqua/reservoir.webp,v7.bond.prop.aqua.reservoir,v7/bond/props/aqua/reservoir.webp,採用,専門ゲームの部品,316x322→251x256,234c9185c78cf413
+assets/v6/bond/props/aqua/valve.webp,v7.bond.prop.aqua.valve,v7/bond/props/aqua/valve.webp,採用,専門ゲームの部品,304x294→256x248,35f65320ef4ff168
+assets/v6/bond/props/aqua/water_canister.webp,v7.bond.prop.aqua.water_canister,v7/bond/props/aqua/water_canister.webp,採用,専門ゲームの部品,215x318→173x256,50e98ccaf1cad33c
+assets/v6/bond/props/aqua/water_meter.webp,v7.bond.prop.aqua.water_meter,v7/bond/props/aqua/water_meter.webp,採用,専門ゲームの部品,352x319→256x232,4d75aae514ae6cf9
+assets/v6/bond/props/coin/calculator.webp,v7.bond.prop.coin.calculator,v7/bond/props/coin/calculator.webp,採用,専門ゲームの部品,287x286→256x255,edfdc2031a55fd9f
+assets/v6/bond/props/coin/certificate.webp,v7.bond.prop.coin.certificate,v7/bond/props/coin/certificate.webp,採用,専門ゲームの部品,353x253→256x183,f45f5716e5348905
+assets/v6/bond/props/coin/coin_bag.webp,v7.bond.prop.coin.coin_bag,v7/bond/props/coin/coin_bag.webp,採用,専門ゲームの部品,317x295→256x238,c9c4171bd902b51b
+assets/v6/bond/props/coin/coins.webp,v7.bond.prop.coin.coins,v7/bond/props/coin/coins.webp,採用,専門ゲームの部品,274x278→252x256,dba628ddba14f506
+assets/v6/bond/props/coin/gauge.webp,v7.bond.prop.coin.gauge,v7/bond/props/coin/gauge.webp,採用,専門ゲームの部品,396x320→256x207,9347ba8f5b81f1c3
+assets/v6/bond/props/coin/gem_badge.webp,v7.bond.prop.coin.gem_badge,v7/bond/props/coin/gem_badge.webp,採用,専門ゲームの部品,311x266→256x219,8e717dbc669874c1
+assets/v6/bond/props/coin/ledger.webp,v7.bond.prop.coin.ledger,v7/bond/props/coin/ledger.webp,採用,専門ゲームの部品,323x309→256x245,72ca67ad7eb26536
+assets/v6/bond/props/coin/market_chart.webp,v7.bond.prop.coin.market_chart,v7/bond/props/coin/market_chart.webp,採用,専門ゲームの部品,334x312→256x239,985b0e737595dca2
+assets/v6/bond/props/coin/piggy_bank.webp,v7.bond.prop.coin.piggy_bank,v7/bond/props/coin/piggy_bank.webp,採用,専門ゲームの部品,307x277→256x231,b522b18549328c15
+assets/v6/bond/props/coin/savings_jar.webp,v7.bond.prop.coin.savings_jar,v7/bond/props/coin/savings_jar.webp,採用,専門ゲームの部品,320x312→256x250,e96219572ab6c140
+assets/v6/bond/props/coin/shop_badge.webp,v7.bond.prop.coin.shop_badge,v7/bond/props/coin/shop_badge.webp,採用,専門ゲームの部品,290x322→231x256,7e613390d7b5a474
+assets/v6/bond/props/coin/wallet.webp,v7.bond.prop.coin.wallet,v7/bond/props/coin/wallet.webp,採用,専門ゲームの部品,291x270→256x238,214a8d90d2ddbc0a
+assets/v6/bond/props/cure_link/cable_reel.webp,v7.bond.prop.cure_link.cable_reel,v7/bond/props/cure_link/cable_reel.webp,採用,専門ゲームの部品,311x307→256x253,10873f85eca61664
+assets/v6/bond/props/cure_link/communication_tower.webp,v7.bond.prop.cure_link.communication_tower,v7/bond/props/cure_link/communication_tower.webp,採用,専門ゲームの部品,261x355→188x256,e978952dcfe8a71b
+assets/v6/bond/props/cure_link/medical_box.webp,v7.bond.prop.cure_link.medical_box,v7/bond/props/cure_link/medical_box.webp,採用,専門ゲームの部品,328x294→256x229,0f1123d4773873b0
+assets/v6/bond/props/cure_link/medical_kit.webp,v7.bond.prop.cure_link.medical_kit,v7/bond/props/cure_link/medical_kit.webp,採用,専門ゲームの部品,295x311→243x256,e1e82030f191c43d
+assets/v6/bond/props/cure_link/network_hub.webp,v7.bond.prop.cure_link.network_hub,v7/bond/props/cure_link/network_hub.webp,採用,専門ゲームの部品,322x255→256x203,00a77148935cc2d2
+assets/v6/bond/props/cure_link/network_tablet.webp,v7.bond.prop.cure_link.network_tablet,v7/bond/props/cure_link/network_tablet.webp,採用,専門ゲームの部品,309x251→256x208,d10fbbcbea6a98f4
+assets/v6/bond/props/cure_link/portable_power.webp,v7.bond.prop.cure_link.portable_power,v7/bond/props/cure_link/portable_power.webp,採用,専門ゲームの部品,283x296→245x256,e1f87ad7149771d6
+assets/v6/bond/props/cure_link/radio.webp,v7.bond.prop.cure_link.radio,v7/bond/props/cure_link/radio.webp,採用,専門ゲームの部品,302x332→233x256,d150c93cc5817908
+assets/v6/bond/props/cure_link/relay.webp,v7.bond.prop.cure_link.relay,v7/bond/props/cure_link/relay.webp,採用,専門ゲームの部品,267x341→200x256,8f2ef352c52d2fe2
+assets/v6/bond/props/cure_link/satellite.webp,v7.bond.prop.cure_link.satellite,v7/bond/props/cure_link/satellite.webp,採用,専門ゲームの部品,285x344→212x256,50c1aff4b1d5097a
+assets/v6/bond/props/cure_link/stretcher.webp,v7.bond.prop.cure_link.stretcher,v7/bond/props/cure_link/stretcher.webp,採用,専門ゲームの部品,361x301→256x213,985dbb5bfecf58e7
+assets/v6/bond/props/cure_link/supply_bag.webp,v7.bond.prop.cure_link.supply_bag,v7/bond/props/cure_link/supply_bag.webp,採用,専門ゲームの部品,321x298→256x238,7c29573b077b2b5c
+assets/v6/bond/props/dro/antenna.webp,v7.bond.prop.dro.antenna,v7/bond/props/dro/antenna.webp,採用,専門ゲームの部品,263x351→192x256,34665466e70746ca
+assets/v6/bond/props/dro/battery.webp,v7.bond.prop.dro.battery,v7/bond/props/dro/battery.webp,採用,専門ゲームの部品,277x232→256x214,3d1b3543fd9e11f8
+assets/v6/bond/props/dro/beacon.webp,v7.bond.prop.dro.beacon,v7/bond/props/dro/beacon.webp,採用,専門ゲームの部品,277x324→219x256,33a6131334127409
+assets/v6/bond/props/dro/camera.webp,v7.bond.prop.dro.camera,v7/bond/props/dro/camera.webp,採用,専門ゲームの部品,233x236→233x236,cbfa1ac187aeefc1
+assets/v6/bond/props/dro/drone.webp,v7.bond.prop.dro.drone,v7/bond/props/dro/drone.webp,採用,専門ゲームの部品,360x238→256x169,0ce7e5facd624a62
+assets/v6/bond/props/dro/drone_hangar.webp,v7.bond.prop.dro.drone_hangar,v7/bond/props/dro/drone_hangar.webp,採用,専門ゲームの部品,456x304→256x171,300cd31aec713b12
+assets/v6/bond/props/dro/landing_pad.webp,v7.bond.prop.dro.landing_pad,v7/bond/props/dro/landing_pad.webp,採用,専門ゲームの部品,362x299→256x211,c78a81da77007a3e
+assets/v6/bond/props/dro/map_board.webp,v7.bond.prop.dro.map_board,v7/bond/props/dro/map_board.webp,採用,専門ゲームの部品,373x296→256x203,cce0042363944004
+assets/v6/bond/props/dro/photo_marker.webp,v7.bond.prop.dro.photo_marker,v7/bond/props/dro/photo_marker.webp,採用,専門ゲームの部品,248x289→220x256,ddd286e8df6b28a2
+assets/v6/bond/props/dro/rover.webp,v7.bond.prop.dro.rover,v7/bond/props/dro/rover.webp,採用,専門ゲームの部品,279x220→256x202,7c4a273835fc4756
+assets/v6/bond/props/dro/spotlight.webp,v7.bond.prop.dro.spotlight,v7/bond/props/dro/spotlight.webp,採用,専門ゲームの部品,234x321→187x256,dec4a1019844fe4d
+assets/v6/bond/props/dro/weather_station.webp,v7.bond.prop.dro.weather_station,v7/bond/props/dro/weather_station.webp,採用,専門ゲームの部品,271x325→213x256,6fdac73ecf8b6976
+assets/v6/bond/props/energy/battery.webp,v7.bond.prop.energy.battery,v7/bond/props/energy/battery.webp,採用,専門ゲームの部品,166x263→162x256,82bfda3e7cbe6b4e
+assets/v6/bond/props/energy/battery_rack.webp,v7.bond.prop.energy.battery_rack,v7/bond/props/energy/battery_rack.webp,採用,専門ゲームの部品,352x306→256x223,0afe5c1e7d6b7f51
+assets/v6/bond/props/energy/cable.webp,v7.bond.prop.energy.cable,v7/bond/props/energy/cable.webp,採用,専門ゲームの部品,274x201→256x188,fafe24da3360c081
+assets/v6/bond/props/energy/charging_pad.webp,v7.bond.prop.energy.charging_pad,v7/bond/props/energy/charging_pad.webp,採用,専門ゲームの部品,361x218→256x155,dc828d4fc766f9f0
+assets/v6/bond/props/energy/energy_core.webp,v7.bond.prop.energy.energy_core,v7/bond/props/energy/energy_core.webp,採用,専門ゲームの部品,292x333→224x256,0cbc558731b059a4
+assets/v6/bond/props/energy/generator.webp,v7.bond.prop.energy.generator,v7/bond/props/energy/generator.webp,採用,専門ゲームの部品,351x258→256x188,4a4a58fb5a9fadc1
+assets/v6/bond/props/energy/lamp.webp,v7.bond.prop.energy.lamp,v7/bond/props/energy/lamp.webp,採用,専門ゲームの部品,214x307→178x256,8c65f78cb226f3bc
+assets/v6/bond/props/energy/power_meter.webp,v7.bond.prop.energy.power_meter,v7/bond/props/energy/power_meter.webp,採用,専門ゲームの部品,256x270→243x256,c4a2eab9679251be
+assets/v6/bond/props/energy/power_station.webp,v7.bond.prop.energy.power_station,v7/bond/props/energy/power_station.webp,採用,専門ゲームの部品,327x308→256x241,f78129ed60298bf1
+assets/v6/bond/props/energy/solar_panel.webp,v7.bond.prop.energy.solar_panel,v7/bond/props/energy/solar_panel.webp,採用,専門ゲームの部品,309x246→256x204,d0393fa1bfb9e3b7
+assets/v6/bond/props/energy/transformer.webp,v7.bond.prop.energy.transformer,v7/bond/props/energy/transformer.webp,採用,専門ゲームの部品,352x310→256x225,a015f071c8c626bd
+assets/v6/bond/props/energy/wind_turbine.webp,v7.bond.prop.energy.wind_turbine,v7/bond/props/energy/wind_turbine.webp,採用,専門ゲームの部品,255x360→181x256,b83e4f7ff106d926
+assets/v6/bond/props/farm_seed/compost.webp,v7.bond.prop.farm_seed.compost,v7/bond/props/farm_seed/compost.webp,採用,専門ゲームの部品,320x369→222x256,1fd804747cd2d89a
+assets/v6/bond/props/farm_seed/greenhouse.webp,v7.bond.prop.farm_seed.greenhouse,v7/bond/props/farm_seed/greenhouse.webp,採用,専門ゲームの部品,367x369→255x256,3a8f8b4ebfd3a0ce
+assets/v6/bond/props/farm_seed/harvest_basket.webp,v7.bond.prop.farm_seed.harvest_basket,v7/bond/props/farm_seed/harvest_basket.webp,採用,専門ゲームの部品,316x281→256x228,2f9dedb848b608ad
+assets/v6/bond/props/farm_seed/irrigation_hose.webp,v7.bond.prop.farm_seed.irrigation_hose,v7/bond/props/farm_seed/irrigation_hose.webp,採用,専門ゲームの部品,339x276→256x208,badff63cbd0e3a8a
+assets/v6/bond/props/farm_seed/medals.webp,v7.bond.prop.farm_seed.medals,v7/bond/props/farm_seed/medals.webp,採用,専門ゲームの部品,343x264→256x197,09c1d6450e98cde6
+assets/v6/bond/props/farm_seed/seed_packets.webp,v7.bond.prop.farm_seed.seed_packets,v7/bond/props/farm_seed/seed_packets.webp,採用,専門ゲームの部品,348x220→256x162,4c9f8fa556d00afe
+assets/v6/bond/props/farm_seed/seed_tray.webp,v7.bond.prop.farm_seed.seed_tray,v7/bond/props/farm_seed/seed_tray.webp,採用,専門ゲームの部品,349x263→256x193,6e82f3d34f49af8c
+assets/v6/bond/props/farm_seed/seedling.webp,v7.bond.prop.farm_seed.seedling,v7/bond/props/farm_seed/seedling.webp,採用,専門ゲームの部品,327x250→256x196,a6a3fc0881781022
+assets/v6/bond/props/farm_seed/soil_plot.webp,v7.bond.prop.farm_seed.soil_plot,v7/bond/props/farm_seed/soil_plot.webp,採用,専門ゲームの部品,347x250→256x184,35f7e67aeebf798b
+assets/v6/bond/props/farm_seed/vegetable_crate.webp,v7.bond.prop.farm_seed.vegetable_crate,v7/bond/props/farm_seed/vegetable_crate.webp,採用,専門ゲームの部品,336x310→256x236,92edaae0a37fe910
+assets/v6/bond/props/farm_seed/watering_can.webp,v7.bond.prop.farm_seed.watering_can,v7/bond/props/farm_seed/watering_can.webp,採用,専門ゲームの部品,324x236→256x186,12076108f39c4e61
+assets/v6/bond/props/farm_seed/weather_sign.webp,v7.bond.prop.farm_seed.weather_sign,v7/bond/props/farm_seed/weather_sign.webp,採用,専門ゲームの部品,296x369→205x256,30a641a85da37e7b
+assets/v6/bond/props/gear/control_console.webp,v7.bond.prop.gear.control_console,v7/bond/props/gear/control_console.webp,採用,専門ゲームの部品,289x329→225x256,a57ec44274bae1aa
+assets/v6/bond/props/gear/conveyor.webp,v7.bond.prop.gear.conveyor,v7/bond/props/gear/conveyor.webp,採用,専門ゲームの部品,385x275→256x183,b8ffa1332cb4d653
+assets/v6/bond/props/gear/gear_set.webp,v7.bond.prop.gear.gear_set,v7/bond/props/gear/gear_set.webp,採用,専門ゲームの部品,373x341→256x234,563cb76f00341d4b
+assets/v6/bond/props/gear/lever.webp,v7.bond.prop.gear.lever,v7/bond/props/gear/lever.webp,採用,専門ゲームの部品,261x313→213x256,142981e4f55aeab7
+assets/v6/bond/props/gear/pressure_gauge.webp,v7.bond.prop.gear.pressure_gauge,v7/bond/props/gear/pressure_gauge.webp,採用,専門ゲームの部品,207x311→170x256,0f1d31887342983c
+assets/v6/bond/props/gear/processing_unit.webp,v7.bond.prop.gear.processing_unit,v7/bond/props/gear/processing_unit.webp,採用,専門ゲームの部品,381x324→256x218,90266b03321dce1b
+assets/v6/bond/props/gear/robot_arm.webp,v7.bond.prop.gear.robot_arm,v7/bond/props/gear/robot_arm.webp,採用,専門ゲームの部品,339x317→256x239,ee0cc52fade63b21
+assets/v6/bond/props/gear/safety_barrier.webp,v7.bond.prop.gear.safety_barrier,v7/bond/props/gear/safety_barrier.webp,採用,専門ゲームの部品,376x305→256x208,602b91a3c92c4083
+assets/v6/bond/props/gear/spare_parts.webp,v7.bond.prop.gear.spare_parts,v7/bond/props/gear/spare_parts.webp,採用,専門ゲームの部品,325x304→256x239,c2ff06a6e18ad206
+assets/v6/bond/props/gear/tool_case.webp,v7.bond.prop.gear.tool_case,v7/bond/props/gear/tool_case.webp,採用,専門ゲームの部品,334x271→256x208,f4f71a36fbc5a9ff
+assets/v6/bond/props/gear/work_station.webp,v7.bond.prop.gear.work_station,v7/bond/props/gear/work_station.webp,採用,専門ゲームの部品,387x340→256x225,a26a305f9d295014
+assets/v6/bond/props/gear/wrench.webp,v7.bond.prop.gear.wrench,v7/bond/props/gear/wrench.webp,採用,専門ゲームの部品,263x327→206x256,95074a203017a2c2
+assets/v6/bond/props/logi_friz/cooler.webp,v7.bond.prop.logi_friz.cooler,v7/bond/props/logi_friz/cooler.webp,採用,専門ゲームの部品,312x276→256x226,6a4f6305ac975066
+assets/v6/bond/props/logi_friz/destination_tag.webp,v7.bond.prop.logi_friz.destination_tag,v7/bond/props/logi_friz/destination_tag.webp,採用,専門ゲームの部品,252x316→204x256,cb4ad13b84f85792
+assets/v6/bond/props/logi_friz/finish_gate.webp,v7.bond.prop.logi_friz.finish_gate,v7/bond/props/logi_friz/finish_gate.webp,採用,専門ゲームの部品,395x340→256x220,dff260cc2b05472e
+assets/v6/bond/props/logi_friz/frozen_crate.webp,v7.bond.prop.logi_friz.frozen_crate,v7/bond/props/logi_friz/frozen_crate.webp,採用,専門ゲームの部品,270x266→256x252,4ab9e727e7b76d45
+assets/v6/bond/props/logi_friz/ice_pack_crate.webp,v7.bond.prop.logi_friz.ice_pack_crate,v7/bond/props/logi_friz/ice_pack_crate.webp,採用,専門ゲームの部品,335x274→256x209,e21de10a534649d6
+assets/v6/bond/props/logi_friz/loading_ramp.webp,v7.bond.prop.logi_friz.loading_ramp,v7/bond/props/logi_friz/loading_ramp.webp,採用,専門ゲームの部品,409x248→256x155,f5775423951c8593
+assets/v6/bond/props/logi_friz/pallet_jack.webp,v7.bond.prop.logi_friz.pallet_jack,v7/bond/props/logi_friz/pallet_jack.webp,採用,専門ゲームの部品,331x336→252x256,d46528d6c9486360
+assets/v6/bond/props/logi_friz/refrigerated_truck.webp,v7.bond.prop.logi_friz.refrigerated_truck,v7/bond/props/logi_friz/refrigerated_truck.webp,採用,専門ゲームの部品,409x314→256x197,af84577b922bce9e
+assets/v6/bond/props/logi_friz/route_sign.webp,v7.bond.prop.logi_friz.route_sign,v7/bond/props/logi_friz/route_sign.webp,採用,専門ゲームの部品,347x186→256x137,b1a306e78cdd3897
+assets/v6/bond/props/logi_friz/storage_shelf.webp,v7.bond.prop.logi_friz.storage_shelf,v7/bond/props/logi_friz/storage_shelf.webp,採用,専門ゲームの部品,368x328→256x228,21895aa93bbc3cc0
+assets/v6/bond/props/logi_friz/traffic_cone.webp,v7.bond.prop.logi_friz.traffic_cone,v7/bond/props/logi_friz/traffic_cone.webp,採用,専門ゲームの部品,218x256→218x256,0449f35043fb1ab5
+assets/v6/bond/props/logi_friz/wooden_crate.webp,v7.bond.prop.logi_friz.wooden_crate,v7/bond/props/logi_friz/wooden_crate.webp,採用,専門ゲームの部品,275x270→256x251,1453f287b1387881
+assets/v6/bond/props/tech/cable_unit.webp,v7.bond.prop.tech.cable_unit,v7/bond/props/tech/cable_unit.webp,採用,専門ゲームの部品,291x283→256x249,ed670eff9a884d02
+assets/v6/bond/props/tech/chip.webp,v7.bond.prop.tech.chip,v7/bond/props/tech/chip.webp,採用,専門ゲームの部品,220x232→220x232,93de90b2b8c5a40a
+assets/v6/bond/props/tech/dish.webp,v7.bond.prop.tech.dish,v7/bond/props/tech/dish.webp,採用,専門ゲームの部品,233x330→181x256,fdb6f4be03be78cd
+assets/v6/bond/props/tech/energy_cells.webp,v7.bond.prop.tech.energy_cells,v7/bond/props/tech/energy_cells.webp,採用,専門ゲームの部品,279x295→242x256,f8769d6681e3f600
+assets/v6/bond/props/tech/monitor.webp,v7.bond.prop.tech.monitor,v7/bond/props/tech/monitor.webp,採用,専門ゲームの部品,342x275→256x206,27afe52433f8db54
+assets/v6/bond/props/tech/router.webp,v7.bond.prop.tech.router,v7/bond/props/tech/router.webp,採用,専門ゲームの部品,291x252→256x222,bd189c37a98f87c7
+assets/v6/bond/props/tech/scanner.webp,v7.bond.prop.tech.scanner,v7/bond/props/tech/scanner.webp,採用,専門ゲームの部品,322x232→256x184,0ab2de7298feb592
+assets/v6/bond/props/tech/sensor_active.webp,v7.bond.prop.tech.sensor_active,v7/bond/props/tech/sensor_active.webp,採用,専門ゲームの部品,228x343→170x256,248e2648afd89792
+assets/v6/bond/props/tech/sensor_damaged.webp,v7.bond.prop.tech.sensor_damaged,v7/bond/props/tech/sensor_damaged.webp,採用,専門ゲームの部品,223x306→187x256,d9b030dc2ee21418
+assets/v6/bond/props/tech/sensor_normal.webp,v7.bond.prop.tech.sensor_normal,v7/bond/props/tech/sensor_normal.webp,採用,専門ゲームの部品,222x308→185x256,039987449a65746a
+assets/v6/bond/props/tech/server.webp,v7.bond.prop.tech.server,v7/bond/props/tech/server.webp,採用,専門ゲームの部品,319x337→242x256,efe7d4e12189b4b4
+assets/v6/bond/props/tech/toolkit.webp,v7.bond.prop.tech.toolkit,v7/bond/props/tech/toolkit.webp,採用,専門ゲームの部品,319x243→256x195,6afe37dd4d8a3129

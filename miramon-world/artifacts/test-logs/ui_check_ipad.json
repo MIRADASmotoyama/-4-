@@ -1,0 +1,38 @@
+{
+ "device": "ipad",
+ "viewport": [
+  1024,
+  768
+ ],
+ "note": "buttons under 44 CSS px (after the iPad 0.8 scaling)",
+ "small": {
+  "s1-0-hypo": [],
+  "s1-1-interviews": [],
+  "s1-2-conflicts": [],
+  "s1-3-map": [],
+  "s1-4-plan": [],
+  "s1-5-result": [],
+  "s1-6-future": [],
+  "s1-7-future-result": [],
+  "think-record": [],
+  "s2-1-experiment": [],
+  "s2-2-users": [],
+  "s2-3-design": [],
+  "s2-4-result": [],
+  "s2-5-advanced": [],
+  "s3-1-forecast": [],
+  "s3-2-shortage": [],
+  "s3-3-plan": [],
+  "s3-4-result": [],
+  "s3-5-otherday": [],
+  "mission-recruit": [],
+  "mission-recruit-done": [],
+  "mission-evo": [],
+  "links-notebook": [],
+  "link-experiment": [],
+  "invest-needs-research": [],
+  "research": [],
+  "boss-objective": [],
+  "boss-read": []
+ }
+}

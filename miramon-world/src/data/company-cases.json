@@ -1,0 +1,632 @@
+{
+ "schemaVersion": 1,
+ "note": "現実世界への扉（ステージクリア後のみ）で使う事例。verified=公式サイトで確認済み（URL・確認日あり）／generic=特定の団体ではない仕事の種類の紹介／unverified=未確認のため会社名・内容を表示しない。広告・投資のすすめではない。画像の使用権はないため、企業ロゴ・写真は使わない。",
+ "cases": [
+  {
+   "companyId": "kubota",
+   "companyName": "クボタ",
+   "kind": "company",
+   "businessCaseId": "kubota_smartagri",
+   "businessTitle": "ロボットやAI・IoTを使ったスマート農業",
+   "industryTags": [
+    "農業",
+    "機械",
+    "IT"
+   ],
+   "relatedMonsterIds": [
+    "tech",
+    "dro",
+    "gear"
+   ],
+   "relatedCapabilityIds": [
+    "automation",
+    "precision_work",
+    "data_analysis",
+    "machine_repair"
+   ],
+   "relatedTechnologyIds": [
+    "agri-tech"
+   ],
+   "relatedActionIds": [
+    "a_01_auto_tech",
+    "a_01_auto_dro",
+    "a_01_data_tech"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "農業で働く人が減り、作業が追いつかない",
+   "providedValue": "農業機械の自動化・無人化や、データを使って畑の状態に合わせて育てるしくみ",
+   "customerType": "農家・農業法人",
+   "revenueModel": "農業機械やサービスを販売・提供する",
+   "explanationForChildren": "テックモンやドロモンのように、機械を自動で動かしたり、データで畑を調べたりして、少ない人数でも農業ができるようにする仕事をしている会社だよ。",
+   "detailedExplanation": "公式サイトの「スマートアグリソリューション」では、農機の自動化・無人化、データを活用した精密農業、環境への負担が少ない農業という3つの考え方が紹介されている。",
+   "officialSourceUrl": "https://www.kubota.co.jp/innovation/smartagri/",
+   "sourceCheckedAt": "2026-12-03",
+   "verificationStatus": "verified",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_auto_tech",
+     "a_01_auto_dro",
+     "a_01_data_tech"
+    ]
+   }
+  },
+  {
+   "companyId": "sakata",
+   "companyName": "サカタのタネ",
+   "kind": "company",
+   "businessCaseId": "sakata_seeds",
+   "businessTitle": "花や野菜の種・苗とオリジナル品種",
+   "industryTags": [
+    "農業",
+    "研究開発"
+   ],
+   "relatedMonsterIds": [
+    "seed"
+   ],
+   "relatedCapabilityIds": [
+    "breeding_research"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_01_grow_seed",
+    "a_01_breed_seed"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "育てにくい環境でも、作物をしっかり育てたい",
+   "providedValue": "花・野菜の種や苗、その会社が生み出したオリジナル品種",
+   "customerType": "農家・家庭で育てる人・販売店",
+   "revenueModel": "種や苗、園芸の資材を販売する",
+   "explanationForChildren": "シードモンのように、育てやすい品種を研究して、種や苗として届けている会社だよ。",
+   "detailedExplanation": "公式サイトは種苗メーカーとして花・野菜・ハーブの種や苗、資材の商品情報を案内しており、オリジナル品種の特性も紹介している。",
+   "officialSourceUrl": "https://www.sakataseed.co.jp/",
+   "sourceCheckedAt": "2026-12-03",
+   "verificationStatus": "verified",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_grow_seed",
+     "a_01_breed_seed"
+    ]
+   }
+  },
+  {
+   "companyId": "nichirei_logi",
+   "companyName": "ニチレイ・ロジグループ",
+   "kind": "company",
+   "businessCaseId": "nichirei_coldchain",
+   "businessTitle": "生産者から消費者までを結ぶコールドチェーン（低温物流）",
+   "industryTags": [
+    "物流",
+    "冷蔵・冷凍"
+   ],
+   "relatedMonsterIds": [
+    "friz",
+    "logi"
+   ],
+   "relatedCapabilityIds": [
+    "cooling_storage",
+    "transport"
+   ],
+   "relatedTechnologyIds": [
+    "friz-logi",
+    "ener-friz"
+   ],
+   "relatedActionIds": [
+    "a_01_cold_friz",
+    "a_01_logi_logi",
+    "a_01_cold_ener"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "食べ物が運ぶ途中や保管中に傷んでしまう",
+   "providedValue": "冷やしたまま保管し、冷やしたまま運ぶしくみ",
+   "customerType": "食品をつくる会社・お店",
+   "revenueModel": "保管や輸送のサービスを提供する",
+   "explanationForChildren": "フリズモンとロジモンが協力するように、冷やしたまま保管して、冷やしたまま運ぶ仕事をしている会社だよ。",
+   "detailedExplanation": "公式サイトでは「生産者から消費者までを結ぶコールドチェーン」として、保管・輸配送・3PL・情報システムなどの低温物流サービスが紹介されている。",
+   "officialSourceUrl": "https://www.nichirei-logi.co.jp/business/",
+   "sourceCheckedAt": "2026-12-03",
+   "verificationStatus": "verified",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_cold_friz",
+     "a_01_logi_logi"
+    ]
+   }
+  },
+  {
+   "companyId": "job_farming",
+   "companyName": "農家・農業法人などの生産の仕事",
+   "kind": "job",
+   "businessCaseId": "job_farming_production",
+   "businessTitle": "作物を育てて、食料をつくる",
+   "industryTags": [
+    "農業"
+   ],
+   "relatedMonsterIds": [
+    "agri",
+    "seed"
+   ],
+   "relatedCapabilityIds": [
+    "crop_growing",
+    "breeding_research"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_01_grow_agri",
+    "a_01_grow_seed",
+    "a_01_breed_seed"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "食料をたくさん、安定してつくりたい",
+   "providedValue": "野菜や米などの作物を育て、市場やお店に出荷する",
+   "customerType": "市場・お店・食品をつくる会社",
+   "revenueModel": "作物を売る",
+   "explanationForChildren": "アグリモンのように、土や水を整えて作物を育てるのが農家の仕事だよ。会社として農業をしているところ（農業法人）もあるよ。",
+   "detailedExplanation": "農業には、育てる・収穫する・出荷するなどの仕事があり、家族で営む農家や、会社の形の農業法人などがある。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_grow_agri",
+     "a_01_grow_seed",
+     "a_01_breed_seed"
+    ]
+   }
+  },
+  {
+   "companyId": "job_irrigation",
+   "companyName": "農業用の水を管理する仕事",
+   "kind": "job",
+   "businessCaseId": "job_irrigation_water",
+   "businessTitle": "川やため池の水を、畑や田んぼへ送る",
+   "industryTags": [
+    "水",
+    "農業"
+   ],
+   "relatedMonsterIds": [
+    "aqua"
+   ],
+   "relatedCapabilityIds": [
+    "water_supply"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_01_water_aqua"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "雨が少ないと、畑に水が届かない",
+   "providedValue": "用水路やため池を整え、決まった時期に水を配る",
+   "customerType": "農家",
+   "revenueModel": "地域の農家などが費用を出し合う／公共の事業",
+   "explanationForChildren": "アクアモンのように、川やため池から水路を通して畑に水を届ける仕事だよ。",
+   "detailedExplanation": "田畑に水を送る用水路やため池は、地域の農家が集まる団体や市町村などが管理していることが多い。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_water_aqua"
+    ]
+   }
+  },
+  {
+   "companyId": "yamato",
+   "companyName": "ヤマト運輸",
+   "kind": "company",
+   "businessCaseId": "yamato_cool",
+   "businessTitle": "冷やしたまま荷物を届ける宅配（候補）",
+   "industryTags": [
+    "物流",
+    "冷蔵・冷凍"
+   ],
+   "relatedMonsterIds": [
+    "logi",
+    "friz"
+   ],
+   "relatedCapabilityIds": [
+    "transport",
+    "cooling_storage"
+   ],
+   "relatedTechnologyIds": [
+    "friz-logi"
+   ],
+   "relatedActionIds": [
+    "a_01_logi_logi",
+    "a_01_cold_friz"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "",
+   "providedValue": "",
+   "customerType": "",
+   "revenueModel": "",
+   "explanationForChildren": "",
+   "detailedExplanation": "",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "unverified",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_logi_logi"
+    ]
+   }
+  },
+  {
+   "companyId": "nittsu",
+   "companyName": "日本通運",
+   "kind": "company",
+   "businessCaseId": "nittsu_medical",
+   "businessTitle": "温度を管理して医薬品を運ぶ物流（候補）",
+   "industryTags": [
+    "物流",
+    "医療"
+   ],
+   "relatedMonsterIds": [
+    "logi",
+    "friz",
+    "cure"
+   ],
+   "relatedCapabilityIds": [
+    "transport",
+    "cooling_storage",
+    "medical_support"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_01_logi_logi"
+   ],
+   "relatedStageIds": [
+    "stage01"
+   ],
+   "socialProblem": "",
+   "providedValue": "",
+   "customerType": "",
+   "revenueModel": "",
+   "explanationForChildren": "",
+   "detailedExplanation": "",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "unverified",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage01",
+    "anyActionIds": [
+     "a_01_logi_logi"
+    ]
+   }
+  },
+  {
+   "companyId": "pub_water",
+   "companyName": "市町村などの水道事業（水道局）",
+   "kind": "public",
+   "businessCaseId": "pub_water_supply",
+   "businessTitle": "川や地下の水をきれいにして、家まで送る",
+   "industryTags": [
+    "水",
+    "公共"
+   ],
+   "relatedMonsterIds": [
+    "aqua",
+    "gear",
+    "link",
+    "dro",
+    "cure"
+   ],
+   "relatedCapabilityIds": [
+    "water_purification",
+    "machine_repair",
+    "communication",
+    "survey_inspection",
+    "hygiene_check"
+   ],
+   "relatedTechnologyIds": [
+    "link-tech"
+   ],
+   "relatedActionIds": [
+    "a_02_purify_aqua",
+    "a_02_purify_tech",
+    "a_02_purify_cure",
+    "a_02_pipe_gear",
+    "a_02_pipe_logi",
+    "a_02_monitor_link",
+    "a_02_monitor_dro"
+   ],
+   "relatedStageIds": [
+    "stage02"
+   ],
+   "socialProblem": "安全な水がいつでも使えるようにしたい",
+   "providedValue": "浄水場で水をきれいにし、水道管で家や学校に届ける。管の点検や修理もする",
+   "customerType": "まちに住む人・学校・お店",
+   "revenueModel": "水道料金と、まちのお金（公共の事業）",
+   "explanationForChildren": "アクアモンやギアモンのように、水をきれいにして、こわれた管を直しながら、毎日水を届けているのが、まちの水道の仕事だよ。",
+   "detailedExplanation": "日本では多くの場合、市町村などが水道事業を行っている。浄水・配水・管の維持管理・水質検査など、たくさんの仕事が組み合わさっている。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage02",
+    "anyActionIds": [
+     "a_02_purify_aqua",
+     "a_02_purify_tech",
+     "a_02_purify_cure",
+     "a_02_pipe_gear",
+     "a_02_pipe_logi",
+     "a_02_monitor_link",
+     "a_02_monitor_dro"
+    ]
+   }
+  },
+  {
+   "companyId": "pub_health",
+   "companyName": "保健所・病院などの医療と衛生",
+   "kind": "public",
+   "businessCaseId": "pub_health_hygiene",
+   "businessTitle": "水や食べ物の衛生を守り、体の健康を支える",
+   "industryTags": [
+    "医療",
+    "衛生",
+    "公共"
+   ],
+   "relatedMonsterIds": [
+    "cure"
+   ],
+   "relatedCapabilityIds": [
+    "hygiene_check",
+    "medical_support"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_02_purify_cure"
+   ],
+   "relatedStageIds": [
+    "stage02"
+   ],
+   "socialProblem": "汚れた水や食べ物で病気にならないようにしたい",
+   "providedValue": "水や食品の衛生を調べ、病気を防ぐ。病院では治療をする",
+   "customerType": "まちに住む人",
+   "revenueModel": "まちのお金（公共）や医療の費用",
+   "explanationForChildren": "キュアモンのように、水や食べ物が安全かを調べたり、病気の人を助けたりする仕事だよ。",
+   "detailedExplanation": "保健所は地域の衛生や健康を守る公的な機関。病院・診療所は医療を提供する。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage02",
+    "anyActionIds": [
+     "a_02_purify_cure"
+    ]
+   }
+  },
+  {
+   "companyId": "pub_disaster",
+   "companyName": "自治体の防災・消防",
+   "kind": "public",
+   "businessCaseId": "pub_disaster_info",
+   "businessTitle": "災害のときに情報を集め、みんなに知らせる",
+   "industryTags": [
+    "防災",
+    "通信",
+    "公共"
+   ],
+   "relatedMonsterIds": [
+    "link",
+    "dro"
+   ],
+   "relatedCapabilityIds": [
+    "communication",
+    "info_sharing",
+    "survey_inspection"
+   ],
+   "relatedTechnologyIds": [],
+   "relatedActionIds": [
+    "a_02_monitor_link",
+    "a_02_monitor_dro",
+    "a_03_shift_link",
+    "a_03_battery_link"
+   ],
+   "relatedStageIds": [
+    "stage02",
+    "stage03"
+   ],
+   "socialProblem": "災害のとき、どこで何が起きているかを早く知りたい",
+   "providedValue": "見回りや調査で状況を調べ、防災無線などで情報を伝える",
+   "customerType": "まちに住む人",
+   "revenueModel": "まちのお金（公共）",
+   "explanationForChildren": "リンクモンやドロモンのように、状況を調べて、すぐにみんなへ知らせる仕事だよ。",
+   "detailedExplanation": "市町村などは防災計画をつくり、災害時には情報を集めて住民に伝える。消防は火事や災害から人を守る。（特定の団体ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage02",
+    "anyActionIds": [
+     "a_02_monitor_link",
+     "a_02_monitor_dro",
+     "a_03_shift_link",
+     "a_03_battery_link"
+    ]
+   }
+  },
+  {
+   "companyId": "pub_power",
+   "companyName": "電気をつくる・送る仕事（電力の事業）",
+   "kind": "public",
+   "businessCaseId": "pub_power_grid",
+   "businessTitle": "電気をつくり、ため、家や工場まで送る",
+   "industryTags": [
+    "エネルギー",
+    "インフラ"
+   ],
+   "relatedMonsterIds": [
+    "ener",
+    "gear",
+    "aqua",
+    "tech",
+    "link",
+    "coin"
+   ],
+   "relatedCapabilityIds": [
+    "power_generation",
+    "facility_build",
+    "hydro_power",
+    "power_control",
+    "info_sharing",
+    "budget_planning"
+   ],
+   "relatedTechnologyIds": [
+    "aqua-ener",
+    "ener-tech"
+   ],
+   "relatedActionIds": [
+    "a_03_solar_ener",
+    "a_03_wind_gear",
+    "a_03_hydro_aqua",
+    "a_03_battery_tech",
+    "a_03_battery_link",
+    "a_03_smart_tech",
+    "a_03_shift_link",
+    "a_03_save_coin"
+   ],
+   "relatedStageIds": [
+    "stage03"
+   ],
+   "socialProblem": "時間によって電気が足りなくなる",
+   "providedValue": "発電所で電気をつくり、送電線で送る。使う量に合わせて調整する",
+   "customerType": "家庭・学校・工場",
+   "revenueModel": "電気料金",
+   "explanationForChildren": "エネルモンやギアモンのように電気をつくり、テックモンやリンクモンのように電気の流れを調整して、毎日電気を届ける仕事だよ。",
+   "detailedExplanation": "電気は、発電する会社・送電や配電をする会社などが分担して届けている。太陽光・風力・水力など、つくり方にも種類がある。（特定の会社ではなく、仕事の種類の紹介）",
+   "officialSourceUrl": "",
+   "sourceCheckedAt": null,
+   "verificationStatus": "generic",
+   "imageUsageRights": "none",
+   "unlockConditions": {
+    "stageCleared": "stage03",
+    "anyActionIds": [
+     "a_03_solar_ener",
+     "a_03_wind_gear",
+     "a_03_hydro_aqua",
+     "a_03_battery_tech",
+     "a_03_battery_link",
+     "a_03_smart_tech",
+     "a_03_shift_link",
+     "a_03_save_coin"
+    ]
+   }
+  }
+ ],
+ "jobsByCapability": {
+  "water_supply": [
+   "水道の技術者",
+   "用水路を管理する人"
+  ],
+  "water_purification": [
+   "浄水場で働く人",
+   "水質を調べる人"
+  ],
+  "hydro_power": [
+   "水力発電所の技術者"
+  ],
+  "crop_growing": [
+   "農家",
+   "農業法人で働く人"
+  ],
+  "breeding_research": [
+   "品種改良の研究者",
+   "種苗会社で働く人"
+  ],
+  "automation": [
+   "農業機械のエンジニア",
+   "工場の自動化エンジニア"
+  ],
+  "data_analysis": [
+   "データアナリスト",
+   "気象予報士"
+  ],
+  "power_control": [
+   "電気の制御システムの技術者"
+  ],
+  "precision_work": [
+   "ドローンのパイロット"
+  ],
+  "survey_inspection": [
+   "設備の点検をする人",
+   "測量士"
+  ],
+  "cooling_storage": [
+   "冷蔵倉庫で働く人",
+   "冷凍設備の技術者"
+  ],
+  "transport": [
+   "トラックのドライバー",
+   "配送ルートを考える人"
+  ],
+  "pipe_laying": [
+   "水道工事をする人"
+  ],
+  "machine_repair": [
+   "機械の整備士",
+   "水道管を直す人"
+  ],
+  "facility_build": [
+   "設備をつくる技術者",
+   "風車を組み立てる人"
+  ],
+  "power_generation": [
+   "発電所の技術者",
+   "太陽光パネルを設置する人"
+  ],
+  "budget_planning": [
+   "会計の仕事",
+   "まちの予算を考える人"
+  ],
+  "hygiene_check": [
+   "保健所で働く人",
+   "水質検査をする人"
+  ],
+  "medical_support": [
+   "医師",
+   "看護師",
+   "薬剤師"
+  ],
+  "communication": [
+   "通信の技術者",
+   "防災無線の担当者"
+  ],
+  "info_sharing": [
+   "情報システムの仕事",
+   "広報の仕事"
+  ]
+ },
+ "nextQuestion": {
+  "stage01": "キミの住むまちでは、野菜はどこから、どうやって運ばれてくるのかな？",
+  "stage02": "キミの家の水道の水は、どこの川や地下からやってくるのかな？",
+  "stage03": "キミの家では、1日のうち いつ電気をたくさん使っているかな？"
+ }
+}

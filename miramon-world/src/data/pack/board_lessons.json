@@ -1,0 +1,291 @@
+[
+ {
+  "stage": "stage01",
+  "steps": [
+   {
+    "id": "problem",
+    "prompt": "この町の問題は？",
+    "answer": "食料が必要な人に届かない",
+    "wrongHint": "住民が困っていることをもう一度確認しよう。",
+    "options": [
+     "水が多すぎて全ての農場が水没している",
+     "食料が必要な人に届かない",
+     "発電設備だけが停止している"
+    ],
+    "answerIndex": 1,
+    "visualCandidates": [
+     "assets/additions/board/food_shortage.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "causes",
+    "chains": [
+     "水が足りない→作物が育ちにくい",
+     "人手不足→農作業が間に合わない",
+     "保存不足→食料が傷む",
+     "配送不足→市場に届かない"
+    ],
+    "prompt": "何が起きた結果、困りごとになった？ 1つずつつなげよう。",
+    "visualCandidates": [
+     "assets/additions/board/drought.webp",
+     "assets/additions/board/labor_shortage.webp",
+     "assets/additions/board/storage_problem.webp",
+     "assets/additions/board/delivery_problem.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "assign",
+    "prompt": "この原因に合う専門能力は？",
+    "cards": [
+     {
+      "slotLabel": "水",
+      "solution": "水路・ポンプを整える",
+      "candidateHints": "aqua/ener/住民",
+      "benefit": "水を確保できる",
+      "tradeoff": "設備費や電力が必要"
+     },
+     {
+      "slotLabel": "生産",
+      "solution": "作物を育てやすくする",
+      "candidateHints": "agri/seed/tech/dro/住民",
+      "benefit": "生産量を増やせる",
+      "tradeoff": "水・設備・人手が必要"
+     },
+     {
+      "slotLabel": "保存",
+      "solution": "温度管理や保管を改善",
+      "candidateHints": "friz/住民",
+      "benefit": "傷む食料を減らせる",
+      "tradeoff": "電力・設備が必要"
+     },
+     {
+      "slotLabel": "配送",
+      "solution": "運搬能力を増やす",
+      "candidateHints": "logi/住民",
+      "benefit": "市場へ届く量が増える",
+      "tradeoff": "輸送費や時間が必要"
+     }
+    ],
+    "note": "候補ヒントは表示案。実際の許可候補・コストは既存rules/actionsから取得。未加入は取得場所を表示。",
+    "visualCandidates": [
+     "assets/additions/board/water_solution.webp",
+     "assets/additions/board/production_solution.webp",
+     "assets/additions/board/storage_solution.webp",
+     "assets/additions/board/delivery_solution.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "impact",
+    "prompt": "農家・市場・住民にどんな影響がある？",
+    "reflection": "どの工程を先に改善したい？ その理由は？",
+    "rubric": "reasoning",
+    "visualCandidates": [
+     "assets/additions/board/market.webp",
+     "assets/additions/board/happy_residents.webp",
+     "assets/additions/board/household_burden.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "verify",
+    "prompt": "必要な量・質・予算を満たせたかな？",
+    "rule": "既存simulate/02/03に委譲し、不足箇所を一つずつ表示。複数成功プランを維持。",
+    "visualCandidates": [
+     "assets/additions/board/production_solution.webp",
+     "assets/additions/board/storage_solution.webp",
+     "assets/additions/board/delivery_solution.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   }
+  ]
+ },
+ {
+  "stage": "stage02",
+  "steps": [
+   {
+    "id": "problem",
+    "prompt": "この村の問題は？",
+    "answer": "安心して使える水が十分に届かない",
+    "wrongHint": "住民が困っていることをもう一度確認しよう。",
+    "options": [
+     "食べ物だけが足りない",
+     "安心して使える水が十分に届かない",
+     "どの家も電気が余っている"
+    ],
+    "answerIndex": 1,
+    "visualCandidates": [
+     "assets/additions/board/dirty_water.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "causes",
+    "chains": [
+     "水源の汚れ→水質の問題",
+     "古い管→漏水→届く水が減る",
+     "水の不足→生活や健康に影響"
+    ],
+    "prompt": "何が起きた結果、困りごとになった？ 1つずつつなげよう。",
+    "visualCandidates": [
+     "assets/additions/board/dirty_water.webp",
+     "assets/additions/board/leak.webp",
+     "assets/additions/board/drought.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "assign",
+    "prompt": "この原因に合う専門能力は？",
+    "cards": [
+     {
+      "slotLabel": "浄水",
+      "solution": "用途に合う水処理",
+      "candidateHints": "aqua/cure",
+      "benefit": "水質を改善",
+      "tradeoff": "設備・運転費が必要"
+     },
+     {
+      "slotLabel": "配管",
+      "solution": "漏水を減らす",
+      "candidateHints": "gear/住民",
+      "benefit": "届く量を増やす",
+      "tradeoff": "修理に時間や費用が必要"
+     },
+     {
+      "slotLabel": "監視",
+      "solution": "異常を見つける",
+      "candidateHints": "dro/tech",
+      "benefit": "故障を早く見つける",
+      "tradeoff": "点検設備が必要"
+     }
+    ],
+    "note": "候補ヒントは表示案。実際の許可候補・コストは既存rules/actionsから取得。未加入は取得場所を表示。",
+    "visualCandidates": [
+     "assets/additions/board/purify.webp",
+     "assets/additions/board/repair.webp",
+     "assets/additions/board/monitor.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "impact",
+    "prompt": "住民・農家・水道を守る人にどんな影響？",
+    "reflection": "浄水だけではなぜ足りないのかな？",
+    "rubric": "reasoning",
+    "visualCandidates": [
+     "assets/additions/board/clean_water.webp",
+     "assets/additions/board/happy_residents.webp",
+     "assets/additions/board/household_burden.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "verify",
+    "prompt": "必要な量・質・予算を満たせたかな？",
+    "rule": "既存simulate/02/03に委譲し、不足箇所を一つずつ表示。複数成功プランを維持。",
+    "visualCandidates": [
+     "assets/additions/board/purify.webp",
+     "assets/additions/board/repair.webp",
+     "assets/additions/board/clean_water.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   }
+  ]
+ },
+ {
+  "stage": "stage03",
+  "steps": [
+   {
+    "id": "problem",
+    "prompt": "この町の問題は？",
+    "answer": "必要な時間に電気が足りない",
+    "wrongHint": "住民が困っていることをもう一度確認しよう。",
+    "options": [
+     "どの時間にも電気が余っている",
+     "必要な時間に電気が足りない",
+     "全ての道が通れない"
+    ],
+    "answerIndex": 1,
+    "visualCandidates": [
+     "assets/additions/board/blackout.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "causes",
+    "chains": [
+     "夜→太陽光発電ができない",
+     "夕方→需要が増える",
+     "蓄電不足→余った電力を必要時に使えない"
+    ],
+    "prompt": "何が起きた結果、困りごとになった？ 1つずつつなげよう。",
+    "visualCandidates": [
+     "assets/additions/icons/night.png",
+     "assets/additions/board/peak_demand.webp",
+     "assets/additions/board/low_battery.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "assign",
+    "prompt": "この原因に合う専門能力は？",
+    "cards": [
+     {
+      "slotLabel": "発電",
+      "solution": "異なる電源を組み合わせる",
+      "candidateHints": "ener/gear/aqua",
+      "benefit": "供給できる量を増やす",
+      "tradeoff": "天候・設備費を考える"
+     },
+     {
+      "slotLabel": "蓄電",
+      "solution": "余った電気をためる",
+      "candidateHints": "ener/link",
+      "benefit": "足りない時間に使える",
+      "tradeoff": "容量・損失を考える"
+     },
+     {
+      "slotLabel": "節電",
+      "solution": "使い方を工夫する",
+      "candidateHints": "coin/tech/link",
+      "benefit": "需要を抑えやすい",
+      "tradeoff": "住民との調整が必要"
+     }
+    ],
+    "note": "候補ヒントは表示案。実際の許可候補・コストは既存rules/actionsから取得。未加入は取得場所を表示。",
+    "visualCandidates": [
+     "assets/additions/board/generation.webp",
+     "assets/additions/board/storage.webp",
+     "assets/additions/board/save_energy.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "impact",
+    "prompt": "家庭・農場・冷蔵庫にどんな影響？",
+    "reflection": "夜の電力不足に備える方法と理由を書こう。",
+    "rubric": "reasoning",
+    "visualCandidates": [
+     "assets/additions/board/powered_homes.webp",
+     "assets/additions/board/storage_solution.webp",
+     "assets/additions/board/happy_residents.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   },
+   {
+    "id": "verify",
+    "prompt": "必要な量・質・予算を満たせたかな？",
+    "rule": "既存simulate/02/03に委譲し、不足箇所を一つずつ表示。複数成功プランを維持。",
+    "visualCandidates": [
+     "assets/additions/board/generation.webp",
+     "assets/additions/board/storage.webp",
+     "assets/additions/board/save_energy.webp"
+    ],
+    "displayRule": "一問一画面、関連する絵のみ。数値と文字はゲームUIで表示。"
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+[1/9] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+[2/9] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+[3/9] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage04: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[4/9] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage05: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[5/9] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage06: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[6/9] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage07: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[7/9] [pc] › tests/e2e/v6-regions.spec.ts:13:3 › stage08: whole region through the UI (encounter → field → board → recruit → play → puzzle → battle → recovery → story → support)
+[8/9] [pc] › tests/e2e/v6-regions.spec.ts:30:1 › world map: stage03 cleared opens 4–7 in any order; 8 opens after all four; old saves keep their progress
+[9/9] [pc] › tests/e2e/v6-regions.spec.ts:44:1 › Gold City: split 3,000 (not investing is allowed), 4 news days, again
+  Slow test file: [pc] › tests/e2e/v6-regions.spec.ts (5.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  9 passed (6.1m)
+EXIT 0

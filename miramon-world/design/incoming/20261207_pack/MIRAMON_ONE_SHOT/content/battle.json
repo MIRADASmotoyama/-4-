@@ -1,0 +1,218 @@
+{
+  "status": "provisional tuning, not tested in game",
+  "bosses": [
+    {
+      "id": "grantor",
+      "stage": "stage01",
+      "name": "グラントル",
+      "hp": 210,
+      "art": "assets/bosses/grantor.webp",
+      "moves": [
+        {
+          "id": "vine",
+          "label": "ツルの一撃",
+          "telegraph": "1体に攻撃！",
+          "type": "single",
+          "damage": 24
+        },
+        {
+          "id": "regen",
+          "label": "根の再生",
+          "telegraph": "体力を回復しようとしている！ 妨害が有効。",
+          "type": "heal",
+          "amount": 30
+        },
+        {
+          "id": "quake",
+          "label": "大地の揺れ",
+          "telegraph": "全体に攻撃！ 防御が有効。",
+          "type": "all",
+          "damage": 20
+        }
+      ]
+    },
+    {
+      "id": "sandrain",
+      "stage": "stage02",
+      "name": "サンドレイン",
+      "hp": 250,
+      "art": "assets/bosses/sandrain.webp",
+      "moves": [
+        {
+          "id": "sand",
+          "label": "砂の波",
+          "telegraph": "1体に攻撃！",
+          "type": "single",
+          "damage": 26
+        },
+        {
+          "id": "absorb",
+          "label": "水の吸収",
+          "telegraph": "水を吸収して回復する！ 妨害が有効。",
+          "type": "heal",
+          "amount": 35
+        },
+        {
+          "id": "storm",
+          "label": "砂嵐",
+          "telegraph": "全員に攻撃！",
+          "type": "all",
+          "damage": 22
+        }
+      ]
+    },
+    {
+      "id": "voltreis",
+      "stage": "stage03",
+      "name": "ボルトレイス",
+      "hp": 300,
+      "art": "assets/bosses/voltreis.webp",
+      "moves": [
+        {
+          "id": "shock",
+          "label": "雷の一撃",
+          "telegraph": "1体に攻撃！",
+          "type": "single",
+          "damage": 30
+        },
+        {
+          "id": "charge",
+          "label": "蓄電",
+          "telegraph": "電気をためる！ 妨害すると次の攻撃が弱まる。",
+          "type": "charge"
+        },
+        {
+          "id": "burst",
+          "label": "雷鳴",
+          "telegraph": "強力な全体攻撃！ 防御しよう。",
+          "type": "all",
+          "damage": 36,
+          "ifChargeInterrupted": 16
+        }
+      ]
+    }
+  ],
+  "partyMax": 3,
+  "initialTrial": {
+    "barrier": true,
+    "maxTurns": 2,
+    "lossless": true,
+    "retreatText": "バリアがある。町を調べて解除の方法を見つけよう！"
+  },
+  "finalTrial": {
+    "requiresBoardKey": true,
+    "startFullHP": true,
+    "defeatRestoresSnapshot": true,
+    "victoryOnce": true
+  },
+  "baseStats": {
+    "hp": 100,
+    "normalDamage": 22,
+    "guardDamageMultiplier": 0.4,
+    "universalInterrupt": {
+      "damage": 8,
+      "blocksHealOrCharge": true
+    },
+    "firstAid": {
+      "heal": 20,
+      "maxUsesPerBattle": 2
+    }
+  },
+  "specialtyMoves": [
+    {
+      "monster": "tech",
+      "name": "データ解析",
+      "effect": "interrupt",
+      "amount": 0
+    },
+    {
+      "monster": "agri",
+      "name": "リーフガード",
+      "effect": "shield",
+      "amount": 18
+    },
+    {
+      "monster": "ener",
+      "name": "エナジーバースト",
+      "effect": "damage",
+      "amount": 32
+    },
+    {
+      "monster": "logi",
+      "name": "クイック配送",
+      "effect": "heal",
+      "amount": 25
+    },
+    {
+      "monster": "aqua",
+      "name": "ウォーターシールド",
+      "effect": "shield",
+      "amount": 18
+    },
+    {
+      "monster": "seed",
+      "name": "シードショット",
+      "effect": "damage",
+      "amount": 30
+    },
+    {
+      "monster": "dro",
+      "name": "空から分析",
+      "effect": "interrupt",
+      "amount": 0
+    },
+    {
+      "monster": "friz",
+      "name": "フリーズパルス",
+      "effect": "interrupt",
+      "amount": 0
+    },
+    {
+      "monster": "gear",
+      "name": "ギアブレイク",
+      "effect": "damage",
+      "amount": 32
+    },
+    {
+      "monster": "coin",
+      "name": "リソース配分",
+      "effect": "heal",
+      "amount": 25
+    },
+    {
+      "monster": "cure",
+      "name": "ヒールライト",
+      "effect": "heal",
+      "amount": 35
+    },
+    {
+      "monster": "link",
+      "name": "リンクサポート",
+      "effect": "shield",
+      "amount": 18
+    }
+  ],
+  "turnOrder": [
+    "guard",
+    "interrupt",
+    "heal",
+    "damage",
+    "boss"
+  ],
+  "linkGauge": {
+    "max": 100,
+    "perResolvedTurn": 25,
+    "consumeBothActions": true,
+    "effectSource": "miralinks.json: battleEffects per recipe",
+    "cost": 100,
+    "participants": "both active, alive, discovered; both actions consumed; one link per turn",
+    "resolution": "interrupt then shield/heal then damage; consume only once; gain after resolved turn; clamp HP"
+  },
+  "targetRule": "boss single-target telegraph shows actual target before choice; if KO retarget active party",
+  "retryHintRules": [
+    "missedInterrupt: 妨害を試そう",
+    "unguardedAoE: 全体攻撃の前に防御",
+    "lowHP: 回復や防御を使おう"
+  ],
+  "tuning": "UNTESTED new battle parameters; run source integration and all four starters before acceptance"
+}

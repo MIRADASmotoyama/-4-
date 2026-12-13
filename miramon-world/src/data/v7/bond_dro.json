@@ -1,0 +1,898 @@
+{
+ "monster": {
+  "id": "dro",
+  "name": "ドロモン",
+  "domain": "調査"
+ },
+ "games": [
+  {
+   "id": "dro-01",
+   "monster": "dro",
+   "title": "ドローン帰還ミッション",
+   "type": "route",
+   "skill": "電池と経路",
+   "intro": "調べたら基地へ戻るまでが仕事！",
+   "success": "行きだけでなく帰りの電池も必要。",
+   "hint": "基地から調査点を通って帰ろう。",
+   "cases": [
+    {
+     "id": "dro-01-1",
+     "level": 1,
+     "prompt": "基地から橋を点検して基地に戻る。電池8以内。",
+     "nodes": [
+      "基地",
+      "橋",
+      "池",
+      "丘"
+     ],
+     "edges": [
+      {
+       "a": "基地",
+       "b": "橋",
+       "cost": 3
+      },
+      {
+       "a": "橋",
+       "b": "丘",
+       "cost": 2
+      },
+      {
+       "a": "基地",
+       "b": "池",
+       "cost": 2
+      },
+      {
+       "a": "池",
+       "b": "橋",
+       "cost": 4
+      },
+      {
+       "a": "丘",
+       "b": "基地",
+       "cost": 3
+      }
+     ],
+     "start": "基地",
+     "end": "基地",
+     "required": [
+      "橋"
+     ],
+     "budget": 8
+    },
+    {
+     "id": "dro-01-2",
+     "level": 2,
+     "prompt": "基地から塔を点検して基地へ。電池7以内。",
+     "nodes": [
+      "基地",
+      "塔",
+      "川",
+      "港"
+     ],
+     "edges": [
+      {
+       "a": "基地",
+       "b": "塔",
+       "cost": 3
+      },
+      {
+       "a": "塔",
+       "b": "川",
+       "cost": 2
+      },
+      {
+       "a": "川",
+       "b": "基地",
+       "cost": 2
+      },
+      {
+       "a": "基地",
+       "b": "港",
+       "cost": 2
+      },
+      {
+       "a": "港",
+       "b": "塔",
+       "cost": 5
+      }
+     ],
+     "start": "基地",
+     "end": "基地",
+     "required": [
+      "塔"
+     ],
+     "budget": 7
+    }
+   ],
+   "asset": "drone topdown, battery, landing pad"
+  },
+  {
+   "id": "dro-02",
+   "monster": "dro",
+   "title": "調査写真の仕分け",
+   "type": "sort",
+   "skill": "観察の分類",
+   "intro": "写真で見た事実を整理しよう。",
+   "success": "見えた事実と原因の推測を区別しよう。",
+   "hint": "画像から直接見えることか考えて。",
+   "cases": [
+    {
+     "id": "dro-02-1",
+     "level": 1,
+     "prompt": "ドローン写真の報告を分けよう。",
+     "groups": [
+      "見えた事実",
+      "原因の仮説"
+     ],
+     "items": [
+      {
+       "label": "道に水たまり",
+       "group": "見えた事実"
+      },
+      {
+       "label": "屋根に穴",
+       "group": "見えた事実"
+      },
+      {
+       "label": "配管が漏れているかも",
+       "group": "原因の仮説"
+      },
+      {
+       "label": "強風で壊れたかも",
+       "group": "原因の仮説"
+      }
+     ]
+    },
+    {
+     "id": "dro-02-2",
+     "level": 2,
+     "prompt": "海岸の観察報告を分けよう。",
+     "groups": [
+      "見えた事実",
+      "原因の仮説"
+     ],
+     "items": [
+      {
+       "label": "浜にボトルがある",
+       "group": "見えた事実"
+      },
+      {
+       "label": "川の出口に網がある",
+       "group": "見えた事実"
+      },
+      {
+       "label": "川から流れたかも",
+       "group": "原因の仮説"
+      },
+      {
+       "label": "回収が足りないかも",
+       "group": "原因の仮説"
+      }
+     ]
+    }
+   ],
+   "asset": "aerial observation tiles, photo markers"
+  },
+  {
+   "id": "dro-03",
+   "monster": "dro",
+   "title": "見えない区間を探せ",
+   "type": "evidence",
+   "skill": "追加観測",
+   "intro": "まだ分からない場所を調べよう。",
+   "success": "異なる観測で仮説を確かめる。",
+   "hint": "原因候補を区別できる情報を選ぼう。",
+   "cases": [
+    {
+     "id": "dro-03-1",
+     "level": 1,
+     "prompt": "橋の下流だけ水が濁る。原因を調べる観測を選ぼう。",
+     "items": [
+      {
+       "label": "橋の上流と下流の比較",
+       "correct": true
+      },
+      {
+       "label": "支流の合流地点",
+       "correct": true
+      },
+      {
+       "label": "時間を変えた観測",
+       "correct": true
+      },
+      {
+       "label": "橋の名前",
+       "correct": false
+      },
+      {
+       "label": "ドローンの色",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "dro-03-2",
+     "level": 2,
+     "prompt": "水道管A・Bのどちらかで水が減る。調査に必要なのは？",
+     "items": [
+      {
+       "label": "A区間の入口出口の量",
+       "correct": true
+      },
+      {
+       "label": "B区間の入口出口の量",
+       "correct": true
+      },
+      {
+       "label": "点検時刻",
+       "correct": true
+      },
+      {
+       "label": "住民の服の色",
+       "correct": false
+      },
+      {
+       "label": "町の記念日",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "aerial river and pipe sections"
+  },
+  {
+   "id": "dro-04",
+   "monster": "dro",
+   "title": "点検チームの出動",
+   "type": "schedule",
+   "skill": "点検と安全",
+   "intro": "許可されたエリアをチームで調べよう。",
+   "success": "安全条件や機材の特徴を守る。",
+   "hint": "飛べない場所は地上班へ。",
+   "cases": [
+    {
+     "id": "dro-04-1",
+     "level": 1,
+     "prompt": "地上班と飛行班の時間枠各4。許可された方法のみ。",
+     "bins": [
+      {
+       "label": "地上班",
+       "capacity": 4
+      },
+      {
+       "label": "飛行班",
+       "capacity": 4
+      }
+     ],
+     "items": [
+      {
+       "label": "屋内設備",
+       "size": 2,
+       "allowed": [
+        "地上班"
+       ]
+      },
+      {
+       "label": "飛行許可済みの屋根",
+       "size": 3,
+       "allowed": [
+        "飛行班"
+       ]
+      },
+      {
+       "label": "地上から確認可能な看板",
+       "size": 2,
+       "allowed": [
+        "地上班"
+       ]
+      },
+      {
+       "label": "許可済みの空撮",
+       "size": 1,
+       "allowed": [
+        "飛行班"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dro-04-2",
+     "level": 2,
+     "prompt": "強風の日。飛行不可の対象は地上班へ。",
+     "bins": [
+      {
+       "label": "地上班",
+       "capacity": 5
+      },
+      {
+       "label": "屋内の確認班",
+       "capacity": 3
+      }
+     ],
+     "items": [
+      {
+       "label": "屋外の標識",
+       "size": 3,
+       "allowed": [
+        "地上班"
+       ]
+      },
+      {
+       "label": "外の通路",
+       "size": 2,
+       "allowed": [
+        "地上班"
+       ]
+      },
+      {
+       "label": "屋内モニター",
+       "size": 3,
+       "allowed": [
+        "屋内の確認班"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "inspection team, safety zones, weather card"
+  },
+  {
+   "id": "dro-05",
+   "monster": "dro",
+   "title": "調査機材えらび",
+   "type": "build",
+   "skill": "情報収集の目的",
+   "intro": "必要な情報に合う機材を選ぼう。",
+   "success": "高性能な機材でも目的と合わなければ役立たない。",
+   "hint": "観測したい2種類を両方満たそう。",
+   "cases": [
+    {
+     "id": "dro-05-1",
+     "level": 1,
+     "prompt": "地形と温度の観測点各3。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "地形カメラ",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "温度センサー",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "高画質カメラ",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "複合機",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "地形",
+      "温度"
+     ]
+    },
+    {
+     "id": "dro-05-2",
+     "level": 2,
+     "prompt": "設備画像と位置情報各4。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "点検カメラ",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "位置センサー",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大型カメラ",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "複合機材",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "設備画像",
+      "位置情報"
+     ]
+    }
+   ],
+   "asset": "inspection camera, thermal sensor, map device"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "dro-q01",
+   "monster": "dro",
+   "level": 1,
+   "type": "single",
+   "question": "ドローンの調査計画で必要なことは？",
+   "options": [
+    "機体名だけ",
+    "帰りの電池と安全条件",
+    "行きの距離だけ",
+    "カメラの色"
+   ],
+   "answer": "帰りの電池と安全条件",
+   "explanation": "安全な帰還まで計画する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "dro-q02",
+   "monster": "dro",
+   "level": 1,
+   "type": "single",
+   "question": "写真で水たまりを見つけた。言えることは？",
+   "options": [
+    "水たまりがある",
+    "必ず水道管が破損",
+    "必ず雨が原因",
+    "必ず安全"
+   ],
+   "answer": "水たまりがある",
+   "explanation": "見た事実と原因は違う。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "dro-q03",
+   "monster": "dro",
+   "level": 1,
+   "type": "single",
+   "question": "原因を絞る追加調査とは？",
+   "options": [
+    "同じ結論を繰り返す",
+    "関係ない写真だけ撮る",
+    "記録を消す",
+    "候補を区別できる情報を集める"
+   ],
+   "answer": "候補を区別できる情報を集める",
+   "explanation": "情報で仮説を確認する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "dro-q04",
+   "monster": "dro",
+   "level": 1,
+   "type": "single",
+   "question": "飛行できない条件のときは？",
+   "options": [
+    "安全条件を消す",
+    "電池残量を無視する",
+    "飛行を避け専門家の別の方法を使う",
+    "強引に飛行する"
+   ],
+   "answer": "飛行を避け専門家の別の方法を使う",
+   "explanation": "安全や許可を守る必要がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "dro-q05",
+   "monster": "dro",
+   "level": 2,
+   "type": "single",
+   "question": "ドローンの点検技術の利点は？",
+   "options": [
+    "天候の影響がない",
+    "離れた場所から観察できる場合がある",
+    "必ず全て修理できる",
+    "許可が不要になる"
+   ],
+   "answer": "離れた場所から観察できる場合がある",
+   "explanation": "観察の手段であり修理とは別。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "dro-q06",
+   "monster": "dro",
+   "level": 2,
+   "type": "single",
+   "question": "調査地点の地図が役立つのは？",
+   "options": [
+    "位置と経路を整理できる",
+    "電池が自動で増える",
+    "機材の故障が直る",
+    "証拠が不要になる"
+   ],
+   "answer": "位置と経路を整理できる",
+   "explanation": "位置の関係を把握できる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "dro-q07",
+   "monster": "dro",
+   "level": 2,
+   "type": "number",
+   "question": "電池10、行き3、帰り3。残りは？",
+   "answer": 4,
+   "explanation": "10−3−3=4。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "dro-q08",
+   "monster": "dro",
+   "level": 2,
+   "type": "number",
+   "question": "写真を各地点2枚、4地点で撮る。合計は？",
+   "answer": 8,
+   "explanation": "2×4=8枚。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "dro-q09",
+   "monster": "dro",
+   "level": 2,
+   "type": "number",
+   "question": "調査経路2+3+2。必要な電池は？",
+   "answer": 7,
+   "explanation": "2+3+2=7。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "dro-q10",
+   "monster": "dro",
+   "level": 2,
+   "type": "number",
+   "question": "5地点のうち3地点を点検した。残りは？",
+   "answer": 2,
+   "explanation": "5−3=2。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "dro-q11",
+   "monster": "dro",
+   "level": 3,
+   "type": "multi",
+   "question": "電池10、片道4、観測1、帰り4。妥当な判断は？（当てはまるものをすべて）",
+   "options": [
+    "観測を何回増やしても帰れる",
+    "予定消費9で帰還可能",
+    "風などで消費が増える可能性も確認する",
+    "帰りの4は計算しなくてよい"
+   ],
+   "answer": [
+    "予定消費9で帰還可能",
+    "風などで消費が増える可能性も確認する"
+   ],
+   "explanation": "模型でも帰りまでの余裕を考える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "dro-q12",
+   "monster": "dro",
+   "level": 3,
+   "type": "multi",
+   "question": "橋の下流にごみが多い。発生源を調べる追加観測は？（当てはまるものをすべて）",
+   "options": [
+    "上流と下流を比べる",
+    "合流する支流を確認する",
+    "下流だけを見て上流の町が原因と断定",
+    "風向や流れを無視する"
+   ],
+   "answer": [
+    "上流と下流を比べる",
+    "合流する支流を確認する"
+   ],
+   "explanation": "流れや支流の情報で候補を絞る。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "dro-q13",
+   "monster": "dro",
+   "level": 3,
+   "type": "multi",
+   "question": "点検予定の場所が飛行不可。適切な対応は？（当てはまるものをすべて）",
+   "options": [
+    "許可された地上調査などを担当者に相談する",
+    "高性能機なら無許可で飛ばす",
+    "飛行禁止を地図から消す",
+    "飛行しない"
+   ],
+   "answer": [
+    "飛行しない",
+    "許可された地上調査などを担当者に相談する"
+   ],
+   "explanation": "安全条件を守り別手段を考える。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "dro-signature-1",
+   "monster": "dro",
+   "level": 1,
+   "battery": 10,
+   "blocked": [
+    "1,1"
+   ],
+   "required": [
+    "2,0",
+    "2,2"
+   ],
+   "pad": null,
+   "charge": 0,
+   "exampleSolution": {
+    "actions": [
+     {
+      "type": "move",
+      "to": [
+       1,
+       0
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       0
+      ]
+     },
+     {
+      "type": "scan"
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       1
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       2
+      ]
+     },
+     {
+      "type": "scan"
+     },
+     {
+      "type": "move",
+      "to": [
+       1,
+       2
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       2
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "exampleFailure": {
+    "actions": [
+     {
+      "type": "move",
+      "to": [
+       1,
+       0
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       0
+      ]
+     },
+     {
+      "type": "scan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dro-signature-2",
+   "monster": "dro",
+   "level": 2,
+   "battery": 8,
+   "blocked": [
+    "1,1"
+   ],
+   "required": [
+    "2,0",
+    "0,2"
+   ],
+   "pad": "2,2",
+   "charge": 2,
+   "exampleSolution": {
+    "actions": [
+     {
+      "type": "move",
+      "to": [
+       1,
+       0
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       0
+      ]
+     },
+     {
+      "type": "scan"
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       1
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       2
+      ]
+     },
+     {
+      "type": "charge"
+     },
+     {
+      "type": "move",
+      "to": [
+       1,
+       2
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       2
+      ]
+     },
+     {
+      "type": "scan"
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "exampleFailure": {
+    "actions": [
+     {
+      "type": "move",
+      "to": [
+       1,
+       0
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       0
+      ]
+     },
+     {
+      "type": "scan"
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       1
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       2,
+       2
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       1,
+       2
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       2
+      ]
+     },
+     {
+      "type": "scan"
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "type": "move",
+      "to": [
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

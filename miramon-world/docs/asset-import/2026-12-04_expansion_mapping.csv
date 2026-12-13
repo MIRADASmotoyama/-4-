@@ -1,0 +1,11 @@
+﻿id,target_path,slot,grade,note
+region.prologue.a,public/assets/regions/prologue.webp,region.prologue,A,A案を採用（B案は予備）
+region.stage01.a,public/assets/regions/stage01.webp,region.stage01,A,A案を採用（B案は予備）
+region.stage02.a,public/assets/regions/stage02.webp,region.stage02,A,A案を採用（B案は予備）
+region.stage03.a,public/assets/regions/stage03.webp,region.stage03,A,A案を採用（B案は予備）
+compare.food.before,public/assets/compare/food_before.webp,compare.food.before,B,完成イメージの小枠のみ
+compare.food.after,public/assets/compare/food_after.webp,compare.food.after,B,完成イメージの小枠のみ
+compare.water.before,public/assets/compare/water_before.webp,compare.water.before,B,完成イメージの小枠のみ
+compare.water.after,public/assets/compare/water_after.webp,compare.water.after,B,完成イメージの小枠のみ
+compare.power.before,public/assets/compare/power_before.webp,compare.power.before,B,完成イメージの小枠のみ
+compare.power.after,public/assets/compare/power_after.webp,compare.power.after,B,完成イメージの小枠のみ

@@ -1,0 +1,899 @@
+[
+  {
+    "group": "tech.join",
+    "id": "tech.join.1",
+    "prompt": "センサーは何をする道具？",
+    "options": [
+      "温度や明るさなどを測る",
+      "荷物を運ぶ",
+      "水をためる"
+    ],
+    "answerIndex": 0,
+    "explanation": "数値を測ると、変化に気づきやすくなる。",
+    "retry": true
+  },
+  {
+    "group": "tech.join",
+    "id": "tech.join.2",
+    "prompt": "自動化が役立つ場面は？",
+    "options": [
+      "作物に日光を当てる",
+      "水をろ過する",
+      "同じ作業を何度も行う"
+    ],
+    "answerIndex": 2,
+    "explanation": "繰り返す作業を機械が助ける。",
+    "retry": true
+  },
+  {
+    "group": "tech.join",
+    "id": "tech.join.3",
+    "prompt": "機械の結果を見た人がするべきことは？",
+    "options": [
+      "必ず機械の結果だけに従う",
+      "正しく動いているか確かめる",
+      "数字を全部消す"
+    ],
+    "answerIndex": 1,
+    "explanation": "機械にも誤りがあるため、人の確認が大切。",
+    "retry": true
+  },
+  {
+    "group": "tech.evo2",
+    "id": "tech.evo2.1",
+    "prompt": "畑の水分をセンサーで測る目的は？",
+    "options": [
+      "配送距離を測る",
+      "必要な場所に水を届ける判断に使う",
+      "種を必ず増やす"
+    ],
+    "answerIndex": 1,
+    "explanation": "測定結果を作業に活かす。",
+    "retry": true
+  },
+  {
+    "group": "tech.evo2",
+    "id": "tech.evo2.2",
+    "prompt": "複数の設備を自動化する時に必要なのは？",
+    "options": [
+      "設備の情報をつなげる",
+      "設備の記録を消す",
+      "全て同時に止める"
+    ],
+    "answerIndex": 0,
+    "explanation": "情報共有で全体を見られる。",
+    "retry": true
+  },
+  {
+    "group": "tech.evo2",
+    "id": "tech.evo2.3",
+    "prompt": "センサーで温度を毎日はかると、何がわかる？",
+    "options": [
+      "設備や環境を調べずに決める",
+      "何もしないで待つ",
+      "いつ・どこで問題が起きたか"
+    ],
+    "answerIndex": 2,
+    "explanation": "データ（数字）を集めると、どこに問題があるかが見つけやすくなる。",
+    "retry": true
+  },
+  {
+    "group": "tech.evo3",
+    "id": "tech.evo3.1",
+    "prompt": "機械にまかせても、人が大切にすることは？",
+    "options": [
+      "結果を見て、正しいか判断すること",
+      "他の仕事とのつながりを考えない",
+      "今の結果だけで判断する"
+    ],
+    "answerIndex": 0,
+    "explanation": "社会とのつながり：自動化で人手不足を助けられるが、使う人が理解して判断することも大切。",
+    "retry": true
+  },
+  {
+    "group": "tech.evo3",
+    "id": "tech.evo3.2",
+    "prompt": "複数の装置のデータを見て、何を確認する？",
+    "options": [
+      "装置の色だけ",
+      "数字の大きさだけ",
+      "全体の動きと異常"
+    ],
+    "answerIndex": 2,
+    "explanation": "複数のデータを比較して全体を判断する。",
+    "retry": true
+  },
+  {
+    "group": "tech.evo3",
+    "id": "tech.evo3.3",
+    "prompt": "AIが複数設備の運転を提案したら、最終的に何を確認する？",
+    "options": [
+      "設備の色だけ",
+      "安全や作業の目的に合うか",
+      "提案の文字数だけ"
+    ],
+    "answerIndex": 1,
+    "explanation": "自動化でも人が目的や安全性を確かめる。",
+    "retry": true
+  },
+  {
+    "group": "agri.join",
+    "id": "agri.join.1",
+    "prompt": "作物が育つために必要なものは？",
+    "options": [
+      "電波・アンテナ・画面",
+      "水・日光・養分",
+      "箱・車・伝票"
+    ],
+    "answerIndex": 1,
+    "explanation": "作物は環境の条件がそろうと育ちやすい。",
+    "retry": true
+  },
+  {
+    "group": "agri.join",
+    "id": "agri.join.2",
+    "prompt": "水が足りない畑で先に考えることは？",
+    "options": [
+      "必要な水を確保する",
+      "倉庫を増やす",
+      "配送車の色を変える"
+    ],
+    "answerIndex": 0,
+    "explanation": "水が足りないと畑を広げても育ちにくい。",
+    "retry": true
+  },
+  {
+    "group": "agri.join",
+    "id": "agri.join.3",
+    "prompt": "作った食料を食卓に届けるには？",
+    "options": [
+      "畑の面積だけ増やす",
+      "収穫後は何もしない",
+      "保存と配送も必要"
+    ],
+    "answerIndex": 2,
+    "explanation": "農業と物流、保存がつながって食料が届く。",
+    "retry": true
+  },
+  {
+    "group": "agri.evo2",
+    "id": "agri.evo2.1",
+    "prompt": "農作業を効率化する道具は？",
+    "options": [
+      "水質検査だけの道具",
+      "電話だけ",
+      "農業機械"
+    ],
+    "answerIndex": 2,
+    "explanation": "機械が農作業を支える。",
+    "retry": true
+  },
+  {
+    "group": "agri.evo2",
+    "id": "agri.evo2.2",
+    "prompt": "長く続けられる農業で大切なのは？",
+    "options": [
+      "土の状態を無視する",
+      "土や水を守りながら生産する",
+      "一度だけ大量に作る"
+    ],
+    "answerIndex": 1,
+    "explanation": "将来も生産できる環境を守る。",
+    "retry": true
+  },
+  {
+    "group": "agri.evo2",
+    "id": "agri.evo2.3",
+    "prompt": "畑の水が60しかないとき、生産を増やすのにまず考えることは？",
+    "options": [
+      "水をふやす・少ない水で育つ工夫",
+      "設備や環境を調べずに決める",
+      "何もしないで待つ"
+    ],
+    "answerIndex": 0,
+    "explanation": "畑の生産量は「いちばん足りないもの」で決まる。水が少なければ、畑を広げても育たない。",
+    "retry": true
+  },
+  {
+    "group": "agri.evo3",
+    "id": "agri.evo3.1",
+    "prompt": "「持続可能な農業」とはどんな農業？",
+    "options": [
+      "今の結果だけで判断する",
+      "自然や土を守りながら、長く続けられる農業",
+      "他の仕事とのつながりを考えない"
+    ],
+    "answerIndex": 1,
+    "explanation": "社会とのつながり：働く人が減る中で、少ない人数でも続けられる農業（機械化・共同作業）が求められている。",
+    "retry": true
+  },
+  {
+    "group": "agri.evo3",
+    "id": "agri.evo3.2",
+    "prompt": "食料を作りすぎて売れ残るときに役立つのは？",
+    "options": [
+      "需要を調べ生産と配送を調整する",
+      "さらに同じ量を作る",
+      "保存をやめる"
+    ],
+    "answerIndex": 0,
+    "explanation": "必要な量と作る量を調整する。",
+    "retry": true
+  },
+  {
+    "group": "agri.evo3",
+    "id": "agri.evo3.3",
+    "prompt": "農場の生産が増えたら市場まで届けるため何を確認する？",
+    "options": [
+      "畑の看板だけ",
+      "雨の名前だけ",
+      "保存と配送の能力"
+    ],
+    "answerIndex": 2,
+    "explanation": "生産・保存・配送のうち足りない工程が届く量を制限する。",
+    "retry": true
+  },
+  {
+    "group": "ener.join",
+    "id": "ener.join.1",
+    "prompt": "電気を使う設備は？",
+    "options": [
+      "電動ポンプ",
+      "手で開ける扉",
+      "紙の地図"
+    ],
+    "answerIndex": 0,
+    "explanation": "電気がモーターを動かして水を運ぶ。",
+    "retry": true
+  },
+  {
+    "group": "ener.join",
+    "id": "ener.join.2",
+    "prompt": "昼の太陽光で作った電気を夜に使う工夫は？",
+    "options": [
+      "パネルを夜に移動する",
+      "電線を長くする",
+      "蓄電池にためる"
+    ],
+    "answerIndex": 2,
+    "explanation": "蓄電池は電気をため、必要なときに取り出せる。",
+    "retry": true
+  },
+  {
+    "group": "ener.join",
+    "id": "ener.join.3",
+    "prompt": "みんなが同じ時刻に電気を使うと？",
+    "options": [
+      "電気が自然にたまる",
+      "必要な電力が集中する",
+      "発電が必ず倍になる"
+    ],
+    "answerIndex": 1,
+    "explanation": "需要が集中する時間には供給や蓄電が重要。",
+    "retry": true
+  },
+  {
+    "group": "ener.evo2",
+    "id": "ener.evo2.1",
+    "prompt": "蓄電池の役割は？",
+    "options": [
+      "電気を無限に増やす",
+      "余った電気を必要な時に使う",
+      "日光そのものをためる"
+    ],
+    "answerIndex": 1,
+    "explanation": "蓄電には容量や損失もある。",
+    "retry": true
+  },
+  {
+    "group": "ener.evo2",
+    "id": "ener.evo2.2",
+    "prompt": "風が弱い時間に備えるには？",
+    "options": [
+      "別の供給や蓄電を組み合わせる",
+      "風力だけ増えると決めつける",
+      "消費量を無視する"
+    ],
+    "answerIndex": 0,
+    "explanation": "供給と需要を合わせる工夫が必要。",
+    "retry": true
+  },
+  {
+    "group": "ener.evo2",
+    "id": "ener.evo2.3",
+    "prompt": "電動ポンプで水をくみ上げるのに必要なのは？",
+    "options": [
+      "設備や環境を調べずに決める",
+      "何もしないで待つ",
+      "電気"
+    ],
+    "answerIndex": 2,
+    "explanation": "電気がないと、ほかの設備も止まってしまう。エネルギーはすべての土台。",
+    "retry": true
+  },
+  {
+    "group": "logi.join",
+    "id": "logi.join.1",
+    "prompt": "物流はどんな仕事？",
+    "options": [
+      "品種を研究する",
+      "水をきれいにする",
+      "必要な場所へ物を運ぶ"
+    ],
+    "answerIndex": 2,
+    "explanation": "生産者と使う人をつなぐ仕事。",
+    "retry": true
+  },
+  {
+    "group": "logi.join",
+    "id": "logi.join.2",
+    "prompt": "100人分作って70人分しか運べないと最大何人分届く？",
+    "options": [
+      "170人分",
+      "70人分",
+      "100人分"
+    ],
+    "answerIndex": 1,
+    "explanation": "運べる量が上限になる。",
+    "retry": true
+  },
+  {
+    "group": "logi.join",
+    "id": "logi.join.3",
+    "prompt": "運ぶむだを減らす工夫は？",
+    "options": [
+      "荷物をまとめ道順を考える",
+      "同じ道を何度も往復する",
+      "荷物の届け先を消す"
+    ],
+    "answerIndex": 0,
+    "explanation": "ルートの工夫は時間や燃料の節約になる。",
+    "retry": true
+  },
+  {
+    "group": "logi.evo2",
+    "id": "logi.evo2.1",
+    "prompt": "冷蔵配送で大切なことは？",
+    "options": [
+      "適切な温度を保つ",
+      "常に一番長い道を使う",
+      "荷物を暖房のそばに置く"
+    ],
+    "answerIndex": 0,
+    "explanation": "食品の種類に応じた温度管理を行う。",
+    "retry": true
+  },
+  {
+    "group": "logi.evo2",
+    "id": "logi.evo2.2",
+    "prompt": "広い地域へ運ぶとき役立つのは？",
+    "options": [
+      "全車を同じ場所に止める",
+      "届け先を確認しない",
+      "拠点と配送ルートの連携"
+    ],
+    "answerIndex": 2,
+    "explanation": "複数拠点をつなぐと効率が上がる。",
+    "retry": true
+  },
+  {
+    "group": "logi.evo2",
+    "id": "logi.evo2.3",
+    "prompt": "配送できる量が70しかないとき、届く食料は？",
+    "options": [
+      "何もしないで待つ",
+      "多くても70まで",
+      "設備や環境を調べずに決める"
+    ],
+    "answerIndex": 1,
+    "explanation": "どれだけつくっても、運べる量が少ないと、お店には届かない。",
+    "retry": true
+  },
+  {
+    "group": "logi.evo3",
+    "id": "logi.evo3.1",
+    "prompt": "遠くまで運ぶとき、むだを減らす工夫は？",
+    "options": [
+      "他の仕事とのつながりを考えない",
+      "今の結果だけで判断する",
+      "荷物をまとめて、通る道を工夫する"
+    ],
+    "answerIndex": 2,
+    "explanation": "社会とのつながり：運転する人が足りない中で、まとめて運ぶ・ルートを工夫するなどの改善が進んでいる。",
+    "retry": true
+  },
+  {
+    "group": "logi.evo3",
+    "id": "logi.evo3.2",
+    "prompt": "遠くの地域に食品を届けるとき必要な連携は？",
+    "options": [
+      "作物の名前だけ",
+      "倉庫・輸送・販売先",
+      "配送車の色と看板"
+    ],
+    "answerIndex": 1,
+    "explanation": "物流は複数の場所をつなぐ。",
+    "retry": true
+  },
+  {
+    "group": "logi.evo3",
+    "id": "logi.evo3.3",
+    "prompt": "遠くの町に届ける品が傷みやすい時、何と協力する？",
+    "options": [
+      "保存や温度管理の専門分野",
+      "看板制作だけ",
+      "種の色を決める仕事だけ"
+    ],
+    "answerIndex": 0,
+    "explanation": "保管と輸送を一緒に考えると品質を守りやすい。",
+    "retry": true
+  },
+  {
+    "group": "aqua.join",
+    "id": "aqua.join.1",
+    "prompt": "水を畑に届ける仕組みは？",
+    "options": [
+      "冷蔵倉庫",
+      "通信アンテナ",
+      "水路や水道管"
+    ],
+    "answerIndex": 2,
+    "explanation": "水の通り道をつなげる。",
+    "retry": true
+  },
+  {
+    "group": "aqua.join",
+    "id": "aqua.join.2",
+    "prompt": "水道管から半分もれると100の水は最大いくつ届く？",
+    "options": [
+      "150",
+      "50",
+      "100"
+    ],
+    "answerIndex": 1,
+    "explanation": "漏れた分は使う場所に届かない。",
+    "retry": true
+  },
+  {
+    "group": "aqua.join",
+    "id": "aqua.join.3",
+    "prompt": "水がにごっているときは何が必要？",
+    "options": [
+      "用途に合う処理と安全確認",
+      "色だけ変える",
+      "水を多く送るだけ"
+    ],
+    "answerIndex": 0,
+    "explanation": "量だけでなく水質も確かめる。",
+    "retry": true
+  },
+  {
+    "group": "aqua.evo2",
+    "id": "aqua.evo2.1",
+    "prompt": "水道の漏れを減らすと？",
+    "options": [
+      "同じ水源でも届く量を増やせる",
+      "水源が必ず倍になる",
+      "水質確認が不要になる"
+    ],
+    "answerIndex": 0,
+    "explanation": "漏水対策は水の有効利用につながる。",
+    "retry": true
+  },
+  {
+    "group": "aqua.evo2",
+    "id": "aqua.evo2.2",
+    "prompt": "使用済みの水を処理して戻す理由は？",
+    "options": [
+      "水を必ず飲料にする",
+      "川を埋める",
+      "川や下流の生活を守る"
+    ],
+    "answerIndex": 2,
+    "explanation": "排水処理は環境保全に役立つ。",
+    "retry": true
+  },
+  {
+    "group": "aqua.evo2",
+    "id": "aqua.evo2.3",
+    "prompt": "水路が干上がっていたら、畑はどうなる？",
+    "options": [
+      "何もしないで待つ",
+      "水が届かず作物が育ちにくい",
+      "設備や環境を調べずに決める"
+    ],
+    "answerIndex": 1,
+    "explanation": "水源から使う場所までの「水の道（水路・水道管）」がつながって、はじめて水が届く。",
+    "retry": true
+  },
+  {
+    "group": "aqua.evo3",
+    "id": "aqua.evo3.1",
+    "prompt": "使ったあとの水を、きれいにして川に戻すのはなぜ？",
+    "options": [
+      "他の仕事とのつながりを考えない",
+      "今の結果だけで判断する",
+      "川の生き物や、下流の人のくらしを守るため"
+    ],
+    "answerIndex": 2,
+    "explanation": "社会とのつながり：雨が少ない地域や古くなった水道管など、水を守る課題は世界中にある。",
+    "retry": true
+  },
+  {
+    "group": "aqua.evo3",
+    "id": "aqua.evo3.2",
+    "prompt": "町全体で水を管理するとき考えることは？",
+    "options": [
+      "農場の面積だけ",
+      "水源・処理・送水・需要",
+      "井戸の色だけ"
+    ],
+    "answerIndex": 1,
+    "explanation": "水の量と質を全体で管理する。",
+    "retry": true
+  },
+  {
+    "group": "aqua.evo3",
+    "id": "aqua.evo3.3",
+    "prompt": "水道を整えてもポンプが動かなければ、どの力が必要？",
+    "options": [
+      "電気と設備の技術",
+      "食料の梱包だけ",
+      "種の選び方だけ"
+    ],
+    "answerIndex": 0,
+    "explanation": "水を送る設備には電力や機械の技術も関わる。",
+    "retry": true
+  },
+  {
+    "group": "seed.join",
+    "id": "seed.join.1",
+    "prompt": "雨が少ない土地に向く種は？",
+    "options": [
+      "乾燥に強い性質を持つ種",
+      "水を多く必要とする種",
+      "色だけが違う種"
+    ],
+    "answerIndex": 0,
+    "explanation": "土地の条件に合う性質を選ぶ。",
+    "retry": true
+  },
+  {
+    "group": "seed.join",
+    "id": "seed.join.2",
+    "prompt": "品種改良で大切なことは？",
+    "options": [
+      "名前だけ変える",
+      "全部同じ環境だと思う",
+      "育てて性質を確かめる"
+    ],
+    "answerIndex": 2,
+    "explanation": "性質を確かめながら選び、研究する。",
+    "retry": true
+  },
+  {
+    "group": "seed.join",
+    "id": "seed.join.3",
+    "prompt": "作物の品種を選ぶとき何を調べる？",
+    "options": [
+      "お店の看板の色",
+      "気温や水など育つ条件",
+      "配送車の番号"
+    ],
+    "answerIndex": 1,
+    "explanation": "環境によって育ちやすい品種が異なる。",
+    "retry": true
+  },
+  {
+    "group": "seed.evo2",
+    "id": "seed.evo2.1",
+    "prompt": "病気に強い品種が役立つことは？",
+    "options": [
+      "収穫量が必ず無限になる",
+      "栽培中の被害を減らす助けになる",
+      "水が永久に不要になる"
+    ],
+    "answerIndex": 1,
+    "explanation": "性質に応じて栽培のリスクを減らせる。",
+    "retry": true
+  },
+  {
+    "group": "seed.evo2",
+    "id": "seed.evo2.2",
+    "prompt": "新しい品種を確かめるには？",
+    "options": [
+      "複数の条件で育てて観察する",
+      "一つの写真だけ見る",
+      "名前だけで決める"
+    ],
+    "answerIndex": 0,
+    "explanation": "性質の再現性と環境適応を確かめる。",
+    "retry": true
+  },
+  {
+    "group": "seed.evo2",
+    "id": "seed.evo2.3",
+    "prompt": "雨が少ない土地に合う種は？",
+    "options": [
+      "設備や環境を調べずに決める",
+      "何もしないで待つ",
+      "少ない水でも育つ種"
+    ],
+    "answerIndex": 2,
+    "explanation": "育つ場所の条件（水・気温）に合った種を選ぶと、収穫を増やしやすい。",
+    "retry": true
+  },
+  {
+    "group": "dro.join",
+    "id": "dro.join.1",
+    "prompt": "空から畑を調べる利点は？",
+    "options": [
+      "水を必ず増やせる",
+      "野菜が自動で育つ",
+      "広い範囲を一度に確認できる"
+    ],
+    "answerIndex": 2,
+    "explanation": "空から撮影すると広い範囲の変化を見つけやすい。",
+    "retry": true
+  },
+  {
+    "group": "dro.join",
+    "id": "dro.join.2",
+    "prompt": "写真で見つけた異変はどうする？",
+    "options": [
+      "写真を消して終わる",
+      "現地の確認につなげる",
+      "必ず異常なしと判断"
+    ],
+    "answerIndex": 1,
+    "explanation": "観測結果をもとに人が判断する。",
+    "retry": true
+  },
+  {
+    "group": "dro.join",
+    "id": "dro.join.3",
+    "prompt": "ドローンを使うとき大切なことは？",
+    "options": [
+      "ルールと周囲の安全を守る",
+      "どこでも自由に飛ばす",
+      "人の近くを必ず飛ばす"
+    ],
+    "answerIndex": 0,
+    "explanation": "安全やプライバシーに配慮する。",
+    "retry": true
+  },
+  {
+    "group": "friz.join",
+    "id": "friz.join.1",
+    "prompt": "食品を冷やす主な理由は？",
+    "options": [
+      "配送距離を短くする",
+      "傷むのを遅らせる",
+      "重さを増やす"
+    ],
+    "answerIndex": 1,
+    "explanation": "低温で傷みの進行を遅らせる食品がある。",
+    "retry": true
+  },
+  {
+    "group": "friz.join",
+    "id": "friz.join.2",
+    "prompt": "保存率80%で100人分を保管すると残るのは？",
+    "options": [
+      "80人分",
+      "20人分",
+      "120人分"
+    ],
+    "answerIndex": 0,
+    "explanation": "100×0.8＝80。",
+    "retry": true
+  },
+  {
+    "group": "friz.join",
+    "id": "friz.join.3",
+    "prompt": "コールドチェーンとは？",
+    "options": [
+      "常に食べ物を温める",
+      "荷物を運ばず保管だけする",
+      "必要な温度を保って保管・輸送する"
+    ],
+    "answerIndex": 2,
+    "explanation": "保管から輸送まで温度を管理する仕組み。",
+    "retry": true
+  },
+  {
+    "group": "friz.evo2",
+    "id": "friz.evo2.1",
+    "prompt": "冷蔵設備を動かすために必要なものは？",
+    "options": [
+      "種だけ",
+      "配送伝票だけ",
+      "エネルギー"
+    ],
+    "answerIndex": 2,
+    "explanation": "冷却にはエネルギーが必要。",
+    "retry": true
+  },
+  {
+    "group": "friz.evo2",
+    "id": "friz.evo2.2",
+    "prompt": "保存と配送をつなぐと？",
+    "options": [
+      "食品が無限に保存できる",
+      "温度を保って遠くまで運べる",
+      "温度管理が不要になる"
+    ],
+    "answerIndex": 1,
+    "explanation": "保管と輸送の連携が大切。",
+    "retry": true
+  },
+  {
+    "group": "friz.evo2",
+    "id": "friz.evo2.3",
+    "prompt": "保存率80%で100人分を保管すると、傷むのは？",
+    "options": [
+      "20人分",
+      "設備や環境を調べずに決める",
+      "何もしないで待つ"
+    ],
+    "answerIndex": 0,
+    "explanation": "せっかくつくった食べ物も、保管中に傷めば届けられない（食品ロス）。",
+    "retry": true
+  },
+  {
+    "group": "gear.join",
+    "id": "gear.join.1",
+    "prompt": "古い水道管から水がもれる。どうする？",
+    "options": [
+      "水をにごらせる",
+      "管の色だけを塗り替える",
+      "場所を調べて適切に修理する"
+    ],
+    "answerIndex": 2,
+    "explanation": "点検と修理で漏水を減らす。",
+    "retry": true
+  },
+  {
+    "group": "gear.join",
+    "id": "gear.join.2",
+    "prompt": "機械を長く使うため大切なのは？",
+    "options": [
+      "説明書を捨てる",
+      "点検と整備",
+      "壊れるまで確認しない"
+    ],
+    "answerIndex": 1,
+    "explanation": "定期的な点検で故障を早く発見する。",
+    "retry": true
+  },
+  {
+    "group": "gear.join",
+    "id": "gear.join.3",
+    "prompt": "風車は何の力を使う？",
+    "options": [
+      "風の動く力",
+      "水の塩分",
+      "食品の温度"
+    ],
+    "answerIndex": 0,
+    "explanation": "風で羽根が回り発電機を動かす。",
+    "retry": true
+  },
+  {
+    "group": "coin.join",
+    "id": "coin.join.1",
+    "prompt": "予算を立てるとは？",
+    "options": [
+      "値段を見ない",
+      "使えるお金の範囲で計画する",
+      "お金を全部使う"
+    ],
+    "answerIndex": 1,
+    "explanation": "限りあるお金の使い方を考える。",
+    "retry": true
+  },
+  {
+    "group": "coin.join",
+    "id": "coin.join.2",
+    "prompt": "同じ効果で40ミラと70ミラ。費用だけ比べると？",
+    "options": [
+      "40ミラ",
+      "70ミラ",
+      "110ミラ"
+    ],
+    "answerIndex": 0,
+    "explanation": "同じ効果なら40ミラのほうが30ミラ少ない。",
+    "retry": true
+  },
+  {
+    "group": "coin.join",
+    "id": "coin.join.3",
+    "prompt": "投資したお金はどうなる？",
+    "options": [
+      "必ず増える",
+      "必ず元の金額に戻る",
+      "増える場合も減る場合もある"
+    ],
+    "answerIndex": 2,
+    "explanation": "投資には損失の可能性がある。",
+    "retry": true
+  },
+  {
+    "group": "cure.join",
+    "id": "cure.join.1",
+    "prompt": "健康を守るため大切なことは？",
+    "options": [
+      "水の安全を気にしない",
+      "病気の予防も考える",
+      "病気の時だけ考える"
+    ],
+    "answerIndex": 1,
+    "explanation": "予防と治療の両方が健康を支える。",
+    "retry": true
+  },
+  {
+    "group": "cure.join",
+    "id": "cure.join.2",
+    "prompt": "飲み水の安全を守るには？",
+    "options": [
+      "適切な処理と確認",
+      "透明なら必ず飲む",
+      "色だけ見て判断する"
+    ],
+    "answerIndex": 0,
+    "explanation": "見た目だけでは安全を判断できない。",
+    "retry": true
+  },
+  {
+    "group": "cure.join",
+    "id": "cure.join.3",
+    "prompt": "手洗いが役立つ理由は？",
+    "options": [
+      "水を発電に使う",
+      "食料を運ぶ",
+      "汚れや病原体を減らす"
+    ],
+    "answerIndex": 2,
+    "explanation": "衛生を保つ行動の一つ。",
+    "retry": true
+  },
+  {
+    "group": "link.join",
+    "id": "link.join.1",
+    "prompt": "通信は何を届ける？",
+    "options": [
+      "作物そのもの",
+      "水そのもの",
+      "情報"
+    ],
+    "answerIndex": 2,
+    "explanation": "離れた場所に情報を伝える。",
+    "retry": true
+  },
+  {
+    "group": "link.join",
+    "id": "link.join.2",
+    "prompt": "電気を使う時刻を調整するには？",
+    "options": [
+      "電気の記録を消す",
+      "必要な情報を伝え合う",
+      "全員が同時に使う"
+    ],
+    "answerIndex": 1,
+    "explanation": "需要情報の共有が調整を助ける。",
+    "retry": true
+  },
+  {
+    "group": "link.join",
+    "id": "link.join.3",
+    "prompt": "離れた設備の状況を知るには？",
+    "options": [
+      "測定した情報を送る",
+      "現地へ必ず毎秒行く",
+      "電線の色だけ見る"
+    ],
+    "answerIndex": 0,
+    "explanation": "通信とセンサーで離れた場所を確認できる。",
+    "retry": true
+  }
+]

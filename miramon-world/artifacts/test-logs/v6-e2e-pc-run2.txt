@@ -1,0 +1,34 @@
+
+Running 26 tests using 1 worker
+
+[1/26] [pc] › tests/e2e/game.spec.ts:244:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings
+[2/26] [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped
+[3/26] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+[4/26] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+[5/26] [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別
+[6/26] [pc] › tests/e2e/v41-prelearn.spec.ts:116:1 › 事前学習：「はじめから」で途中の記録が消え、3,000 から始まる
+[7/26] [pc] › tests/e2e/v5-quest.spec.ts:12:1 › 第1ステージ v5.1：現地調査→推理ボード（根拠つき検証）→物流ライン→結果→別の日（転用）→鍵
+[8/26] [pc] › tests/e2e/v5-quest.spec.ts:49:1 › 第1ステージ v5.1：到着するとグラントルの「つる」イベント（戦闘画面ではない）→ほどくと地図にもどる
+[9/26] [pc] › tests/e2e/v5-quest.spec.ts:71:1 › 第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる
+[10/26] [pc] › tests/e2e/v5-quest.spec.ts:84:1 › 第1ステージ：生産だけをふやす作戦では解決しない（あたえられた予算内）
+[11/26] [pc] › tests/e2e/v5-quest.spec.ts:99:1 › 第2ステージ v5.1：村の蛇口→実験室（検査・ビーカー）→水の道キャンバス→結果→雨が降らない週→鍵→発展
+[12/26] [pc] › tests/e2e/v5-quest.spec.ts:115:1 › 第2ステージ v5.1：家庭を畑・工場用の線につなぐと、流せるが「検査していない水」として失敗が見える
+[13/26] [pc] › tests/e2e/v5-quest.spec.ts:131:1 › 第3ステージ v5.1：病院からの連絡→メーター→制御室→計画→時間ごとに動かす→雨で風のない日→鍵→発展
+[14/26] [pc] › tests/e2e/v5-quest.spec.ts:145:1 › 第3ステージ v5.1：時間を進めるまで結果は見えない。病院を最後にすると病院が停電する
+[15/26] [pc] › tests/e2e/v5-quest.spec.ts:160:1 › なかまミッション：クイズではなく得意分野を使う。まちがえても説明が出てやり直せる
+[16/26] [pc] › tests/e2e/v5-quest.spec.ts:177:1 › ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録
+[17/26] [pc] › tests/e2e/v5-quest.spec.ts:206:1 › 投資 v5.1：同じ事業によい知らせと心配な知らせ→カードを分けてつなぐ→分からないこと→幅で予想→一部だけ→判断の質（損益とは別）
+[18/26] [pc] › tests/e2e/v5-quest.spec.ts:241:1 › 投資（v5.1以前のセーブ）：調べて理由を記録するまで買えない。投資しない判断も記録できる
+[19/26] [pc] › tests/e2e/v5-quest.spec.ts:263:1 › ボス戦 v5.1：調査ずみなら予告が最初から見える（予想は強制しない）・作戦の設備で支援・専門の仕事で勝つ
+[20/26] [pc] › tests/e2e/v5-quest.spec.ts:298:1 › ボス戦（v5.1以前のセーブ）：予想してから予告を見る。予想しないで見ることもできる
+[21/26] [pc] › tests/e2e/v5-quest.spec.ts:311:1 › 古いセーブ（v5の記録なし）でも読みこめて、探究ミッションを始められる
+[22/26] [pc] › tests/e2e/v5-quest.spec.ts:331:3 › iPad（1024×768） › 探究ミッションのボタンは実寸 44px 以上・はみ出しなし
+[23/26] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（pc） › すべての v5 画面を撮影・押せる部品の大きさを計測（pc）
+[24/26] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（ipad） › すべての v5 画面を撮影・押せる部品の大きさを計測（ipad）
+[25/26] [pc] › tests/e2e/worksheet.spec.ts:17:1 › 授業ワークシート：事前学習の結果が自動で入り、事業を選んで理由を書ける（端末内のみ）
+[26/26] [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる
+  Slow test file: [pc] › tests/e2e/v5-screens.spec.ts (6.2m)
+  Slow test file: [pc] › tests/e2e/v5-quest.spec.ts (5.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  26 passed (16.4m)
+EXIT 0

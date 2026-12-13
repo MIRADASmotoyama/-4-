@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /home/user/-4-/miramon-world
+
+
+ Test Files  32 passed | 1 skipped (33)
+      Tests  289 passed | 2 skipped (291)
+   Start at  04:36:37
+   Duration  2.98s (import 39%, tests 36%, transform 21%, worker 3%)
+
+    Isolate  33 workers spawned · ~123ms startup each (spawn + environment, per file)
+             at least ~1.23s faster with isolate: false — reuses workers across files instead of one per file
+

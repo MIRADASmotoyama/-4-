@@ -1,0 +1,69 @@
+﻿file,kind,opens,size,alpha,alphaCheck,colors64,grade,slot,slotSize,slotTransparent,slotAlreadyHasArt,nameCollision,note
+assets/board_icons/automation.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,806,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/battery.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,767,C,fac.battery,768x768,yes,no,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/cold_storage.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,643,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/communication.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,1048,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/cost.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,1169,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/crop_growth.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,879,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/data.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,706,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/delivery.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,811,C,fac.delivery,768x768,yes,yes,yes：public/assets/facilities/delivery.webp（上書き禁止。新しい名前で置く）,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/dry_ground.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,990,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/electricity.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,749,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/equipment.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,943,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/food_shortage.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,810,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/forest.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,1124,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/forest_clear.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,911,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/health.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,809,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/medical.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,696,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/night_dark.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,955,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/pipe_leak.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,821,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/production_down.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,684,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/production_up.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,671,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/rain.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,807,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/repair.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,773,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/road.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,787,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/solar.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,960,C,fac.solar,768x768,yes,no,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/stock.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,862,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/temperature.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,718,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/waste.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,755,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/water_shortage.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,780,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/water_tank.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,803,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/board_icons/wind.webp,asset,yes,256x256,yes,透明 24%・四隅も透明,856,C,fac.wind,768x768,yes,no,no,限定用途（アイコン・小サムネ・参考）
+assets/comparison_diagrams/food_after.webp,asset,yes,768x432,no,,807,B,,,,,no,要確認
+assets/comparison_diagrams/food_before.webp,asset,yes,768x432,no,,864,B,,,,,no,要確認
+assets/comparison_diagrams/power_after.webp,asset,yes,768x432,no,,856,B,,,,,no,要確認
+assets/comparison_diagrams/power_before.webp,asset,yes,768x432,no,,860,B,,,,,no,要確認
+assets/comparison_diagrams/water_after.webp,asset,yes,768x432,no,,874,B,,,,,no,要確認
+assets/comparison_diagrams/water_before.webp,asset,yes,768x432,no,,749,B,,,,,no,要確認
+assets/regions/a/prologue.webp,asset,yes,768x432,no,,4079,A,region.prologue,768x432,no,no,no,採用候補
+assets/regions/a/stage01.webp,asset,yes,768x432,no,,4075,A,region.stage01,768x432,no,no,no,採用候補
+assets/regions/a/stage02.webp,asset,yes,768x432,no,,4079,A,region.stage02,768x432,no,no,no,採用候補
+assets/regions/a/stage03.webp,asset,yes,768x432,no,,4024,A,region.stage03,768x432,no,no,no,採用候補
+assets/regions/b/prologue.webp,asset,yes,768x432,no,,4050,A,region.prologue,768x432,no,no,no,採用候補
+assets/regions/b/stage01.webp,asset,yes,768x432,no,,4068,A,region.stage01,768x432,no,no,no,採用候補
+assets/regions/b/stage02.webp,asset,yes,768x432,no,,4047,A,region.stage02,768x432,no,no,no,採用候補
+assets/regions/b/stage03.webp,asset,yes,768x432,no,,4025,A,region.stage03,768x432,no,no,no,採用候補
+assets/tech_diagrams/coin-link.webp,asset,yes,512x384,no,,731,B,,,,,no,要確認
+assets/tech_diagrams/coin-logi.webp,asset,yes,512x384,no,,769,B,,,,,no,要確認
+assets/tech_diagrams/cure-link.webp,asset,yes,512x384,no,,707,A,tech.cure-link,512x384,no,no,no,採用候補
+assets/tech_diagrams/cure-logi.webp,asset,yes,512x384,no,,696,A,tech.cure-logi,512x384,no,no,no,採用候補
+assets/tech_diagrams/dro-link.webp,asset,yes,512x384,no,,727,B,,,,,no,要確認
+assets/tech_diagrams/ener-gear.webp,asset,yes,512x384,no,,660,B,,,,,no,要確認
+assets/tech_diagrams/gear-aqua.webp,asset,yes,512x384,no,,710,B,,,,,no,要確認
+assets/tech_diagrams/seed-aqua.webp,asset,yes,512x384,no,,674,B,,,,,no,要確認
+assets/tech_diagrams/seed-cure.webp,asset,yes,512x384,no,,705,B,,,,,no,要確認
+assets/ui_icons/approved.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,980,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/budget.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,1278,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/environment.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,1219,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/idea.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,855,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/impact.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,820,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/pending.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,853,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/revision.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,907,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+assets/ui_icons/tradeoff.webp,asset,yes,256x256,yes,透明 38%・四隅も透明,902,C,,,,,no,限定用途（アイコン・小サムネ・参考）
+design_references/concept_1.jpg,reference,yes,1536x1024,no,,3988,-,,,,,no,参考のみ（採用対象外）
+design_references/concept_2.jpg,reference,yes,1536x1024,no,,3980,-,,,,,no,参考のみ（採用対象外）
+previews/board_icon.jpg,reference,yes,920x1500,no,,1047,-,,,,,no,参考のみ（採用対象外）
+previews/comparison_diagram.jpg,reference,yes,690x350,no,,1792,-,,,,,no,参考のみ（採用対象外）
+previews/region.jpg,reference,yes,920x350,no,,3291,-,,,,,no,参考のみ（採用対象外）
+previews/technology_diagram.jpg,reference,yes,690x515,no,,1044,-,,,,,no,参考のみ（採用対象外）
+previews/ui_icon.jpg,reference,yes,920x390,no,,869,-,,,,,no,参考のみ（採用対象外）

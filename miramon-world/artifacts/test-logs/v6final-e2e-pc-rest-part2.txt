@@ -1,0 +1,91 @@
+
+Running 41 tests using 1 worker
+
+[1/41] [pc] › tests/e2e/game.spec.ts:330:3 › MIRAMON WORLD — main flow › stages 02 and 03: arrival (no battle) → inquiry quest (stage 2: lab raid)  → key → final boss → restore → news update
+[2/41] [pc] › tests/e2e/game.spec.ts:380:3 › MIRAMON WORLD — main flow › touch: virtual stick moves the player; iPad and portrait layouts
+[3/41] [pc] › tests/e2e/intake.spec.ts:28:1 › intake screens
+[4/41] [pc] › tests/e2e/invest-biz.spec.ts:16:1 › 投資＝ミラモンの事業／タイムトラベルなし。調べて理由を記録したら買える
+[5/41] [pc] › tests/e2e/invest-biz.spec.ts:45:1 › 第1地域クリア後のふりかえり：タイムトラベルの段階も帯もない（企業は紹介のみ）
+[6/41] [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped
+[7/41] [pc] › tests/e2e/next1206.spec.ts:59:3 › 12/06 additions › evolution job appears on the stage 2 board only after evolving, and works
+[8/41] [pc] › tests/e2e/next1206.spec.ts:75:3 › 12/06 additions › carry minigame asks which parcel first; clear banner shows a one-line note
+[9/41] [pc] › tests/e2e/next1206.spec.ts:85:3 › 12/06 additions › Aqua Valley stays a desert after the fix; Volt Mountain lights come on (no page errors)
+[10/41] [pc] › tests/e2e/playthrough.spec.ts:45:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後
+[11/41] [pc] › tests/e2e/redesign.spec.ts:33:3 › education redesign › stage 1 board: one question at a time; solution shows only matching monsters
+[12/41] [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there"
+[13/41] [pc] › tests/e2e/redesign.spec.ts:98:3 › education redesign › real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found
+[14/41] [pc] › tests/e2e/redesign.spec.ts:148:3 › education redesign › own solution → teacher tool → RP: no auto grant, pending does not block, no double grant, re-evaluation, reload
+[15/41] [pc] › tests/e2e/redesign.spec.ts:231:3 › education redesign › student build does not contain the teacher tool
+[16/41] [pc] › tests/e2e/redesign.spec.ts:237:3 › education redesign › 8-step journey follows the save; work scenes use delivered art, else role cards
+[17/41] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+  1) [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc） ────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |     for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+      33 |       const [ax, , aw] = boxes[i], [bx] = boxes[j];
+    > 34 |       expect(ax + aw <= bx + 1 || bx + boxes[j][2] <= ax + 1).toBe(true);
+         |                                                               ^
+      35 |     }
+      36 |     for (const [x, y, w, h] of boxes) expect(x >= 0 && y >= 0 && x + w <= W && y + h <= H).toBe(true);
+      37 |     // v5: guess the boss's next move first; then hint panel → auto, then cancel one choice
+        at /home/user/-4-/miramon-world/tests/e2e/v41-battle.spec.ts:34:63
+
+    Error Context: test-results/v41-battle-最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）-pc/error-context.md
+
+
+[18/41] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+  2) [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad） ──────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |     for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+      33 |       const [ax, , aw] = boxes[i], [bx] = boxes[j];
+    > 34 |       expect(ax + aw <= bx + 1 || bx + boxes[j][2] <= ax + 1).toBe(true);
+         |                                                               ^
+      35 |     }
+      36 |     for (const [x, y, w, h] of boxes) expect(x >= 0 && y >= 0 && x + w <= W && y + h <= H).toBe(true);
+      37 |     // v5: guess the boss's next move first; then hint panel → auto, then cancel one choice
+        at /home/user/-4-/miramon-world/tests/e2e/v41-battle.spec.ts:34:63
+
+    Error Context: test-results/v41-battle-最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）-pc/error-context.md
+
+
+[19/41] [pc] › tests/e2e/v41-board.spec.ts:17:1 › 第1ステージのボード：事実→原因と証拠→仮説の比較→担当の比較→影響の予想→検証表（途中保存して再開）
+[20/41] [pc] › tests/e2e/v41-board.spec.ts:86:1 › ボードの「仲間にしに行く」：ボードを閉じて、その場所まで歩いて行く
+[21/41] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1950,610) から cave_ice へ歩いて着き、話が始まる
+[22/41] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (450,450) から cave_ice へ歩いて着き、話が始まる
+[23/41] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1650,1350) から cave_ice へ歩いて着き、話が始まる
+[24/41] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (900,560) から av_spring へ歩いて着き、話が始まる
+[25/41] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (150,450) から av_spring へ歩いて着き、話が始まる
+[26/41] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (1650,1350) から av_spring へ歩いて着き、話が始まる
+[27/41] [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別
+[28/41] [pc] › tests/e2e/v41-prelearn.spec.ts:116:1 › 事前学習：「はじめから」で途中の記録が消え、3,000 から始まる
+[29/41] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（pc） › すべての v5 画面を撮影・押せる部品の大きさを計測（pc）
+[30/41] [pc] › tests/e2e/v5-screens.spec.ts:16:5 › v5 画面（ipad） › すべての v5 画面を撮影・押せる部品の大きさを計測（ipad）
+[31/41] [pc] › tests/e2e/v6-invest.spec.ts:11:1 › after stage 1: the first investment is required (buy → news → reflection), then the practice account
+[32/41] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage04: whole region
+[33/41] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage05: whole region
+[34/41] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage06: whole region
+[35/41] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage07: whole region
+[36/41] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage08: whole region
+[37/41] [pc] › tests/e2e/v6-ipad.spec.ts:23:1 › iPad: practice account and Gold City
+[38/41] [pc] › tests/e2e/v6-peek.spec.ts:5:1 › peek
+[39/41] [pc] › tests/e2e/v6-peek2.spec.ts:5:1 › peek board
+[40/41] [pc] › tests/e2e/worksheet.spec.ts:17:1 › 授業ワークシート：事前学習の結果が自動で入り、事業を選んで理由を書ける（端末内のみ）
+[41/41] [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる
+  Slow test file: [pc] › tests/e2e/playthrough.spec.ts (15.6m)
+  Slow test file: [pc] › tests/e2e/v5-screens.spec.ts (10.5m)
+  Slow test file: [pc] › tests/e2e/v6-ipad.spec.ts (9.4m)
+  Slow test file: [pc] › tests/e2e/game.spec.ts (9.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 failed
+    [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc） ─────────────────────
+    [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad） ───────────────────
+  39 passed (51.8m)

@@ -1,0 +1,9 @@
+{
+ "map": "forest",
+ "target": "all",
+ "step": 1200,
+ "tries": 12,
+ "fails": 0,
+ "reloads": 0,
+ "sample": []
+}

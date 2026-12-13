@@ -1,0 +1,160 @@
+﻿分類,id,カテゴリ,名前,置き場所,優先度,使う画面,今の代わりの表示
+未制作,card.ev.night,board-card,証拠カード：夜の停電,public/assets/cards/ev_night.webp,A,"課題解決ボード（フェーズ1）,冒険ノート",icon:bolt
+未制作,card.map.sick,board-card,因果マップのカード：体調をくずす,public/assets/cards/map_sick.webp,B,課題解決ボード（フェーズ2〜4）,icon:heart
+未制作,card.map.waste,board-card,因果マップのカード：ムダ,public/assets/cards/map_waste.webp,B,課題解決ボード（フェーズ2〜4）,icon:bolt
+未制作,card.map.dark,board-card,因果マップのカード：夜道が暗い,public/assets/cards/map_dark.webp,B,課題解決ボード（フェーズ2〜4）,icon:home
+未制作,card.sol.forest,board-card,解決カード：森を畑にする（よくない案）,public/assets/cards/sol_forest.webp,A,"課題解決ボード（フェーズ4）,技術図鑑",img:assets/monsters/agri.webp
+未制作,card.sol.routeA,board-card,解決カード：森をぬける近道（よくない案）,public/assets/cards/sol_routeA.webp,A,"課題解決ボード（フェーズ4）,技術図鑑",img:assets/monsters/aqua.webp
+未制作,stake.clinic,board-card,関係者：診療所,public/assets/cards/stake_clinic.webp,B,課題解決ボード（フェーズ3）,img:assets/chars/npc_assistant.webp
+未制作,stake.plant,board-card,関係者：発電所,public/assets/cards/stake_plant.webp,B,課題解決ボード（フェーズ3）,img:assets/chars/npc_manager.webp
+将来,sprite.mon.tech,sprite,テックモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_tech_walk.webp,C,探索マップ（同行）,img:assets/monsters/tech.webp
+将来,face.mon.tech,expression,テックモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_tech_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/tech.webp
+将来,sprite.mon.agri,sprite,アグリモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_agri_walk.webp,C,探索マップ（同行）,img:assets/monsters/agri.webp
+将来,face.mon.agri,expression,アグリモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_agri_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/agri.webp
+未制作,mon.ener.3,monster-evolution,エネルモン 第3形態「ライジンボルト」,public/assets/monsters/ener_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/ener.webp
+将来,sprite.mon.ener,sprite,エネルモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_ener_walk.webp,C,探索マップ（同行）,img:assets/monsters/ener.webp
+将来,face.mon.ener,expression,エネルモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_ener_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/ener.webp
+将来,sprite.mon.logi,sprite,ロジモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_logi_walk.webp,C,探索マップ（同行）,img:assets/monsters/logi.webp
+将来,face.mon.logi,expression,ロジモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_logi_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/logi.webp
+将来,sprite.mon.aqua,sprite,アクアモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_aqua_walk.webp,C,探索マップ（同行）,img:assets/monsters/aqua.webp
+将来,face.mon.aqua,expression,アクアモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_aqua_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/aqua.webp
+未制作,mon.seed.3,monster-evolution,シードモン 第3形態「フローラジェネシス」,public/assets/monsters/seed_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/seed.webp
+将来,sprite.mon.seed,sprite,シードモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_seed_walk.webp,C,探索マップ（同行）,img:assets/monsters/seed.webp
+将来,face.mon.seed,expression,シードモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_seed_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/seed.webp
+未制作,mon.dro.2,monster-evolution,ドロモン 第2形態「ドロフライ」,public/assets/monsters/dro_2.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/dro.webp
+未制作,mon.dro.3,monster-evolution,ドロモン 第3形態「ドロスカイ」,public/assets/monsters/dro_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/dro.webp
+将来,sprite.mon.dro,sprite,ドロモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_dro_walk.webp,C,探索マップ（同行）,img:assets/monsters/dro.webp
+将来,face.mon.dro,expression,ドロモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_dro_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/dro.webp
+未制作,mon.friz.3,monster-evolution,フリズモン 第3形態「グレイシア」,public/assets/monsters/friz_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/friz.webp
+将来,sprite.mon.friz,sprite,フリズモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_friz_walk.webp,C,探索マップ（同行）,img:assets/monsters/friz.webp
+将来,face.mon.friz,expression,フリズモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_friz_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/friz.webp
+未制作,mon.gear.2,monster-evolution,ギアモン 第2形態「ギアロック」,public/assets/monsters/gear_2.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/gear.webp
+未制作,mon.gear.3,monster-evolution,ギアモン 第3形態「ギアタイタン」,public/assets/monsters/gear_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/gear.webp
+将来,sprite.mon.gear,sprite,ギアモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_gear_walk.webp,C,探索マップ（同行）,img:assets/monsters/gear.webp
+将来,face.mon.gear,expression,ギアモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_gear_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/gear.webp
+未制作,mon.coin.2,monster-evolution,コインモン 第2形態「ゴルディア」,public/assets/monsters/coin_2.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/coin.webp
+未制作,mon.coin.3,monster-evolution,コインモン 第3形態「トレジャーレオン」,public/assets/monsters/coin_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/coin.webp
+将来,sprite.mon.coin,sprite,コインモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_coin_walk.webp,C,探索マップ（同行）,img:assets/monsters/coin.webp
+将来,face.mon.coin,expression,コインモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_coin_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/coin.webp
+未制作,mon.cure.2,monster-evolution,キュアモン 第2形態「キュアベル」,public/assets/monsters/cure_2.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/cure.webp
+未制作,mon.cure.3,monster-evolution,キュアモン 第3形態「セラフィキュア」,public/assets/monsters/cure_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/cure.webp
+将来,sprite.mon.cure,sprite,キュアモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_cure_walk.webp,C,探索マップ（同行）,img:assets/monsters/cure.webp
+将来,face.mon.cure,expression,キュアモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_cure_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/cure.webp
+未制作,mon.link.2,monster-evolution,リンクモン 第2形態「リンクウィング」,public/assets/monsters/link_2.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/link.webp
+未制作,mon.link.3,monster-evolution,リンクモン 第3形態「スカイリンク」,public/assets/monsters/link_3.webp,B,"図鑑,育成・進化,ミラリンク,探索の同行",img:assets/monsters/link.webp
+将来,sprite.mon.link,sprite,リンクモン 探索用スプライト（4方向・歩き）,public/assets/sprites/mon_link_walk.webp,C,探索マップ（同行）,img:assets/monsters/link.webp
+将来,face.mon.link,expression,リンクモン 表情差分（喜・困・驚・考）,public/assets/faces/mon_link_faces.webp,C,"会話,出会い,ミニゲーム",img:assets/monsters/link.webp
+将来,sprite.hero.walk,sprite,主人公 移動スプライト（男女・4方向×4コマ）,public/assets/sprites/hero_{boy|girl}_walk.webp,B,探索マップ,img:assets/chars/boy_front.webp
+将来,sprite.npc.chibi,sprite,NPC 探索用ちびキャラ（12人・正面）,public/assets/sprites/npc_<id>_chibi.webp,A,探索マップ,img:assets/chars/npc_clerk.webp
+将来,face.npc.dr_mira,expression,ミラ博士 表情差分,public/assets/faces/dr_mira_faces.webp,C,会話,img:assets/chars/dr_mira.webp
+将来,face.npc.mother,expression,お母さん 表情差分,public/assets/faces/mother_faces.webp,C,会話,img:assets/chars/npc_mother.webp
+将来,face.npc.clerk,expression,店員ハナ 表情差分,public/assets/faces/clerk_faces.webp,C,会話,img:assets/chars/npc_clerk.webp
+将来,face.npc.farmer,expression,農家ゲン 表情差分,public/assets/faces/farmer_faces.webp,C,会話,img:assets/chars/npc_farmer.webp
+将来,face.npc.courier,expression,配送係ソラ 表情差分,public/assets/faces/courier_faces.webp,C,会話,img:assets/chars/npc_courier.webp
+将来,face.npc.assistant,expression,助手カイ 表情差分,public/assets/faces/assistant_faces.webp,C,会話,img:assets/chars/npc_assistant.webp
+将来,face.npc.farmerw,expression,農家ミドリ 表情差分,public/assets/faces/farmerw_faces.webp,C,会話,img:assets/chars/npc_farmerw.webp
+将来,face.npc.manager,expression,農業会社タケダ 表情差分,public/assets/faces/manager_faces.webp,C,会話,img:assets/chars/npc_manager.webp
+将来,face.npc.driver,expression,配送担当アカネ 表情差分,public/assets/faces/driver_faces.webp,C,会話,img:assets/chars/npc_driver.webp
+将来,face.npc.seller,expression,市場マル 表情差分,public/assets/faces/seller_faces.webp,C,会話,img:assets/chars/npc_seller.webp
+将来,face.npc.grandma,expression,ウメおばあちゃん 表情差分,public/assets/faces/grandma_faces.webp,C,会話,img:assets/chars/npc_grandma.webp
+将来,face.npc.researcher,expression,研究者シズク 表情差分,public/assets/faces/researcher_faces.webp,C,会話,img:assets/chars/npc_researcher.webp
+将来,face.hero,expression,主人公 表情差分（男女・喜/困/驚/考）,public/assets/faces/hero_{boy|girl}_faces.webp,C,"会話,HUD",img:assets/chars/hero_boy.webp
+将来,char.tech.guide,character,テックモン 案内ポーズ（本を読む・タブレット・指さし）,public/assets/chars/tech_guide_{book|tablet|point}.webp,B,"もちもの,ミラリンク,ヒント",img:assets/monsters/tech.webp
+未制作,bg.lab,background,ミラモン研究所（室内）,public/assets/bg/lab.jpg,A,"研究所での相棒選び,マイ研究所",img:assets/bg/title.jpg
+未制作,bg.worldmap,background,ワールドマップ（イラスト地図）,public/assets/bg/worldmap.jpg,A,ワールドマップ,css:worldmap
+未制作,bg.greenland.before,background,グリーンランド（解決前）,public/assets/bg/greenland_before.jpg,A,"ステージ出発,結果画面",img:assets/bg/title.jpg
+未制作,bg.greenland.after,background,グリーンランド（解決後）,public/assets/bg/greenland_after.jpg,A,"結果画面,住民のお礼",img:assets/bg/title.jpg
+未制作,bg.aquavalley.before,background,アクアバレー（解決前）,public/assets/bg/aquavalley_before.jpg,A,ステージ出発,img:assets/bg/title.jpg
+未制作,bg.aquavalley.after,background,アクアバレー（解決後）,public/assets/bg/aquavalley_after.jpg,A,結果画面,img:assets/bg/title.jpg
+未制作,bg.voltmountain.before,background,ボルトマウンテン（解決前）,public/assets/bg/voltmountain_before.jpg,A,ステージ出発,img:assets/bg/title.jpg
+未制作,bg.voltmountain.after,background,ボルトマウンテン（解決後）,public/assets/bg/voltmountain_after.jpg,A,結果画面,img:assets/bg/title.jpg
+未制作,fac.powerplant,facility,施設：発電所,public/assets/facilities/powerplant.webp,A,課題解決プロジェクト（配置・実行・結果）,icon:bolt
+未制作,fac.hydro,facility,施設：水力発電所,public/assets/facilities/hydro.webp,A,課題解決プロジェクト（配置・実行・結果）,img:assets/cards/sol_hydro.webp
+未制作,fac.town,facility,施設：ボルトマウンテンの町（夜）,public/assets/facilities/town.webp,A,課題解決プロジェクト（配置・実行・結果）,img:assets/cards/map_blackout.webp
+未制作,item.berry,item,アイテム：ミラベリー,public/assets/items/berry.webp,B,"ミラマート,もちもの,報酬画面,図鑑（アイテム）",icon:item:berry
+未制作,item.pebble,item,アイテム：きらきら小石,public/assets/items/pebble.webp,B,"ミラマート,もちもの,報酬画面,図鑑（アイテム）",icon:item:pebble
+将来,reward.badge,ui,クエストクリア報酬（リボン・メダル・宝箱）,public/assets/ui/reward_set.webp,B,報酬画面,icon:star
+将来,mg.machine,minigame,ミニゲーム素材：配送機械（正面・故障中/稼働中の2枚）,public/assets/minigame/machine.webp,A,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.gear_l,minigame,ミニゲーム素材：歯車（大）,public/assets/minigame/gear_l.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.gear_m,minigame,ミニゲーム素材：歯車（中）,public/assets/minigame/gear_m.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.gear_s,minigame,ミニゲーム素材：歯車（小）,public/assets/minigame/gear_s.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.bolt,minigame,ミニゲーム素材：ボルト,public/assets/minigame/bolt.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.cable,minigame,ミニゲーム素材：ケーブル,public/assets/minigame/cable.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.pipe_parts,minigame,ミニゲーム素材：水路パーツ,public/assets/minigame/pipe_parts.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.circuit,minigame,ミニゲーム素材：回路パネル,public/assets/minigame/circuit.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.ice,minigame,ミニゲーム素材：氷の結晶,public/assets/minigame/ice.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,mg.drone_parts,minigame,ミニゲーム素材：ドローン部品,public/assets/minigame/drone_parts.webp,B,修理・水路・回路・氷・組立ミニゲーム,svg:procedural
+将来,region.stage04,region,地域イラスト：トレードポート,public/assets/regions/stage04.webp,C,"ワールドマップ（地域パネル）,ステージ出発",img:assets/bg/title.jpg
+将来,region.stage05,region,地域イラスト：テックシティ・クラフトシティ,public/assets/regions/stage05.webp,C,"ワールドマップ（地域パネル）,ステージ出発",img:assets/bg/title.jpg
+将来,region.stage06,region,地域イラスト：ライフアイランド,public/assets/regions/stage06.webp,C,"ワールドマップ（地域パネル）,ステージ出発",img:assets/bg/title.jpg
+将来,region.stage07,region,地域イラスト：リカバリータウン,public/assets/regions/stage07.webp,C,"ワールドマップ（地域パネル）,ステージ出発",img:assets/bg/title.jpg
+将来,region.stage08,region,地域イラスト：ミラセントラル,public/assets/regions/stage08.webp,C,"ワールドマップ（地域パネル）,ステージ出発",img:assets/bg/title.jpg
+将来,region.bonus,region,地域イラスト：ゴールドシティ,public/assets/regions/bonus.webp,C,"ワールドマップ（地域パネル）,ステージ出発",img:assets/bg/title.jpg
+将来,company.kubota,company,企業図鑑：クボタ（実在）,public/assets/companies/kubota.webp,B,企業図鑑,icon:company
+将来,company.sakata,company,企業図鑑：サカタのタネ（実在）,public/assets/companies/sakata.webp,B,企業図鑑,icon:company
+将来,company.nichirei_logi,company,企業図鑑：ニチレイロジグループ（実在）,public/assets/companies/nichirei_logi.webp,B,企業図鑑,icon:company
+将来,company.mira_energy,company,企業図鑑：ミラエナジー（架空）,public/assets/companies/mira_energy.webp,B,企業図鑑,icon:company
+将来,company.mira_logitech,company,企業図鑑：ミラロジテック（架空）,public/assets/companies/mira_logitech.webp,B,企業図鑑,icon:company
+将来,fx.discovery,effect,技術発見の演出（光・リング）,public/assets/fx/discovery.webp,B,ミラリンク発見演出,css:effect
+将来,fx.evolve,effect,進化の演出（光の柱）,public/assets/fx/evolve.webp,B,育成・進化,css:effect
+将来,fx.clear,effect,クエストクリアの演出（紙吹雪・リボン）,public/assets/fx/clear.webp,B,"報酬画面,プロジェクト成功",css:effect
+未制作,ending.illust,ending,エンディングの一枚絵（主人公と仲間たち）,public/assets/ending/ending_main.jpg,A,エンディング（ミラ博士のメッセージ）,img:assets/chars/dr_mira.webp
+未制作,ending.certificate,ending,冒険修了証の台紙（飾り枠）,public/assets/ending/certificate_frame.webp,B,エンディング（冒険修了証）,css:certificate
+未制作,diorama.stage02,background,ジオラマ背景：アクアバレー,public/assets/bg/diorama_stage02.jpg,A,アクアバレーの計画画面（施設の帯）,css:sky
+未制作,diorama.stage03,background,ジオラマ背景：ボルトマウンテン,public/assets/bg/diorama_stage03.jpg,A,ボルトマウンテンの計画画面（施設の帯）,css:sky
+将来,work.aqua.stage01,work-scene,仕事シーン：aqua（グリーンランド）,public/assets/work/aqua_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/aqua.webp
+将来,work.aqua.stage02,work-scene,仕事シーン：aqua（アクアバレー）,public/assets/work/aqua_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/aqua.webp
+将来,work.aqua.stage03,work-scene,仕事シーン：aqua（ボルトマウンテン）,public/assets/work/aqua_stage03.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/aqua.webp
+将来,work.seed.stage01,work-scene,仕事シーン：seed（グリーンランド）,public/assets/work/seed_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/seed.webp
+将来,work.tech.stage01,work-scene,仕事シーン：tech（グリーンランド）,public/assets/work/tech_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/tech.webp
+将来,work.tech.stage02,work-scene,仕事シーン：tech（アクアバレー）,public/assets/work/tech_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/tech.webp
+将来,work.tech.stage03,work-scene,仕事シーン：tech（ボルトマウンテン）,public/assets/work/tech_stage03.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/tech.webp
+将来,work.dro.stage01,work-scene,仕事シーン：dro（グリーンランド）,public/assets/work/dro_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/dro.webp
+将来,work.dro.stage02,work-scene,仕事シーン：dro（アクアバレー）,public/assets/work/dro_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/dro.webp
+将来,work.dro.mission,work-scene,仕事シーン：dro（応用ミッション）,public/assets/work/dro_mission.webp,C,応用ミッションの結果,img:assets/monsters/dro.webp
+将来,work.friz.stage01,work-scene,仕事シーン：friz（グリーンランド）,public/assets/work/friz_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/friz.webp
+将来,work.friz.mission,work-scene,仕事シーン：friz（応用ミッション）,public/assets/work/friz_mission.webp,C,応用ミッションの結果,img:assets/monsters/friz.webp
+将来,work.ener.stage01,work-scene,仕事シーン：ener（グリーンランド）,public/assets/work/ener_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/ener.webp
+将来,work.ener.stage03,work-scene,仕事シーン：ener（ボルトマウンテン）,public/assets/work/ener_stage03.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/ener.webp
+将来,work.logi.stage01,work-scene,仕事シーン：logi（グリーンランド）,public/assets/work/logi_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/logi.webp
+将来,work.logi.stage02,work-scene,仕事シーン：logi（アクアバレー）,public/assets/work/logi_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/logi.webp
+将来,work.logi.mission,work-scene,仕事シーン：logi（応用ミッション）,public/assets/work/logi_mission.webp,C,応用ミッションの結果,img:assets/monsters/logi.webp
+将来,work.link.stage01,work-scene,仕事シーン：link（グリーンランド）,public/assets/work/link_stage01.webp,A,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/link.webp
+将来,work.link.stage02,work-scene,仕事シーン：link（アクアバレー）,public/assets/work/link_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/link.webp
+将来,work.link.stage03,work-scene,仕事シーン：link（ボルトマウンテン）,public/assets/work/link_stage03.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/link.webp
+将来,work.cure.stage02,work-scene,仕事シーン：cure（アクアバレー）,public/assets/work/cure_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/cure.webp
+将来,work.cure.mission,work-scene,仕事シーン：cure（応用ミッション）,public/assets/work/cure_mission.webp,C,応用ミッションの結果,img:assets/monsters/cure.webp
+将来,work.gear.stage02,work-scene,仕事シーン：gear（アクアバレー）,public/assets/work/gear_stage02.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/gear.webp
+将来,work.gear.stage03,work-scene,仕事シーン：gear（ボルトマウンテン）,public/assets/work/gear_stage03.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/gear.webp
+将来,work.coin.stage03,work-scene,仕事シーン：coin（ボルトマウンテン）,public/assets/work/coin_stage03.webp,B,"結果「ミラモンのはたらき」,現実世界への扉 p2,図鑑「社会の攻略本」",img:assets/monsters/coin.webp
+将来,sprite.work.tech,sprite,作業ポーズ：tech（透過・1枚）,public/assets/sprites/work_tech.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/tech.webp
+将来,sprite.work.agri,sprite,作業ポーズ：agri（透過・1枚）,public/assets/sprites/work_agri.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/agri.webp
+将来,sprite.work.ener,sprite,作業ポーズ：ener（透過・1枚）,public/assets/sprites/work_ener.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/ener.webp
+将来,sprite.work.logi,sprite,作業ポーズ：logi（透過・1枚）,public/assets/sprites/work_logi.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/logi.webp
+将来,sprite.work.aqua,sprite,作業ポーズ：aqua（透過・1枚）,public/assets/sprites/work_aqua.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/aqua.webp
+将来,sprite.work.seed,sprite,作業ポーズ：seed（透過・1枚）,public/assets/sprites/work_seed.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/seed.webp
+将来,sprite.work.dro,sprite,作業ポーズ：dro（透過・1枚）,public/assets/sprites/work_dro.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/dro.webp
+将来,sprite.work.friz,sprite,作業ポーズ：friz（透過・1枚）,public/assets/sprites/work_friz.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/friz.webp
+将来,sprite.work.gear,sprite,作業ポーズ：gear（透過・1枚）,public/assets/sprites/work_gear.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/gear.webp
+将来,sprite.work.coin,sprite,作業ポーズ：coin（透過・1枚）,public/assets/sprites/work_coin.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/coin.webp
+将来,sprite.work.cure,sprite,作業ポーズ：cure（透過・1枚）,public/assets/sprites/work_cure.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/cure.webp
+将来,sprite.work.link,sprite,作業ポーズ：link（透過・1枚）,public/assets/sprites/work_link.webp,B,"結果「ミラモンのはたらき」（施設の上に重ねる）,計画画面のジオラマ",img:assets/monsters/link.webp
+将来,scene.prologue.tech,work-scene,プロローグ：配送機械を直すテックモン,public/assets/scenes/prologue_tech.webp,A,配送センターの解決（相棒ごとの解き方カード）,img:assets/monsters/tech.webp
+将来,scene.prologue.ener,work-scene,プロローグ：電動カートを充電するエネモン,public/assets/scenes/prologue_ener.webp,A,配送センターの解決（相棒ごとの解き方カード）,img:assets/monsters/ener.webp
+将来,scene.prologue.logi,work-scene,プロローグ：箱を運んで直接届けるロジモン,public/assets/scenes/prologue_logi.webp,A,配送センターの解決（相棒ごとの解き方カード）,img:assets/monsters/logi.webp
+将来,scene.prologue.agri,work-scene,プロローグ：朝どれ野菜を届けるアグリモン,public/assets/scenes/prologue_agri.webp,A,配送センターの解決（相棒ごとの解き方カード）,img:assets/monsters/agri.webp
+未制作,icon.local.water,board-card,村の人の協力：村の古いポンプを住民と直す,public/assets/cards/local_water.webp,A,作戦ボード（第1ステージ）,icon:home
+未制作,icon.local.farm,board-card,村の人の協力：農家さんの手作業を増やす,public/assets/cards/local_farm.webp,A,作戦ボード（第1ステージ）,icon:home
+未制作,icon.local.storage,board-card,村の人の協力：日かげの倉庫に入れかえる,public/assets/cards/local_storage.webp,A,作戦ボード（第1ステージ）,icon:home
+未制作,icon.local.delivery,board-card,村の人の協力：農家の軽トラックを借りる,public/assets/cards/local_delivery.webp,A,作戦ボード（第1ステージ）,icon:home
+未制作,bg.recruit.seed_quiz,background,クイズ：秘密の森の苗畑,public/assets/bg/recruit_seed_quiz.jpg,B,シードモン加入（クイズ）,icon:leaf
+将来,ui.knowledge.book,ui,図鑑「社会の攻略本」の本の枠,public/assets/ui/knowledge_book.webp,B,図鑑：社会の攻略本,icon:book
+将来,ui.request.board,ui,住民の依頼の掲示板（木の板・空白の紙）,public/assets/ui/request_board.webp,B,住民の依頼,icon:quest
+将来,item.work_gloves,ui,作業グローブ（装備アイテム）,public/assets/items/work_gloves.webp,B,"ミラマート,図鑑",icon:star
+将来,ui.evo.challenge,ui,進化チャレンジの枠（光る問題パネル）,public/assets/ui/evo_challenge.webp,B,研究所：進化チャレンジ,icon:up
+将来,tt.navigator,invest,事前学習・企業紹介：タイムトラベル案内役（タイムトラベラー投資家の案内役、またはタイムマシンに乗ったコインモン）,public/assets/tt/navigator.webp,A,"事前学習（タイムトラベル）,投資のれんしゅう,ふりかえり：現実の会社",img:assets/monsters/coin.webp
+将来,tt.era1,invest,事前学習・企業紹介：時代1：ミラタウンができたころ（家や店がどんどん建つ）,public/assets/tt/era1.webp,A,"事前学習（タイムトラベル）,投資のれんしゅう,ふりかえり：現実の会社",img:assets/regions/prologue.webp
+将来,tt.era2,invest,事前学習・企業紹介：時代2：大かんばつの年（川の水が半分・ひび割れた畑）,public/assets/tt/era2.webp,A,"事前学習（タイムトラベル）,投資のれんしゅう,ふりかえり：現実の会社",img:assets/v4/restore/aquavalley_before.webp
+将来,tt.era3,invest,事前学習・企業紹介：時代3：ロボットブーム（ロボットが売り切れ・行列）,public/assets/tt/era3.webp,A,"事前学習（タイムトラベル）,投資のれんしゅう,ふりかえり：現実の会社",img:assets/v4/link/scene/gear-tech.webp
+将来,tt.era4,invest,事前学習・企業紹介：時代4：つながる時代（通信で町と町がつながる）,public/assets/tt/era4.webp,A,"事前学習（タイムトラベル）,投資のれんしゅう,ふりかえり：現実の会社",img:assets/v4/link/scene/link-tech.webp
+将来,tt.company,invest,事前学習・企業紹介：企業紹介：タイムトラベラーが「昔と今」をくらべる場面（企業ロゴ・人物写真なし）,public/assets/tt/company.webp,A,"事前学習（タイムトラベル）,投資のれんしゅう,ふりかえり：現実の会社",icon:company

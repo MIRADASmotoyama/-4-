@@ -1,0 +1,169 @@
+
+Running 56 tests using 1 worker
+
+[1/56] [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved
+[2/56] [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works
+[3/56] [pc] › tests/e2e/game.spec.ts:10:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens
+[4/56] [pc] › tests/e2e/game.spec.ts:90:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach)
+[5/56] [pc] › tests/e2e/game.spec.ts:118:3 › MIRAMON WORLD — main flow › every starter can finish its ability tutorial (no dead ends)
+[6/56] [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage
+[7/56] [pc] › tests/e2e/game.spec.ts:212:3 › MIRAMON WORLD — main flow › save → reload → continue restores progress; corrupt save is recovered from backup
+[8/56] [pc] › tests/e2e/game.spec.ts:244:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings
+  1) [pc] › tests/e2e/game.spec.ts:244:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "agri-aqua"
+    Received array: []
+
+      277 |     // アクアモン's water business with 1,000 practice mira
+      278 |     await page.evaluate(() => (window as any).__MW.openScreen('practice6', {}));
+    > 279 |     await page.click('[data-testid=first6-dom-farm]');
+          |                                                   ^
+      280 |     await page.click('[data-testid=first6-buy]');
+      281 |     await page.click('[data-testid=first6-ref-2]');
+      282 |     await page.click('[data-testid=first6-news]');
+        at /home/user/-4-/miramon-world/tests/e2e/game.spec.ts:279:51
+
+    Error Context: test-results/game-MIRAMON-WORLD-—-main--ddbdb-ion-mira-link-shop-settings-pc/error-context.md
+
+
+[9/56] [pc] › tests/e2e/game.spec.ts:313:3 › MIRAMON WORLD — main flow › stages 02 and 03: arrival (no battle) → inquiry quest (stage 2: lab raid)  → key → final boss → restore → news update
+[10/56] [pc] › tests/e2e/game.spec.ts:363:3 › MIRAMON WORLD — main flow › touch: virtual stick moves the player; iPad and portrait layouts
+[11/56] [pc] › tests/e2e/intake.spec.ts:28:1 › intake screens
+[12/56] [pc] › tests/e2e/invest-biz.spec.ts:16:1 › 投資＝ミラモンの事業／タイムトラベルなし。調べて理由を記録したら買える
+[13/56] [pc] › tests/e2e/invest-biz.spec.ts:45:1 › 第1地域クリア後のふりかえり：タイムトラベルの段階も帯もない（企業は紹介のみ）
+[14/56] [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped
+  2) [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped 
+
+    Test timeout of 240000ms exceeded.
+
+    Error: locator.click: Test timeout of 240000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /買って装備する/ })
+
+
+      51 |     await page.click('[data-testid=shop-for-logi]');
+      52 |     await expect(page.locator('[data-testid=shop-before-after]')).toContainText('Lv.3 → Lv.5');
+    > 53 |     await page.getByRole('button', { name: /買って装備する/ }).click();
+         |                                                         ^
+      54 |     sv = await save(page);
+      55 |     expect(sv.mira).toBe(10);
+      56 |     expect(sv.monsters.logi.gear).toBe('work_gloves');
+        at /home/user/-4-/miramon-world/tests/e2e/next1206.spec.ts:53:57
+
+    Error Context: test-results/next1206-12-06-additions-r-a0e6f--gloves-bought-and-equipped-pc/error-context.md
+
+
+[15/56] [pc] › tests/e2e/next1206.spec.ts:59:3 › 12/06 additions › evolution job appears on the stage 2 board only after evolving, and works
+[16/56] [pc] › tests/e2e/next1206.spec.ts:75:3 › 12/06 additions › carry minigame asks which parcel first; clear banner shows a one-line note
+[17/56] [pc] › tests/e2e/next1206.spec.ts:85:3 › 12/06 additions › Aqua Valley stays a desert after the fix; Volt Mountain lights come on (no page errors)
+[18/56] [pc] › tests/e2e/playthrough.spec.ts:45:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後
+[19/56] [pc] › tests/e2e/redesign.spec.ts:33:3 › education redesign › stage 1 board: one question at a time; solution shows only matching monsters
+[20/56] [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there"
+[21/56] [pc] › tests/e2e/redesign.spec.ts:98:3 › education redesign › real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found
+[22/56] [pc] › tests/e2e/redesign.spec.ts:148:3 › education redesign › own solution → teacher tool → RP: no auto grant, pending does not block, no double grant, re-evaluation, reload
+[23/56] [pc] › tests/e2e/redesign.spec.ts:231:3 › education redesign › student build does not contain the teacher tool
+[24/56] [pc] › tests/e2e/redesign.spec.ts:237:3 › education redesign › 8-step journey follows the save; work scenes use delivered art, else role cards
+[25/56] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+  3) [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc） ────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |     for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+      33 |       const [ax, , aw] = boxes[i], [bx] = boxes[j];
+    > 34 |       expect(ax + aw <= bx + 1 || bx + boxes[j][2] <= ax + 1).toBe(true);
+         |                                                               ^
+      35 |     }
+      36 |     for (const [x, y, w, h] of boxes) expect(x >= 0 && y >= 0 && x + w <= W && y + h <= H).toBe(true);
+      37 |     // v5: guess the boss's next move first; then hint panel → auto, then cancel one choice
+        at /home/user/-4-/miramon-world/tests/e2e/v41-battle.spec.ts:34:63
+
+    Error Context: test-results/v41-battle-最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）-pc/error-context.md
+
+
+[26/56] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+  4) [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad） ──────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |     for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+      33 |       const [ax, , aw] = boxes[i], [bx] = boxes[j];
+    > 34 |       expect(ax + aw <= bx + 1 || bx + boxes[j][2] <= ax + 1).toBe(true);
+         |                                                               ^
+      35 |     }
+      36 |     for (const [x, y, w, h] of boxes) expect(x >= 0 && y >= 0 && x + w <= W && y + h <= H).toBe(true);
+      37 |     // v5: guess the boss's next move first; then hint panel → auto, then cancel one choice
+        at /home/user/-4-/miramon-world/tests/e2e/v41-battle.spec.ts:34:63
+
+    Error Context: test-results/v41-battle-最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）-pc/error-context.md
+
+
+[27/56] [pc] › tests/e2e/v41-board.spec.ts:17:1 › 第1ステージのボード：事実→原因と証拠→仮説の比較→担当の比較→影響の予想→検証表（途中保存して再開）
+[28/56] [pc] › tests/e2e/v41-board.spec.ts:86:1 › ボードの「仲間にしに行く」：ボードを閉じて、その場所まで歩いて行く
+[29/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1950,610) から cave_ice へ歩いて着き、話が始まる
+[30/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (450,450) から cave_ice へ歩いて着き、話が始まる
+[31/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1650,1350) から cave_ice へ歩いて着き、話が始まる
+[32/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (900,560) から av_spring へ歩いて着き、話が始まる
+[33/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (150,450) から av_spring へ歩いて着き、話が始まる
+[34/56] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (1650,1350) から av_spring へ歩いて着き、話が始まる
+[35/56] [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別
+  5) [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別 ──────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |   const calcA = (await tid(page, 'pl-calc-a').innerText()).replace(/\s+/g, ' ');
+      71 |   const order = ['預けた 1,000', '+50%', '今回 +500', '→ 1,500'].map((x) => calcA.indexOf(x));
+    > 72 |   expect(order.every((i) => i >= 0)).toBe(true);
+         |                                      ^
+      73 |   expect([...order].sort((x, y) => x - y)).toEqual(order);
+      74 |   await expect(tid(page, 'pl-calc-b')).toContainText('+20%');
+      75 |   await expect(tid(page, 'pl-calc-s')).toContainText('±0%');
+        at /home/user/-4-/miramon-world/tests/e2e/v41-prelearn.spec.ts:72:38
+
+    Error Context: test-results/v41-prelearn-事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別-pc/error-context.md
+
+
+[36/56] [pc] › tests/e2e/v41-prelearn.spec.ts:116:1 › 事前学習：「はじめから」で途中の記録が消え、3,000 から始まる
+[37/56] [pc] › tests/e2e/v5-quest.spec.ts:12:1 › 第1ステージ v5.1：現地調査→推理ボード（根拠つき検証）→物流ライン→結果→別の日（転用）→鍵
+[38/56] [pc] › tests/e2e/v5-quest.spec.ts:49:1 › 第1ステージ v5.1：到着するとグラントルの「つる」イベント（戦闘画面ではない）→ほどくと地図にもどる
+[39/56] [pc] › tests/e2e/v5-quest.spec.ts:71:1 › 第1ステージ v5.1：根拠をえらばない矢印は「保留」、未調査の記録は「情報不足」で現地へもどれる
+[40/56] [pc] › tests/e2e/v5-quest.spec.ts:84:1 › 第1ステージ：生産だけをふやす作戦では解決しない（あたえられた予算内）
+[41/56] [pc] › tests/e2e/v5-quest.spec.ts:99:1 › 第2ステージ v5.1：村の蛇口→実験室（検査・ビーカー）→水の道キャンバス→結果→雨が降らない週→鍵→発展
+[42/56] [pc] › tests/e2e/v5-quest.spec.ts:115:1 › 第2ステージ v5.1：家庭を畑・工場用の線につなぐと、流せるが「検査していない水」として失敗が見える
+[43/56] [pc] › tests/e2e/v5-quest.spec.ts:131:1 › 第3ステージ v5.1：病院からの連絡→メーター→制御室→計画→時間ごとに動かす→雨で風のない日→鍵→発展
+[44/56] [pc] › tests/e2e/v5-quest.spec.ts:145:1 › 第3ステージ v5.1：時間を進めるまで結果は見えない。病院を最後にすると病院が停電する
+[45/56] [pc] › tests/e2e/v5-quest.spec.ts:160:1 › なかまミッション：クイズではなく得意分野を使う。まちがえても説明が出てやり直せる
+[46/56] [pc] › tests/e2e/v5-quest.spec.ts:177:1 › ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録
+  6) [pc] › tests/e2e/v5-quest.spec.ts:177:1 › ミラリンク v5.1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録 ─────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "agri-aqua"
+    Received array: []
+
+      197 |   await page.click('[data-testid=link5-done]');
+      198 |   await expect(page.locator('[data-testid=ml-found]')).toBeVisible();
+    > 199 |   const s = await getSave(page);
+          |                   ^
+      200 |   expect(s.techs).toContain('agri-aqua');
+      201 |   expect(s.v5.lab['agri-aqua'].ok).toBe(true);
+      202 |   expect(Object.keys(s.v5.linkExp['agri-aqua'])).toEqual(['dry', 'wet']);
+        at /home/user/-4-/miramon-world/tests/e2e/v5-quest.spec.ts:199:19
+
+    Error Context: test-results/v5-quest-ミラリンク-v5-1：条件を2つ切りかえて実験→効かない条件もある→わかったこと→登録-pc/error-context.md
+
+
+[47/56] [pc] › tests/e2e/v5-quest.spec.ts:205:1 › 投資 v5.1：同じ事業によい知らせと心配な知らせ→カードを分けてつなぐ→分からないこと→幅で予想→一部だけ→判断の質（損益とは別）
+[48/56] [pc] › tests/e2e/v5-quest.spec.ts:240:1 › 投資（v5.1以前のセーブ）：調べて理由を記録するまで買えない。投資しない判断も記録できる
+[49/56] [pc] › tests/e2e/v5-quest.spec.ts:262:1 › ボス戦 v5.1：調査ずみなら予告が最初から見える（予想は強制しない）・作戦の設備で支援・専門の仕事で勝つ
+EXIT 124

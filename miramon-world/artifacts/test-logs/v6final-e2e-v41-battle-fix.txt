@@ -1,0 +1,6 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc）
+[2/2] [pc] › tests/e2e/v41-battle.spec.ts:18:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad）
+  2 passed (1.1m)

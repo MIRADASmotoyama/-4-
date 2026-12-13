@@ -1,0 +1,707 @@
+{
+  "battleBackgrounds": {
+    "grantor": "assets/additions/battle_bg/grantor.webp",
+    "sandrain": "assets/additions/battle_bg/sandrain.webp",
+    "voltreis": "assets/additions/battle_bg/voltreis.webp"
+  },
+  "restoration": {
+    "greenland": {
+      "before": "assets/additions/restoration/greenland_before.webp",
+      "after": "assets/additions/restoration/greenland_after.webp"
+    },
+    "aquavalley": {
+      "before": "assets/additions/restoration/aquavalley_before.webp",
+      "after": "assets/additions/restoration/aquavalley_after.webp"
+    },
+    "voltmountain": {
+      "before": "assets/additions/restoration/voltmountain_before.webp",
+      "after": "assets/additions/restoration/voltmountain_after.webp"
+    }
+  },
+  "effects": {
+    "slash": "assets/additions/effects/slash.png",
+    "water": "assets/additions/effects/water.png",
+    "lightning": "assets/additions/effects/lightning.png",
+    "vine": "assets/additions/effects/vine.png",
+    "ice": "assets/additions/effects/ice.png",
+    "sandstorm": "assets/additions/effects/sandstorm.png",
+    "shield": "assets/additions/effects/shield.png",
+    "heal": "assets/additions/effects/heal.png",
+    "miralink": "assets/additions/effects/miralink.png",
+    "evolution": "assets/additions/effects/evolution.png",
+    "recruit": "assets/additions/effects/recruit.png",
+    "level_up": "assets/additions/effects/level_up.png",
+    "reward": "assets/additions/effects/reward.png",
+    "barrier_break": "assets/additions/effects/barrier_break.png"
+  },
+  "icons": {
+    "heal_potion": "assets/additions/icons/heal_potion.png",
+    "guard_shield": "assets/additions/icons/guard_shield.png",
+    "training_weight": "assets/additions/icons/training_weight.png",
+    "research_chip": "assets/additions/icons/research_chip.png",
+    "saving_jar": "assets/additions/icons/saving_jar.png",
+    "wallet": "assets/additions/icons/wallet.png",
+    "invest": "assets/additions/icons/invest.png",
+    "price_up": "assets/additions/icons/price_up.png",
+    "price_down": "assets/additions/icons/price_down.png",
+    "cash": "assets/additions/icons/cash.png",
+    "boss_key": "assets/additions/icons/boss_key.png",
+    "xp_star": "assets/additions/icons/xp_star.png",
+    "report": "assets/additions/icons/report.png",
+    "news": "assets/additions/icons/news.png",
+    "cause": "assets/additions/icons/cause.png",
+    "impact": "assets/additions/icons/impact.png",
+    "solution": "assets/additions/icons/solution.png",
+    "night": "assets/additions/icons/night.png",
+    "day": "assets/additions/icons/day.png",
+    "evening": "assets/additions/icons/evening.png"
+  },
+  "boardCards": {
+    "food_shortage": "assets/additions/board/food_shortage.webp",
+    "drought": "assets/additions/board/drought.webp",
+    "labor_shortage": "assets/additions/board/labor_shortage.webp",
+    "storage_problem": "assets/additions/board/storage_problem.webp",
+    "delivery_problem": "assets/additions/board/delivery_problem.webp",
+    "withered_crops": "assets/additions/board/withered_crops.webp",
+    "food_waste": "assets/additions/board/food_waste.webp",
+    "water_solution": "assets/additions/board/water_solution.webp",
+    "production_solution": "assets/additions/board/production_solution.webp",
+    "storage_solution": "assets/additions/board/storage_solution.webp",
+    "delivery_solution": "assets/additions/board/delivery_solution.webp",
+    "market": "assets/additions/board/market.webp",
+    "dirty_water": "assets/additions/board/dirty_water.webp",
+    "leak": "assets/additions/board/leak.webp",
+    "clean_water": "assets/additions/board/clean_water.webp",
+    "purify": "assets/additions/board/purify.webp",
+    "repair": "assets/additions/board/repair.webp",
+    "monitor": "assets/additions/board/monitor.webp",
+    "water_supply": "assets/additions/board/water_supply.webp",
+    "blackout": "assets/additions/board/blackout.webp",
+    "peak_demand": "assets/additions/board/peak_demand.webp",
+    "low_battery": "assets/additions/board/low_battery.webp",
+    "generation": "assets/additions/board/generation.webp",
+    "storage": "assets/additions/board/storage.webp",
+    "save_energy": "assets/additions/board/save_energy.webp",
+    "powered_homes": "assets/additions/board/powered_homes.webp",
+    "happy_residents": "assets/additions/board/happy_residents.webp",
+    "household_burden": "assets/additions/board/household_burden.webp"
+  },
+  "companyCards": {
+    "kubota": "assets/additions/company/kubota.webp",
+    "nichirei_logi": "assets/additions/company/nichirei_logi.webp",
+    "metawater": "assets/additions/company/metawater.webp",
+    "ebara": "assets/additions/company/ebara.webp",
+    "kurita": "assets/additions/company/kurita.webp",
+    "toshiba": "assets/additions/company/toshiba.webp",
+    "omron_ss": "assets/additions/company/omron_ss.webp"
+  },
+  "investmentModels": {
+    "farm": "assets/additions/investment/farm.webp",
+    "cold": "assets/additions/investment/cold.webp",
+    "food": "assets/additions/investment/food.webp",
+    "smart": "assets/additions/investment/smart.webp",
+    "water": "assets/additions/investment/water.webp",
+    "purify": "assets/additions/investment/purify.webp",
+    "monitor": "assets/additions/investment/monitor.webp",
+    "electric": "assets/additions/investment/electric.webp",
+    "storage": "assets/additions/investment/storage.webp"
+  },
+  "miralinkEffects": {
+    "agri-aqua": "assets/final/miralink/fx/agri-aqua.webp",
+    "agri-tech": "assets/final/miralink/fx/agri-tech.webp",
+    "aqua-ener": "assets/final/miralink/fx/aqua-ener.webp",
+    "ener-tech": "assets/final/miralink/fx/ener-tech.webp",
+    "ener-friz": "assets/final/miralink/fx/ener-friz.webp",
+    "friz-logi": "assets/final/miralink/fx/friz-logi.webp",
+    "cure-link": "assets/final/miralink/fx/cure-link.webp",
+    "cure-logi": "assets/final/miralink/fx/cure-logi.webp",
+    "link-tech": "assets/final/miralink/fx/link-tech.webp",
+    "gear-tech": "assets/final/miralink/fx/gear-tech.webp",
+    "agri-seed": "assets/final/miralink/fx/agri-seed.webp",
+    "dro-gear": "assets/final/miralink/fx/dro-gear.webp",
+    "coin-tech": "assets/final/miralink/fx/coin-tech.webp"
+  },
+  "bossMoveEffects": {
+    "vine": "assets/additions/effects/vine.png",
+    "regen": "assets/additions/effects/heal.png",
+    "quake": "assets/additions/effects/slash.png",
+    "sand": "assets/additions/effects/sandstorm.png",
+    "absorb": "assets/additions/effects/water.png",
+    "storm": "assets/additions/effects/sandstorm.png",
+    "shock": "assets/additions/effects/lightning.png",
+    "charge": "assets/additions/effects/barrier_break.png",
+    "burst": "assets/additions/effects/lightning.png"
+  },
+  "miralinkAssets": {
+    "agri-aqua": {
+      "technology": "assets/final/miralink/tech_scene/agri-aqua.webp",
+      "cutin": "assets/final/miralink/cutin/agri-aqua.webp",
+      "effect": "assets/final/miralink/fx/agri-aqua.webp",
+      "card": "assets/final/miralink/card/agri-aqua.webp"
+    },
+    "agri-tech": {
+      "technology": "assets/final/miralink/tech_scene/agri-tech.webp",
+      "cutin": "assets/final/miralink/cutin/agri-tech.webp",
+      "effect": "assets/final/miralink/fx/agri-tech.webp",
+      "card": "assets/final/miralink/card/agri-tech.webp"
+    },
+    "aqua-ener": {
+      "technology": "assets/final/miralink/tech_scene/aqua-ener.webp",
+      "cutin": "assets/final/miralink/cutin/aqua-ener.webp",
+      "effect": "assets/final/miralink/fx/aqua-ener.webp",
+      "card": "assets/final/miralink/card/aqua-ener.webp"
+    },
+    "ener-tech": {
+      "technology": "assets/final/miralink/tech_scene/ener-tech.webp",
+      "cutin": "assets/final/miralink/cutin/ener-tech.webp",
+      "effect": "assets/final/miralink/fx/ener-tech.webp",
+      "card": "assets/final/miralink/card/ener-tech.webp"
+    },
+    "ener-friz": {
+      "technology": "assets/final/miralink/tech_scene/ener-friz.webp",
+      "cutin": "assets/final/miralink/cutin/ener-friz.webp",
+      "effect": "assets/final/miralink/fx/ener-friz.webp",
+      "card": "assets/final/miralink/card/ener-friz.webp"
+    },
+    "friz-logi": {
+      "technology": "assets/final/miralink/tech_scene/friz-logi.webp",
+      "cutin": "assets/final/miralink/cutin/friz-logi.webp",
+      "effect": "assets/final/miralink/fx/friz-logi.webp",
+      "card": "assets/final/miralink/card/friz-logi.webp"
+    },
+    "cure-link": {
+      "technology": "assets/final/miralink/tech_scene/cure-link.webp",
+      "cutin": "assets/final/miralink/cutin/cure-link.webp",
+      "effect": "assets/final/miralink/fx/cure-link.webp",
+      "card": "assets/final/miralink/card/cure-link.webp"
+    },
+    "cure-logi": {
+      "technology": "assets/final/miralink/tech_scene/cure-logi.webp",
+      "cutin": "assets/final/miralink/cutin/cure-logi.webp",
+      "effect": "assets/final/miralink/fx/cure-logi.webp",
+      "card": "assets/final/miralink/card/cure-logi.webp"
+    },
+    "link-tech": {
+      "technology": "assets/final/miralink/tech_scene/link-tech.webp",
+      "cutin": "assets/final/miralink/cutin/link-tech.webp",
+      "effect": "assets/final/miralink/fx/link-tech.webp",
+      "card": "assets/final/miralink/card/link-tech.webp"
+    },
+    "gear-tech": {
+      "technology": "assets/final/miralink/tech_scene/gear-tech.webp",
+      "cutin": "assets/final/miralink/cutin/gear-tech.webp",
+      "effect": "assets/final/miralink/fx/gear-tech.webp",
+      "card": "assets/final/miralink/card/gear-tech.webp"
+    },
+    "agri-seed": {
+      "technology": "assets/final/miralink/tech_scene/agri-seed.webp",
+      "cutin": "assets/final/miralink/cutin/agri-seed.webp",
+      "effect": "assets/final/miralink/fx/agri-seed.webp",
+      "card": "assets/final/miralink/card/agri-seed.webp"
+    },
+    "dro-gear": {
+      "technology": "assets/final/miralink/tech_scene/dro-gear.webp",
+      "cutin": "assets/final/miralink/cutin/dro-gear.webp",
+      "effect": "assets/final/miralink/fx/dro-gear.webp",
+      "card": "assets/final/miralink/card/dro-gear.webp"
+    },
+    "coin-tech": {
+      "technology": "assets/final/miralink/tech_scene/coin-tech.webp",
+      "cutin": "assets/final/miralink/cutin/coin-tech.webp",
+      "effect": "assets/final/miralink/fx/coin-tech.webp",
+      "card": "assets/final/miralink/card/coin-tech.webp"
+    }
+  },
+  "newBackgrounds": {
+    "delivery_inside": "assets/final/background/delivery_inside.webp",
+    "shop": "assets/final/background/shop.webp",
+    "miralink": "assets/final/background/miralink.webp",
+    "ice_storage": "assets/final/background/ice_storage.webp"
+  },
+  "characters": {
+    "npc_driver": "assets/final/characters/npc_driver.webp",
+    "npc_manager": "assets/final/characters/npc_manager.webp",
+    "npc_researcher": "assets/final/characters/npc_researcher.webp",
+    "npc_clerk": "assets/final/characters/npc_clerk.webp",
+    "npc_farmerw": "assets/final/characters/npc_farmerw.webp",
+    "npc_seller": "assets/final/characters/npc_seller.webp",
+    "npc_courier": "assets/final/characters/npc_courier.webp",
+    "npc_assistant": "assets/final/characters/npc_assistant.webp",
+    "npc_grandma": "assets/final/characters/npc_grandma.webp",
+    "npc_farmer": "assets/final/characters/npc_farmer.webp",
+    "hero_boy": "assets/final/characters/hero_boy.webp",
+    "npc_mother": "assets/final/characters/npc_mother.webp",
+    "dr_mira": "assets/final/characters/dr_mira.webp",
+    "hero_girl": "assets/final/characters/hero_girl.webp"
+  },
+  "legacyBoardCards": {
+    "sol_routeB": "assets/final/legacy/cards/sol_routeB.webp",
+    "map_labor": "assets/final/legacy/cards/map_labor.webp",
+    "stake_nature": "assets/final/legacy/cards/stake_nature.webp",
+    "map_demand": "assets/final/legacy/cards/map_demand.webp",
+    "stake_school": "assets/final/legacy/cards/stake_school.webp",
+    "stake_restaurant": "assets/final/legacy/cards/stake_restaurant.webp",
+    "ev_channel": "assets/final/legacy/cards/ev_channel.webp",
+    "sol_hydro": "assets/final/legacy/cards/sol_hydro.webp",
+    "map_shortage": "assets/final/legacy/cards/map_shortage.webp",
+    "map_rain": "assets/final/legacy/cards/map_rain.webp",
+    "ev_truck": "assets/final/legacy/cards/ev_truck.webp",
+    "sol_data": "assets/final/legacy/cards/sol_data.webp",
+    "ev_household": "assets/final/legacy/cards/ev_household.webp",
+    "map_household": "assets/final/legacy/cards/map_household.webp",
+    "map_spoil": "assets/final/legacy/cards/map_spoil.webp",
+    "stake_market": "assets/final/legacy/cards/stake_market.webp",
+    "sol_bigplant": "assets/final/legacy/cards/sol_bigplant.webp",
+    "stake_residents": "assets/final/legacy/cards/stake_residents.webp",
+    "stake_logistics": "assets/final/legacy/cards/stake_logistics.webp",
+    "map_prod": "assets/final/legacy/cards/map_prod.webp",
+    "ev_health": "assets/final/legacy/cards/ev_health.webp",
+    "map_blackout": "assets/final/legacy/cards/map_blackout.webp",
+    "map_leak": "assets/final/legacy/cards/map_leak.webp",
+    "map_peak": "assets/final/legacy/cards/map_peak.webp",
+    "ev_water60": "assets/final/legacy/cards/ev_water60.webp",
+    "ev_plant": "assets/final/legacy/cards/ev_plant.webp",
+    "map_farmwater": "assets/final/legacy/cards/map_farmwater.webp",
+    "map_shops": "assets/final/legacy/cards/map_shops.webp",
+    "sol_auto": "assets/final/legacy/cards/sol_auto.webp",
+    "sol_shift": "assets/final/legacy/cards/sol_shift.webp",
+    "ev_price": "assets/final/legacy/cards/ev_price.webp",
+    "stake_farmers": "assets/final/legacy/cards/stake_farmers.webp",
+    "ev_labor": "assets/final/legacy/cards/ev_labor.webp",
+    "sol_logi": "assets/final/legacy/cards/sol_logi.webp",
+    "sol_water": "assets/final/legacy/cards/sol_water.webp",
+    "ev_shelf": "assets/final/legacy/cards/ev_shelf.webp",
+    "sol_solar": "assets/final/legacy/cards/sol_solar.webp",
+    "map_lowsupply": "assets/final/legacy/cards/map_lowsupply.webp",
+    "map_dirty": "assets/final/legacy/cards/map_dirty.webp",
+    "ev_waste": "assets/final/legacy/cards/ev_waste.webp",
+    "sol_breed": "assets/final/legacy/cards/sol_breed.webp",
+    "ev_rain": "assets/final/legacy/cards/ev_rain.webp",
+    "ev_river": "assets/final/legacy/cards/ev_river.webp",
+    "map_unsafe": "assets/final/legacy/cards/map_unsafe.webp",
+    "ev_farm60": "assets/final/legacy/cards/ev_farm60.webp",
+    "sol_bottle": "assets/final/legacy/cards/sol_bottle.webp",
+    "ev_retention": "assets/final/legacy/cards/ev_retention.webp",
+    "sol_wind": "assets/final/legacy/cards/sol_wind.webp",
+    "ev_spring": "assets/final/legacy/cards/ev_spring.webp",
+    "ev_loss": "assets/final/legacy/cards/ev_loss.webp",
+    "ev_forestroute": "assets/final/legacy/cards/ev_forestroute.webp",
+    "sol_cold": "assets/final/legacy/cards/sol_cold.webp",
+    "sol_pipe": "assets/final/legacy/cards/sol_pipe.webp",
+    "sol_smart": "assets/final/legacy/cards/sol_smart.webp",
+    "map_restaurant": "assets/final/legacy/cards/map_restaurant.webp",
+    "sol_save": "assets/final/legacy/cards/sol_save.webp",
+    "map_oldplant": "assets/final/legacy/cards/map_oldplant.webp",
+    "ev_pricelog": "assets/final/legacy/cards/ev_pricelog.webp",
+    "ev_village": "assets/final/legacy/cards/ev_village.webp",
+    "map_safewater": "assets/final/legacy/cards/map_safewater.webp",
+    "ev_forest": "assets/final/legacy/cards/ev_forest.webp",
+    "map_price": "assets/final/legacy/cards/map_price.webp",
+    "sol_purify": "assets/final/legacy/cards/sol_purify.webp",
+    "sol_price": "assets/final/legacy/cards/sol_price.webp",
+    "sol_grow": "assets/final/legacy/cards/sol_grow.webp",
+    "stake_future": "assets/final/legacy/cards/stake_future.webp",
+    "stake_government": "assets/final/legacy/cards/stake_government.webp",
+    "sol_battery": "assets/final/legacy/cards/sol_battery.webp",
+    "map_cold": "assets/final/legacy/cards/map_cold.webp",
+    "map_late": "assets/final/legacy/cards/map_late.webp",
+    "map_water": "assets/final/legacy/cards/map_water.webp",
+    "map_nostorage": "assets/final/legacy/cards/map_nostorage.webp",
+    "sol_monitor": "assets/final/legacy/cards/sol_monitor.webp",
+    "map_springlow": "assets/final/legacy/cards/map_springlow.webp",
+    "map_reach": "assets/final/legacy/cards/map_reach.webp",
+    "map_truck": "assets/final/legacy/cards/map_truck.webp",
+    "map_loss": "assets/final/legacy/cards/map_loss.webp",
+    "ev_night": "assets/final/legacy/cards/ev_night.webp",
+    "sol_forest": "assets/final/legacy/cards/sol_forest.webp",
+    "sol_routeA": "assets/final/legacy/cards/sol_routeA.webp",
+    "map_sick": "assets/final/legacy/cards/map_sick.webp",
+    "map_waste": "assets/final/legacy/cards/map_waste.webp",
+    "map_dark": "assets/final/legacy/cards/map_dark.webp",
+    "stake_clinic": "assets/final/legacy/cards/stake_clinic.webp",
+    "stake_plant": "assets/final/legacy/cards/stake_plant.webp"
+  },
+  "facilities": {
+    "farm": "assets/final/facility/farm.webp",
+    "storage": "assets/final/facility/storage.webp",
+    "water": "assets/final/facility/water.webp",
+    "market": "assets/final/facility/market.webp",
+    "purifier": "assets/final/facility/purifier.webp",
+    "delivery": "assets/final/facility/delivery.webp",
+    "pipe": "assets/final/facility/pipe.webp",
+    "spring": "assets/final/facility/spring.webp",
+    "tank": "assets/final/facility/tank.webp",
+    "village": "assets/final/facility/village.webp",
+    "wind": "assets/final/facility/wind.webp",
+    "battery": "assets/final/facility/battery.webp",
+    "solar": "assets/final/facility/solar.webp",
+    "powerplant": "assets/final/facility/powerplant.webp",
+    "hydro": "assets/final/facility/hydro.webp",
+    "town": "assets/final/facility/town.webp",
+    "monitor": "assets/final/facility/monitor.webp",
+    "clinic": "assets/final/facility/clinic.webp"
+  },
+  "prologueApproachScenes": {
+    "tech": "assets/final/prologue/tech.webp",
+    "ener": "assets/final/prologue/ener.webp",
+    "logi": "assets/final/prologue/logi.webp",
+    "agri": "assets/final/prologue/agri.webp"
+  },
+  "learningSupport": {
+    "local_water": "assets/final/learning/local_water.webp",
+    "local_farm": "assets/final/learning/local_farm.webp",
+    "local_storage": "assets/final/learning/local_storage.webp",
+    "local_delivery": "assets/final/learning/local_delivery.webp",
+    "seed_quiz": "assets/final/learning/seed_quiz.webp",
+    "knowledge_book": "assets/final/learning/knowledge_book.webp",
+    "evo_challenge": "assets/final/learning/evo_challenge.webp"
+  },
+  "legacySlotCandidates": {
+    "work.aqua.stage01": "assets/final/specialty/roles/aqua.webp",
+    "work.seed.stage01": "assets/final/specialty/roles/seed.webp",
+    "work.tech.stage01": "assets/final/specialty/roles/tech.webp",
+    "work.dro.stage01": "assets/final/specialty/roles/dro.webp",
+    "work.friz.stage01": "assets/final/specialty/roles/friz.webp",
+    "work.ener.stage01": "assets/final/specialty/roles/ener.webp",
+    "work.logi.stage01": "assets/final/specialty/roles/logi.webp",
+    "work.link.stage01": "assets/final/specialty/roles/link.webp",
+    "sprite.npc.chibi": "assets/final/characters/npc_farmer.webp",
+    "fac.powerplant": "assets/final/facility/powerplant.webp",
+    "fac.hydro": "assets/final/facility/hydro.webp",
+    "fac.town": "assets/final/facility/town.webp",
+    "bg.greenland.before": "assets/additions/restoration/greenland_before.webp",
+    "bg.greenland.after": "assets/additions/restoration/greenland_after.webp",
+    "bg.aquavalley.before": "assets/additions/restoration/aquavalley_before.webp",
+    "bg.aquavalley.after": "assets/additions/restoration/aquavalley_after.webp",
+    "bg.voltmountain.before": "assets/additions/restoration/voltmountain_before.webp",
+    "bg.voltmountain.after": "assets/additions/restoration/voltmountain_after.webp",
+    "bg.miralink": "assets/final/background/miralink.webp",
+    "tech.cure-link": "assets/final/miralink/tech_scene/cure-link.webp",
+    "tech.cure-logi": "assets/final/miralink/tech_scene/cure-logi.webp",
+    "bg.home": "assets/candidates/home.jpg",
+    "bg.lab": "assets/final/background/miralink.webp",
+    "bg.delivery.inside": "assets/final/background/delivery_inside.webp",
+    "diorama.stage02": "assets/additions/restoration/aquavalley_before.webp",
+    "diorama.stage03": "assets/additions/restoration/voltmountain_before.webp",
+    "card.ev.night": "assets/final/legacy/cards/ev_night.webp",
+    "card.sol.forest": "assets/final/legacy/cards/sol_forest.webp",
+    "card.sol.routeA": "assets/final/legacy/cards/sol_routeA.webp",
+    "scene.prologue.tech": "assets/final/prologue/tech.webp",
+    "scene.prologue.ener": "assets/final/prologue/ener.webp",
+    "scene.prologue.logi": "assets/final/prologue/logi.webp",
+    "scene.prologue.agri": "assets/final/prologue/agri.webp",
+    "icon.local.water": "assets/final/learning/local_water.webp",
+    "icon.local.farm": "assets/final/learning/local_farm.webp",
+    "icon.local.storage": "assets/final/learning/local_storage.webp",
+    "icon.local.delivery": "assets/final/learning/local_delivery.webp",
+    "bg.recruit.ice_storage": "assets/final/background/ice_storage.webp",
+    "sprite.mon.tech": "assets/final/markers/mon_tech.png",
+    "sprite.mon.agri": "assets/final/markers/mon_agri.png",
+    "sprite.mon.ener": "assets/final/markers/mon_ener.png",
+    "sprite.mon.logi": "assets/final/markers/mon_logi.png",
+    "sprite.mon.aqua": "assets/final/markers/mon_aqua.png",
+    "sprite.mon.seed": "assets/final/markers/mon_seed.png",
+    "sprite.mon.dro": "assets/final/markers/mon_dro.png",
+    "sprite.mon.friz": "assets/final/markers/mon_friz.png",
+    "sprite.mon.gear": "assets/final/markers/mon_gear.png",
+    "sprite.mon.coin": "assets/final/markers/mon_coin.png",
+    "sprite.mon.cure": "assets/final/markers/mon_cure.png",
+    "sprite.mon.link": "assets/final/markers/mon_link.png",
+    "sprite.hero.walk": "assets/final/characters/walk/boy_front.webp",
+    "C-monitor": "assets/final/facility/monitor.webp",
+    "C-clinic": "assets/final/facility/clinic.webp",
+    "bg.shop": "assets/final/background/shop.webp",
+    "fx.discovery": "assets/additions/effects/miralink.png",
+    "fx.evolve": "assets/additions/effects/evolution.png",
+    "fx.clear": "assets/additions/effects/reward.png",
+    "card.map.dark": "assets/final/legacy/cards/map_dark.webp",
+    "stake.plant": "assets/final/legacy/cards/stake_plant.webp",
+    "I-fx-water_flow": "assets/additions/effects/water.png",
+    "I-fx-cold_sparkle": "assets/additions/effects/ice.png",
+    "I-fx-crop_grow": "assets/additions/effects/vine.png",
+    "I-fx-truck_move": "assets/additions/effects/slash.png",
+    "I-fx-power_spark": "assets/additions/effects/lightning.png",
+    "I-fx-repair_spark": "assets/additions/effects/barrier_break.png",
+    "I-fx-signal_wave": "assets/additions/effects/miralink.png",
+    "I-fx-scan_beam": "assets/additions/effects/miralink.png",
+    "I-fx-heal_glow": "assets/additions/effects/heal.png",
+    "bg.recruit.seed_quiz": "assets/final/learning/seed_quiz.webp",
+    "ui.knowledge.book": "assets/final/learning/knowledge_book.webp",
+    "ui.evo.challenge": "assets/final/learning/evo_challenge.webp",
+    "work.aqua.stage02": "assets/final/specialty/roles/aqua.webp",
+    "work.aqua.stage03": "assets/final/specialty/roles/aqua.webp",
+    "work.tech.stage02": "assets/final/specialty/roles/tech.webp",
+    "work.tech.stage03": "assets/final/specialty/roles/tech.webp",
+    "work.dro.stage02": "assets/final/specialty/roles/dro.webp",
+    "work.dro.mission": "assets/final/specialty/roles/dro.webp",
+    "work.friz.mission": "assets/final/specialty/roles/friz.webp",
+    "work.ener.stage03": "assets/final/specialty/roles/ener.webp",
+    "work.logi.stage02": "assets/final/specialty/roles/logi.webp",
+    "work.logi.mission": "assets/final/specialty/roles/logi.webp",
+    "work.link.stage02": "assets/final/specialty/roles/link.webp",
+    "work.link.stage03": "assets/final/specialty/roles/link.webp",
+    "work.cure.stage02": "assets/final/specialty/roles/cure.webp",
+    "work.cure.mission": "assets/final/specialty/roles/cure.webp",
+    "work.gear.stage02": "assets/final/specialty/roles/gear.webp",
+    "work.gear.stage03": "assets/final/specialty/roles/gear.webp",
+    "work.coin.stage03": "assets/final/specialty/roles/coin.webp"
+  },
+  "miralinkLayers": {
+    "agri-aqua": [
+      "assets/additions/effects/water.png",
+      "assets/additions/effects/vine.png"
+    ],
+    "agri-tech": [
+      "assets/additions/effects/vine.png",
+      "assets/additions/effects/barrier_break.png"
+    ],
+    "aqua-ener": [
+      "assets/additions/effects/water.png",
+      "assets/additions/effects/lightning.png"
+    ],
+    "ener-tech": [
+      "assets/additions/effects/lightning.png",
+      "assets/additions/effects/shield.png"
+    ],
+    "ener-friz": [
+      "assets/additions/effects/lightning.png",
+      "assets/additions/effects/ice.png"
+    ],
+    "friz-logi": [
+      "assets/additions/effects/ice.png",
+      "assets/additions/effects/slash.png"
+    ],
+    "cure-link": [
+      "assets/additions/effects/heal.png",
+      "assets/additions/effects/miralink.png"
+    ],
+    "cure-logi": [
+      "assets/additions/effects/heal.png",
+      "assets/additions/effects/slash.png"
+    ],
+    "link-tech": [
+      "assets/additions/effects/miralink.png",
+      "assets/additions/effects/barrier_break.png"
+    ],
+    "gear-tech": [
+      "assets/additions/effects/slash.png",
+      "assets/additions/effects/barrier_break.png"
+    ],
+    "agri-seed": [
+      "assets/additions/effects/vine.png",
+      "assets/additions/effects/heal.png"
+    ],
+    "dro-gear": [
+      "assets/additions/effects/barrier_break.png",
+      "assets/additions/effects/slash.png"
+    ],
+    "coin-tech": [
+      "assets/additions/effects/shield.png",
+      "assets/additions/effects/heal.png"
+    ]
+  },
+  "specialtyRoles": {
+    "agri": "assets/final/specialty/roles/agri.webp",
+    "aqua": "assets/final/specialty/roles/aqua.webp",
+    "coin": "assets/final/specialty/roles/coin.webp",
+    "cure": "assets/final/specialty/roles/cure.webp",
+    "dro": "assets/final/specialty/roles/dro.webp",
+    "ener": "assets/final/specialty/roles/ener.webp",
+    "friz": "assets/final/specialty/roles/friz.webp",
+    "gear": "assets/final/specialty/roles/gear.webp",
+    "link": "assets/final/specialty/roles/link.webp",
+    "logi": "assets/final/specialty/roles/logi.webp",
+    "seed": "assets/final/specialty/roles/seed.webp",
+    "tech": "assets/final/specialty/roles/tech.webp"
+  },
+  "specialtyActions": {
+    "agri_cultivation": "assets/final/specialty/actions/agri_cultivation.webp",
+    "agri_harvest": "assets/final/specialty/actions/agri_harvest.webp",
+    "agri_water_saving": "assets/final/specialty/actions/agri_water_saving.webp",
+    "aqua_water_intake": "assets/final/specialty/actions/aqua_water_intake.webp",
+    "aqua_purification": "assets/final/specialty/actions/aqua_purification.webp",
+    "aqua_water_distribution": "assets/final/specialty/actions/aqua_water_distribution.webp",
+    "coin_budget": "assets/final/specialty/actions/coin_budget.webp",
+    "coin_cost_comparison": "assets/final/specialty/actions/coin_cost_comparison.webp",
+    "coin_investment_plan": "assets/final/specialty/actions/coin_investment_plan.webp",
+    "cure_hygiene": "assets/final/specialty/actions/cure_hygiene.webp",
+    "cure_medical_facility": "assets/final/specialty/actions/cure_medical_facility.webp",
+    "dro_field_survey": "assets/final/specialty/actions/dro_field_survey.webp",
+    "dro_pipe_inspection": "assets/final/specialty/actions/dro_pipe_inspection.webp",
+    "dro_anomaly_detection": "assets/final/specialty/actions/dro_anomaly_detection.webp",
+    "ener_solar_power": "assets/final/specialty/actions/ener_solar_power.webp",
+    "ener_energy_storage": "assets/final/specialty/actions/ener_energy_storage.webp",
+    "ener_power_transmission": "assets/final/specialty/actions/ener_power_transmission.webp",
+    "friz_refrigeration": "assets/final/specialty/actions/friz_refrigeration.webp",
+    "friz_cold_transport": "assets/final/specialty/actions/friz_cold_transport.webp",
+    "friz_temperature_monitoring": "assets/final/specialty/actions/friz_temperature_monitoring.webp",
+    "gear_installation": "assets/final/specialty/actions/gear_installation.webp",
+    "gear_manufacturing": "assets/final/specialty/actions/gear_manufacturing.webp",
+    "gear_repair": "assets/final/specialty/actions/gear_repair.webp",
+    "link_communication": "assets/final/specialty/actions/link_communication.webp",
+    "link_information_sharing": "assets/final/specialty/actions/link_information_sharing.webp",
+    "link_remote_connection": "assets/final/specialty/actions/link_remote_connection.webp",
+    "logi_loading": "assets/final/specialty/actions/logi_loading.webp",
+    "logi_medical_supplies": "assets/final/specialty/actions/logi_medical_supplies.webp",
+    "logi_transport": "assets/final/specialty/actions/logi_transport.webp",
+    "seed_seed_research": "assets/final/specialty/actions/seed_seed_research.webp",
+    "seed_drought_resistance": "assets/final/specialty/actions/seed_drought_resistance.webp",
+    "seed_variety_comparison": "assets/final/specialty/actions/seed_variety_comparison.webp",
+    "tech_data_analysis": "assets/final/specialty/actions/tech_data_analysis.webp",
+    "tech_machine_automation": "assets/final/specialty/actions/tech_machine_automation.webp",
+    "tech_system_control": "assets/final/specialty/actions/tech_system_control.webp"
+  },
+  "specialtyLegacyMapping": {
+    "work.aqua.stage01": {
+      "role": "assets/final/specialty/roles/aqua.webp",
+      "thumbnail": "assets/final/specialty/actions/aqua_water_distribution.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.aqua.stage02": {
+      "role": "assets/final/specialty/roles/aqua.webp",
+      "thumbnail": "assets/final/specialty/actions/aqua_purification.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.aqua.stage03": {
+      "role": "assets/final/specialty/roles/aqua.webp",
+      "thumbnail": "assets/final/specialty/actions/aqua_water_intake.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.seed.stage01": {
+      "role": "assets/final/specialty/roles/seed.webp",
+      "thumbnail": "assets/final/specialty/actions/seed_drought_resistance.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.tech.stage01": {
+      "role": "assets/final/specialty/roles/tech.webp",
+      "thumbnail": "assets/final/specialty/actions/tech_machine_automation.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.tech.stage02": {
+      "role": "assets/final/specialty/roles/tech.webp",
+      "thumbnail": "assets/final/specialty/actions/tech_data_analysis.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.tech.stage03": {
+      "role": "assets/final/specialty/roles/tech.webp",
+      "thumbnail": "assets/final/specialty/actions/tech_system_control.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.dro.stage01": {
+      "role": "assets/final/specialty/roles/dro.webp",
+      "thumbnail": "assets/final/specialty/actions/dro_field_survey.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.dro.stage02": {
+      "role": "assets/final/specialty/roles/dro.webp",
+      "thumbnail": "assets/final/specialty/actions/dro_pipe_inspection.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.dro.mission": {
+      "role": "assets/final/specialty/roles/dro.webp",
+      "thumbnail": "assets/final/specialty/actions/dro_anomaly_detection.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.friz.stage01": {
+      "role": "assets/final/specialty/roles/friz.webp",
+      "thumbnail": "assets/final/specialty/actions/friz_refrigeration.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.friz.mission": {
+      "role": "assets/final/specialty/roles/friz.webp",
+      "thumbnail": "assets/final/specialty/actions/friz_temperature_monitoring.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.ener.stage01": {
+      "role": "assets/final/specialty/roles/ener.webp",
+      "thumbnail": "assets/final/specialty/actions/ener_power_transmission.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.ener.stage03": {
+      "role": "assets/final/specialty/roles/ener.webp",
+      "thumbnail": "assets/final/specialty/actions/ener_solar_power.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.logi.stage01": {
+      "role": "assets/final/specialty/roles/logi.webp",
+      "thumbnail": "assets/final/specialty/actions/logi_loading.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.logi.stage02": {
+      "role": "assets/final/specialty/roles/logi.webp",
+      "thumbnail": "assets/final/specialty/actions/logi_transport.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.logi.mission": {
+      "role": "assets/final/specialty/roles/logi.webp",
+      "thumbnail": "assets/final/specialty/actions/logi_medical_supplies.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.link.stage01": {
+      "role": "assets/final/specialty/roles/link.webp",
+      "thumbnail": "assets/final/specialty/actions/link_information_sharing.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.link.stage02": {
+      "role": "assets/final/specialty/roles/link.webp",
+      "thumbnail": "assets/final/specialty/actions/link_remote_connection.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.link.stage03": {
+      "role": "assets/final/specialty/roles/link.webp",
+      "thumbnail": "assets/final/specialty/actions/link_communication.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.cure.stage02": {
+      "role": "assets/final/specialty/roles/cure.webp",
+      "thumbnail": "assets/final/specialty/actions/cure_hygiene.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.cure.mission": {
+      "role": "assets/final/specialty/roles/cure.webp",
+      "thumbnail": "assets/final/specialty/actions/cure_medical_facility.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.gear.stage02": {
+      "role": "assets/final/specialty/roles/gear.webp",
+      "thumbnail": "assets/final/specialty/actions/gear_repair.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.gear.stage03": {
+      "role": "assets/final/specialty/roles/gear.webp",
+      "thumbnail": "assets/final/specialty/actions/gear_installation.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    },
+    "work.coin.stage03": {
+      "role": "assets/final/specialty/roles/coin.webp",
+      "thumbnail": "assets/final/specialty/actions/coin_budget.webp",
+      "display": "学習・本編の能力紹介のみ。専用仕事機能に接続しない。"
+    }
+  },
+  "mapMonsterMarkers": {
+    "agri": "assets/final/markers/mon_agri.png",
+    "aqua": "assets/final/markers/mon_aqua.png",
+    "coin": "assets/final/markers/mon_coin.png",
+    "cure": "assets/final/markers/mon_cure.png",
+    "dro": "assets/final/markers/mon_dro.png",
+    "ener": "assets/final/markers/mon_ener.png",
+    "friz": "assets/final/markers/mon_friz.png",
+    "gear": "assets/final/markers/mon_gear.png",
+    "link": "assets/final/markers/mon_link.png",
+    "logi": "assets/final/markers/mon_logi.png",
+    "seed": "assets/final/markers/mon_seed.png",
+    "tech": "assets/final/markers/mon_tech.png"
+  },
+  "heroWalkDirections": {
+    "boy": {
+      "front": "assets/final/characters/walk/boy_front.webp",
+      "back": "assets/final/characters/walk/boy_back.webp",
+      "side": "assets/final/characters/walk/boy_side.webp"
+    },
+    "girl": {
+      "front": "assets/final/characters/walk/girl_front.webp",
+      "back": "assets/final/characters/walk/girl_back.webp",
+      "side": "assets/final/characters/walk/girl_side.webp"
+    }
+  }
+}

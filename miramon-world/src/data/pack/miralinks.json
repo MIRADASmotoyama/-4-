@@ -1,0 +1,578 @@
+[
+ {
+  "id": "agri-aqua",
+  "monsters": [
+   "agri",
+   "aqua"
+  ],
+  "technology": "灌漑",
+  "explanation": "水路やポンプで必要な場所へ水を届ける。",
+  "tradeoff": "水源の量と設備の維持が必要。",
+  "stage": "stage01",
+  "battleMove": "アクアグロウ",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 36
+   },
+   {
+    "type": "shieldAll",
+    "amount": 10
+   }
+  ],
+  "quiz": {
+   "id": "agri-aqua.discovery",
+   "prompt": "灌漑はどんな仕組み？",
+   "options": [
+    "水路やポンプで必要な場所へ水を届ける。",
+    "水を使わずに野菜を育てる",
+    "水を全て一か所に集める"
+   ],
+   "answerIndex": 0,
+   "answer": "水路やポンプで必要な場所へ水を届ける。",
+   "feedback": "水路やポンプで必要な場所へ水を届ける。 水源の量と設備の維持が必要。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage01",
+    "metric": "waterSupply",
+    "op": "add",
+    "value": 20,
+    "cost": 10,
+    "status": "legacy"
+   },
+   {
+    "stage": "stage02",
+    "metric": "drySeasonStorage",
+    "op": "add",
+    "value": 10,
+    "cost": 10,
+    "status": "proposed"
+   }
+  ]
+ },
+ {
+  "id": "agri-tech",
+  "monsters": [
+   "agri",
+   "tech"
+  ],
+  "technology": "スマート農業",
+  "explanation": "センサーや農業機械で作物の状態を調べ、農作業を助ける。",
+  "tradeoff": "設備費やデータを扱う人が必要。",
+  "stage": "stage01",
+  "battleMove": "リーフシステム",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 42
+   },
+   {
+    "type": "interrupt",
+    "amount": 1
+   }
+  ],
+  "quiz": {
+   "id": "agri-tech.discovery",
+   "prompt": "スマート農業はどんな仕組み？",
+   "options": [
+    "勘だけで作物の状態を決める",
+    "センサーや農業機械で作物の状態を調べ、農作業を助ける。",
+    "作物を冷やして運ぶ"
+   ],
+   "answerIndex": 1,
+   "answer": "センサーや農業機械で作物の状態を調べ、農作業を助ける。",
+   "feedback": "センサーや農業機械で作物の状態を調べ、農作業を助ける。 設備費やデータを扱う人が必要。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage01",
+    "metric": "production",
+    "op": "add",
+    "value": 10,
+    "cost": 10,
+    "status": "legacy",
+    "extra": {
+     "environment": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "aqua-ener",
+  "monsters": [
+   "aqua",
+   "ener"
+  ],
+  "technology": "水力発電",
+  "explanation": "水の流れで水車を回し、発電機で電気をつくる。",
+  "tradeoff": "水量や立地に左右される。",
+  "stage": "stage03",
+  "battleMove": "ハイドロボルト",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 70
+   }
+  ],
+  "quiz": {
+   "id": "aqua-ener.discovery",
+   "prompt": "水力発電はどんな仕組み？",
+   "options": [
+    "電気を使わず水を冷やす",
+    "水をろ過するだけで発電する",
+    "水の流れで水車を回し、発電機で電気をつくる。"
+   ],
+   "answerIndex": 2,
+   "answer": "水の流れで水車を回し、発電機で電気をつくる。",
+   "feedback": "水の流れで水車を回し、発電機で電気をつくる。 水量や立地に左右される。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage03",
+    "metric": "hydroGenerationByPeriod",
+    "op": "addEach",
+    "value": 10,
+    "cost": 10,
+    "status": "proposed",
+    "requires": "hydroSelected"
+   }
+  ]
+ },
+ {
+  "id": "ener-tech",
+  "monsters": [
+   "ener",
+   "tech"
+  ],
+  "technology": "スマートグリッド",
+  "explanation": "発電量と使用量の情報を集め、電力を効率よく配る。",
+  "tradeoff": "発電量そのものが増える仕組みではない。",
+  "stage": "stage03",
+  "battleMove": "グリッドパルス",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 25
+   },
+   {
+    "type": "shieldAll",
+    "amount": 18
+   }
+  ],
+  "quiz": {
+   "id": "ener-tech.discovery",
+   "prompt": "スマートグリッドはどんな仕組み？",
+   "options": [
+    "発電量と使用量の情報を集め、電力を効率よく配る。",
+    "電気を全て昼に使い切る",
+    "発電量を調べずに電気を配る"
+   ],
+   "answerIndex": 0,
+   "answer": "発電量と使用量の情報を集め、電力を効率よく配る。",
+   "feedback": "発電量と使用量の情報を集め、電力を効率よく配る。 発電量そのものが増える仕組みではない。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage03",
+    "metric": "demandByPeriod",
+    "op": "multiplyEach",
+    "value": 0.9,
+    "cost": 10,
+    "status": "proposed"
+   }
+  ]
+ },
+ {
+  "id": "ener-friz",
+  "monsters": [
+   "ener",
+   "friz"
+  ],
+  "technology": "冷蔵・冷凍設備",
+  "explanation": "電気を使って必要な温度を保ち、食品を保存する。",
+  "tradeoff": "電気代と温度管理が必要。",
+  "stage": "stage01",
+  "battleMove": "フロストチャージ",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 48
+   },
+   {
+    "type": "interrupt",
+    "amount": 1
+   }
+  ],
+  "quiz": {
+   "id": "ener-friz.discovery",
+   "prompt": "冷蔵・冷凍設備はどんな仕組み？",
+   "options": [
+    "食品を温め続ける",
+    "電気を使って必要な温度を保ち、食品を保存する。",
+    "温度を測らずに保存する"
+   ],
+   "answerIndex": 1,
+   "answer": "電気を使って必要な温度を保ち、食品を保存する。",
+   "feedback": "電気を使って必要な温度を保ち、食品を保存する。 電気代と温度管理が必要。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage01",
+    "metric": "retention",
+    "op": "max",
+    "value": 0.95,
+    "cost": 15,
+    "status": "legacy",
+    "requires": "frizInStorage",
+    "note": "新仕様では専門役割を食わない条件を追加する案"
+   }
+  ]
+ },
+ {
+  "id": "friz-logi",
+  "monsters": [
+   "friz",
+   "logi"
+  ],
+  "technology": "コールドチェーン",
+  "explanation": "保管から輸送まで適切な温度を保ち、品質を守る。",
+  "tradeoff": "冷蔵設備と運ぶ仕組みの両方が必要。",
+  "stage": "stage01",
+  "battleMove": "フロストキャリー",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 35
+   },
+   {
+    "type": "interrupt",
+    "amount": 1
+   },
+   {
+    "type": "healAll",
+    "amount": 8
+   }
+  ],
+  "quiz": {
+   "id": "friz-logi.discovery",
+   "prompt": "コールドチェーンはどんな仕組み？",
+   "options": [
+    "運ぶ間は温度を管理しない",
+    "倉庫だけ冷やせばどんな食品も安全",
+    "保管から輸送まで適切な温度を保ち、品質を守る。"
+   ],
+   "answerIndex": 2,
+   "answer": "保管から輸送まで適切な温度を保ち、品質を守る。",
+   "feedback": "保管から輸送まで適切な温度を保ち、品質を守る。 冷蔵設備と運ぶ仕組みの両方が必要。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage01",
+    "metric": "retention",
+    "op": "addCapped",
+    "value": 0.1,
+    "cap": 1,
+    "cost": 10,
+    "status": "legacy",
+    "extra": {
+     "delivery": 10
+    },
+    "requires": "frizOrLogiAssigned"
+   }
+  ]
+ },
+ {
+  "id": "cure-link",
+  "monsters": [
+   "cure",
+   "link"
+  ],
+  "technology": "遠隔医療",
+  "explanation": "通信を利用して離れた場所の医療相談や診療を支える。",
+  "tradeoff": "通信環境や対面診療が必要な場合もある。",
+  "stage": "future",
+  "battleMove": "ヒールネット",
+  "battleEffects": [
+   {
+    "type": "healAll",
+    "amount": 38
+   },
+   {
+    "type": "shieldAll",
+    "amount": 8
+   }
+  ],
+  "quiz": {
+   "id": "cure-link.discovery",
+   "prompt": "遠隔医療はどんな仕組み？",
+   "options": [
+    "通信を利用して離れた場所の医療相談や診療を支える。",
+    "通信だけで必ず全ての病気を治す",
+    "医療物資を運ぶだけの仕組み"
+   ],
+   "answerIndex": 0,
+   "answer": "通信を利用して離れた場所の医療相談や診療を支える。",
+   "feedback": "通信を利用して離れた場所の医療相談や診療を支える。 通信環境や対面診療が必要な場合もある。"
+  },
+  "legacy": true,
+  "boardRules": []
+ },
+ {
+  "id": "cure-logi",
+  "monsters": [
+   "cure",
+   "logi"
+  ],
+  "technology": "医療物資輸送",
+  "explanation": "医療に必要な物資を適切な場所へ届ける。",
+  "tradeoff": "物資によって温度・時間・取り扱いの条件がある。",
+  "stage": "future",
+  "battleMove": "メディカルキャリー",
+  "battleEffects": [
+   {
+    "type": "healAll",
+    "amount": 30
+   },
+   {
+    "type": "damage",
+    "amount": 20
+   }
+  ],
+  "quiz": {
+   "id": "cure-logi.discovery",
+   "prompt": "医療物資輸送はどんな仕組み？",
+   "options": [
+    "通信で診察だけを行う",
+    "医療に必要な物資を適切な場所へ届ける。",
+    "物資の条件を無視して運ぶ"
+   ],
+   "answerIndex": 1,
+   "answer": "医療に必要な物資を適切な場所へ届ける。",
+   "feedback": "医療に必要な物資を適切な場所へ届ける。 物資によって温度・時間・取り扱いの条件がある。"
+  },
+  "legacy": true,
+  "boardRules": []
+ },
+ {
+  "id": "link-tech",
+  "monsters": [
+   "link",
+   "tech"
+  ],
+  "technology": "IoTネットワーク",
+  "explanation": "センサーの情報を通信で集め、離れた設備の状態を確認する。",
+  "tradeoff": "センサーだけでは壊れた管は直らない。",
+  "stage": "stage02",
+  "battleMove": "ネットスキャン",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 28
+   },
+   {
+    "type": "interrupt",
+    "amount": 1
+   },
+   {
+    "type": "shieldAll",
+    "amount": 10
+   }
+  ],
+  "quiz": {
+   "id": "link-tech.discovery",
+   "prompt": "IoTネットワークはどんな仕組み？",
+   "options": [
+    "壊れた管を情報だけで直す",
+    "設備の情報を集めない",
+    "センサーの情報を通信で集め、離れた設備の状態を確認する。"
+   ],
+   "answerIndex": 2,
+   "answer": "センサーの情報を通信で集め、離れた設備の状態を確認する。",
+   "feedback": "センサーの情報を通信で集め、離れた設備の状態を確認する。 センサーだけでは壊れた管は直らない。"
+  },
+  "legacy": true,
+  "boardRules": [
+   {
+    "stage": "stage02",
+    "metric": "leakRate",
+    "op": "subtractClamped",
+    "value": 0.04,
+    "min": 0,
+    "cost": 10,
+    "status": "proposed",
+    "requires": "pipeRepairAssigned",
+    "exclusiveGroup": "leakMonitoring"
+   }
+  ]
+ },
+ {
+  "id": "gear-tech",
+  "monsters": [
+   "gear",
+   "tech"
+  ],
+  "technology": "工場の自動化",
+  "explanation": "機械や制御装置で繰り返す作業を助ける。",
+  "tradeoff": "保守・安全管理・人の判断が必要。",
+  "stage": "future",
+  "battleMove": "ギアラッシュ",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 60
+   }
+  ],
+  "quiz": {
+   "id": "gear-tech.discovery",
+   "prompt": "工場の自動化はどんな仕組み？",
+   "options": [
+    "機械や制御装置で繰り返す作業を助ける。",
+    "機械の保守をしない",
+    "人の手だけで繰り返し作業をする"
+   ],
+   "answerIndex": 0,
+   "answer": "機械や制御装置で繰り返す作業を助ける。",
+   "feedback": "機械や制御装置で繰り返す作業を助ける。 保守・安全管理・人の判断が必要。"
+  },
+  "legacy": true,
+  "boardRules": []
+ },
+ {
+  "id": "agri-seed",
+  "monsters": [
+   "agri",
+   "seed"
+  ],
+  "technology": "品種改良を活かした農業",
+  "explanation": "土地や気候に合う作物の品種を選んで育てる。",
+  "tradeoff": "品種によって必要な水や育て方が違う。",
+  "stage": "stage01",
+  "battleMove": "グロウブレイク",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 45
+   },
+   {
+    "type": "healAll",
+    "amount": 12
+   }
+  ],
+  "quiz": {
+   "id": "agri-seed.discovery",
+   "prompt": "品種改良を活かした農業はどんな仕組み？",
+   "options": [
+    "どんな品種も同じ環境で育つ",
+    "土地や気候に合う作物の品種を選んで育てる。",
+    "作物の条件を調べずに種を選ぶ"
+   ],
+   "answerIndex": 1,
+   "answer": "土地や気候に合う作物の品種を選んで育てる。",
+   "feedback": "土地や気候に合う作物の品種を選んで育てる。 品種によって必要な水や育て方が違う。"
+  },
+  "legacy": false,
+  "boardRules": [
+   {
+    "stage": "stage01",
+    "metric": "waterRequirement",
+    "op": "multiply",
+    "value": 0.9,
+    "cost": 10,
+    "status": "proposed",
+    "requires": "agriOrSeedAssigned",
+    "exclusiveGroup": "waterSavingVariety"
+   }
+  ]
+ },
+ {
+  "id": "dro-gear",
+  "monsters": [
+   "dro",
+   "gear"
+  ],
+  "technology": "設備点検",
+  "explanation": "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。",
+  "tradeoff": "点検だけでは修理できない。",
+  "stage": "stage02",
+  "battleMove": "スキャンブレイク",
+  "battleEffects": [
+   {
+    "type": "damage",
+    "amount": 45
+   },
+   {
+    "type": "interrupt",
+    "amount": 1
+   }
+  ],
+  "quiz": {
+   "id": "dro-gear.discovery",
+   "prompt": "設備点検はどんな仕組み？",
+   "options": [
+    "写真を撮れば自動で全て直る",
+    "異常があっても調べない",
+    "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。"
+   ],
+   "answerIndex": 2,
+   "answer": "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。",
+   "feedback": "ドローンの画像で設備を調べ、異常があれば人や機械で点検・修理する。 点検だけでは修理できない。"
+  },
+  "legacy": false,
+  "boardRules": [
+   {
+    "stage": "stage02",
+    "metric": "leakRate",
+    "op": "subtractClamped",
+    "value": 0.03,
+    "min": 0,
+    "cost": 10,
+    "status": "proposed",
+    "requires": "pipeRepairAssigned",
+    "exclusiveGroup": "leakMonitoring"
+   }
+  ]
+ },
+ {
+  "id": "coin-tech",
+  "monsters": [
+   "coin",
+   "tech"
+  ],
+  "technology": "フィンテック",
+  "explanation": "情報技術でお金の管理や決済などのサービスを便利にする。",
+  "tradeoff": "情報の安全と利用者の理解が必要。",
+  "stage": "future",
+  "battleMove": "コインシステム",
+  "battleEffects": [
+   {
+    "type": "shieldAll",
+    "amount": 20
+   },
+   {
+    "type": "healAll",
+    "amount": 15
+   }
+  ],
+  "quiz": {
+   "id": "coin-tech.discovery",
+   "prompt": "フィンテックはどんな仕組み？",
+   "options": [
+    "情報技術でお金の管理や決済などのサービスを便利にする。",
+    "お金を必ず増やす技術",
+    "パスワードを誰とでも共有する"
+   ],
+   "answerIndex": 0,
+   "answer": "情報技術でお金の管理や決済などのサービスを便利にする。",
+   "feedback": "情報技術でお金の管理や決済などのサービスを便利にする。 情報の安全と利用者の理解が必要。"
+  },
+  "legacy": false,
+  "boardRules": []
+ }
+]

@@ -1,0 +1,636 @@
+{
+ "monster": {
+  "id": "aqua",
+  "name": "アクアモン",
+  "domain": "水"
+ },
+ "games": [
+  {
+   "id": "aqua-01",
+   "monster": "aqua",
+   "title": "水道ネットワーク",
+   "type": "route",
+   "skill": "水源と配管",
+   "intro": "町に水の通り道をつくろう。",
+   "success": "飲み水の経路には指定の検査設備が必要。",
+   "hint": "検査所を通る道だけ考えよう。",
+   "cases": [
+    {
+     "id": "aqua-01-1",
+     "level": 1,
+     "prompt": "水源から家庭へ、検査所を通り配管5以内。",
+     "nodes": [
+      "水源",
+      "検査所",
+      "畑",
+      "家庭"
+     ],
+     "edges": [
+      {
+       "a": "水源",
+       "b": "検査所",
+       "cost": 2
+      },
+      {
+       "a": "検査所",
+       "b": "家庭",
+       "cost": 3
+      },
+      {
+       "a": "水源",
+       "b": "畑",
+       "cost": 1
+      },
+      {
+       "a": "畑",
+       "b": "家庭",
+       "cost": 1
+      }
+     ],
+     "start": "水源",
+     "end": "家庭",
+     "required": [
+      "検査所"
+     ],
+     "budget": 5
+    },
+    {
+     "id": "aqua-01-2",
+     "level": 2,
+     "prompt": "貯水池から学校へ、浄水場と検査所を通り6以内。",
+     "nodes": [
+      "貯水池",
+      "浄水場",
+      "検査所",
+      "学校",
+      "工場"
+     ],
+     "edges": [
+      {
+       "a": "貯水池",
+       "b": "浄水場",
+       "cost": 2
+      },
+      {
+       "a": "浄水場",
+       "b": "検査所",
+       "cost": 1
+      },
+      {
+       "a": "検査所",
+       "b": "学校",
+       "cost": 2
+      },
+      {
+       "a": "貯水池",
+       "b": "工場",
+       "cost": 1
+      },
+      {
+       "a": "工場",
+       "b": "学校",
+       "cost": 1
+      }
+     ],
+     "start": "貯水池",
+     "end": "学校",
+     "required": [
+      "浄水場",
+      "検査所"
+     ],
+     "budget": 6
+    }
+   ],
+   "asset": "pipe segments, water source, treatment station"
+  },
+  {
+   "id": "aqua-02",
+   "monster": "aqua",
+   "title": "水の使い道会議",
+   "type": "allocate",
+   "skill": "水資源の配分",
+   "intro": "水を必要な場所に分けよう。",
+   "success": "用途によって必要な水が違うね。",
+   "hint": "家庭の飲み水の最低量を守ろう。",
+   "cases": [
+    {
+     "id": "aqua-02-1",
+     "level": 1,
+     "prompt": "ゲーム内で検査済みの水10。全て配分しよう。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "家庭",
+       "lo": 4,
+       "hi": 5
+      },
+      {
+       "label": "畑",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "工場",
+       "lo": 1,
+       "hi": 3
+      }
+     ]
+    },
+    {
+     "id": "aqua-02-2",
+     "level": 2,
+     "prompt": "干ばつの日は水8。家庭3以上、避難所2以上。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "家庭",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "避難所",
+       "lo": 2,
+       "hi": 3
+      },
+      {
+       "label": "畑",
+       "lo": 1,
+       "hi": 3
+      }
+     ]
+    }
+   ],
+   "asset": "water tank, house, crop, factory"
+  },
+  {
+   "id": "aqua-03",
+   "monster": "aqua",
+   "title": "水質探偵",
+   "type": "evidence",
+   "skill": "見た目と安全",
+   "intro": "透明でも飲めるとは限らないよ。",
+   "success": "水質は検査結果を確認して判断する。",
+   "hint": "見た目だけで安全を決めない。",
+   "cases": [
+    {
+     "id": "aqua-03-1",
+     "level": 1,
+     "prompt": "水道管理者が安全性を確認するために必要な記録を選ぼう。",
+     "items": [
+      {
+       "label": "水質検査の結果",
+       "correct": true
+      },
+      {
+       "label": "水源の管理記録",
+       "correct": true
+      },
+      {
+       "label": "設備の異常記録",
+       "correct": true
+      },
+      {
+       "label": "水の写真だけ",
+       "correct": false
+      },
+      {
+       "label": "水槽の色",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "aqua-03-2",
+     "level": 2,
+     "prompt": "水道水の量が急に減った。漏水の調査に必要な情報は？",
+     "items": [
+      {
+       "label": "水源から出た量",
+       "correct": true
+      },
+      {
+       "label": "各地区に届いた量",
+       "correct": true
+      },
+      {
+       "label": "配管の点検記録",
+       "correct": true
+      },
+      {
+       "label": "住民の好きな飲み物",
+       "correct": false
+      },
+      {
+       "label": "水道局の建物の色",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "water sample vials, meter, inspection reports"
+  },
+  {
+   "id": "aqua-04",
+   "monster": "aqua",
+   "title": "浄水施設の見学",
+   "type": "order",
+   "skill": "工程と確認",
+   "intro": "水道施設の工程を並べよう。",
+   "success": "浄水と検査を経て、管理者が安全を確認する。",
+   "hint": "これは施設の模型。家庭で飲み水を作る手順ではないよ。",
+   "cases": [
+    {
+     "id": "aqua-04-1",
+     "level": 1,
+     "prompt": "この模型では沈殿・ろ過の後、管理者が消毒と検査を行う。",
+     "items": [
+      "原水を取り入れる",
+      "沈殿とろ過",
+      "管理者による消毒",
+      "水質検査"
+     ]
+    },
+    {
+     "id": "aqua-04-2",
+     "level": 2,
+     "prompt": "漏水対策の模型。止水・修理は専門家が行う。",
+     "items": [
+      "漏水箇所を調査",
+      "専門家が安全を確保",
+      "専門家が修理",
+      "供給量を再確認"
+     ]
+    }
+   ],
+   "asset": "treatment model stages, safety check"
+  },
+  {
+   "id": "aqua-05",
+   "monster": "aqua",
+   "title": "水の町を守ろう",
+   "type": "build",
+   "skill": "水質・漏水",
+   "intro": "水の量ときれいさを両方改善しよう。",
+   "success": "浄水だけでは漏れは直らない。",
+   "hint": "品質と配管の別の目標を見よう。",
+   "cases": [
+    {
+     "id": "aqua-05-1",
+     "level": 1,
+     "prompt": "浄水力と漏水対策を各3以上。予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "浄水場",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "管の修理",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大きな浄水場",
+       "cost": 5,
+       "effects": [
+        5,
+        0
+       ]
+      },
+      {
+       "label": "共同整備",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "浄水力",
+      "漏水対策"
+     ]
+    },
+    {
+     "id": "aqua-05-2",
+     "level": 2,
+     "prompt": "水の備えと供給を各4以上。予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "貯水設備",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "配管更新",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大きな貯水池",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "小型共同整備",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "水の備え",
+      "供給"
+     ]
+    }
+   ],
+   "asset": "filtration model, pipe repair, reservoir"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "aqua-q01",
+   "monster": "aqua",
+   "level": 1,
+   "type": "single",
+   "question": "透明な水を見ただけで飲めると分かる？",
+   "options": [
+    "必ず飲める",
+    "色だけで安全確定",
+    "においがなければ必ず安全",
+    "水質検査などの確認が必要"
+   ],
+   "answer": "水質検査などの確認が必要",
+   "explanation": "見た目では分からないものがある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "aqua-q02",
+   "monster": "aqua",
+   "level": 1,
+   "type": "single",
+   "question": "漏水が増えると何が起きる？",
+   "options": [
+    "浄水力が必ず上がる",
+    "水の需要がゼロになる",
+    "届く水が減る場合がある",
+    "水源の量が必ず増える"
+   ],
+   "answer": "届く水が減る場合がある",
+   "explanation": "管から水が失われる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "aqua-q03",
+   "monster": "aqua",
+   "level": 1,
+   "type": "single",
+   "question": "貯水タンクの主な目的は？",
+   "options": [
+    "管を自動修理する",
+    "必要な時に使えるよう水をためる",
+    "水を無限に作る",
+    "必ず全ての汚れを除く"
+   ],
+   "answer": "必要な時に使えるよう水をためる",
+   "explanation": "供給が少ない時に備えられる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "aqua-q04",
+   "monster": "aqua",
+   "level": 1,
+   "type": "single",
+   "question": "水の再利用で大切なのは？",
+   "options": [
+    "用途に合った水質を確認する",
+    "どの水でも飲用にする",
+    "検査を省く",
+    "すべての用途で同じ処理"
+   ],
+   "answer": "用途に合った水質を確認する",
+   "explanation": "用途に応じた処理と管理が必要。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "aqua-q05",
+   "monster": "aqua",
+   "level": 2,
+   "type": "single",
+   "question": "水源から町まで水を届けるには？",
+   "options": [
+    "水源だけで十分",
+    "配管だけで水が生まれる",
+    "地図だけで水が届く",
+    "水源・処理・配管などが必要"
+   ],
+   "answer": "水源・処理・配管などが必要",
+   "explanation": "複数の設備がつながる必要がある。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "aqua-q06",
+   "monster": "aqua",
+   "level": 2,
+   "type": "single",
+   "question": "漏水の疑いを調べる情報は？",
+   "options": [
+    "住民の名前",
+    "看板の大きさ",
+    "区間の入口と出口の水量",
+    "建物の色"
+   ],
+   "answer": "区間の入口と出口の水量",
+   "explanation": "水量の差は点検の手がかり。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "aqua-q07",
+   "monster": "aqua",
+   "level": 2,
+   "type": "number",
+   "question": "水10のうち2が漏れた。届く量は？",
+   "answer": 8,
+   "explanation": "10−2=8。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "aqua-q08",
+   "monster": "aqua",
+   "level": 2,
+   "type": "number",
+   "question": "水20の半分が漏れた。届く量は？",
+   "answer": 10,
+   "explanation": "20÷2=10。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "aqua-q09",
+   "monster": "aqua",
+   "level": 2,
+   "type": "number",
+   "question": "家庭4、畑3、工場2の水が必要。合計は？",
+   "answer": 9,
+   "explanation": "4+3+2=9。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "aqua-q10",
+   "monster": "aqua",
+   "level": 2,
+   "type": "number",
+   "question": "貯水6に3を追加した。合計は？",
+   "answer": 9,
+   "explanation": "6+3=9。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "aqua-q11",
+   "monster": "aqua",
+   "level": 3,
+   "type": "multi",
+   "question": "水源10、浄水上限6、家庭管で2漏れる。家庭に5必要。妥当な作戦は？（当てはまるものをすべて）",
+   "options": [
+    "非飲用水を家庭の飲み水に混ぜる",
+    "家庭管の修理を検討する",
+    "処理と配送後の水量を再確認する",
+    "浄水した6が必ず家庭に届くと判断"
+   ],
+   "answer": [
+    "家庭管の修理を検討する",
+    "処理と配送後の水量を再確認する"
+   ],
+   "explanation": "現在の家庭到達上限は4。用途に合った水質を守る。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "aqua-q12",
+   "monster": "aqua",
+   "level": 3,
+   "type": "multi",
+   "question": "貯水タンクに6あり、毎日3使う。雨がないときの備えは？（当てはまるものをすべて）",
+   "options": [
+    "補給がなければ2日分と見積もる",
+    "補給方法や需要調整を計画する",
+    "タンクがあるので永久に使える",
+    "毎日の使用量を記録しない"
+   ],
+   "answer": [
+    "補給がなければ2日分と見積もる",
+    "補給方法や需要調整を計画する"
+   ],
+   "explanation": "備蓄は消費すると減る。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "aqua-q13",
+   "monster": "aqua",
+   "level": 3,
+   "type": "multi",
+   "question": "川の水が透明だが水質検査の結果が未確認。適切な対応は？（当てはまるものをすべて）",
+   "options": [
+    "検査済みの供給源を使う",
+    "見た目で飲用可能と判断",
+    "自分でろ過すれば必ず安全と判断",
+    "水道管理者に確認する"
+   ],
+   "answer": [
+    "水道管理者に確認する",
+    "検査済みの供給源を使う"
+   ],
+   "explanation": "見た目や家庭での処理だけでは安全は保証されない。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "aqua-signature-1",
+   "monster": "aqua",
+   "level": 1,
+   "source": 10,
+   "treatment": 6,
+   "leak": 2,
+   "repairCost": 2,
+   "budget": 2,
+   "targets": [
+    5,
+    2,
+    2
+   ],
+   "exampleSolution": {
+    "repair": true,
+    "water": [
+     5,
+     2,
+     3
+    ]
+   },
+   "exampleFailure": {
+    "repair": false,
+    "water": [
+     5,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "aqua-signature-2",
+   "monster": "aqua",
+   "level": 2,
+   "source": 9,
+   "treatment": 6,
+   "leak": 2,
+   "repairCost": 2,
+   "budget": 2,
+   "targets": [
+    5,
+    2,
+    2
+   ],
+   "exampleSolution": {
+    "repair": true,
+    "water": [
+     5,
+     2,
+     2
+    ]
+   },
+   "exampleFailure": {
+    "repair": false,
+    "water": [
+     5,
+     2,
+     2
+    ]
+   }
+  }
+ ]
+}

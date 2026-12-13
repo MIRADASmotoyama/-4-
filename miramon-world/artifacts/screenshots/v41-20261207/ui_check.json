@@ -1,0 +1,8 @@
+{
+ "rule": "tap targets >= 44px and visible text >= 14px, in CSS px of the 1280-wide stage (small/tiny). deviceSmall = targets under 44 px on the actual window after the stage is scaled (iPad 1024x768: x0.8)",
+ "pages": 168,
+ "smallTargets": 0,
+ "smallText": 0,
+ "deviceSmallTargets": 353,
+ "detail": []
+}

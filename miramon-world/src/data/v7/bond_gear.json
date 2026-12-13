@@ -1,0 +1,640 @@
+{
+ "monster": {
+  "id": "gear",
+  "name": "ギアモン",
+  "domain": "機械"
+ },
+ "games": [
+  {
+   "id": "gear-01",
+   "monster": "gear",
+   "title": "故障の証拠を探せ",
+   "type": "evidence",
+   "skill": "安全な原因調査",
+   "intro": "止まった機械の記録を調べよう。",
+   "success": "修理の前に専門家が安全を確保する。",
+   "hint": "機械に触れず、記録や専門家の点検を使う。",
+   "cases": [
+    {
+     "id": "gear-01-1",
+     "level": 1,
+     "prompt": "機械が止まった原因を専門家と調べる情報は？",
+     "items": [
+      {
+       "label": "エラー記録",
+       "correct": true
+      },
+      {
+       "label": "電源の点検結果",
+       "correct": true
+      },
+      {
+       "label": "直前の運転記録",
+       "correct": true
+      },
+      {
+       "label": "機械の外装色",
+       "correct": false
+      },
+      {
+       "label": "作業者の好きな歌",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "gear-01-2",
+     "level": 2,
+     "prompt": "工場で製品が詰まった。停止後の調査に役立つ情報は？",
+     "items": [
+      {
+       "label": "工程ごとの処理数",
+       "correct": true
+      },
+      {
+       "label": "停止時刻",
+       "correct": true
+      },
+      {
+       "label": "専門家の点検記録",
+       "correct": true
+      },
+      {
+       "label": "工場の看板",
+       "correct": false
+      },
+      {
+       "label": "製品の広告の色",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "asset": "stopped machinery, error log, safety sign"
+  },
+  {
+   "id": "gear-02",
+   "monster": "gear",
+   "title": "工場ライン組み立て",
+   "type": "order",
+   "skill": "工程設計",
+   "intro": "工場の作業を順番につなげよう。",
+   "success": "検品を飛ばさないラインが必要。",
+   "hint": "この工場の仕様を読んでね。",
+   "cases": [
+    {
+     "id": "gear-02-1",
+     "level": 1,
+     "prompt": "この工場は部品を組み立て、検品してから梱包・出荷する。",
+     "items": [
+      "組立",
+      "検品",
+      "梱包",
+      "出荷"
+     ]
+    },
+    {
+     "id": "gear-02-2",
+     "level": 2,
+     "prompt": "この模型では原料を受入検査し、加工、最終検査、出荷する。",
+     "items": [
+      "原料の受入検査",
+      "加工",
+      "最終検査",
+      "出荷"
+     ]
+    }
+   ],
+   "asset": "conveyor sections, robot arm, inspection camera"
+  },
+  {
+   "id": "gear-03",
+   "monster": "gear",
+   "title": "ロボット工房",
+   "type": "schedule",
+   "skill": "設備の適性と容量",
+   "intro": "人と機械の作業を分けよう。",
+   "success": "機械が得意なことと、人の確認が必要なことがある。",
+   "hint": "作業の指定と空き時間を確認。",
+   "cases": [
+    {
+     "id": "gear-03-1",
+     "level": 1,
+     "prompt": "作業時間は各4。模型の作業条件に従って配置。",
+     "bins": [
+      {
+       "label": "ロボット",
+       "capacity": 4
+      },
+      {
+       "label": "担当者",
+       "capacity": 4
+      }
+     ],
+     "items": [
+      {
+       "label": "同じ部品の移動",
+       "size": 3,
+       "allowed": [
+        "ロボット"
+       ]
+      },
+      {
+       "label": "最終安全確認",
+       "size": 3,
+       "allowed": [
+        "担当者"
+       ]
+      },
+      {
+       "label": "箱の移動",
+       "size": 1,
+       "allowed": [
+        "ロボット",
+        "担当者"
+       ]
+      },
+      {
+       "label": "例外の判断",
+       "size": 1,
+       "allowed": [
+        "担当者"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gear-03-2",
+     "level": 2,
+     "prompt": "機械A3・機械B5。指定された設備に入れよう。",
+     "bins": [
+      {
+       "label": "機械A",
+       "capacity": 3
+      },
+      {
+       "label": "機械B",
+       "capacity": 5
+      }
+     ],
+     "items": [
+      {
+       "label": "加工A",
+       "size": 3,
+       "allowed": [
+        "機械A"
+       ]
+      },
+      {
+       "label": "加工B",
+       "size": 4,
+       "allowed": [
+        "機械B"
+       ]
+      },
+      {
+       "label": "追加加工",
+       "size": 1,
+       "allowed": [
+        "機械A",
+        "機械B"
+       ]
+      }
+     ]
+    }
+   ],
+   "asset": "robot bays, work cards, capacity blocks"
+  },
+  {
+   "id": "gear-04",
+   "monster": "gear",
+   "title": "修理部品の配分",
+   "type": "allocate",
+   "skill": "保守資源",
+   "intro": "部品を必要な設備に配ろう。",
+   "success": "使う人が多い設備だけでなく安全の条件も守る。",
+   "hint": "指定された必要部品数を満たす。",
+   "cases": [
+    {
+     "id": "gear-04-1",
+     "level": 1,
+     "prompt": "部品10個。専門家が指定した範囲に配分。",
+     "total": 10,
+     "rows": [
+      {
+       "label": "水道設備",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "label": "工場設備",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "label": "避難所設備",
+       "lo": 2,
+       "hi": 3
+      }
+     ]
+    },
+    {
+     "id": "gear-04-2",
+     "level": 2,
+     "prompt": "部品8個。指定範囲に分けよう。",
+     "total": 8,
+     "rows": [
+      {
+       "label": "橋の設備",
+       "lo": 3,
+       "hi": 4
+      },
+      {
+       "label": "通信設備",
+       "lo": 2,
+       "hi": 3
+      },
+      {
+       "label": "倉庫設備",
+       "lo": 1,
+       "hi": 3
+      }
+     ]
+    }
+   ],
+   "asset": "spare parts, tool case, equipment slots"
+  },
+  {
+   "id": "gear-05",
+   "monster": "gear",
+   "title": "工場のつまった工程",
+   "type": "build",
+   "skill": "生産効率と品質",
+   "intro": "全工程の目標をそろえて改善しよう。",
+   "success": "自動化と検品の両方が大切。",
+   "hint": "一つだけ強化しても目標は満たせない。",
+   "cases": [
+    {
+     "id": "gear-05-1",
+     "level": 1,
+     "prompt": "組立・検品各3改善、予算6。",
+     "budget": 6,
+     "goals": [
+      3,
+      3
+     ],
+     "items": [
+      {
+       "label": "組立ロボット",
+       "cost": 3,
+       "effects": [
+        3,
+        0
+       ]
+      },
+      {
+       "label": "検品機",
+       "cost": 3,
+       "effects": [
+        0,
+        3
+       ]
+      },
+      {
+       "label": "大型組立機",
+       "cost": 5,
+       "effects": [
+        6,
+        0
+       ]
+      },
+      {
+       "label": "一体ライン",
+       "cost": 6,
+       "effects": [
+        3,
+        3
+       ]
+      }
+     ],
+     "goalLabels": [
+      "組立",
+      "検品"
+     ]
+    },
+    {
+     "id": "gear-05-2",
+     "level": 2,
+     "prompt": "梱包・出荷各4改善、予算8。",
+     "budget": 8,
+     "goals": [
+      4,
+      4
+     ],
+     "items": [
+      {
+       "label": "梱包機",
+       "cost": 4,
+       "effects": [
+        4,
+        0
+       ]
+      },
+      {
+       "label": "出荷設備",
+       "cost": 4,
+       "effects": [
+        0,
+        4
+       ]
+      },
+      {
+       "label": "大型梱包機",
+       "cost": 7,
+       "effects": [
+        7,
+        0
+       ]
+      },
+      {
+       "label": "工程連携",
+       "cost": 8,
+       "effects": [
+        4,
+        4
+       ]
+      }
+     ],
+     "goalLabels": [
+      "梱包",
+      "出荷"
+     ]
+    }
+   ],
+   "asset": "robot upgrades, assembly and quality gates"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "gear-q01",
+   "monster": "gear",
+   "level": 1,
+   "type": "single",
+   "question": "工場の機械が止まったら？",
+   "options": [
+    "動く部分を手で直す",
+    "安全装置を外す",
+    "無断で動かす",
+    "担当者に連絡し安全確保を任せる"
+   ],
+   "answer": "担当者に連絡し安全確保を任せる",
+   "explanation": "安全に関わる作業は専門家が行う。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "gear-q02",
+   "monster": "gear",
+   "level": 1,
+   "type": "single",
+   "question": "検品の目的は？",
+   "options": [
+    "全ての安全確認をなくす",
+    "荷物を配送するだけ",
+    "品質を確認する",
+    "必ず生産数を増やす"
+   ],
+   "answer": "品質を確認する",
+   "explanation": "条件を満たす製品か確かめる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "gear-q03",
+   "monster": "gear",
+   "level": 1,
+   "type": "single",
+   "question": "自動化とは？",
+   "options": [
+    "部品を捨てること",
+    "機械や制御で作業を行う仕組み",
+    "全ての人が不要になること",
+    "検査を省くこと"
+   ],
+   "answer": "機械や制御で作業を行う仕組み",
+   "explanation": "人の作業を支援できる。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "gear-q04",
+   "monster": "gear",
+   "level": 1,
+   "type": "single",
+   "question": "一工程だけ速くしたら？",
+   "options": [
+    "別工程が詰まることがある",
+    "必ず全体が同じだけ増える",
+    "必ず品質が良くなる",
+    "維持費がゼロになる"
+   ],
+   "answer": "別工程が詰まることがある",
+   "explanation": "全工程の能力が関係する。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "gear-q05",
+   "monster": "gear",
+   "level": 2,
+   "type": "single",
+   "question": "保守点検はなぜ行う？",
+   "options": [
+    "部品を必ず交換するため",
+    "見た目だけ変えるため",
+    "記録を減らすため",
+    "故障を防ぎ安全な運用を支える"
+   ],
+   "answer": "故障を防ぎ安全な運用を支える",
+   "explanation": "状態を確認し必要な対応を行う。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "gear-q06",
+   "monster": "gear",
+   "level": 2,
+   "type": "single",
+   "question": "ロボット導入時に必要なのは？",
+   "options": [
+    "検品廃止",
+    "人の判断を全部禁止",
+    "作業内容と安全条件の確認",
+    "速さだけで決定"
+   ],
+   "answer": "作業内容と安全条件の確認",
+   "explanation": "用途や安全に合った導入が必要。",
+   "hint": "何が起きているか、どんな条件が必要かを一つずつ比べよう。"
+  },
+  {
+   "id": "gear-q07",
+   "monster": "gear",
+   "level": 2,
+   "type": "number",
+   "question": "組立8、検品5。完成品の最大数は毎時何個？",
+   "answer": 5,
+   "explanation": "検品が上限。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "gear-q08",
+   "monster": "gear",
+   "level": 2,
+   "type": "number",
+   "question": "部品12個のうち5個使う。残りは？",
+   "answer": 7,
+   "explanation": "12−5=7。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "gear-q09",
+   "monster": "gear",
+   "level": 2,
+   "type": "number",
+   "question": "3台の機械が各4個作る。合計は？",
+   "answer": 12,
+   "explanation": "3×4=12個。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "gear-q10",
+   "monster": "gear",
+   "level": 2,
+   "type": "number",
+   "question": "20個のうち2個は検品不合格。出荷可は？",
+   "answer": 18,
+   "explanation": "20−2=18個。",
+   "hint": "問題の数と単位を整理して、求める量を考えよう。"
+  },
+  {
+   "id": "gear-q11",
+   "monster": "gear",
+   "level": 3,
+   "type": "multi",
+   "question": "組立4、検品2、梱包3個/時。全品を検品する。正しい考え方は？（当てはまるものをすべて）",
+   "options": [
+    "検品を飛ばせば品質も保証される",
+    "現状の完成上限は2",
+    "検品を4にすると梱包3が次の上限になる",
+    "組立を6にすると完成6"
+   ],
+   "answer": [
+    "現状の完成上限は2",
+    "検品を4にすると梱包3が次の上限になる"
+   ],
+   "explanation": "各工程の最小能力が制約になる。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "gear-q12",
+   "monster": "gear",
+   "level": 3,
+   "type": "multi",
+   "question": "安全装置の異常が記録された。取るべき行動は？（当てはまるものをすべて）",
+   "options": [
+    "専門家に連絡する",
+    "安全確保されるまで運転しない",
+    "安全装置を外して運転",
+    "動く部品を手で確認"
+   ],
+   "answer": [
+    "専門家に連絡する",
+    "安全確保されるまで運転しない"
+   ],
+   "explanation": "安全を守ってから専門家が対応する。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  },
+  {
+   "id": "gear-q13",
+   "monster": "gear",
+   "level": 3,
+   "type": "multi",
+   "question": "自動化を選ぶための比較材料は？（当てはまるものをすべて）",
+   "options": [
+    "安全性と検品の条件",
+    "速さだけで決める",
+    "導入後の維持を無視する",
+    "処理能力と費用"
+   ],
+   "answer": [
+    "処理能力と費用",
+    "安全性と検品の条件"
+   ],
+   "explanation": "導入には複数の判断材料がある。",
+   "hint": "条件に合う行動や、確かめられる事実を一つずつ考えよう。"
+  }
+ ],
+ "signature": [
+  {
+   "id": "gear-signature-1",
+   "monster": "gear",
+   "level": 1,
+   "capacity": [
+    4,
+    2,
+    3
+   ],
+   "input": 4,
+   "budget": 3,
+   "target": 9,
+   "upgradeCost": [
+    2,
+    2,
+    1
+   ],
+   "upgradeEffect": [
+    2,
+    2,
+    1
+   ],
+   "exampleSolution": {
+    "upgrades": [
+     1
+    ]
+   },
+   "exampleFailure": {
+    "upgrades": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "gear-signature-2",
+   "monster": "gear",
+   "level": 2,
+   "capacity": [
+    3,
+    4,
+    2
+   ],
+   "input": 3,
+   "budget": 3,
+   "target": 9,
+   "upgradeCost": [
+    2,
+    2,
+    1
+   ],
+   "upgradeEffect": [
+    2,
+    2,
+    1
+   ],
+   "exampleSolution": {
+    "upgrades": [
+     2
+    ]
+   },
+   "exampleFailure": {
+    "upgrades": [
+     0
+    ]
+   }
+  }
+ ]
+}

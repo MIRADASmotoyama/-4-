@@ -1,0 +1,10 @@
+﻿file,kind,opens,size,alpha,alphaCheck,colors64,grade,slot,slotSize,slotTransparent,slotAlreadyHasArt,nameCollision,note
+assets/public/assets/facilities/battery.png,duplicate,yes,768x768,yes,透明 64%・四隅も透明,1559,-,fac.battery,768x768,yes,no,no,同名 .webp あり（重複）
+assets/public/assets/facilities/battery.webp,asset,yes,768x768,yes,透明 64%・四隅も透明,1749,A,fac.battery,768x768,yes,no,no,採用候補
+assets/public/assets/facilities/solar.png,duplicate,yes,768x768,yes,透明 68%・四隅も透明,1418,-,fac.solar,768x768,yes,no,no,同名 .webp あり（重複）
+assets/public/assets/facilities/solar.webp,asset,yes,768x768,yes,透明 68%・四隅も透明,1590,A,fac.solar,768x768,yes,no,no,採用候補
+assets/public/assets/facilities/wind.png,duplicate,yes,768x768,yes,透明 69%・四隅も透明,1403,-,fac.wind,768x768,yes,no,no,同名 .webp あり（重複）
+assets/public/assets/facilities/wind.webp,asset,yes,768x768,yes,透明 69%・四隅も透明,1571,A,fac.wind,768x768,yes,no,no,採用候補
+optional/substation.png,duplicate,yes,768x768,yes,透明 66%・四隅も透明,1498,-,,,,,no,同名 .webp あり（重複）
+optional/substation.webp,asset,yes,768x768,yes,透明 66%・四隅も透明,1695,B,,,,,no,要確認
+preview.jpg,reference,yes,768x768,no,,1676,-,,,,,no,参考のみ（採用対象外）

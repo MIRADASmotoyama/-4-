@@ -1,0 +1,123 @@
+{
+ "status": "仮の数値。既存経済と比較して調整。",
+ "playerXP": {
+  "firstClue": 8,
+  "firstRecruit": 30,
+  "firstMiniGame": 15,
+  "boardApproved": 25,
+  "firstBossVictory": 50,
+  "firstTechDiscovery": 20
+ },
+ "playerLevelRewards": [
+  {
+   "level": 2,
+   "xp": 50,
+   "mira": 200
+  },
+  {
+   "level": 3,
+   "xp": 120,
+   "mira": 300
+  },
+  {
+   "level": 4,
+   "xp": 220,
+   "mira": 400
+  },
+  {
+   "level": 5,
+   "xp": 350,
+   "mira": 500
+  }
+ ],
+ "stageRewardsSuggestion": {
+  "prologue": 300,
+  "stage01": 600,
+  "stage02": 800,
+  "stage03": 1000
+ },
+ "shopExamples": [
+  {
+   "id": "heal",
+   "price": 100,
+   "effect": "回復"
+  },
+  {
+   "id": "guard",
+   "price": 400,
+   "effect": "防御を助ける"
+  },
+  {
+   "id": "training",
+   "price": 300,
+   "effect": "育成を助ける（任意）"
+  },
+  {
+   "id": "research",
+   "price": 500,
+   "effect": "技術研究を助ける（任意）"
+  }
+ ],
+ "learningLog": {
+  "fields": [
+   "eventId",
+   "stage",
+   "kind",
+   "prompt",
+   "firstAnswer",
+   "latestAnswer",
+   "attempts",
+   "hintsUsed",
+   "writtenText",
+   "createdAt",
+   "updatedAt",
+   "teacherScore",
+   "teacherComment"
+  ],
+  "writePrompts": [
+   "この地域で困っていることは何？",
+   "選んだ方法とその理由は？",
+   "誰にどんな影響がある？",
+   "投資する／しない理由は？",
+   "変動の理由と次の判断は？",
+   "今、興味がある仕事や技術は？"
+  ],
+  "rubric": [
+   {
+    "0": "未達・根拠なし",
+    "1": "一つの事実が書ける",
+    "2": "複数の事実を適切に使う",
+    "name": "事実の理解"
+   },
+   {
+    "0": "理由が説明できていない",
+    "1": "一つの理由が説明できる",
+    "2": "原因と結果のつながりを説明できる",
+    "name": "理由とつながり"
+   },
+   {
+    "0": "比較・影響の説明なし",
+    "1": "一つの効果または課題",
+    "2": "複数の効果・課題や他者への影響を比較",
+    "name": "比較と影響"
+   },
+   {
+    "0": "自分の判断が示されていない",
+    "1": "選択と簡単な理由",
+    "2": "根拠・不確実性や次の工夫を示す",
+    "name": "自分の判断"
+   }
+  ],
+  "notSubmitted": "未回答",
+  "ungraded": "未評価",
+  "noAutomaticAbilityScore": true,
+  "reportSections": [
+   "冒険の進捗",
+   "学んだ業界・技術・企業",
+   "クイズの初回と再挑戦の変化",
+   "本人の記述",
+   "講師評価・コメント",
+   "次に学びたいこと"
+  ]
+ }
+}

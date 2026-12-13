@@ -1,0 +1,486 @@
+{
+  "s1": [
+    {
+      "slot": "produce",
+      "helpers": [
+        {
+          "monster": "agri",
+          "effect": 1
+        },
+        {
+          "monster": "aqua",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "seed",
+          "effect": 1
+        }
+      ],
+      "cap": 4
+    },
+    {
+      "slot": "store",
+      "helpers": [
+        {
+          "monster": "friz",
+          "effect": 1
+        },
+        {
+          "monster": "ener",
+          "effect": 1
+        },
+        {
+          "monster": "gear",
+          "effect": 1
+        }
+      ],
+      "cap": 2
+    },
+    {
+      "slot": "deliver",
+      "helpers": [
+        {
+          "monster": "logi",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        }
+      ],
+      "cap": 5
+    }
+  ],
+  "s2": [
+    {
+      "slot": "purify",
+      "helpers": [
+        {
+          "monster": "aqua",
+          "effect": 1
+        },
+        {
+          "monster": "ener",
+          "effect": 1
+        },
+        {
+          "monster": "gear",
+          "effect": 1
+        }
+      ],
+      "cap": 6
+    },
+    {
+      "slot": "repair",
+      "helpers": [
+        {
+          "monster": "gear",
+          "effect": 1
+        },
+        {
+          "monster": "dro",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        }
+      ],
+      "cap": 3
+    },
+    {
+      "slot": "reuse",
+      "helpers": [
+        {
+          "monster": "agri",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "aqua",
+          "effect": 1
+        }
+      ],
+      "cap": 2
+    }
+  ],
+  "s3": [
+    {
+      "slot": "generate",
+      "helpers": [
+        {
+          "monster": "ener",
+          "effect": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "monster": "gear",
+          "effect": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "monster": "aqua",
+          "effect": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "cap": [
+        4,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "slot": "store",
+      "helpers": [
+        {
+          "monster": "link",
+          "effect": 1
+        },
+        {
+          "monster": "ener",
+          "effect": 1
+        },
+        {
+          "monster": "gear",
+          "effect": 1
+        }
+      ],
+      "cap": 4
+    },
+    {
+      "slot": "shift",
+      "helpers": [
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "logi",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        }
+      ],
+      "cap": 2
+    }
+  ],
+  "s4": [
+    {
+      "slot": "prevent",
+      "helpers": [
+        {
+          "monster": "coin",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        }
+      ],
+      "cap": 6
+    },
+    {
+      "slot": "collect",
+      "helpers": [
+        {
+          "monster": "logi",
+          "effect": 1
+        },
+        {
+          "monster": "dro",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    },
+    {
+      "slot": "sort",
+      "helpers": [
+        {
+          "monster": "gear",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    }
+  ],
+  "s5": [
+    {
+      "slot": "produce",
+      "helpers": [
+        {
+          "monster": "gear",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "ener",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    },
+    {
+      "slot": "inspect",
+      "helpers": [
+        {
+          "monster": "dro",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "gear",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    },
+    {
+      "slot": "pack",
+      "helpers": [
+        {
+          "monster": "logi",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    }
+  ],
+  "s6": [
+    {
+      "slot": "remote",
+      "helpers": [
+        {
+          "monster": "link",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        }
+      ],
+      "cap": 6
+    },
+    {
+      "slot": "onsite",
+      "helpers": [
+        {
+          "monster": "logi",
+          "effect": 1
+        },
+        {
+          "monster": "cure",
+          "effect": 1
+        }
+      ],
+      "cap": 4
+    },
+    {
+      "slot": "support",
+      "helpers": [
+        {
+          "monster": "friz",
+          "effect": 1
+        },
+        {
+          "monster": "ener",
+          "effect": 1
+        },
+        {
+          "monster": "logi",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    }
+  ],
+  "s7": [
+    {
+      "slot": "route",
+      "helpers": [
+        {
+          "monster": "dro",
+          "effect": 1
+        },
+        {
+          "monster": "tech",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        }
+      ],
+      "cap": 12
+    },
+    {
+      "slot": "evacuate",
+      "helpers": [
+        {
+          "monster": "logi",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        },
+        {
+          "monster": "cure",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    },
+    {
+      "slot": "shelter",
+      "helpers": [
+        {
+          "monster": "ener",
+          "effect": 1
+        },
+        {
+          "monster": "coin",
+          "effect": 1
+        },
+        {
+          "monster": "logi",
+          "effect": 1
+        }
+      ],
+      "cap": 10
+    }
+  ],
+  "s8": [
+    {
+      "slot": "food",
+      "helpers": [
+        {
+          "monster": "agri",
+          "effect": [
+            1,
+            0
+          ]
+        },
+        {
+          "monster": "seed",
+          "effect": [
+            1,
+            0
+          ]
+        },
+        {
+          "monster": "friz",
+          "effect": [
+            1,
+            1
+          ]
+        }
+      ],
+      "cap": [
+        4,
+        4
+      ]
+    },
+    {
+      "slot": "water",
+      "helpers": [
+        {
+          "monster": "aqua",
+          "effect": [
+            1,
+            1
+          ]
+        },
+        {
+          "monster": "gear",
+          "effect": [
+            1,
+            0
+          ]
+        },
+        {
+          "monster": "tech",
+          "effect": [
+            1,
+            0
+          ]
+        }
+      ],
+      "cap": [
+        4,
+        4
+      ]
+    },
+    {
+      "slot": "energy",
+      "helpers": [
+        {
+          "monster": "ener",
+          "effect": 1
+        },
+        {
+          "monster": "link",
+          "effect": 1
+        },
+        {
+          "monster": "gear",
+          "effect": 1
+        }
+      ],
+      "cap": 7
+    }
+  ]
+}

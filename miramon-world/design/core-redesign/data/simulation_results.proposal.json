@@ -1,0 +1,427 @@
+{
+ "kind": "提案モデル（仮データ）の机上全探索。実装済み仕様でも児童プレイテスト結果でもない",
+ "guardrails": {
+  "G1": "成功率 10〜40%（当てずっぽうでは成功しにくいが、考えれば届く）",
+  "G2": "最小成功プラン（ムダのない作戦）が3つ以上、かつ少なくとも3体の異なるミラモンが「決め手」になる",
+  "G3": "必須（全成功に登場）のミラモンは各ステージ2体以下",
+  "G4": "予算が効く：予算さえ守れば成功だったプランが1つ以上ある",
+  "G5": "失敗の型が3種類以上（量・環境・予算・品質など）",
+  "G6": "どの候補ミラモンも少なくとも1つの最小成功プランに登場する"
+ },
+ "stage01_v2": {
+  "name": "stage01_v2",
+  "total": 4260,
+  "success": 214,
+  "successRateAll": 5,
+  "fullPlans": 1305,
+  "successRate": 12.1,
+  "minimalCount": 76,
+  "required": [],
+  "neverDecisive": [],
+  "adoptionPct": {
+   "aqua": 49.1,
+   "gear": 38.8,
+   "seed": 12.1,
+   "agri": 45.8,
+   "dro": 43.9,
+   "tech": 46.3,
+   "friz": 12.6,
+   "ener": 22.9,
+   "link": 53.7,
+   "logi": 48.6,
+   "coin": 47.2,
+   "cure": 18.7
+  },
+  "failTypes": {
+   "amount": 3475,
+   "budget": 610,
+   "env": 822
+  },
+  "guardrails": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": true,
+   "G5": true,
+   "G6": true
+  },
+  "allPass": true,
+  "sampleMinimal": [
+   {
+    "key": "water=aqua farm=agri storage=- delivery=link support=- +friz-logi",
+    "cost": 95,
+    "env": 88,
+    "out": 90,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "water=aqua farm=tech storage=- delivery=link support=- +friz-logi",
+    "cost": 95,
+    "env": 91,
+    "out": 94,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "water=gear farm=agri storage=- delivery=link support=- +friz-logi",
+    "cost": 95,
+    "env": 86,
+    "out": 90,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "water=gear farm=tech storage=- delivery=link support=- +friz-logi",
+    "cost": 95,
+    "env": 89,
+    "out": 94,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "water=aqua farm=agri storage=- delivery=logi support=- +friz-logi",
+    "cost": 110,
+    "env": 85,
+    "out": 90,
+    "stars": "2/2/2"
+   },
+   {
+    "key": "water=aqua farm=agri storage=- delivery=logi support=cure +agri-tech",
+    "cost": 110,
+    "env": 88,
+    "out": 91,
+    "stars": "2/3/2"
+   },
+   {
+    "key": "water=aqua farm=tech storage=- delivery=logi support=- +friz-logi",
+    "cost": 110,
+    "env": 88,
+    "out": 94,
+    "stars": "2/3/2"
+   },
+   {
+    "key": "water=aqua farm=tech storage=- delivery=logi support=cure +agri-tech",
+    "cost": 110,
+    "env": 91,
+    "out": 91,
+    "stars": "2/3/2"
+   },
+   {
+    "key": "water=gear farm=agri storage=- delivery=logi support=- +friz-logi",
+    "cost": 110,
+    "env": 83,
+    "out": 90,
+    "stars": "2/2/2"
+   },
+   {
+    "key": "water=gear farm=tech storage=- delivery=logi support=- +friz-logi",
+    "cost": 110,
+    "env": 86,
+    "out": 94,
+    "stars": "2/2/2"
+   },
+   {
+    "key": "water=seed farm=tech storage=link delivery=logi support=- +agri-aqua",
+    "cost": 110,
+    "env": 92,
+    "out": 92,
+    "stars": "2/3/2"
+   },
+   {
+    "key": "water=seed farm=agri:wide storage=link delivery=dro support=- +agri-aqua",
+    "cost": 110,
+    "env": 80,
+    "out": 92,
+    "stars": "2/2/2"
+   }
+  ],
+  "trapWide": {
+   "combos": 900,
+   "success": 4
+  },
+  "storyProfile": {
+   "budget": 150,
+   "successRateFreeChoice": 10.8
+  },
+  "storyBlankFill": {
+   "prefilled": "water=aqua farm=agri delivery=logi",
+   "choices": [
+    {
+     "storage": "friz",
+     "out": 100,
+     "env": 83,
+     "cost": 135,
+     "storySuccess": true,
+     "challengeSuccess": false
+    },
+    {
+     "storage": "ener",
+     "out": 93,
+     "env": 84,
+     "cost": 130,
+     "storySuccess": true,
+     "challengeSuccess": true
+    },
+    {
+     "storage": "link",
+     "out": 88,
+     "env": 86,
+     "cost": 115,
+     "storySuccess": false,
+     "challengeSuccess": false
+    }
+   ],
+   "leaveEmpty": {
+    "out": 80,
+    "success": false
+   }
+  }
+ },
+ "stage02_v2": {
+  "name": "stage02_v2",
+  "total": 648,
+  "success": 177,
+  "successRateAll": 27.3,
+  "fullPlans": 216,
+  "successRate": 38,
+  "minimalCount": 50,
+  "required": [],
+  "neverDecisive": [],
+  "adoptionPct": {
+   "aqua": 37.3,
+   "tech": 40.7,
+   "cure": 22,
+   "gear": 44.1,
+   "logi": 35.6,
+   "link": 35.6,
+   "dro": 26.6,
+   "seed": 61,
+   "friz": 21.5
+  },
+  "failTypes": {
+   "quality": 162,
+   "env": 198,
+   "amount": 162,
+   "budget": 52
+  },
+  "guardrails": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": true,
+   "G5": true,
+   "G6": true
+  },
+  "allPass": true,
+  "sampleMinimal": [
+   {
+    "key": "purifier=tech pipe=- monitor=- source=seed route=A +agri-aqua",
+    "cost": 70,
+    "env": 82,
+    "out": 90,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=aqua pipe=- monitor=- source=seed route=A +agri-aqua",
+    "cost": 75,
+    "env": 82,
+    "out": 90,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=tech pipe=- monitor=- source=seed route=B +agri-aqua",
+    "cost": 85,
+    "env": 91,
+    "out": 90,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "purifier=tech pipe=- monitor=link source=seed route=A +link-tech",
+    "cost": 85,
+    "env": 82,
+    "out": 92,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua",
+    "cost": 90,
+    "env": 91,
+    "out": 90,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "purifier=aqua pipe=- monitor=link source=seed route=A +link-tech",
+    "cost": 90,
+    "env": 82,
+    "out": 92,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=tech pipe=- monitor=- source=friz route=B +agri-aqua",
+    "cost": 90,
+    "env": 87,
+    "out": 90,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=tech pipe=- monitor=- source=friz route=B +link-tech",
+    "cost": 90,
+    "env": 87,
+    "out": 90,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=tech pipe=gear monitor=- source=- route=B",
+    "cost": 90,
+    "env": 85,
+    "out": 90,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=tech pipe=gear monitor=- source=seed route=A",
+    "cost": 90,
+    "env": 80,
+    "out": 100,
+    "stars": "3/2/3"
+   },
+   {
+    "key": "purifier=tech pipe=logi monitor=- source=seed route=A",
+    "cost": 90,
+    "env": 81,
+    "out": 96,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "purifier=cure pipe=gear monitor=- source=seed route=A",
+    "cost": 90,
+    "env": 82,
+    "out": 95,
+    "stars": "2/2/3"
+   }
+  ],
+  "routeA_successes": 63,
+  "firstPlayNote": "gear/link はボルトマウンテンで仲間になるため、初回は logi/dro/seed/friz の組み合わせで解ける必要がある",
+  "firstPlaySuccess": 62
+ },
+ "stage03_v2": {
+  "name": "stage03_v2",
+  "total": 616,
+  "success": 145,
+  "successRateAll": 23.5,
+  "fullPlans": 168,
+  "successRate": 39.3,
+  "minimalCount": 43,
+  "required": [],
+  "neverDecisive": [],
+  "adoptionPct": {
+   "ener": 55.2,
+   "aqua": 66.9,
+   "gear": 58.6,
+   "tech": 49.7,
+   "link": 45.5,
+   "friz": 35.2,
+   "coin": 28.3
+  },
+  "failTypes": {
+   "amount": 310,
+   "env": 220,
+   "budget": 28
+  },
+  "guardrails": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": true,
+   "G5": true,
+   "G6": true
+  },
+  "allPass": true,
+  "sampleMinimal": [
+   {
+    "key": "gen=-+old:thermal storage=friz saving=tech +ener-tech",
+    "cost": 75,
+    "env": 80,
+    "out": 104,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=link saving=- +aqua-ener+ener-tech",
+    "cost": 80,
+    "env": 85,
+    "out": 100,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=link saving=coin +aqua-ener",
+    "cost": 80,
+    "env": 85,
+    "out": 100,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=link saving=coin +ener-tech",
+    "cost": 80,
+    "env": 86,
+    "out": 100,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=friz saving=link +aqua-ener",
+    "cost": 80,
+    "env": 86,
+    "out": 100,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=friz saving=tech +aqua-ener",
+    "cost": 85,
+    "env": 87,
+    "out": 100,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=friz saving=tech +ener-tech",
+    "cost": 85,
+    "env": 88,
+    "out": 104,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "gen=-+aqua storage=friz saving=coin +aqua-ener+ener-tech",
+    "cost": 85,
+    "env": 87,
+    "out": 107,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+gear storage=friz saving=tech +ener-tech",
+    "cost": 85,
+    "env": 92,
+    "out": 104,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "gen=ener+gear storage=link saving=-",
+    "cost": 85,
+    "env": 88,
+    "out": 100,
+    "stars": "2/3/3"
+   },
+   {
+    "key": "gen=-+aqua storage=link saving=tech +aqua-ener",
+    "cost": 90,
+    "env": 86,
+    "out": 100,
+    "stars": "2/2/3"
+   },
+   {
+    "key": "gen=-+aqua storage=link saving=tech +ener-tech",
+    "cost": 90,
+    "env": 87,
+    "out": 100,
+    "stars": "2/2/3"
+   }
+  ],
+  "oldThermal": {
+   "combos": 224,
+   "success": 4
+  }
+ }
+}

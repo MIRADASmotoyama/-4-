@@ -1,0 +1,48 @@
+
+Running 39 tests using 1 worker
+
+[1/39] [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved
+[2/39] [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works
+[3/39] [pc] › tests/e2e/game.spec.ts:10:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens
+[4/39] [pc] › tests/e2e/game.spec.ts:90:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach)
+[5/39] [pc] › tests/e2e/game.spec.ts:118:3 › MIRAMON WORLD — main flow › every starter can finish its ability tutorial (no dead ends)
+[6/39] [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage
+[7/39] [pc] › tests/e2e/game.spec.ts:212:3 › MIRAMON WORLD — main flow › save → reload → continue restores progress; corrupt save is recovered from backup
+[8/39] [pc] › tests/e2e/game.spec.ts:244:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings
+[9/39] [pc] › tests/e2e/game.spec.ts:330:3 › MIRAMON WORLD — main flow › stages 02 and 03: arrival (no battle) → inquiry quest (stage 2: lab raid)  → key → final boss → restore → news update
+[10/39] [pc] › tests/e2e/game.spec.ts:380:3 › MIRAMON WORLD — main flow › touch: virtual stick moves the player; iPad and portrait layouts
+[11/39] [pc] › tests/e2e/intake.spec.ts:28:1 › intake screens
+[12/39] [pc] › tests/e2e/invest-biz.spec.ts:16:1 › 投資＝ミラモンの事業／タイムトラベルなし。調べて理由を記録したら買える
+[13/39] [pc] › tests/e2e/invest-biz.spec.ts:45:1 › 第1地域クリア後のふりかえり：タイムトラベルの段階も帯もない（企業は紹介のみ）
+[14/39] [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped
+[15/39] [pc] › tests/e2e/next1206.spec.ts:59:3 › 12/06 additions › evolution job appears on the stage 2 board only after evolving, and works
+[16/39] [pc] › tests/e2e/next1206.spec.ts:75:3 › 12/06 additions › carry minigame asks which parcel first; clear banner shows a one-line note
+[17/39] [pc] › tests/e2e/next1206.spec.ts:85:3 › 12/06 additions › Aqua Valley stays a desert after the fix; Volt Mountain lights come on (no page errors)
+[18/39] [pc] › tests/e2e/playthrough.spec.ts:45:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後
+[19/39] [pc] › tests/e2e/redesign.spec.ts:33:3 › education redesign › stage 1 board: one question at a time; solution shows only matching monsters
+[20/39] [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there"
+[21/39] [pc] › tests/e2e/redesign.spec.ts:98:3 › education redesign › real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found
+[22/39] [pc] › tests/e2e/redesign.spec.ts:148:3 › education redesign › own solution → teacher tool → RP: no auto grant, pending does not block, no double grant, re-evaluation, reload
+[23/39] [pc] › tests/e2e/redesign.spec.ts:231:3 › education redesign › student build does not contain the teacher tool
+[24/39] [pc] › tests/e2e/redesign.spec.ts:237:3 › education redesign › 8-step journey follows the save; work scenes use delivered art, else role cards
+[25/39] [pc] › tests/e2e/v41-board.spec.ts:17:1 › 第1ステージのボード：事実→原因と証拠→仮説の比較→担当の比較→影響の予想→検証表（途中保存して再開）
+[26/39] [pc] › tests/e2e/v41-board.spec.ts:86:1 › ボードの「仲間にしに行く」：ボードを閉じて、その場所まで歩いて行く
+[27/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1950,610) から cave_ice へ歩いて着き、話が始まる
+[28/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (450,450) から cave_ice へ歩いて着き、話が始まる
+[29/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1650,1350) から cave_ice へ歩いて着き、話が始まる
+[30/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (900,560) から av_spring へ歩いて着き、話が始まる
+[31/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (150,450) から av_spring へ歩いて着き、話が始まる
+[32/39] [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (1650,1350) から av_spring へ歩いて着き、話が始まる
+[33/39] [pc] › tests/e2e/v6-invest.spec.ts:11:1 › after stage 1: the first investment is required (buy → news → reflection), then the practice account
+[34/39] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage04: whole region
+[35/39] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage05: whole region
+[36/39] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage06: whole region
+[37/39] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage07: whole region
+[38/39] [pc] › tests/e2e/v6-ipad.spec.ts:15:3 › iPad stage08: whole region
+[39/39] [pc] › tests/e2e/v6-ipad.spec.ts:23:1 › iPad: practice account and Gold City
+  Slow test file: [pc] › tests/e2e/game.spec.ts (26.1m)
+  Slow test file: [pc] › tests/e2e/playthrough.spec.ts (9.9m)
+  Slow test file: [pc] › tests/e2e/v6-ipad.spec.ts (6.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  39 passed (46.5m)
+EXIT 0

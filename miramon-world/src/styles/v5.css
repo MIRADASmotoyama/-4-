@@ -1,0 +1,92 @@
+/* v5 (2026-12-08) inquiry RPG screens + iPad real-size tap targets */
+/* iPad: the 1280-wide stage is scaled to ~0.8. Every tap target gets at least 44 real px (= 44 / scale stage px). */
+.q5 { position: absolute; inset: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #dff3ff, #fff8e7 55%); }
+.q5-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px 0; padding-right: 160px; }
+.q5-title { font-size: 24px; font-weight: 900; white-space: nowrap; }
+.q5-steps { display: flex; gap: 4px; flex-wrap: wrap; }
+.q5-steps button { border: 3px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 900; font-size: 15px; padding: 4px 10px; min-height: 40px; cursor: pointer; }
+.q5-steps button.on { background: #ffd23f; }
+.q5-steps button.done { background: #c8f0b8; }
+.q5-steps button:disabled { opacity: 0.45; cursor: default; }
+.q5-body { flex: 1; min-height: 0; display: flex; gap: 14px; padding: 10px 16px; }
+.q5-main { flex: 1; min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.q5-main > * { flex-shrink: 0; }
+.q5-side { width: 330px; flex: none; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.q5-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 16px 12px; }
+.q5-prompt { font-size: 24px; font-weight: 900; line-height: 1.35; }
+.q5-card { background: #fffdf6; border: 4px solid var(--ink); border-radius: 18px; padding: 10px 14px; box-shadow: 0 4px 0 var(--ink); }
+.q5-card h3 { margin: 0 0 4px; font-size: 19px; }
+.q5-muted { color: #4a5470; font-weight: 700; font-size: 16px; }
+.q5-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.q5-pick { text-align: left; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 8px 10px; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 56px; box-shadow: 0 3px 0 var(--ink); }
+.q5-pick.sel { background: #ffe680; box-shadow: 0 0 0 4px #f5a800, 0 3px 0 var(--ink); }
+.q5-pick.ok { background: #c8f0b8; }
+.q5-pick.ng { background: #ffd6cf; }
+.q5-pick:disabled { opacity: 0.5; cursor: not-allowed; }
+.q5-pick small { display: block; font-weight: 700; font-size: 14px; color: #4a5470; }
+.q5-tag { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; font-size: 14px; font-weight: 900; background: #fff; margin-right: 6px; }
+.q5-tag.claim { background: #ffe3a6; }
+.q5-msg { border-radius: 14px; padding: 8px 12px; font-weight: 800; font-size: 17px; border: 3px solid var(--ink); background: #fff; }
+.q5-msg.ok { background: #d9f7cf; }
+.q5-msg.ng { background: #ffe1db; }
+.q5-msg.info { background: #e3f0ff; }
+.q5-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.q5-stepper button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; font-size: 24px; font-weight: 900; cursor: pointer; }
+.q5-stepper b { min-width: 64px; text-align: center; font-size: 26px; }
+.q5-budget { height: 18px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.q5-budget > div { height: 100%; background: linear-gradient(90deg, #8fdc6a, #ffd23f); }
+.q5-budget.over > div { background: #ff8a7a; }
+.q5-eval { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.q5-axis { background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 6px 10px; }
+.q5-axis b { font-size: 17px; }
+.q5-axis .stars { color: #f5a800; font-size: 20px; letter-spacing: 2px; }
+.q5-axis div { font-size: 14px; font-weight: 700; color: #3a4460; }
+.q5-axis.sel { box-shadow: 0 0 0 4px #2a5bd7; }
+.q5-hint { background: #eef6ff; border: 3px solid #2a5bd7; border-radius: 14px; padding: 8px 12px; }
+.q5-hint ol { margin: 4px 0 0; padding-left: 22px; font-weight: 800; font-size: 16px; }
+.q5-hint li { margin: 3px 0; }
+.q5-hint li span { font-size: 13px; color: #2a5bd7; margin-right: 6px; }
+.q5-flow { width: 100%; height: auto; display: block; }
+.q5-voice { display: flex; gap: 8px; align-items: flex-start; font-weight: 800; font-size: 16px; }
+.q5-voice .face { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font-size: 18px; background: #fff; }
+.q5-voice .face.ok { background: #c8f0b8; }
+.q5-voice .face.ng { background: #ffd6cf; }
+.q5-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.q5-cmp > div { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 6px 10px; font-weight: 800; }
+.q5-cmp .big { font-size: 30px; font-weight: 900; }
+.q5-map { position: relative; flex: none; overflow: hidden; box-sizing: content-box; background: #fff; border: 4px solid var(--ink); border-radius: 18px; }
+.q5-map svg { position: absolute; inset: 0; pointer-events: none; }
+.q5-map svg .hit { pointer-events: stroke; cursor: pointer; }
+.q5-node { position: absolute; transform: translate(-50%, -50%); width: 150px; min-height: 56px; border: 3px solid var(--ink); border-radius: 14px; background: #fffdf6; font-weight: 900; font-size: 16px; text-align: center; padding: 4px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+.q5-node.cause { background: #fff1c9; }
+.q5-node.problem { background: #ffe1db; }
+.q5-node.distractor { background: #f2f2f2; }
+.q5-node.from { box-shadow: 0 0 0 5px #2a5bd7, 0 3px 0 var(--ink); }
+.q5-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: 800; }
+.q5-legend i { display: inline-block; width: 28px; height: 0; border-top: 4px solid; vertical-align: middle; margin-right: 4px; }
+.q5-bars { display: flex; gap: 14px; align-items: flex-end; height: 200px; padding: 8px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; }
+.q5-bars .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; font-weight: 900; font-size: 15px; }
+.q5-bars .bar { width: 100%; border: 2px solid var(--ink); border-radius: 6px 6px 0 0; }
+.q5-order { display: flex; flex-direction: column; gap: 6px; }
+.q5-order .row5 { display: flex; align-items: center; gap: 8px; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 4px 8px; font-weight: 900; }
+.q5-order .row5 button { width: 46px; height: 46px; border-radius: 10px; border: 3px solid var(--ink); background: #fffdf6; font-size: 20px; font-weight: 900; cursor: pointer; }
+.q5-table { border-collapse: collapse; font-weight: 800; font-size: 16px; background: #fff; }
+.q5-table th, .q5-table td { border: 2px solid var(--ink); padding: 4px 10px; text-align: center; }
+.q5-table th { background: #ffe680; }
+.q5-sort { display: grid; gap: 8px; }
+.q5-sort .bin { background: #f5fbff; border: 3px dashed var(--ink); border-radius: 12px; padding: 6px; min-height: 60px; }
+.q5-sort .bin h4 { margin: 0 0 4px; font-size: 16px; }
+.mission5 { position: absolute; inset: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #e7f7ff, #fffbea); }
+.boss5-obj { position: absolute; right: 16px; top: 96px; width: 430px; z-index: 3; }
+.boss5-obj .q5-card { padding: 8px 10px; }
+.boss5-node { display: flex; justify-content: space-between; font-weight: 900; font-size: 15px; }
+.boss5-meter { height: 16px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; margin: 4px 0; }
+.boss5-meter > div { height: 100%; background: linear-gradient(90deg, #6ad0ff, #2a5bd7); }
+.boss5-read { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+/* iPad real-size tap targets — last in the file and !important so screen rules / inline sizes cannot shrink them */
+.stage.stage-small button, .stage.stage-small [role="button"], .stage.stage-small .btn, .stage.stage-small select, .stage.stage-small input[type="checkbox"], .stage.stage-small input[type="radio"],
+.stage.stage-small .tab, .stage.stage-small .chip-btn, .stage.stage-small .mini-mon, .stage.stage-small .nav-item {
+  min-height: calc(44px / var(--s, 1)) !important; min-width: calc(44px / var(--s, 1)) !important;
+}
+.stage.stage-small .btn.small { font-size: 18px; }

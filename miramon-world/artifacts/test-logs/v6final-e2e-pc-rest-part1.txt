@@ -1,0 +1,12 @@
+
+Running 49 tests using 1 worker
+
+[1/49] [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved
+[2/49] [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works
+[3/49] [pc] › tests/e2e/game.spec.ts:10:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens
+[4/49] [pc] › tests/e2e/game.spec.ts:90:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach)
+[5/49] [pc] › tests/e2e/game.spec.ts:118:3 › MIRAMON WORLD — main flow › every starter can finish its ability tutorial (no dead ends)
+[6/49] [pc] › tests/e2e/game.spec.ts:129:3 › MIRAMON WORLD — main flow › stage 01: interviews, recruit missions, inquiry quest, key, boss, recovery, next stage
+[7/49] [pc] › tests/e2e/game.spec.ts:212:3 › MIRAMON WORLD — main flow › save → reload → continue restores progress; corrupt save is recovered from backup
+[8/49] [pc] › tests/e2e/game.spec.ts:244:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings
+[9/49] [pc] › tests/e2e/game.spec.ts:330:3 › MIRAMON WORLD — main flow › stages 02 and 03: arrival (no battle) → inquiry quest (stage 2: lab raid)  → key → final boss → restore → news update

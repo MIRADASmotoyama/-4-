@@ -1,0 +1,193 @@
+﻿key,gen1,gen2,storage,saving,orderedDuplicateOf,cost,env,dayFinal,eveFinal,nightFinal,demandDay,demandEve,demandNight,out,duplicate,overBudget,success,firstPlayOK,dominatedBy,monsters,minimal
+gen1=- gen2=- storage=- saving=-,,,,,,0,90,40,40,40,70,130,90,31,false,false,false,true,,,false
+gen1=- gen2=- storage=- saving=tech,,,,tech,,20,92,40,40,40,59,110,76,36,false,false,false,true,,tech,false
+gen1=- gen2=- storage=- saving=link,,,,link,,15,91,40,40,40,85,115,90,35,false,false,false,true,,link,false
+gen1=- gen2=- storage=- saving=coin,,,,coin,,10,91,40,40,40,63,117,81,34,false,false,false,true,,coin,false
+gen1=- gen2=- storage=tech saving=-,,,tech,,,25,90,40,40,40,70,130,90,31,false,false,false,true,,tech,false
+gen1=- gen2=- storage=tech saving=tech,,,tech,tech,,45,92,40,40,40,59,110,76,36,true,false,false,true,,tech+tech,false
+gen1=- gen2=- storage=tech saving=link,,,tech,link,,40,91,40,40,40,85,115,90,35,false,false,false,true,,tech+link,false
+gen1=- gen2=- storage=tech saving=coin,,,tech,coin,,35,91,40,40,40,63,117,81,34,false,false,false,true,,tech+coin,false
+gen1=- gen2=- storage=link saving=-,,,link,,,20,90,40,40,40,70,130,90,31,false,false,false,true,,link,false
+gen1=- gen2=- storage=link saving=tech,,,link,tech,,40,92,40,40,40,59,110,76,36,false,false,false,true,,link+tech,false
+gen1=- gen2=- storage=link saving=link,,,link,link,,35,91,40,40,40,85,115,90,35,true,false,false,true,,link+link,false
+gen1=- gen2=- storage=link saving=coin,,,link,coin,,30,91,40,40,40,63,117,81,34,false,false,false,true,,link+coin,false
+gen1=- gen2=ener storage=- saving=-,,ener,,,,25,90,130,60,40,70,130,90,44,false,false,false,true,,ener,false
+gen1=- gen2=ener storage=- saving=tech,,ener,,tech,,45,92,130,60,40,59,110,76,53,false,false,false,true,,ener+tech,false
+gen1=- gen2=ener storage=- saving=link,,ener,,link,,40,91,130,60,40,85,115,90,44,false,false,false,true,,ener+link,false
+gen1=- gen2=ener storage=- saving=coin,,ener,,coin,,35,91,130,60,40,63,117,81,49,false,false,false,true,,ener+coin,false
+gen1=- gen2=ener storage=tech saving=-,,ener,tech,,,50,90,130,110,40,70,130,90,44,false,false,false,true,,ener+tech,false
+gen1=- gen2=ener storage=tech saving=tech,,ener,tech,tech,,70,92,130,110,40,59,110,76,53,true,false,false,true,,ener+tech+tech,false
+gen1=- gen2=ener storage=tech saving=link,,ener,tech,link,,65,91,130,105,40,85,115,90,44,false,false,false,true,,ener+tech+link,false
+gen1=- gen2=ener storage=tech saving=coin,,ener,tech,coin,,60,91,130,110,40,63,117,81,49,false,false,false,true,,ener+tech+coin,false
+gen1=- gen2=ener storage=link saving=-,,ener,link,,,45,90,130,90,40,70,130,90,44,false,false,false,true,,ener+link,false
+gen1=- gen2=ener storage=link saving=tech,,ener,link,tech,,65,92,130,90,40,59,110,76,53,false,false,false,true,,ener+link+tech,false
+gen1=- gen2=ener storage=link saving=link,,ener,link,link,,60,91,130,90,40,85,115,90,44,true,false,false,true,,ener+link+link,false
+gen1=- gen2=ener storage=link saving=coin,,ener,link,coin,,55,91,130,90,40,63,117,81,49,false,false,false,true,,ener+link+coin,false
+gen1=- gen2=aqua storage=- saving=-,,aqua,,,,30,84,80,80,80,70,130,90,62,false,false,false,true,,aqua,false
+gen1=- gen2=aqua storage=- saving=tech,,aqua,,tech,,50,86,80,80,80,59,110,76,73,false,false,false,true,,aqua+tech,false
+gen1=- gen2=aqua storage=- saving=link,,aqua,,link,,45,85,80,80,80,85,115,90,70,false,false,false,true,,aqua+link,false
+gen1=- gen2=aqua storage=- saving=coin,,aqua,,coin,,40,85,80,80,80,63,117,81,68,false,false,false,true,,aqua+coin,false
+gen1=- gen2=aqua storage=tech saving=-,,aqua,tech,,,55,84,80,90,80,70,130,90,69,false,false,false,true,,aqua+tech,false
+gen1=- gen2=aqua storage=tech saving=tech,,aqua,tech,tech,,75,86,80,101,80,59,110,76,92,true,false,false,true,,aqua+tech+tech,false
+gen1=- gen2=aqua storage=tech saving=link,,aqua,tech,link,,70,85,80,80,80,85,115,90,70,false,false,false,true,,aqua+tech+link,false
+gen1=- gen2=aqua storage=tech saving=coin,,aqua,tech,coin,,65,85,80,97,80,63,117,81,83,false,false,false,true,,aqua+tech+coin,false
+gen1=- gen2=aqua storage=link saving=-,,aqua,link,,,50,84,80,90,80,70,130,90,69,false,false,false,true,,aqua+link,false
+gen1=- gen2=aqua storage=link saving=tech,,aqua,link,tech,,70,86,80,101,80,59,110,76,92,false,false,false,true,,aqua+link+tech,false
+gen1=- gen2=aqua storage=link saving=link,,aqua,link,link,,65,85,80,80,80,85,115,90,70,true,false,false,true,,aqua+link+link,false
+gen1=- gen2=aqua storage=link saving=coin,,aqua,link,coin,,60,85,80,97,80,63,117,81,83,false,false,false,true,,aqua+link+coin,false
+gen1=- gen2=gear storage=- saving=-,,gear,,,,30,88,70,80,90,70,130,90,62,false,false,false,true,,gear,false
+gen1=- gen2=gear storage=- saving=tech,,gear,,tech,,50,90,70,80,90,59,110,76,73,false,false,false,true,,gear+tech,false
+gen1=- gen2=gear storage=- saving=link,,gear,,link,,45,89,70,80,90,85,115,90,70,false,false,false,true,,gear+link,false
+gen1=- gen2=gear storage=- saving=coin,,gear,,coin,,40,89,70,80,90,63,117,81,68,false,false,false,true,,gear+coin,false
+gen1=- gen2=gear storage=tech saving=-,,gear,tech,,,55,88,70,80,90,70,130,90,62,false,false,false,true,,gear+tech,false
+gen1=- gen2=gear storage=tech saving=tech,,gear,tech,tech,,75,90,70,91,90,59,110,76,83,true,false,false,true,,gear+tech+tech,false
+gen1=- gen2=gear storage=tech saving=link,,gear,tech,link,,70,89,70,80,90,85,115,90,70,false,false,false,true,,gear+tech+link,false
+gen1=- gen2=gear storage=tech saving=coin,,gear,tech,coin,,65,89,70,87,90,63,117,81,74,false,false,false,true,,gear+tech+coin,false
+gen1=- gen2=gear storage=link saving=-,,gear,link,,,50,88,70,80,90,70,130,90,62,false,false,false,true,,gear+link,false
+gen1=- gen2=gear storage=link saving=tech,,gear,link,tech,,70,90,70,91,90,59,110,76,83,false,false,false,true,,gear+link+tech,false
+gen1=- gen2=gear storage=link saving=link,,gear,link,link,,65,89,70,80,90,85,115,90,70,true,false,false,true,,gear+link+link,false
+gen1=- gen2=gear storage=link saving=coin,,gear,link,coin,,60,89,70,87,90,63,117,81,74,false,false,false,true,,gear+link+coin,false
+gen1=ener gen2=- storage=- saving=-,ener,,,,,25,90,130,60,40,70,130,90,44,false,false,false,true,,ener,false
+gen1=ener gen2=- storage=- saving=tech,ener,,,tech,,45,92,130,60,40,59,110,76,53,false,false,false,true,,ener+tech,false
+gen1=ener gen2=- storage=- saving=link,ener,,,link,,40,91,130,60,40,85,115,90,44,false,false,false,true,,ener+link,false
+gen1=ener gen2=- storage=- saving=coin,ener,,,coin,,35,91,130,60,40,63,117,81,49,false,false,false,true,,ener+coin,false
+gen1=ener gen2=- storage=tech saving=-,ener,,tech,,,50,90,130,110,40,70,130,90,44,false,false,false,true,,ener+tech,false
+gen1=ener gen2=- storage=tech saving=tech,ener,,tech,tech,,70,92,130,110,40,59,110,76,53,true,false,false,true,,ener+tech+tech,false
+gen1=ener gen2=- storage=tech saving=link,ener,,tech,link,,65,91,130,105,40,85,115,90,44,false,false,false,true,,ener+tech+link,false
+gen1=ener gen2=- storage=tech saving=coin,ener,,tech,coin,,60,91,130,110,40,63,117,81,49,false,false,false,true,,ener+tech+coin,false
+gen1=ener gen2=- storage=link saving=-,ener,,link,,,45,90,130,90,40,70,130,90,44,false,false,false,true,,ener+link,false
+gen1=ener gen2=- storage=link saving=tech,ener,,link,tech,,65,92,130,90,40,59,110,76,53,false,false,false,true,,ener+link+tech,false
+gen1=ener gen2=- storage=link saving=link,ener,,link,link,,60,91,130,90,40,85,115,90,44,true,false,false,true,,ener+link+link,false
+gen1=ener gen2=- storage=link saving=coin,ener,,link,coin,,55,91,130,90,40,63,117,81,49,false,false,false,true,,ener+link+coin,false
+gen1=ener gen2=ener storage=- saving=-,ener,ener,,,,25,90,130,60,40,70,130,90,44,true,false,false,true,,ener+ener,false
+gen1=ener gen2=ener storage=- saving=tech,ener,ener,,tech,,45,92,130,60,40,59,110,76,53,true,false,false,true,,ener+ener+tech,false
+gen1=ener gen2=ener storage=- saving=link,ener,ener,,link,,40,91,130,60,40,85,115,90,44,true,false,false,true,,ener+ener+link,false
+gen1=ener gen2=ener storage=- saving=coin,ener,ener,,coin,,35,91,130,60,40,63,117,81,49,true,false,false,true,,ener+ener+coin,false
+gen1=ener gen2=ener storage=tech saving=-,ener,ener,tech,,,50,90,130,110,40,70,130,90,44,true,false,false,true,,ener+ener+tech,false
+gen1=ener gen2=ener storage=tech saving=tech,ener,ener,tech,tech,,70,92,130,110,40,59,110,76,53,true,false,false,true,,ener+ener+tech+tech,false
+gen1=ener gen2=ener storage=tech saving=link,ener,ener,tech,link,,65,91,130,105,40,85,115,90,44,true,false,false,true,,ener+ener+tech+link,false
+gen1=ener gen2=ener storage=tech saving=coin,ener,ener,tech,coin,,60,91,130,110,40,63,117,81,49,true,false,false,true,,ener+ener+tech+coin,false
+gen1=ener gen2=ener storage=link saving=-,ener,ener,link,,,45,90,130,90,40,70,130,90,44,true,false,false,true,,ener+ener+link,false
+gen1=ener gen2=ener storage=link saving=tech,ener,ener,link,tech,,65,92,130,90,40,59,110,76,53,true,false,false,true,,ener+ener+link+tech,false
+gen1=ener gen2=ener storage=link saving=link,ener,ener,link,link,,60,91,130,90,40,85,115,90,44,true,false,false,true,,ener+ener+link+link,false
+gen1=ener gen2=ener storage=link saving=coin,ener,ener,link,coin,,55,91,130,90,40,63,117,81,49,true,false,false,true,,ener+ener+link+coin,false
+gen1=ener gen2=aqua storage=- saving=-,ener,aqua,,,gen1=aqua gen2=ener,55,84,170,100,80,70,130,90,77,false,false,false,true,,ener+aqua,false
+gen1=ener gen2=aqua storage=- saving=tech,ener,aqua,,tech,gen1=aqua gen2=ener,75,86,170,100,80,59,110,76,91,false,false,false,true,,ener+aqua+tech,false
+gen1=ener gen2=aqua storage=- saving=link,ener,aqua,,link,gen1=aqua gen2=ener,70,85,170,100,80,85,115,90,87,false,false,false,true,,ener+aqua+link,false
+gen1=ener gen2=aqua storage=- saving=coin,ener,aqua,,coin,gen1=aqua gen2=ener,65,85,170,100,80,63,117,81,85,false,false,false,true,,ener+aqua+coin,false
+gen1=ener gen2=aqua storage=tech saving=-,ener,aqua,tech,,gen1=aqua gen2=ener,80,84,170,130,90,70,130,90,100,false,false,true,true,,ener+aqua+tech,false
+gen1=ener gen2=aqua storage=tech saving=tech,ener,aqua,tech,tech,gen1=aqua gen2=ener,100,86,170,110,80,59,110,76,100,true,false,false,true,,ener+aqua+tech+tech,false
+gen1=ener gen2=aqua storage=tech saving=link,ener,aqua,tech,link,gen1=aqua gen2=ener,95,85,170,115,90,85,115,90,100,false,false,true,true,,ener+aqua+tech+link,false
+gen1=ener gen2=aqua storage=tech saving=coin,ener,aqua,tech,coin,gen1=aqua gen2=ener,90,85,170,117,81,63,117,81,100,false,false,true,true,,ener+aqua+tech+coin,false
+gen1=ener gen2=aqua storage=link saving=-,ener,aqua,link,,gen1=aqua gen2=ener,75,84,170,130,80,70,130,90,89,false,false,false,true,,ener+aqua+link,false
+gen1=ener gen2=aqua storage=link saving=tech,ener,aqua,link,tech,gen1=aqua gen2=ener,95,86,170,110,80,59,110,76,100,false,false,true,true,,ener+aqua+link+tech,false
+gen1=ener gen2=aqua storage=link saving=link,ener,aqua,link,link,gen1=aqua gen2=ener,90,85,170,115,90,85,115,90,100,true,false,false,true,,ener+aqua+link+link,false
+gen1=ener gen2=aqua storage=link saving=coin,ener,aqua,link,coin,gen1=aqua gen2=ener,85,85,170,117,81,63,117,81,100,false,false,true,true,,ener+aqua+link+coin,false
+gen1=ener gen2=gear storage=- saving=-,ener,gear,,,,55,88,160,100,90,70,130,90,77,false,false,false,true,,ener+gear,false
+gen1=ener gen2=gear storage=- saving=tech,ener,gear,,tech,,75,90,160,100,90,59,110,76,91,false,false,false,true,,ener+gear+tech,false
+gen1=ener gen2=gear storage=- saving=link,ener,gear,,link,,70,89,160,100,90,85,115,90,87,false,false,false,true,,ener+gear+link,false
+gen1=ener gen2=gear storage=- saving=coin,ener,gear,,coin,,65,89,160,100,90,63,117,81,85,false,false,false,true,,ener+gear+coin,false
+gen1=ener gen2=gear storage=tech saving=-,ener,gear,tech,,,80,88,160,130,90,70,130,90,100,false,false,true,true,gen1=ener gen2=gear storage=link saving=-,ener+gear+tech,true
+gen1=ener gen2=gear storage=tech saving=tech,ener,gear,tech,tech,,100,90,160,110,90,59,110,76,100,true,false,false,true,,ener+gear+tech+tech,false
+gen1=ener gen2=gear storage=tech saving=link,ener,gear,tech,link,,95,89,160,115,90,85,115,90,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=coin,ener+gear+tech+link,false
+gen1=ener gen2=gear storage=tech saving=coin,ener,gear,tech,coin,,90,89,160,117,90,63,117,81,100,false,false,true,true,gen1=ener gen2=gear storage=link saving=coin,ener+gear+tech+coin,false
+gen1=ener gen2=gear storage=link saving=-,ener,gear,link,,,75,88,160,130,90,70,130,90,100,false,false,true,true,,ener+gear+link,true
+gen1=ener gen2=gear storage=link saving=tech,ener,gear,link,tech,,95,90,160,110,90,59,110,76,100,false,false,true,true,,ener+gear+link+tech,false
+gen1=ener gen2=gear storage=link saving=link,ener,gear,link,link,,90,89,160,115,90,85,115,90,100,true,false,false,true,,ener+gear+link+link,false
+gen1=ener gen2=gear storage=link saving=coin,ener,gear,link,coin,,85,89,160,117,90,63,117,81,100,false,false,true,true,,ener+gear+link+coin,false
+gen1=aqua gen2=- storage=- saving=-,aqua,,,,,30,84,80,80,80,70,130,90,62,false,false,false,true,,aqua,false
+gen1=aqua gen2=- storage=- saving=tech,aqua,,,tech,,50,86,80,80,80,59,110,76,73,false,false,false,true,,aqua+tech,false
+gen1=aqua gen2=- storage=- saving=link,aqua,,,link,,45,85,80,80,80,85,115,90,70,false,false,false,true,,aqua+link,false
+gen1=aqua gen2=- storage=- saving=coin,aqua,,,coin,,40,85,80,80,80,63,117,81,68,false,false,false,true,,aqua+coin,false
+gen1=aqua gen2=- storage=tech saving=-,aqua,,tech,,,55,84,80,90,80,70,130,90,69,false,false,false,true,,aqua+tech,false
+gen1=aqua gen2=- storage=tech saving=tech,aqua,,tech,tech,,75,86,80,101,80,59,110,76,92,true,false,false,true,,aqua+tech+tech,false
+gen1=aqua gen2=- storage=tech saving=link,aqua,,tech,link,,70,85,80,80,80,85,115,90,70,false,false,false,true,,aqua+tech+link,false
+gen1=aqua gen2=- storage=tech saving=coin,aqua,,tech,coin,,65,85,80,97,80,63,117,81,83,false,false,false,true,,aqua+tech+coin,false
+gen1=aqua gen2=- storage=link saving=-,aqua,,link,,,50,84,80,90,80,70,130,90,69,false,false,false,true,,aqua+link,false
+gen1=aqua gen2=- storage=link saving=tech,aqua,,link,tech,,70,86,80,101,80,59,110,76,92,false,false,false,true,,aqua+link+tech,false
+gen1=aqua gen2=- storage=link saving=link,aqua,,link,link,,65,85,80,80,80,85,115,90,70,true,false,false,true,,aqua+link+link,false
+gen1=aqua gen2=- storage=link saving=coin,aqua,,link,coin,,60,85,80,97,80,63,117,81,83,false,false,false,true,,aqua+link+coin,false
+gen1=aqua gen2=ener storage=- saving=-,aqua,ener,,,,55,84,170,100,80,70,130,90,77,false,false,false,true,,aqua+ener,false
+gen1=aqua gen2=ener storage=- saving=tech,aqua,ener,,tech,,75,86,170,100,80,59,110,76,91,false,false,false,true,,aqua+ener+tech,false
+gen1=aqua gen2=ener storage=- saving=link,aqua,ener,,link,,70,85,170,100,80,85,115,90,87,false,false,false,true,,aqua+ener+link,false
+gen1=aqua gen2=ener storage=- saving=coin,aqua,ener,,coin,,65,85,170,100,80,63,117,81,85,false,false,false,true,,aqua+ener+coin,false
+gen1=aqua gen2=ener storage=tech saving=-,aqua,ener,tech,,,80,84,170,130,90,70,130,90,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+ener+tech,true
+gen1=aqua gen2=ener storage=tech saving=tech,aqua,ener,tech,tech,,100,86,170,110,80,59,110,76,100,true,false,false,true,,aqua+ener+tech+tech,false
+gen1=aqua gen2=ener storage=tech saving=link,aqua,ener,tech,link,,95,85,170,115,90,85,115,90,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+ener+tech+link,false
+gen1=aqua gen2=ener storage=tech saving=coin,aqua,ener,tech,coin,,90,85,170,117,81,63,117,81,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+ener+tech+coin,false
+gen1=aqua gen2=ener storage=link saving=-,aqua,ener,link,,,75,84,170,130,80,70,130,90,89,false,false,false,true,,aqua+ener+link,false
+gen1=aqua gen2=ener storage=link saving=tech,aqua,ener,link,tech,,95,86,170,110,80,59,110,76,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+ener+link+tech,true
+gen1=aqua gen2=ener storage=link saving=link,aqua,ener,link,link,,90,85,170,115,90,85,115,90,100,true,false,false,true,,aqua+ener+link+link,false
+gen1=aqua gen2=ener storage=link saving=coin,aqua,ener,link,coin,,85,85,170,117,81,63,117,81,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+ener+link+coin,true
+gen1=aqua gen2=aqua storage=- saving=-,aqua,aqua,,,,30,84,80,80,80,70,130,90,62,true,false,false,true,,aqua+aqua,false
+gen1=aqua gen2=aqua storage=- saving=tech,aqua,aqua,,tech,,50,86,80,80,80,59,110,76,73,true,false,false,true,,aqua+aqua+tech,false
+gen1=aqua gen2=aqua storage=- saving=link,aqua,aqua,,link,,45,85,80,80,80,85,115,90,70,true,false,false,true,,aqua+aqua+link,false
+gen1=aqua gen2=aqua storage=- saving=coin,aqua,aqua,,coin,,40,85,80,80,80,63,117,81,68,true,false,false,true,,aqua+aqua+coin,false
+gen1=aqua gen2=aqua storage=tech saving=-,aqua,aqua,tech,,,55,84,80,90,80,70,130,90,69,true,false,false,true,,aqua+aqua+tech,false
+gen1=aqua gen2=aqua storage=tech saving=tech,aqua,aqua,tech,tech,,75,86,80,101,80,59,110,76,92,true,false,false,true,,aqua+aqua+tech+tech,false
+gen1=aqua gen2=aqua storage=tech saving=link,aqua,aqua,tech,link,,70,85,80,80,80,85,115,90,70,true,false,false,true,,aqua+aqua+tech+link,false
+gen1=aqua gen2=aqua storage=tech saving=coin,aqua,aqua,tech,coin,,65,85,80,97,80,63,117,81,83,true,false,false,true,,aqua+aqua+tech+coin,false
+gen1=aqua gen2=aqua storage=link saving=-,aqua,aqua,link,,,50,84,80,90,80,70,130,90,69,true,false,false,true,,aqua+aqua+link,false
+gen1=aqua gen2=aqua storage=link saving=tech,aqua,aqua,link,tech,,70,86,80,101,80,59,110,76,92,true,false,false,true,,aqua+aqua+link+tech,false
+gen1=aqua gen2=aqua storage=link saving=link,aqua,aqua,link,link,,65,85,80,80,80,85,115,90,70,true,false,false,true,,aqua+aqua+link+link,false
+gen1=aqua gen2=aqua storage=link saving=coin,aqua,aqua,link,coin,,60,85,80,97,80,63,117,81,83,true,false,false,true,,aqua+aqua+link+coin,false
+gen1=aqua gen2=gear storage=- saving=-,aqua,gear,,,,60,82,110,120,130,70,130,90,92,false,false,false,true,,aqua+gear,false
+gen1=aqua gen2=gear storage=- saving=tech,aqua,gear,,tech,,80,84,110,120,130,59,110,76,109,false,false,true,true,,aqua+gear+tech,true
+gen1=aqua gen2=gear storage=- saving=link,aqua,gear,,link,,75,83,110,120,130,85,115,90,104,false,false,true,true,,aqua+gear+link,true
+gen1=aqua gen2=gear storage=- saving=coin,aqua,gear,,coin,,70,83,110,120,130,63,117,81,103,false,false,true,true,,aqua+gear+coin,true
+gen1=aqua gen2=gear storage=tech saving=-,aqua,gear,tech,,,85,82,110,130,130,70,130,90,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+gear+tech,true
+gen1=aqua gen2=gear storage=tech saving=tech,aqua,gear,tech,tech,,105,84,110,120,130,59,110,76,109,true,false,false,true,,aqua+gear+tech+tech,false
+gen1=aqua gen2=gear storage=tech saving=link,aqua,gear,tech,link,,100,83,110,120,130,85,115,90,104,false,false,true,true,gen1=aqua gen2=gear storage=- saving=tech,aqua+gear+tech+link,false
+gen1=aqua gen2=gear storage=tech saving=coin,aqua,gear,tech,coin,,95,83,110,120,130,63,117,81,103,false,false,true,true,gen1=aqua gen2=gear storage=- saving=tech,aqua+gear+tech+coin,false
+gen1=aqua gen2=gear storage=link saving=-,aqua,gear,link,,,80,82,110,130,130,70,130,90,100,false,false,true,true,gen1=ener gen2=gear storage=tech saving=-,aqua+gear+link,true
+gen1=aqua gen2=gear storage=link saving=tech,aqua,gear,link,tech,,100,84,110,120,130,59,110,76,109,false,false,true,true,gen1=aqua gen2=gear storage=- saving=tech,aqua+gear+link+tech,false
+gen1=aqua gen2=gear storage=link saving=link,aqua,gear,link,link,,95,83,110,120,130,85,115,90,104,true,false,false,true,,aqua+gear+link+link,false
+gen1=aqua gen2=gear storage=link saving=coin,aqua,gear,link,coin,,90,83,110,120,130,63,117,81,103,false,false,true,true,gen1=aqua gen2=gear storage=- saving=tech,aqua+gear+link+coin,false
+gen1=gear gen2=- storage=- saving=-,gear,,,,,30,88,70,80,90,70,130,90,62,false,false,false,true,,gear,false
+gen1=gear gen2=- storage=- saving=tech,gear,,,tech,,50,90,70,80,90,59,110,76,73,false,false,false,true,,gear+tech,false
+gen1=gear gen2=- storage=- saving=link,gear,,,link,,45,89,70,80,90,85,115,90,70,false,false,false,true,,gear+link,false
+gen1=gear gen2=- storage=- saving=coin,gear,,,coin,,40,89,70,80,90,63,117,81,68,false,false,false,true,,gear+coin,false
+gen1=gear gen2=- storage=tech saving=-,gear,,tech,,,55,88,70,80,90,70,130,90,62,false,false,false,true,,gear+tech,false
+gen1=gear gen2=- storage=tech saving=tech,gear,,tech,tech,,75,90,70,91,90,59,110,76,83,true,false,false,true,,gear+tech+tech,false
+gen1=gear gen2=- storage=tech saving=link,gear,,tech,link,,70,89,70,80,90,85,115,90,70,false,false,false,true,,gear+tech+link,false
+gen1=gear gen2=- storage=tech saving=coin,gear,,tech,coin,,65,89,70,87,90,63,117,81,74,false,false,false,true,,gear+tech+coin,false
+gen1=gear gen2=- storage=link saving=-,gear,,link,,,50,88,70,80,90,70,130,90,62,false,false,false,true,,gear+link,false
+gen1=gear gen2=- storage=link saving=tech,gear,,link,tech,,70,90,70,91,90,59,110,76,83,false,false,false,true,,gear+link+tech,false
+gen1=gear gen2=- storage=link saving=link,gear,,link,link,,65,89,70,80,90,85,115,90,70,true,false,false,true,,gear+link+link,false
+gen1=gear gen2=- storage=link saving=coin,gear,,link,coin,,60,89,70,87,90,63,117,81,74,false,false,false,true,,gear+link+coin,false
+gen1=gear gen2=ener storage=- saving=-,gear,ener,,,gen1=ener gen2=gear,55,88,160,100,90,70,130,90,77,false,false,false,true,,gear+ener,false
+gen1=gear gen2=ener storage=- saving=tech,gear,ener,,tech,gen1=ener gen2=gear,75,90,160,100,90,59,110,76,91,false,false,false,true,,gear+ener+tech,false
+gen1=gear gen2=ener storage=- saving=link,gear,ener,,link,gen1=ener gen2=gear,70,89,160,100,90,85,115,90,87,false,false,false,true,,gear+ener+link,false
+gen1=gear gen2=ener storage=- saving=coin,gear,ener,,coin,gen1=ener gen2=gear,65,89,160,100,90,63,117,81,85,false,false,false,true,,gear+ener+coin,false
+gen1=gear gen2=ener storage=tech saving=-,gear,ener,tech,,gen1=ener gen2=gear,80,88,160,130,90,70,130,90,100,false,false,true,true,,gear+ener+tech,false
+gen1=gear gen2=ener storage=tech saving=tech,gear,ener,tech,tech,gen1=ener gen2=gear,100,90,160,110,90,59,110,76,100,true,false,false,true,,gear+ener+tech+tech,false
+gen1=gear gen2=ener storage=tech saving=link,gear,ener,tech,link,gen1=ener gen2=gear,95,89,160,115,90,85,115,90,100,false,false,true,true,,gear+ener+tech+link,false
+gen1=gear gen2=ener storage=tech saving=coin,gear,ener,tech,coin,gen1=ener gen2=gear,90,89,160,117,90,63,117,81,100,false,false,true,true,,gear+ener+tech+coin,false
+gen1=gear gen2=ener storage=link saving=-,gear,ener,link,,gen1=ener gen2=gear,75,88,160,130,90,70,130,90,100,false,false,true,true,,gear+ener+link,false
+gen1=gear gen2=ener storage=link saving=tech,gear,ener,link,tech,gen1=ener gen2=gear,95,90,160,110,90,59,110,76,100,false,false,true,true,,gear+ener+link+tech,false
+gen1=gear gen2=ener storage=link saving=link,gear,ener,link,link,gen1=ener gen2=gear,90,89,160,115,90,85,115,90,100,true,false,false,true,,gear+ener+link+link,false
+gen1=gear gen2=ener storage=link saving=coin,gear,ener,link,coin,gen1=ener gen2=gear,85,89,160,117,90,63,117,81,100,false,false,true,true,,gear+ener+link+coin,false
+gen1=gear gen2=aqua storage=- saving=-,gear,aqua,,,gen1=aqua gen2=gear,60,82,110,120,130,70,130,90,92,false,false,false,true,,gear+aqua,false
+gen1=gear gen2=aqua storage=- saving=tech,gear,aqua,,tech,gen1=aqua gen2=gear,80,84,110,120,130,59,110,76,109,false,false,true,true,,gear+aqua+tech,false
+gen1=gear gen2=aqua storage=- saving=link,gear,aqua,,link,gen1=aqua gen2=gear,75,83,110,120,130,85,115,90,104,false,false,true,true,,gear+aqua+link,false
+gen1=gear gen2=aqua storage=- saving=coin,gear,aqua,,coin,gen1=aqua gen2=gear,70,83,110,120,130,63,117,81,103,false,false,true,true,,gear+aqua+coin,false
+gen1=gear gen2=aqua storage=tech saving=-,gear,aqua,tech,,gen1=aqua gen2=gear,85,82,110,130,130,70,130,90,100,false,false,true,true,,gear+aqua+tech,false
+gen1=gear gen2=aqua storage=tech saving=tech,gear,aqua,tech,tech,gen1=aqua gen2=gear,105,84,110,120,130,59,110,76,109,true,false,false,true,,gear+aqua+tech+tech,false
+gen1=gear gen2=aqua storage=tech saving=link,gear,aqua,tech,link,gen1=aqua gen2=gear,100,83,110,120,130,85,115,90,104,false,false,true,true,,gear+aqua+tech+link,false
+gen1=gear gen2=aqua storage=tech saving=coin,gear,aqua,tech,coin,gen1=aqua gen2=gear,95,83,110,120,130,63,117,81,103,false,false,true,true,,gear+aqua+tech+coin,false
+gen1=gear gen2=aqua storage=link saving=-,gear,aqua,link,,gen1=aqua gen2=gear,80,82,110,130,130,70,130,90,100,false,false,true,true,,gear+aqua+link,false
+gen1=gear gen2=aqua storage=link saving=tech,gear,aqua,link,tech,gen1=aqua gen2=gear,100,84,110,120,130,59,110,76,109,false,false,true,true,,gear+aqua+link+tech,false
+gen1=gear gen2=aqua storage=link saving=link,gear,aqua,link,link,gen1=aqua gen2=gear,95,83,110,120,130,85,115,90,104,true,false,false,true,,gear+aqua+link+link,false
+gen1=gear gen2=aqua storage=link saving=coin,gear,aqua,link,coin,gen1=aqua gen2=gear,90,83,110,120,130,63,117,81,103,false,false,true,true,,gear+aqua+link+coin,false
+gen1=gear gen2=gear storage=- saving=-,gear,gear,,,,30,88,70,80,90,70,130,90,62,true,false,false,true,,gear+gear,false
+gen1=gear gen2=gear storage=- saving=tech,gear,gear,,tech,,50,90,70,80,90,59,110,76,73,true,false,false,true,,gear+gear+tech,false
+gen1=gear gen2=gear storage=- saving=link,gear,gear,,link,,45,89,70,80,90,85,115,90,70,true,false,false,true,,gear+gear+link,false
+gen1=gear gen2=gear storage=- saving=coin,gear,gear,,coin,,40,89,70,80,90,63,117,81,68,true,false,false,true,,gear+gear+coin,false
+gen1=gear gen2=gear storage=tech saving=-,gear,gear,tech,,,55,88,70,80,90,70,130,90,62,true,false,false,true,,gear+gear+tech,false
+gen1=gear gen2=gear storage=tech saving=tech,gear,gear,tech,tech,,75,90,70,91,90,59,110,76,83,true,false,false,true,,gear+gear+tech+tech,false
+gen1=gear gen2=gear storage=tech saving=link,gear,gear,tech,link,,70,89,70,80,90,85,115,90,70,true,false,false,true,,gear+gear+tech+link,false
+gen1=gear gen2=gear storage=tech saving=coin,gear,gear,tech,coin,,65,89,70,87,90,63,117,81,74,true,false,false,true,,gear+gear+tech+coin,false
+gen1=gear gen2=gear storage=link saving=-,gear,gear,link,,,50,88,70,80,90,70,130,90,62,true,false,false,true,,gear+gear+link,false
+gen1=gear gen2=gear storage=link saving=tech,gear,gear,link,tech,,70,90,70,91,90,59,110,76,83,true,false,false,true,,gear+gear+link+tech,false
+gen1=gear gen2=gear storage=link saving=link,gear,gear,link,link,,65,89,70,80,90,85,115,90,70,true,false,false,true,,gear+gear+link+link,false
+gen1=gear gen2=gear storage=link saving=coin,gear,gear,link,coin,,60,89,70,87,90,63,117,81,74,true,false,false,true,,gear+gear+link+coin,false

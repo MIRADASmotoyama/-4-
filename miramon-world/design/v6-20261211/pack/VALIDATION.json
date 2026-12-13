@@ -1,0 +1,1979 @@
+{
+  "s1": {
+    "total": 27,
+    "success": 18,
+    "variant_success": 6,
+    "examples": [
+      {
+        "actions": [
+          "agri",
+          "friz",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "stored": 10,
+          "sent": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "friz",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "friz",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "stored": 10,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "friz",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "friz",
+          "resident_truck"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "stored": 10,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "friz"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "resident_store",
+          "logi"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 10,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "resident_store",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 10,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "resident_store",
+          "resident_truck"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 10,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "friz",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "stored": 10,
+          "sent": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "friz",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "friz",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "stored": 10,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "friz",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "friz",
+          "resident_truck"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "stored": 10,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "friz"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "resident_store",
+          "logi"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 10,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "resident_store",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 10,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "resident_store",
+          "resident_truck"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 10,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua"
+        ]
+      },
+      {
+        "actions": [
+          "resident_farm",
+          "friz",
+          "logi"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 8,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "friz",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "resident_farm",
+          "friz",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 8,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "friz",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "resident_farm",
+          "friz",
+          "resident_truck"
+        ],
+        "cost": 6,
+        "metrics": {
+          "made": 8,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "friz"
+        ]
+      },
+      {
+        "actions": [
+          "resident_farm",
+          "ener",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 8,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "resident_farm",
+          "ener",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 8,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "resident_farm",
+          "ener",
+          "resident_truck"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 8,
+          "stored": 8,
+          "sent": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener"
+        ]
+      }
+    ]
+  },
+  "s2": {
+    "total": 27,
+    "success": 21,
+    "variant_success": 17,
+    "examples": [
+      {
+        "actions": [
+          "aqua",
+          "gear",
+          "resident_reuse"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 12,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "dro",
+          "agri"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 11,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "dro",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "dro",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 11,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "dro",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "dro",
+          "resident_reuse"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 11,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "dro"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "resident_pipe",
+          "agri"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 10,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "resident_pipe",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 10,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "aqua",
+          "resident_pipe",
+          "resident_reuse"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 10,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua"
+        ]
+      },
+      {
+        "actions": [
+          "resident_filter",
+          "gear",
+          "agri"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 8,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "resident_filter",
+          "gear",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 8,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "resident_filter",
+          "gear",
+          "resident_reuse"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 8,
+          "homes": 4,
+          "nonhome": 4,
+          "total": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "resident_filter",
+          "dro",
+          "agri"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 7,
+          "homes": 4,
+          "nonhome": 4,
+          "total": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "dro",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "resident_filter",
+          "dro",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 7,
+          "homes": 4,
+          "nonhome": 4,
+          "total": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "dro",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "gear",
+          "agri"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 10,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "gear",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "gear",
+          "tech"
+        ],
+        "cost": 7,
+        "metrics": {
+          "safe_delivered": 10,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "gear",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "gear",
+          "resident_reuse"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 10,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "dro",
+          "agri"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 9,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "dro",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "dro",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 9,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "dro",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "dro",
+          "resident_reuse"
+        ],
+        "cost": 5,
+        "metrics": {
+          "safe_delivered": 9,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "dro"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "resident_pipe",
+          "agri"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 8,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "resident_pipe",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "safe_delivered": 8,
+          "homes": 4,
+          "nonhome": 5,
+          "total": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "resident_pipe",
+          "resident_reuse"
+        ],
+        "cost": 5,
+        "metrics": {
+          "safe_delivered": 8,
+          "homes": 4,
+          "nonhome": 4,
+          "total": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener"
+        ]
+      }
+    ]
+  },
+  "s3": {
+    "total": 27,
+    "success": 7,
+    "variant_success": 7,
+    "examples": [
+      {
+        "actions": [
+          "ener",
+          "link",
+          "logi"
+        ],
+        "cost": 6,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 8,
+              "demand": 7,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 4,
+              "demand": 4,
+              "stored": 1,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "link",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "link",
+          "resident_shift"
+        ],
+        "cost": 6,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 8,
+              "demand": 6,
+              "stored": 2,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 6,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 4,
+              "demand": 4,
+              "stored": 1,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "resident_batt",
+          "tech"
+        ],
+        "cost": 6,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 8,
+              "demand": 7,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 4,
+              "demand": 4,
+              "stored": 1,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "resident_batt",
+          "logi"
+        ],
+        "cost": 5,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 8,
+              "demand": 7,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 4,
+              "demand": 4,
+              "stored": 1,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "ener",
+          "resident_batt",
+          "resident_shift"
+        ],
+        "cost": 5,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 5,
+              "demand": 5,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 8,
+              "demand": 6,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 6,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 4,
+              "demand": 4,
+              "stored": 0,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "gear",
+          "resident_batt",
+          "logi"
+        ],
+        "cost": 6,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 6,
+              "demand": 5,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 6,
+              "demand": 7,
+              "stored": 0,
+              "shortage": 0
+            },
+            {
+              "generation": 6,
+              "demand": 5,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 4,
+              "stored": 1,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "gear",
+          "resident_batt",
+          "resident_shift"
+        ],
+        "cost": 6,
+        "metrics": {
+          "periods": [
+            {
+              "generation": 6,
+              "demand": 5,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 6,
+              "demand": 6,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 6,
+              "demand": 6,
+              "stored": 1,
+              "shortage": 0
+            },
+            {
+              "generation": 5,
+              "demand": 4,
+              "stored": 1,
+              "shortage": 0
+            }
+          ],
+          "shortage": 0,
+          "hospital_shortage": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear"
+        ]
+      }
+    ]
+  },
+  "s4": {
+    "total": 27,
+    "success": 11,
+    "variant_success": 10,
+    "examples": [
+      {
+        "actions": [
+          "coin",
+          "logi",
+          "tech_sort"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 6,
+          "processed": 6,
+          "remaining": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "logi",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "logi",
+          "resident_sort"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "dro",
+          "gear"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 6,
+          "processed": 6,
+          "remaining": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "dro",
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "dro",
+          "tech_sort"
+        ],
+        "cost": 6,
+        "metrics": {
+          "generated": 6,
+          "processed": 6,
+          "remaining": 0
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "dro",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "dro",
+          "resident_sort"
+        ],
+        "cost": 6,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "dro"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "resident_collect",
+          "gear"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "resident_collect",
+          "tech_sort"
+        ],
+        "cost": 6,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin",
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "coin",
+          "resident_collect",
+          "resident_sort"
+        ],
+        "cost": 6,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "coin"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "dro",
+          "resident_sort"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "dro"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "resident_collect",
+          "resident_sort"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 6,
+          "processed": 5,
+          "remaining": 1
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech"
+        ]
+      },
+      {
+        "actions": [
+          "resident_bins",
+          "logi",
+          "gear"
+        ],
+        "cost": 7,
+        "metrics": {
+          "generated": 9,
+          "processed": 7,
+          "remaining": 2
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "logi",
+          "gear"
+        ]
+      }
+    ]
+  },
+  "s5": {
+    "total": 27,
+    "success": 8,
+    "variant_success": 4,
+    "examples": [
+      {
+        "actions": [
+          "gear",
+          "dro",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "inspected": 9,
+          "shipped": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "dro",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "gear",
+          "dro",
+          "link"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "inspected": 9,
+          "shipped": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "dro",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "gear",
+          "resident_inspect",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "inspected": 8,
+          "shipped": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "gear",
+          "resident_inspect",
+          "link"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 10,
+          "inspected": 8,
+          "shipped": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "dro",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 9,
+          "inspected": 9,
+          "shipped": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "dro",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "dro",
+          "link"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 9,
+          "inspected": 9,
+          "shipped": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "dro",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "resident_inspect",
+          "logi"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 9,
+          "inspected": 8,
+          "shipped": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "logi"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "resident_inspect",
+          "link"
+        ],
+        "cost": 7,
+        "metrics": {
+          "made": 9,
+          "inspected": 8,
+          "shipped": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "link"
+        ]
+      }
+    ]
+  },
+  "s6": {
+    "total": 27,
+    "success": 4,
+    "variant_success": 4,
+    "examples": [
+      {
+        "actions": [
+          "link",
+          "resident_boat",
+          "friz"
+        ],
+        "cost": 7,
+        "metrics": {
+          "remote": 6,
+          "onsite": 4,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "link",
+          "friz"
+        ]
+      },
+      {
+        "actions": [
+          "link",
+          "resident_boat",
+          "ener"
+        ],
+        "cost": 7,
+        "metrics": {
+          "remote": 6,
+          "onsite": 4,
+          "supported": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "link",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "resident_boat",
+          "friz"
+        ],
+        "cost": 7,
+        "metrics": {
+          "remote": 5,
+          "onsite": 4,
+          "supported": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "friz"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "resident_boat",
+          "ener"
+        ],
+        "cost": 7,
+        "metrics": {
+          "remote": 5,
+          "onsite": 4,
+          "supported": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "ener"
+        ]
+      }
+    ]
+  },
+  "s7": {
+    "total": 27,
+    "success": 8,
+    "variant_success": 2,
+    "examples": [
+      {
+        "actions": [
+          "dro",
+          "link",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "dro",
+          "link",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "dro",
+          "link",
+          "coin"
+        ],
+        "cost": 8,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "dro",
+          "link",
+          "coin"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "link",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "link",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "tech",
+          "link",
+          "coin"
+        ],
+        "cost": 8,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "tech",
+          "link",
+          "coin"
+        ]
+      },
+      {
+        "actions": [
+          "resident_route",
+          "logi",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "logi",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "resident_route",
+          "logi",
+          "coin"
+        ],
+        "cost": 8,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "logi",
+          "coin"
+        ]
+      },
+      {
+        "actions": [
+          "resident_route",
+          "link",
+          "ener"
+        ],
+        "cost": 7,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "link",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "resident_route",
+          "link",
+          "coin"
+        ],
+        "cost": 7,
+        "metrics": {
+          "evacuated": 10,
+          "supported": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "link",
+          "coin"
+        ]
+      }
+    ]
+  },
+  "s8": {
+    "total": 27,
+    "success": 14,
+    "variant_success": 8,
+    "examples": [
+      {
+        "actions": [
+          "agri",
+          "gear",
+          "resident_energy"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 9,
+          "water": 9,
+          "power": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "resident_water",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 9,
+          "water": 8,
+          "power": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "resident_water",
+          "link"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 9,
+          "water": 8,
+          "power": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "agri",
+          "resident_water",
+          "resident_energy"
+        ],
+        "cost": 7,
+        "metrics": {
+          "food": 9,
+          "water": 8,
+          "power": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "agri"
+        ]
+      },
+      {
+        "actions": [
+          "friz",
+          "resident_water",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 10,
+          "water": 8,
+          "power": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "friz",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "friz",
+          "resident_water",
+          "link"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 10,
+          "water": 8,
+          "power": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "friz",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "aqua",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 8,
+          "water": 10,
+          "power": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "aqua",
+          "link"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 8,
+          "water": 10,
+          "power": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "aqua",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "gear",
+          "ener"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 8,
+          "water": 9,
+          "power": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "gear",
+          "link"
+        ],
+        "cost": 8,
+        "metrics": {
+          "food": 8,
+          "water": 9,
+          "power": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear",
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "gear",
+          "resident_energy"
+        ],
+        "cost": 7,
+        "metrics": {
+          "food": 8,
+          "water": 9,
+          "power": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "gear"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "resident_water",
+          "ener"
+        ],
+        "cost": 7,
+        "metrics": {
+          "food": 8,
+          "water": 8,
+          "power": 10
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "ener"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "resident_water",
+          "link"
+        ],
+        "cost": 7,
+        "metrics": {
+          "food": 8,
+          "water": 8,
+          "power": 9
+        },
+        "success": true,
+        "valid": true,
+        "team": [
+          "link"
+        ]
+      },
+      {
+        "actions": [
+          "resident_food",
+          "resident_water",
+          "resident_energy"
+        ],
+        "cost": 6,
+        "metrics": {
+          "food": 8,
+          "water": 8,
+          "power": 8
+        },
+        "success": true,
+        "valid": true,
+        "team": []
+      }
+    ]
+  }
+}

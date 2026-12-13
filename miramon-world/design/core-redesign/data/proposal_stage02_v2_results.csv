@@ -1,0 +1,649 @@
+﻿key,purifier,pipe,monitor,source,route,tech,cost,wet,dry,leak,out,env,success,failType,stars,dominatedBy,minimal
+purifier=- pipe=- monitor=- source=- route=A,,,,,A,,15,30,18,0.25,18,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=- source=- route=B,,,,,B,,30,30,18,0.25,18,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=- route=A +agri-aqua,,,,,A,agri-aqua,25,30,26,0.25,26,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=- source=- route=B +agri-aqua,,,,,B,agri-aqua,40,30,26,0.25,26,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=- route=A +link-tech,,,,,A,link-tech,25,31,19,0.21,19,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=- source=- route=B +link-tech,,,,,B,link-tech,40,31,19,0.21,19,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=seed route=A,,,,seed,A,,30,41,30,0.25,30,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=seed route=B,,,,seed,B,,45,41,30,0.25,30,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=- source=seed route=A +agri-aqua,,,,seed,A,agri-aqua,40,41,37,0.25,37,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=seed route=B +agri-aqua,,,,seed,B,agri-aqua,55,41,37,0.25,37,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=- source=seed route=A +link-tech,,,,seed,A,link-tech,40,43,31,0.21,31,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=seed route=B +link-tech,,,,seed,B,link-tech,55,43,31,0.21,31,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=- source=friz route=A,,,,friz,A,,35,30,33,0.25,30,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=- source=friz route=B,,,,friz,B,,50,30,33,0.25,30,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=friz route=A +agri-aqua,,,,friz,A,agri-aqua,45,30,41,0.25,30,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=- source=friz route=B +agri-aqua,,,,friz,B,agri-aqua,60,30,41,0.25,30,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=- source=friz route=A +link-tech,,,,friz,A,link-tech,45,31,35,0.21,31,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=- source=friz route=B +link-tech,,,,friz,B,link-tech,60,31,35,0.21,31,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=- route=A,,,link,,A,,30,32,20,0.2,20,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=link source=- route=B,,,link,,B,,45,32,20,0.2,20,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=- route=A +agri-aqua,,,link,,A,agri-aqua,40,32,28,0.2,28,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=link source=- route=B +agri-aqua,,,link,,B,agri-aqua,55,32,28,0.2,28,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=- route=A +link-tech,,,link,,A,link-tech,40,33,21,0.16,21,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=link source=- route=B +link-tech,,,link,,B,link-tech,55,33,21,0.16,21,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=seed route=A,,,link,seed,A,,45,44,32,0.2,32,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=seed route=B,,,link,seed,B,,60,44,32,0.2,32,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=link source=seed route=A +agri-aqua,,,link,seed,A,agri-aqua,55,44,40,0.2,40,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=seed route=B +agri-aqua,,,link,seed,B,agri-aqua,70,44,40,0.2,40,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=link source=seed route=A +link-tech,,,link,seed,A,link-tech,55,46,33,0.16,33,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=seed route=B +link-tech,,,link,seed,B,link-tech,70,46,33,0.16,33,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=link source=friz route=A,,,link,friz,A,,50,32,36,0.2,32,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=link source=friz route=B,,,link,friz,B,,65,32,36,0.2,32,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=friz route=A +agri-aqua,,,link,friz,A,agri-aqua,60,32,44,0.2,32,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=link source=friz route=B +agri-aqua,,,link,friz,B,agri-aqua,75,32,44,0.2,32,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=link source=friz route=A +link-tech,,,link,friz,A,link-tech,60,33,37,0.16,33,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=link source=friz route=B +link-tech,,,link,friz,B,link-tech,75,33,37,0.16,33,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=- route=A,,,dro,,A,,40,32,20,0.19,20,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=dro source=- route=B,,,dro,,B,,55,32,20,0.19,20,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=- route=A +agri-aqua,,,dro,,A,agri-aqua,50,32,28,0.19,28,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=dro source=- route=B +agri-aqua,,,dro,,B,agri-aqua,65,32,28,0.19,28,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=- route=A +link-tech,,,dro,,A,link-tech,50,34,21,0.15,21,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=dro source=- route=B +link-tech,,,dro,,B,link-tech,65,34,21,0.15,21,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=seed route=A,,,dro,seed,A,,55,44,32,0.19,32,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=seed route=B,,,dro,seed,B,,70,44,32,0.19,32,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=dro source=seed route=A +agri-aqua,,,dro,seed,A,agri-aqua,65,44,40,0.19,40,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=seed route=B +agri-aqua,,,dro,seed,B,agri-aqua,80,44,40,0.19,40,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=dro source=seed route=A +link-tech,,,dro,seed,A,link-tech,65,46,34,0.15,34,82,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=seed route=B +link-tech,,,dro,seed,B,link-tech,80,46,34,0.15,34,91,false,quality,1/3/3,,false
+purifier=- pipe=- monitor=dro source=friz route=A,,,dro,friz,A,,60,32,36,0.19,32,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=dro source=friz route=B,,,dro,friz,B,,75,32,36,0.19,32,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=friz route=A +agri-aqua,,,dro,friz,A,agri-aqua,70,32,44,0.19,32,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=dro source=friz route=B +agri-aqua,,,dro,friz,B,agri-aqua,85,32,44,0.19,32,87,false,quality,1/2/3,,false
+purifier=- pipe=- monitor=dro source=friz route=A +link-tech,,,dro,friz,A,link-tech,70,34,38,0.15,34,78,false,quality+env,1/1/3,,false
+purifier=- pipe=- monitor=dro source=friz route=B +link-tech,,,dro,friz,B,link-tech,85,34,38,0.15,34,87,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=- route=A,,gear,,,A,,45,38,23,0.05,23,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=- source=- route=B,,gear,,,B,,60,38,23,0.05,23,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=- route=A +agri-aqua,,gear,,,A,agri-aqua,55,38,33,0.05,33,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=- source=- route=B +agri-aqua,,gear,,,B,agri-aqua,70,38,33,0.05,33,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=- route=A +link-tech,,gear,,,A,link-tech,55,39,24,0.01,24,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=- source=- route=B +link-tech,,gear,,,B,link-tech,70,39,24,0.01,24,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=seed route=A,,gear,,seed,A,,60,52,38,0.05,38,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=seed route=B,,gear,,seed,B,,75,52,38,0.05,38,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=- source=seed route=A +agri-aqua,,gear,,seed,A,agri-aqua,70,52,47,0.05,47,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=seed route=B +agri-aqua,,gear,,seed,B,agri-aqua,85,52,47,0.05,47,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=- source=seed route=A +link-tech,,gear,,seed,A,link-tech,70,54,39,0.01,39,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=seed route=B +link-tech,,gear,,seed,B,link-tech,85,54,39,0.01,39,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=- source=friz route=A,,gear,,friz,A,,65,38,42,0.05,38,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=- source=friz route=B,,gear,,friz,B,,80,38,42,0.05,38,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=friz route=A +agri-aqua,,gear,,friz,A,agri-aqua,75,38,52,0.05,38,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=- source=friz route=B +agri-aqua,,gear,,friz,B,agri-aqua,90,38,52,0.05,38,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=- source=friz route=A +link-tech,,gear,,friz,A,link-tech,75,39,44,0.01,39,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=- source=friz route=B +link-tech,,gear,,friz,B,link-tech,90,39,44,0.01,39,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=- route=A,,gear,link,,A,,60,40,25,0,25,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=link source=- route=B,,gear,link,,B,,75,40,25,0,25,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=- route=A +agri-aqua,,gear,link,,A,agri-aqua,70,40,35,0,35,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=link source=- route=B +agri-aqua,,gear,link,,B,agri-aqua,85,40,35,0,35,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=- route=A +link-tech,,gear,link,,A,link-tech,70,40,25,0,25,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=link source=- route=B +link-tech,,gear,link,,B,link-tech,85,40,25,0,25,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=seed route=A,,gear,link,seed,A,,75,55,40,0,40,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=seed route=B,,gear,link,seed,B,,90,55,40,0,40,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=link source=seed route=A +agri-aqua,,gear,link,seed,A,agri-aqua,85,55,50,0,50,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=seed route=B +agri-aqua,,gear,link,seed,B,agri-aqua,100,55,50,0,50,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=link source=seed route=A +link-tech,,gear,link,seed,A,link-tech,85,55,40,0,40,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=seed route=B +link-tech,,gear,link,seed,B,link-tech,100,55,40,0,40,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=link source=friz route=A,,gear,link,friz,A,,80,40,45,0,40,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=link source=friz route=B,,gear,link,friz,B,,95,40,45,0,40,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=friz route=A +agri-aqua,,gear,link,friz,A,agri-aqua,90,40,55,0,40,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=link source=friz route=B +agri-aqua,,gear,link,friz,B,agri-aqua,105,40,55,0,40,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=link source=friz route=A +link-tech,,gear,link,friz,A,link-tech,90,40,45,0,40,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=link source=friz route=B +link-tech,,gear,link,friz,B,link-tech,105,40,45,0,40,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=- route=A,,gear,dro,,A,,70,40,25,0,25,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=dro source=- route=B,,gear,dro,,B,,85,40,25,0,25,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=- route=A +agri-aqua,,gear,dro,,A,agri-aqua,80,40,35,0,35,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=dro source=- route=B +agri-aqua,,gear,dro,,B,agri-aqua,95,40,35,0,35,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=- route=A +link-tech,,gear,dro,,A,link-tech,80,40,25,0,25,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=dro source=- route=B +link-tech,,gear,dro,,B,link-tech,95,40,25,0,25,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=seed route=A,,gear,dro,seed,A,,85,55,40,0,40,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=seed route=B,,gear,dro,seed,B,,100,55,40,0,40,89,false,quality,1/3/3,,false
+purifier=- pipe=gear monitor=dro source=seed route=A +agri-aqua,,gear,dro,seed,A,agri-aqua,95,55,50,0,50,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=seed route=B +agri-aqua,,gear,dro,seed,B,agri-aqua,110,55,50,0,50,89,false,quality,1/3/2,,false
+purifier=- pipe=gear monitor=dro source=seed route=A +link-tech,,gear,dro,seed,A,link-tech,95,55,40,0,40,80,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=seed route=B +link-tech,,gear,dro,seed,B,link-tech,110,55,40,0,40,89,false,quality,1/3/2,,false
+purifier=- pipe=gear monitor=dro source=friz route=A,,gear,dro,friz,A,,90,40,45,0,40,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=dro source=friz route=B,,gear,dro,friz,B,,105,40,45,0,40,85,false,quality,1/2/3,,false
+purifier=- pipe=gear monitor=dro source=friz route=A +agri-aqua,,gear,dro,friz,A,agri-aqua,100,40,55,0,40,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=dro source=friz route=B +agri-aqua,,gear,dro,friz,B,agri-aqua,115,40,55,0,40,85,false,quality,1/2/2,,false
+purifier=- pipe=gear monitor=dro source=friz route=A +link-tech,,gear,dro,friz,A,link-tech,100,40,45,0,40,76,false,quality+env,1/1/3,,false
+purifier=- pipe=gear monitor=dro source=friz route=B +link-tech,,gear,dro,friz,B,link-tech,115,40,45,0,40,85,false,quality,1/2/2,,false
+purifier=- pipe=logi monitor=- source=- route=A,,logi,,,A,,45,35,22,0.12,22,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=- source=- route=B,,logi,,,B,,60,35,22,0.12,22,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=- route=A +agri-aqua,,logi,,,A,agri-aqua,55,35,30,0.12,30,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=- source=- route=B +agri-aqua,,logi,,,B,agri-aqua,70,35,30,0.12,30,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=- route=A +link-tech,,logi,,,A,link-tech,55,36,23,0.08,23,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=- source=- route=B +link-tech,,logi,,,B,link-tech,70,36,23,0.08,23,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=seed route=A,,logi,,seed,A,,60,48,35,0.12,35,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=seed route=B,,logi,,seed,B,,75,48,35,0.12,35,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=- source=seed route=A +agri-aqua,,logi,,seed,A,agri-aqua,70,48,44,0.12,44,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=seed route=B +agri-aqua,,logi,,seed,B,agri-aqua,85,48,44,0.12,44,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=- source=seed route=A +link-tech,,logi,,seed,A,link-tech,70,50,36,0.08,36,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=seed route=B +link-tech,,logi,,seed,B,link-tech,85,50,36,0.08,36,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=- source=friz route=A,,logi,,friz,A,,65,35,39,0.12,35,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=- source=friz route=B,,logi,,friz,B,,80,35,39,0.12,35,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=friz route=A +agri-aqua,,logi,,friz,A,agri-aqua,75,35,48,0.12,35,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=- source=friz route=B +agri-aqua,,logi,,friz,B,agri-aqua,90,35,48,0.12,35,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=- source=friz route=A +link-tech,,logi,,friz,A,link-tech,75,36,41,0.08,36,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=- source=friz route=B +link-tech,,logi,,friz,B,link-tech,90,36,41,0.08,36,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=- route=A,,logi,link,,A,,60,37,23,0.07,23,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=link source=- route=B,,logi,link,,B,,75,37,23,0.07,23,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=- route=A +agri-aqua,,logi,link,,A,agri-aqua,70,37,32,0.07,32,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=link source=- route=B +agri-aqua,,logi,link,,B,agri-aqua,85,37,32,0.07,32,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=- route=A +link-tech,,logi,link,,A,link-tech,70,38,24,0.03,24,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=link source=- route=B +link-tech,,logi,link,,B,link-tech,85,38,24,0.03,24,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=seed route=A,,logi,link,seed,A,,75,51,37,0.07,37,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=seed route=B,,logi,link,seed,B,,90,51,37,0.07,37,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=link source=seed route=A +agri-aqua,,logi,link,seed,A,agri-aqua,85,51,46,0.07,46,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=seed route=B +agri-aqua,,logi,link,seed,B,agri-aqua,100,51,46,0.07,46,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=link source=seed route=A +link-tech,,logi,link,seed,A,link-tech,85,53,38,0.03,38,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=seed route=B +link-tech,,logi,link,seed,B,link-tech,100,53,38,0.03,38,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=link source=friz route=A,,logi,link,friz,A,,80,37,41,0.07,37,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=link source=friz route=B,,logi,link,friz,B,,95,37,41,0.07,37,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=friz route=A +agri-aqua,,logi,link,friz,A,agri-aqua,90,37,51,0.07,37,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=link source=friz route=B +agri-aqua,,logi,link,friz,B,agri-aqua,105,37,51,0.07,37,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=link source=friz route=A +link-tech,,logi,link,friz,A,link-tech,90,38,43,0.03,38,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=link source=friz route=B +link-tech,,logi,link,friz,B,link-tech,105,38,43,0.03,38,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=- route=A,,logi,dro,,A,,70,37,23,0.06,23,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=dro source=- route=B,,logi,dro,,B,,85,37,23,0.06,23,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=- route=A +agri-aqua,,logi,dro,,A,agri-aqua,80,37,32,0.06,32,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=dro source=- route=B +agri-aqua,,logi,dro,,B,agri-aqua,95,37,32,0.06,32,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=- route=A +link-tech,,logi,dro,,A,link-tech,80,39,24,0.02,24,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=dro source=- route=B +link-tech,,logi,dro,,B,link-tech,95,39,24,0.02,24,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=seed route=A,,logi,dro,seed,A,,85,51,37,0.06,37,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=seed route=B,,logi,dro,seed,B,,100,51,37,0.06,37,90,false,quality,1/3/3,,false
+purifier=- pipe=logi monitor=dro source=seed route=A +agri-aqua,,logi,dro,seed,A,agri-aqua,95,51,47,0.06,47,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=seed route=B +agri-aqua,,logi,dro,seed,B,agri-aqua,110,51,47,0.06,47,90,false,quality,1/3/2,,false
+purifier=- pipe=logi monitor=dro source=seed route=A +link-tech,,logi,dro,seed,A,link-tech,95,53,39,0.02,39,81,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=seed route=B +link-tech,,logi,dro,seed,B,link-tech,110,53,39,0.02,39,90,false,quality,1/3/2,,false
+purifier=- pipe=logi monitor=dro source=friz route=A,,logi,dro,friz,A,,90,37,42,0.06,37,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=dro source=friz route=B,,logi,dro,friz,B,,105,37,42,0.06,37,86,false,quality,1/2/3,,false
+purifier=- pipe=logi monitor=dro source=friz route=A +agri-aqua,,logi,dro,friz,A,agri-aqua,100,37,51,0.06,37,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=dro source=friz route=B +agri-aqua,,logi,dro,friz,B,agri-aqua,115,37,51,0.06,37,86,false,quality,1/2/2,,false
+purifier=- pipe=logi monitor=dro source=friz route=A +link-tech,,logi,dro,friz,A,link-tech,100,39,44,0.02,39,77,false,quality+env,1/1/3,,false
+purifier=- pipe=logi monitor=dro source=friz route=B +link-tech,,logi,dro,friz,B,link-tech,115,39,44,0.02,39,86,false,quality,1/2/2,,false
+purifier=aqua pipe=- monitor=- source=- route=A,aqua,,,,A,,50,100,71,0.25,71,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=- source=- route=B,aqua,,,,B,,65,100,71,0.25,71,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=- source=- route=A +agri-aqua,aqua,,,,A,agri-aqua,60,100,78,0.25,78,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=- source=- route=B +agri-aqua,aqua,,,,B,agri-aqua,75,100,78,0.25,78,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=- source=- route=A +link-tech,aqua,,,,A,link-tech,60,100,75,0.21,75,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=- source=- route=B +link-tech,aqua,,,,B,link-tech,75,100,75,0.21,75,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=- source=seed route=A,aqua,,,seed,A,,65,100,82,0.25,82,82,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=- source=seed route=B,aqua,,,seed,B,,80,100,82,0.25,82,91,false,amount,1/3/3,,false
+purifier=aqua pipe=- monitor=- source=seed route=A +agri-aqua,aqua,,,seed,A,agri-aqua,75,100,90,0.25,90,82,true,,2/2/3,purifier=tech pipe=- monitor=- source=seed route=A +agri-aqua,true
+purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,aqua,,,seed,B,agri-aqua,90,100,90,0.25,90,91,true,,2/3/3,purifier=tech pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=- source=seed route=A +link-tech,aqua,,,seed,A,link-tech,75,100,86,0.21,86,82,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=- source=seed route=B +link-tech,aqua,,,seed,B,link-tech,90,100,86,0.21,86,91,false,amount,1/3/3,,false
+purifier=aqua pipe=- monitor=- source=friz route=A,aqua,,,friz,A,,70,100,86,0.25,86,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=- source=friz route=B,aqua,,,friz,B,,85,100,86,0.25,86,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=- source=friz route=A +agri-aqua,aqua,,,friz,A,agri-aqua,80,100,93,0.25,93,78,false,env,2/1/3,,false
+purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,aqua,,,friz,B,agri-aqua,95,100,93,0.25,93,87,true,,2/2/3,,true
+purifier=aqua pipe=- monitor=- source=friz route=A +link-tech,aqua,,,friz,A,link-tech,80,100,90,0.21,90,78,false,env,2/1/3,,false
+purifier=aqua pipe=- monitor=- source=friz route=B +link-tech,aqua,,,friz,B,link-tech,95,100,90,0.21,90,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=link source=- route=A,aqua,,link,,A,,65,100,76,0.2,76,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=link source=- route=B,aqua,,link,,B,,80,100,76,0.2,76,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=link source=- route=A +agri-aqua,aqua,,link,,A,agri-aqua,75,100,84,0.2,84,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=link source=- route=B +agri-aqua,aqua,,link,,B,agri-aqua,90,100,84,0.2,84,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=link source=- route=A +link-tech,aqua,,link,,A,link-tech,75,100,79,0.16,79,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=link source=- route=B +link-tech,aqua,,link,,B,link-tech,90,100,79,0.16,79,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=link source=seed route=A,aqua,,link,seed,A,,80,100,88,0.2,88,82,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=link source=seed route=B,aqua,,link,seed,B,,95,100,88,0.2,88,91,false,amount,1/3/3,,false
+purifier=aqua pipe=- monitor=link source=seed route=A +agri-aqua,aqua,,link,seed,A,agri-aqua,90,100,96,0.2,96,82,true,,2/2/3,purifier=tech pipe=- monitor=link source=seed route=A +agri-aqua,false
+purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,aqua,,link,seed,B,agri-aqua,105,100,96,0.2,96,91,true,,2/3/3,purifier=tech pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=- monitor=link source=seed route=A +link-tech,aqua,,link,seed,A,link-tech,90,100,92,0.16,92,82,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=A +agri-aqua,true
+purifier=aqua pipe=- monitor=link source=seed route=B +link-tech,aqua,,link,seed,B,link-tech,105,100,92,0.16,92,91,true,,2/3/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=link source=friz route=A,aqua,,link,friz,A,,85,100,92,0.2,92,78,false,env,2/1/3,,false
+purifier=aqua pipe=- monitor=link source=friz route=B,aqua,,link,friz,B,,100,100,92,0.2,92,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=link source=friz route=A +agri-aqua,aqua,,link,friz,A,agri-aqua,95,100,100,0.2,100,78,false,env,3/1/3,,false
+purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,aqua,,link,friz,B,agri-aqua,110,100,100,0.2,100,87,true,,3/2/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=- monitor=link source=friz route=A +link-tech,aqua,,link,friz,A,link-tech,95,100,96,0.16,96,78,false,env,2/1/3,,false
+purifier=aqua pipe=- monitor=link source=friz route=B +link-tech,aqua,,link,friz,B,link-tech,110,100,96,0.16,96,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=- monitor=dro source=- route=A,aqua,,dro,,A,,75,100,76,0.19,76,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=dro source=- route=B,aqua,,dro,,B,,90,100,76,0.19,76,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=dro source=- route=A +agri-aqua,aqua,,dro,,A,agri-aqua,85,100,85,0.19,85,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=dro source=- route=B +agri-aqua,aqua,,dro,,B,agri-aqua,100,100,85,0.19,85,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=dro source=- route=A +link-tech,aqua,,dro,,A,link-tech,85,100,80,0.15,80,78,false,amount+env,1/1/3,,false
+purifier=aqua pipe=- monitor=dro source=- route=B +link-tech,aqua,,dro,,B,link-tech,100,100,80,0.15,80,87,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=dro source=seed route=A,aqua,,dro,seed,A,,90,100,89,0.19,89,82,false,amount,1/2/3,,false
+purifier=aqua pipe=- monitor=dro source=seed route=B,aqua,,dro,seed,B,,105,100,89,0.19,89,91,false,amount,1/3/3,,false
+purifier=aqua pipe=- monitor=dro source=seed route=A +agri-aqua,aqua,,dro,seed,A,agri-aqua,100,100,97,0.19,97,82,true,,2/2/3,purifier=tech pipe=- monitor=dro source=seed route=A +agri-aqua,false
+purifier=aqua pipe=- monitor=dro source=seed route=B +agri-aqua,aqua,,dro,seed,B,agri-aqua,115,100,97,0.19,97,91,true,,2/3/2,purifier=tech pipe=- monitor=dro source=seed route=B +agri-aqua,false
+purifier=aqua pipe=- monitor=dro source=seed route=A +link-tech,aqua,,dro,seed,A,link-tech,100,100,93,0.15,93,82,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=dro source=seed route=B +link-tech,aqua,,dro,seed,B,link-tech,115,100,93,0.15,93,91,true,,2/3/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=dro source=friz route=A,aqua,,dro,friz,A,,95,100,93,0.19,93,78,false,env,2/1/3,,false
+purifier=aqua pipe=- monitor=dro source=friz route=B,aqua,,dro,friz,B,,110,100,93,0.19,93,87,true,,2/2/2,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=aqua pipe=- monitor=dro source=friz route=A +agri-aqua,aqua,,dro,friz,A,agri-aqua,105,100,100,0.19,100,78,false,env,3/1/3,,false
+purifier=aqua pipe=- monitor=dro source=friz route=B +agri-aqua,aqua,,dro,friz,B,agri-aqua,120,100,100,0.19,100,87,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=- monitor=dro source=friz route=A +link-tech,aqua,,dro,friz,A,link-tech,105,100,97,0.15,97,78,false,env,2/1/3,,false
+purifier=aqua pipe=- monitor=dro source=friz route=B +link-tech,aqua,,dro,friz,B,link-tech,120,100,97,0.15,97,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=- source=- route=A,aqua,gear,,,A,,80,100,90,0.05,90,76,false,env,2/1/3,,false
+purifier=aqua pipe=gear monitor=- source=- route=B,aqua,gear,,,B,,95,100,90,0.05,90,85,true,,2/2/3,purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=aqua pipe=gear monitor=- source=- route=A +agri-aqua,aqua,gear,,,A,agri-aqua,90,100,99,0.05,99,76,false,env,3/1/3,,false
+purifier=aqua pipe=gear monitor=- source=- route=B +agri-aqua,aqua,gear,,,B,agri-aqua,105,100,99,0.05,99,85,true,,3/2/3,purifier=tech pipe=gear monitor=- source=- route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=- source=- route=A +link-tech,aqua,gear,,,A,link-tech,90,100,94,0.01,94,76,false,env,2/1/3,,false
+purifier=aqua pipe=gear monitor=- source=- route=B +link-tech,aqua,gear,,,B,link-tech,105,100,94,0.01,94,85,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=- source=seed route=A,aqua,gear,,seed,A,,95,100,100,0.05,100,80,true,,3/2/3,purifier=tech pipe=gear monitor=- source=seed route=A,true
+purifier=aqua pipe=gear monitor=- source=seed route=B,aqua,gear,,seed,B,,110,100,100,0.05,100,89,true,,3/3/2,purifier=tech pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=gear monitor=- source=seed route=A +agri-aqua,aqua,gear,,seed,A,agri-aqua,105,100,100,0.05,100,80,true,,3/2/3,purifier=aqua pipe=gear monitor=- source=seed route=A,false
+purifier=aqua pipe=gear monitor=- source=seed route=B +agri-aqua,aqua,gear,,seed,B,agri-aqua,120,100,100,0.05,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=gear monitor=- source=seed route=A +link-tech,aqua,gear,,seed,A,link-tech,105,100,100,0.01,100,80,true,,3/2/3,purifier=aqua pipe=gear monitor=- source=seed route=A,false
+purifier=aqua pipe=gear monitor=- source=seed route=B +link-tech,aqua,gear,,seed,B,link-tech,120,100,100,0.01,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=gear monitor=- source=friz route=A,aqua,gear,,friz,A,,100,100,100,0.05,100,76,false,env,3/1/3,,false
+purifier=aqua pipe=gear monitor=- source=friz route=B,aqua,gear,,friz,B,,115,100,100,0.05,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=- source=friz route=A +agri-aqua,aqua,gear,,friz,A,agri-aqua,110,100,100,0.05,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=- source=friz route=B +agri-aqua,aqua,gear,,friz,B,agri-aqua,125,100,100,0.05,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=- source=friz route=A +link-tech,aqua,gear,,friz,A,link-tech,110,100,100,0.01,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=- source=friz route=B +link-tech,aqua,gear,,friz,B,link-tech,125,100,100,0.01,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=- route=A,aqua,gear,link,,A,,95,100,95,0,95,76,false,env,2/1/3,,false
+purifier=aqua pipe=gear monitor=link source=- route=B,aqua,gear,link,,B,,110,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=- route=A +agri-aqua,aqua,gear,link,,A,agri-aqua,105,100,100,0,100,76,false,env,3/1/3,,false
+purifier=aqua pipe=gear monitor=link source=- route=B +agri-aqua,aqua,gear,link,,B,agri-aqua,120,100,100,0,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=- route=A +link-tech,aqua,gear,link,,A,link-tech,105,100,95,0,95,76,false,env,2/1/3,,false
+purifier=aqua pipe=gear monitor=link source=- route=B +link-tech,aqua,gear,link,,B,link-tech,120,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=seed route=A,aqua,gear,link,seed,A,,110,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=seed route=B,aqua,gear,link,seed,B,,125,100,100,0,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=gear monitor=link source=seed route=A +agri-aqua,aqua,gear,link,seed,A,agri-aqua,120,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=seed route=B +agri-aqua,aqua,gear,link,seed,B,agri-aqua,135,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=aqua pipe=gear monitor=link source=seed route=A +link-tech,aqua,gear,link,seed,A,link-tech,120,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=seed route=B +link-tech,aqua,gear,link,seed,B,link-tech,135,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=aqua pipe=gear monitor=link source=friz route=A,aqua,gear,link,friz,A,,115,100,100,0,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=link source=friz route=B,aqua,gear,link,friz,B,,130,100,100,0,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=link source=friz route=A +agri-aqua,aqua,gear,link,friz,A,agri-aqua,125,100,100,0,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=link source=friz route=B +agri-aqua,aqua,gear,link,friz,B,agri-aqua,140,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=aqua pipe=gear monitor=link source=friz route=A +link-tech,aqua,gear,link,friz,A,link-tech,125,100,100,0,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=link source=friz route=B +link-tech,aqua,gear,link,friz,B,link-tech,140,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=aqua pipe=gear monitor=dro source=- route=A,aqua,gear,dro,,A,,105,100,95,0,95,76,false,env,2/1/3,,false
+purifier=aqua pipe=gear monitor=dro source=- route=B,aqua,gear,dro,,B,,120,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=dro source=- route=A +agri-aqua,aqua,gear,dro,,A,agri-aqua,115,100,100,0,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=dro source=- route=B +agri-aqua,aqua,gear,dro,,B,agri-aqua,130,100,100,0,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=dro source=- route=A +link-tech,aqua,gear,dro,,A,link-tech,115,100,95,0,95,76,false,env,2/1/2,,false
+purifier=aqua pipe=gear monitor=dro source=- route=B +link-tech,aqua,gear,dro,,B,link-tech,130,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=dro source=seed route=A,aqua,gear,dro,seed,A,,120,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=dro source=seed route=B,aqua,gear,dro,seed,B,,135,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=aqua pipe=gear monitor=dro source=seed route=A +agri-aqua,aqua,gear,dro,seed,A,agri-aqua,130,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=dro source=seed route=B +agri-aqua,aqua,gear,dro,seed,B,agri-aqua,145,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=aqua pipe=gear monitor=dro source=seed route=A +link-tech,aqua,gear,dro,seed,A,link-tech,130,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=gear monitor=dro source=seed route=B +link-tech,aqua,gear,dro,seed,B,link-tech,145,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=aqua pipe=gear monitor=dro source=friz route=A,aqua,gear,dro,friz,A,,125,100,100,0,100,76,false,env,3/1/2,,false
+purifier=aqua pipe=gear monitor=dro source=friz route=B,aqua,gear,dro,friz,B,,140,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=aqua pipe=gear monitor=dro source=friz route=A +agri-aqua,aqua,gear,dro,friz,A,agri-aqua,135,100,100,0,100,76,false,env+budget,3/1/1,,false
+purifier=aqua pipe=gear monitor=dro source=friz route=B +agri-aqua,aqua,gear,dro,friz,B,agri-aqua,150,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=aqua pipe=gear monitor=dro source=friz route=A +link-tech,aqua,gear,dro,friz,A,link-tech,135,100,100,0,100,76,false,env+budget,3/1/1,,false
+purifier=aqua pipe=gear monitor=dro source=friz route=B +link-tech,aqua,gear,dro,friz,B,link-tech,150,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=aqua pipe=logi monitor=- source=- route=A,aqua,logi,,,A,,80,100,83,0.12,83,77,false,amount+env,1/1/3,,false
+purifier=aqua pipe=logi monitor=- source=- route=B,aqua,logi,,,B,,95,100,83,0.12,83,86,false,amount,1/2/3,,false
+purifier=aqua pipe=logi monitor=- source=- route=A +agri-aqua,aqua,logi,,,A,agri-aqua,90,100,92,0.12,92,77,false,env,2/1/3,,false
+purifier=aqua pipe=logi monitor=- source=- route=B +agri-aqua,aqua,logi,,,B,agri-aqua,105,100,92,0.12,92,86,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=aqua pipe=logi monitor=- source=- route=A +link-tech,aqua,logi,,,A,link-tech,90,100,87,0.08,87,77,false,amount+env,1/1/3,,false
+purifier=aqua pipe=logi monitor=- source=- route=B +link-tech,aqua,logi,,,B,link-tech,105,100,87,0.08,87,86,false,amount,1/2/3,,false
+purifier=aqua pipe=logi monitor=- source=seed route=A,aqua,logi,,seed,A,,95,100,96,0.12,96,81,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=A +agri-aqua,true
+purifier=aqua pipe=logi monitor=- source=seed route=B,aqua,logi,,seed,B,,110,100,96,0.12,96,90,true,,2/3/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=aqua pipe=logi monitor=- source=seed route=A +agri-aqua,aqua,logi,,seed,A,agri-aqua,105,100,100,0.12,100,81,true,,3/2/3,purifier=tech pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=logi monitor=- source=seed route=B +agri-aqua,aqua,logi,,seed,B,agri-aqua,120,100,100,0.12,100,90,true,,3/3/2,purifier=tech pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=- source=seed route=A +link-tech,aqua,logi,,seed,A,link-tech,105,100,100,0.08,100,81,true,,3/2/3,purifier=tech pipe=gear monitor=- source=seed route=B,false
+purifier=aqua pipe=logi monitor=- source=seed route=B +link-tech,aqua,logi,,seed,B,link-tech,120,100,100,0.08,100,90,true,,3/3/2,purifier=tech pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=- source=friz route=A,aqua,logi,,friz,A,,100,100,100,0.12,100,77,false,env,3/1/3,,false
+purifier=aqua pipe=logi monitor=- source=friz route=B,aqua,logi,,friz,B,,115,100,100,0.12,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,true
+purifier=aqua pipe=logi monitor=- source=friz route=A +agri-aqua,aqua,logi,,friz,A,agri-aqua,110,100,100,0.12,100,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=- source=friz route=B +agri-aqua,aqua,logi,,friz,B,agri-aqua,125,100,100,0.12,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=- source=friz route=A +link-tech,aqua,logi,,friz,A,link-tech,110,100,100,0.08,100,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=- source=friz route=B +link-tech,aqua,logi,,friz,B,link-tech,125,100,100,0.08,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=- route=A,aqua,logi,link,,A,,95,100,88,0.07,88,77,false,amount+env,1/1/3,,false
+purifier=aqua pipe=logi monitor=link source=- route=B,aqua,logi,link,,B,,110,100,88,0.07,88,86,false,amount,1/2/2,,false
+purifier=aqua pipe=logi monitor=link source=- route=A +agri-aqua,aqua,logi,link,,A,agri-aqua,105,100,97,0.07,97,77,false,env,2/1/3,,false
+purifier=aqua pipe=logi monitor=link source=- route=B +agri-aqua,aqua,logi,link,,B,agri-aqua,120,100,97,0.07,97,86,true,,2/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=- route=A +link-tech,aqua,logi,link,,A,link-tech,105,100,92,0.03,92,77,false,env,2/1/3,,false
+purifier=aqua pipe=logi monitor=link source=- route=B +link-tech,aqua,logi,link,,B,link-tech,120,100,92,0.03,92,86,true,,2/2/2,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=aqua pipe=logi monitor=link source=seed route=A,aqua,logi,link,seed,A,,110,100,100,0.07,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=seed route=B,aqua,logi,link,seed,B,,125,100,100,0.07,100,90,true,,3/3/2,purifier=aqua pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=seed route=A +agri-aqua,aqua,logi,link,seed,A,agri-aqua,120,100,100,0.07,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=seed route=B +agri-aqua,aqua,logi,link,seed,B,agri-aqua,135,100,100,0.07,100,90,false,budget,3/3/1,,false
+purifier=aqua pipe=logi monitor=link source=seed route=A +link-tech,aqua,logi,link,seed,A,link-tech,120,100,100,0.03,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=seed route=B +link-tech,aqua,logi,link,seed,B,link-tech,135,100,100,0.03,100,90,false,budget,3/3/1,,false
+purifier=aqua pipe=logi monitor=link source=friz route=A,aqua,logi,link,friz,A,,115,100,100,0.07,100,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=link source=friz route=B,aqua,logi,link,friz,B,,130,100,100,0.07,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=link source=friz route=A +agri-aqua,aqua,logi,link,friz,A,agri-aqua,125,100,100,0.07,100,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=link source=friz route=B +agri-aqua,aqua,logi,link,friz,B,agri-aqua,140,100,100,0.07,100,86,false,budget,3/2/1,,false
+purifier=aqua pipe=logi monitor=link source=friz route=A +link-tech,aqua,logi,link,friz,A,link-tech,125,100,100,0.03,100,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=link source=friz route=B +link-tech,aqua,logi,link,friz,B,link-tech,140,100,100,0.03,100,86,false,budget,3/2/1,,false
+purifier=aqua pipe=logi monitor=dro source=- route=A,aqua,logi,dro,,A,,105,100,89,0.06,89,77,false,amount+env,1/1/3,,false
+purifier=aqua pipe=logi monitor=dro source=- route=B,aqua,logi,dro,,B,,120,100,89,0.06,89,86,false,amount,1/2/2,,false
+purifier=aqua pipe=logi monitor=dro source=- route=A +agri-aqua,aqua,logi,dro,,A,agri-aqua,115,100,98,0.06,98,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=dro source=- route=B +agri-aqua,aqua,logi,dro,,B,agri-aqua,130,100,98,0.06,98,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=dro source=- route=A +link-tech,aqua,logi,dro,,A,link-tech,115,100,93,0.02,93,77,false,env,2/1/2,,false
+purifier=aqua pipe=logi monitor=dro source=- route=B +link-tech,aqua,logi,dro,,B,link-tech,130,100,93,0.02,93,86,true,,2/2/2,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=aqua pipe=logi monitor=dro source=seed route=A,aqua,logi,dro,seed,A,,120,100,100,0.06,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=dro source=seed route=B,aqua,logi,dro,seed,B,,135,100,100,0.06,100,90,false,budget,3/3/1,,false
+purifier=aqua pipe=logi monitor=dro source=seed route=A +agri-aqua,aqua,logi,dro,seed,A,agri-aqua,130,100,100,0.06,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=dro source=seed route=B +agri-aqua,aqua,logi,dro,seed,B,agri-aqua,145,100,100,0.06,100,90,false,budget,3/3/1,,false
+purifier=aqua pipe=logi monitor=dro source=seed route=A +link-tech,aqua,logi,dro,seed,A,link-tech,130,100,100,0.02,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=aqua pipe=logi monitor=dro source=seed route=B +link-tech,aqua,logi,dro,seed,B,link-tech,145,100,100,0.02,100,90,false,budget,3/3/1,,false
+purifier=aqua pipe=logi monitor=dro source=friz route=A,aqua,logi,dro,friz,A,,125,100,100,0.06,100,77,false,env,3/1/2,,false
+purifier=aqua pipe=logi monitor=dro source=friz route=B,aqua,logi,dro,friz,B,,140,100,100,0.06,100,86,false,budget,3/2/1,,false
+purifier=aqua pipe=logi monitor=dro source=friz route=A +agri-aqua,aqua,logi,dro,friz,A,agri-aqua,135,100,100,0.06,100,77,false,env+budget,3/1/1,,false
+purifier=aqua pipe=logi monitor=dro source=friz route=B +agri-aqua,aqua,logi,dro,friz,B,agri-aqua,150,100,100,0.06,100,86,false,budget,3/2/1,,false
+purifier=aqua pipe=logi monitor=dro source=friz route=A +link-tech,aqua,logi,dro,friz,A,link-tech,135,100,100,0.02,100,77,false,env+budget,3/1/1,,false
+purifier=aqua pipe=logi monitor=dro source=friz route=B +link-tech,aqua,logi,dro,friz,B,link-tech,150,100,100,0.02,100,86,false,budget,3/2/1,,false
+purifier=tech pipe=- monitor=- source=- route=A,tech,,,,A,,45,90,71,0.25,71,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=- source=- route=B,tech,,,,B,,60,90,71,0.25,71,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=- source=- route=A +agri-aqua,tech,,,,A,agri-aqua,55,90,78,0.25,78,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=- source=- route=B +agri-aqua,tech,,,,B,agri-aqua,70,90,78,0.25,78,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=- source=- route=A +link-tech,tech,,,,A,link-tech,55,94,75,0.21,75,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=- source=- route=B +link-tech,tech,,,,B,link-tech,70,94,75,0.21,75,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=- source=seed route=A,tech,,,seed,A,,60,100,82,0.25,82,82,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=- source=seed route=B,tech,,,seed,B,,75,100,82,0.25,82,91,false,amount,1/3/3,,false
+purifier=tech pipe=- monitor=- source=seed route=A +agri-aqua,tech,,,seed,A,agri-aqua,70,100,90,0.25,90,82,true,,2/2/3,,true
+purifier=tech pipe=- monitor=- source=seed route=B +agri-aqua,tech,,,seed,B,agri-aqua,85,100,90,0.25,90,91,true,,2/3/3,,true
+purifier=tech pipe=- monitor=- source=seed route=A +link-tech,tech,,,seed,A,link-tech,70,100,86,0.21,86,82,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=- source=seed route=B +link-tech,tech,,,seed,B,link-tech,85,100,86,0.21,86,91,false,amount,1/3/3,,false
+purifier=tech pipe=- monitor=- source=friz route=A,tech,,,friz,A,,65,90,86,0.25,86,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=- source=friz route=B,tech,,,friz,B,,80,90,86,0.25,86,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=- source=friz route=A +agri-aqua,tech,,,friz,A,agri-aqua,75,90,93,0.25,90,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=- source=friz route=B +agri-aqua,tech,,,friz,B,agri-aqua,90,90,93,0.25,90,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=tech pipe=- monitor=- source=friz route=A +link-tech,tech,,,friz,A,link-tech,75,94,90,0.21,90,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=- source=friz route=B +link-tech,tech,,,friz,B,link-tech,90,94,90,0.21,90,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=tech pipe=- monitor=link source=- route=A,tech,,link,,A,,60,96,76,0.2,76,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=link source=- route=B,tech,,link,,B,,75,96,76,0.2,76,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=link source=- route=A +agri-aqua,tech,,link,,A,agri-aqua,70,96,84,0.2,84,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=link source=- route=B +agri-aqua,tech,,link,,B,agri-aqua,85,96,84,0.2,84,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=link source=- route=A +link-tech,tech,,link,,A,link-tech,70,100,79,0.16,79,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=link source=- route=B +link-tech,tech,,link,,B,link-tech,85,100,79,0.16,79,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=link source=seed route=A,tech,,link,seed,A,,75,100,88,0.2,88,82,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=link source=seed route=B,tech,,link,seed,B,,90,100,88,0.2,88,91,false,amount,1/3/3,,false
+purifier=tech pipe=- monitor=link source=seed route=A +agri-aqua,tech,,link,seed,A,agri-aqua,85,100,96,0.2,96,82,true,,2/2/3,,false
+purifier=tech pipe=- monitor=link source=seed route=B +agri-aqua,tech,,link,seed,B,agri-aqua,100,100,96,0.2,96,91,true,,2/3/3,,false
+purifier=tech pipe=- monitor=link source=seed route=A +link-tech,tech,,link,seed,A,link-tech,85,100,92,0.16,92,82,true,,2/2/3,purifier=tech pipe=- monitor=link source=seed route=A +agri-aqua,true
+purifier=tech pipe=- monitor=link source=seed route=B +link-tech,tech,,link,seed,B,link-tech,100,100,92,0.16,92,91,true,,2/3/3,purifier=tech pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=tech pipe=- monitor=link source=friz route=A,tech,,link,friz,A,,80,96,92,0.2,92,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=link source=friz route=B,tech,,link,friz,B,,95,96,92,0.2,92,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=tech pipe=- monitor=link source=friz route=A +agri-aqua,tech,,link,friz,A,agri-aqua,90,96,100,0.2,96,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=link source=friz route=B +agri-aqua,tech,,link,friz,B,agri-aqua,105,96,100,0.2,96,87,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=- monitor=link source=friz route=A +link-tech,tech,,link,friz,A,link-tech,90,100,96,0.16,96,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=link source=friz route=B +link-tech,tech,,link,friz,B,link-tech,105,100,96,0.16,96,87,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=- monitor=dro source=- route=A,tech,,dro,,A,,70,97,76,0.19,76,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=dro source=- route=B,tech,,dro,,B,,85,97,76,0.19,76,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=dro source=- route=A +agri-aqua,tech,,dro,,A,agri-aqua,80,97,85,0.19,85,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=dro source=- route=B +agri-aqua,tech,,dro,,B,agri-aqua,95,97,85,0.19,85,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=dro source=- route=A +link-tech,tech,,dro,,A,link-tech,80,100,80,0.15,80,78,false,amount+env,1/1/3,,false
+purifier=tech pipe=- monitor=dro source=- route=B +link-tech,tech,,dro,,B,link-tech,95,100,80,0.15,80,87,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=dro source=seed route=A,tech,,dro,seed,A,,85,100,89,0.19,89,82,false,amount,1/2/3,,false
+purifier=tech pipe=- monitor=dro source=seed route=B,tech,,dro,seed,B,,100,100,89,0.19,89,91,false,amount,1/3/3,,false
+purifier=tech pipe=- monitor=dro source=seed route=A +agri-aqua,tech,,dro,seed,A,agri-aqua,95,100,97,0.19,97,82,true,,2/2/3,,false
+purifier=tech pipe=- monitor=dro source=seed route=B +agri-aqua,tech,,dro,seed,B,agri-aqua,110,100,97,0.19,97,91,true,,2/3/2,,false
+purifier=tech pipe=- monitor=dro source=seed route=A +link-tech,tech,,dro,seed,A,link-tech,95,100,93,0.15,93,82,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=tech pipe=- monitor=dro source=seed route=B +link-tech,tech,,dro,seed,B,link-tech,110,100,93,0.15,93,91,true,,2/3/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=tech pipe=- monitor=dro source=friz route=A,tech,,dro,friz,A,,90,97,93,0.19,93,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=dro source=friz route=B,tech,,dro,friz,B,,105,97,93,0.19,93,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=tech pipe=- monitor=dro source=friz route=A +agri-aqua,tech,,dro,friz,A,agri-aqua,100,97,100,0.19,97,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=dro source=friz route=B +agri-aqua,tech,,dro,friz,B,agri-aqua,115,97,100,0.19,97,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=- monitor=dro source=friz route=A +link-tech,tech,,dro,friz,A,link-tech,100,100,97,0.15,97,78,false,env,2/1/3,,false
+purifier=tech pipe=- monitor=dro source=friz route=B +link-tech,tech,,dro,friz,B,link-tech,115,100,97,0.15,97,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=- source=- route=A,tech,gear,,,A,,75,100,90,0.05,90,76,false,env,2/1/3,,false
+purifier=tech pipe=gear monitor=- source=- route=B,tech,gear,,,B,,90,100,90,0.05,90,85,true,,2/2/3,purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=tech pipe=gear monitor=- source=- route=A +agri-aqua,tech,gear,,,A,agri-aqua,85,100,99,0.05,99,76,false,env,3/1/3,,false
+purifier=tech pipe=gear monitor=- source=- route=B +agri-aqua,tech,gear,,,B,agri-aqua,100,100,99,0.05,99,85,true,,3/2/3,,false
+purifier=tech pipe=gear monitor=- source=- route=A +link-tech,tech,gear,,,A,link-tech,85,100,94,0.01,94,76,false,env,2/1/3,,false
+purifier=tech pipe=gear monitor=- source=- route=B +link-tech,tech,gear,,,B,link-tech,100,100,94,0.01,94,85,true,,2/2/3,purifier=tech pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=- source=seed route=A,tech,gear,,seed,A,,90,100,100,0.05,100,80,true,,3/2/3,,true
+purifier=tech pipe=gear monitor=- source=seed route=B,tech,gear,,seed,B,,105,100,100,0.05,100,89,true,,3/3/3,,false
+purifier=tech pipe=gear monitor=- source=seed route=A +agri-aqua,tech,gear,,seed,A,agri-aqua,100,100,100,0.05,100,80,true,,3/2/3,purifier=aqua pipe=gear monitor=- source=seed route=A,false
+purifier=tech pipe=gear monitor=- source=seed route=B +agri-aqua,tech,gear,,seed,B,agri-aqua,115,100,100,0.05,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=gear monitor=- source=seed route=A +link-tech,tech,gear,,seed,A,link-tech,100,100,100,0.01,100,80,true,,3/2/3,purifier=aqua pipe=gear monitor=- source=seed route=A,false
+purifier=tech pipe=gear monitor=- source=seed route=B +link-tech,tech,gear,,seed,B,link-tech,115,100,100,0.01,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=gear monitor=- source=friz route=A,tech,gear,,friz,A,,95,100,100,0.05,100,76,false,env,3/1/3,,false
+purifier=tech pipe=gear monitor=- source=friz route=B,tech,gear,,friz,B,,110,100,100,0.05,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=- source=friz route=A +agri-aqua,tech,gear,,friz,A,agri-aqua,105,100,100,0.05,100,76,false,env,3/1/3,,false
+purifier=tech pipe=gear monitor=- source=friz route=B +agri-aqua,tech,gear,,friz,B,agri-aqua,120,100,100,0.05,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=- source=friz route=A +link-tech,tech,gear,,friz,A,link-tech,105,100,100,0.01,100,76,false,env,3/1/3,,false
+purifier=tech pipe=gear monitor=- source=friz route=B +link-tech,tech,gear,,friz,B,link-tech,120,100,100,0.01,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=- route=A,tech,gear,link,,A,,90,100,95,0,95,76,false,env,2/1/3,,false
+purifier=tech pipe=gear monitor=link source=- route=B,tech,gear,link,,B,,105,100,95,0,95,85,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=- route=A +agri-aqua,tech,gear,link,,A,agri-aqua,100,100,100,0,100,76,false,env,3/1/3,,false
+purifier=tech pipe=gear monitor=link source=- route=B +agri-aqua,tech,gear,link,,B,agri-aqua,115,100,100,0,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=- route=A +link-tech,tech,gear,link,,A,link-tech,100,100,95,0,95,76,false,env,2/1/3,,false
+purifier=tech pipe=gear monitor=link source=- route=B +link-tech,tech,gear,link,,B,link-tech,115,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=seed route=A,tech,gear,link,seed,A,,105,100,100,0,100,80,true,,3/2/3,purifier=aqua pipe=gear monitor=- source=seed route=A,false
+purifier=tech pipe=gear monitor=link source=seed route=B,tech,gear,link,seed,B,,120,100,100,0,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=gear monitor=link source=seed route=A +agri-aqua,tech,gear,link,seed,A,agri-aqua,115,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=seed route=B +agri-aqua,tech,gear,link,seed,B,agri-aqua,130,100,100,0,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=gear monitor=link source=seed route=A +link-tech,tech,gear,link,seed,A,link-tech,115,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=seed route=B +link-tech,tech,gear,link,seed,B,link-tech,130,100,100,0,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=gear monitor=link source=friz route=A,tech,gear,link,friz,A,,110,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=link source=friz route=B,tech,gear,link,friz,B,,125,100,100,0,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=link source=friz route=A +agri-aqua,tech,gear,link,friz,A,agri-aqua,120,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=link source=friz route=B +agri-aqua,tech,gear,link,friz,B,agri-aqua,135,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=tech pipe=gear monitor=link source=friz route=A +link-tech,tech,gear,link,friz,A,link-tech,120,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=link source=friz route=B +link-tech,tech,gear,link,friz,B,link-tech,135,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=tech pipe=gear monitor=dro source=- route=A,tech,gear,dro,,A,,100,100,95,0,95,76,false,env,2/1/3,,false
+purifier=tech pipe=gear monitor=dro source=- route=B,tech,gear,dro,,B,,115,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=dro source=- route=A +agri-aqua,tech,gear,dro,,A,agri-aqua,110,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=dro source=- route=B +agri-aqua,tech,gear,dro,,B,agri-aqua,125,100,100,0,100,85,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=dro source=- route=A +link-tech,tech,gear,dro,,A,link-tech,110,100,95,0,95,76,false,env,2/1/2,,false
+purifier=tech pipe=gear monitor=dro source=- route=B +link-tech,tech,gear,dro,,B,link-tech,125,100,95,0,95,85,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=dro source=seed route=A,tech,gear,dro,seed,A,,115,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=dro source=seed route=B,tech,gear,dro,seed,B,,130,100,100,0,100,89,true,,3/3/2,purifier=aqua pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=gear monitor=dro source=seed route=A +agri-aqua,tech,gear,dro,seed,A,agri-aqua,125,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=dro source=seed route=B +agri-aqua,tech,gear,dro,seed,B,agri-aqua,140,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=tech pipe=gear monitor=dro source=seed route=A +link-tech,tech,gear,dro,seed,A,link-tech,125,100,100,0,100,80,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=gear monitor=dro source=seed route=B +link-tech,tech,gear,dro,seed,B,link-tech,140,100,100,0,100,89,false,budget,3/3/1,,false
+purifier=tech pipe=gear monitor=dro source=friz route=A,tech,gear,dro,friz,A,,120,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=dro source=friz route=B,tech,gear,dro,friz,B,,135,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=tech pipe=gear monitor=dro source=friz route=A +agri-aqua,tech,gear,dro,friz,A,agri-aqua,130,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=dro source=friz route=B +agri-aqua,tech,gear,dro,friz,B,agri-aqua,145,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=tech pipe=gear monitor=dro source=friz route=A +link-tech,tech,gear,dro,friz,A,link-tech,130,100,100,0,100,76,false,env,3/1/2,,false
+purifier=tech pipe=gear monitor=dro source=friz route=B +link-tech,tech,gear,dro,friz,B,link-tech,145,100,100,0,100,85,false,budget,3/2/1,,false
+purifier=tech pipe=logi monitor=- source=- route=A,tech,logi,,,A,,75,100,83,0.12,83,77,false,amount+env,1/1/3,,false
+purifier=tech pipe=logi monitor=- source=- route=B,tech,logi,,,B,,90,100,83,0.12,83,86,false,amount,1/2/3,,false
+purifier=tech pipe=logi monitor=- source=- route=A +agri-aqua,tech,logi,,,A,agri-aqua,85,100,92,0.12,92,77,false,env,2/1/3,,false
+purifier=tech pipe=logi monitor=- source=- route=B +agri-aqua,tech,logi,,,B,agri-aqua,100,100,92,0.12,92,86,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=tech pipe=logi monitor=- source=- route=A +link-tech,tech,logi,,,A,link-tech,85,100,87,0.08,87,77,false,amount+env,1/1/3,,false
+purifier=tech pipe=logi monitor=- source=- route=B +link-tech,tech,logi,,,B,link-tech,100,100,87,0.08,87,86,false,amount,1/2/3,,false
+purifier=tech pipe=logi monitor=- source=seed route=A,tech,logi,,seed,A,,90,100,96,0.12,96,81,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=A +agri-aqua,true
+purifier=tech pipe=logi monitor=- source=seed route=B,tech,logi,,seed,B,,105,100,96,0.12,96,90,true,,2/3/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=tech pipe=logi monitor=- source=seed route=A +agri-aqua,tech,logi,,seed,A,agri-aqua,100,100,100,0.12,100,81,true,,3/2/3,purifier=cure pipe=gear monitor=- source=seed route=A +agri-aqua,false
+purifier=tech pipe=logi monitor=- source=seed route=B +agri-aqua,tech,logi,,seed,B,agri-aqua,115,100,100,0.12,100,90,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=- source=seed route=A +link-tech,tech,logi,,seed,A,link-tech,100,100,100,0.08,100,81,true,,3/2/3,purifier=cure pipe=gear monitor=- source=seed route=A +agri-aqua,false
+purifier=tech pipe=logi monitor=- source=seed route=B +link-tech,tech,logi,,seed,B,link-tech,115,100,100,0.08,100,90,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=- source=friz route=A,tech,logi,,friz,A,,95,100,100,0.12,100,77,false,env,3/1/3,,false
+purifier=tech pipe=logi monitor=- source=friz route=B,tech,logi,,friz,B,,110,100,100,0.12,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,true
+purifier=tech pipe=logi monitor=- source=friz route=A +agri-aqua,tech,logi,,friz,A,agri-aqua,105,100,100,0.12,100,77,false,env,3/1/3,,false
+purifier=tech pipe=logi monitor=- source=friz route=B +agri-aqua,tech,logi,,friz,B,agri-aqua,120,100,100,0.12,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=- source=friz route=A +link-tech,tech,logi,,friz,A,link-tech,105,100,100,0.08,100,77,false,env,3/1/3,,false
+purifier=tech pipe=logi monitor=- source=friz route=B +link-tech,tech,logi,,friz,B,link-tech,120,100,100,0.08,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=- route=A,tech,logi,link,,A,,90,100,88,0.07,88,77,false,amount+env,1/1/3,,false
+purifier=tech pipe=logi monitor=link source=- route=B,tech,logi,link,,B,,105,100,88,0.07,88,86,false,amount,1/2/3,,false
+purifier=tech pipe=logi monitor=link source=- route=A +agri-aqua,tech,logi,link,,A,agri-aqua,100,100,97,0.07,97,77,false,env,2/1/3,,false
+purifier=tech pipe=logi monitor=link source=- route=B +agri-aqua,tech,logi,link,,B,agri-aqua,115,100,97,0.07,97,86,true,,2/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=- route=A +link-tech,tech,logi,link,,A,link-tech,100,100,92,0.03,92,77,false,env,2/1/3,,false
+purifier=tech pipe=logi monitor=link source=- route=B +link-tech,tech,logi,link,,B,link-tech,115,100,92,0.03,92,86,true,,2/2/2,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=tech pipe=logi monitor=link source=seed route=A,tech,logi,link,seed,A,,105,100,100,0.07,100,81,true,,3/2/3,purifier=tech pipe=gear monitor=- source=seed route=B,false
+purifier=tech pipe=logi monitor=link source=seed route=B,tech,logi,link,seed,B,,120,100,100,0.07,100,90,true,,3/3/2,purifier=tech pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=seed route=A +agri-aqua,tech,logi,link,seed,A,agri-aqua,115,100,100,0.07,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=seed route=B +agri-aqua,tech,logi,link,seed,B,agri-aqua,130,100,100,0.07,100,90,true,,3/3/2,purifier=aqua pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=seed route=A +link-tech,tech,logi,link,seed,A,link-tech,115,100,100,0.03,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=seed route=B +link-tech,tech,logi,link,seed,B,link-tech,130,100,100,0.03,100,90,true,,3/3/2,purifier=aqua pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=friz route=A,tech,logi,link,friz,A,,110,100,100,0.07,100,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=link source=friz route=B,tech,logi,link,friz,B,,125,100,100,0.07,100,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=link source=friz route=A +agri-aqua,tech,logi,link,friz,A,agri-aqua,120,100,100,0.07,100,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=link source=friz route=B +agri-aqua,tech,logi,link,friz,B,agri-aqua,135,100,100,0.07,100,86,false,budget,3/2/1,,false
+purifier=tech pipe=logi monitor=link source=friz route=A +link-tech,tech,logi,link,friz,A,link-tech,120,100,100,0.03,100,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=link source=friz route=B +link-tech,tech,logi,link,friz,B,link-tech,135,100,100,0.03,100,86,false,budget,3/2/1,,false
+purifier=tech pipe=logi monitor=dro source=- route=A,tech,logi,dro,,A,,100,100,89,0.06,89,77,false,amount+env,1/1/3,,false
+purifier=tech pipe=logi monitor=dro source=- route=B,tech,logi,dro,,B,,115,100,89,0.06,89,86,false,amount,1/2/2,,false
+purifier=tech pipe=logi monitor=dro source=- route=A +agri-aqua,tech,logi,dro,,A,agri-aqua,110,100,98,0.06,98,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=dro source=- route=B +agri-aqua,tech,logi,dro,,B,agri-aqua,125,100,98,0.06,98,86,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=dro source=- route=A +link-tech,tech,logi,dro,,A,link-tech,110,100,93,0.02,93,77,false,env,2/1/2,,false
+purifier=tech pipe=logi monitor=dro source=- route=B +link-tech,tech,logi,dro,,B,link-tech,125,100,93,0.02,93,86,true,,2/2/2,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=tech pipe=logi monitor=dro source=seed route=A,tech,logi,dro,seed,A,,115,100,100,0.06,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=dro source=seed route=B,tech,logi,dro,seed,B,,130,100,100,0.06,100,90,true,,3/3/2,purifier=aqua pipe=logi monitor=- source=seed route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=dro source=seed route=A +agri-aqua,tech,logi,dro,seed,A,agri-aqua,125,100,100,0.06,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=dro source=seed route=B +agri-aqua,tech,logi,dro,seed,B,agri-aqua,140,100,100,0.06,100,90,false,budget,3/3/1,,false
+purifier=tech pipe=logi monitor=dro source=seed route=A +link-tech,tech,logi,dro,seed,A,link-tech,125,100,100,0.02,100,81,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=tech pipe=logi monitor=dro source=seed route=B +link-tech,tech,logi,dro,seed,B,link-tech,140,100,100,0.02,100,90,false,budget,3/3/1,,false
+purifier=tech pipe=logi monitor=dro source=friz route=A,tech,logi,dro,friz,A,,120,100,100,0.06,100,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=dro source=friz route=B,tech,logi,dro,friz,B,,135,100,100,0.06,100,86,false,budget,3/2/1,,false
+purifier=tech pipe=logi monitor=dro source=friz route=A +agri-aqua,tech,logi,dro,friz,A,agri-aqua,130,100,100,0.06,100,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=dro source=friz route=B +agri-aqua,tech,logi,dro,friz,B,agri-aqua,145,100,100,0.06,100,86,false,budget,3/2/1,,false
+purifier=tech pipe=logi monitor=dro source=friz route=A +link-tech,tech,logi,dro,friz,A,link-tech,130,100,100,0.02,100,77,false,env,3/1/2,,false
+purifier=tech pipe=logi monitor=dro source=friz route=B +link-tech,tech,logi,dro,friz,B,link-tech,145,100,100,0.02,100,86,false,budget,3/2/1,,false
+purifier=cure pipe=- monitor=- source=- route=A,cure,,,,A,,45,75,63,0.25,63,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=- route=B,cure,,,,B,,60,75,63,0.25,63,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=- route=A +agri-aqua,cure,,,,A,agri-aqua,55,75,71,0.25,71,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=- route=B +agri-aqua,cure,,,,B,agri-aqua,70,75,71,0.25,71,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=- route=A +link-tech,cure,,,,A,link-tech,55,79,67,0.21,67,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=- route=B +link-tech,cure,,,,B,link-tech,70,79,67,0.21,67,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=seed route=A,cure,,,seed,A,,60,86,75,0.25,75,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=seed route=B,cure,,,seed,B,,75,86,75,0.25,75,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=seed route=A +agri-aqua,cure,,,seed,A,agri-aqua,70,86,82,0.25,82,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=seed route=B +agri-aqua,cure,,,seed,B,agri-aqua,85,86,82,0.25,82,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=seed route=A +link-tech,cure,,,seed,A,link-tech,70,90,79,0.21,79,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=seed route=B +link-tech,cure,,,seed,B,link-tech,85,90,79,0.21,79,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=friz route=A,cure,,,friz,A,,65,75,78,0.25,75,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=friz route=B,cure,,,friz,B,,80,75,78,0.25,75,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=friz route=A +agri-aqua,cure,,,friz,A,agri-aqua,75,75,86,0.25,75,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=friz route=B +agri-aqua,cure,,,friz,B,agri-aqua,90,75,86,0.25,75,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=- source=friz route=A +link-tech,cure,,,friz,A,link-tech,75,79,82,0.21,79,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=- source=friz route=B +link-tech,cure,,,friz,B,link-tech,90,79,82,0.21,79,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=- route=A,cure,,link,,A,,60,80,68,0.2,68,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=- route=B,cure,,link,,B,,75,80,68,0.2,68,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=- route=A +agri-aqua,cure,,link,,A,agri-aqua,70,80,76,0.2,76,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=- route=B +agri-aqua,cure,,link,,B,agri-aqua,85,80,76,0.2,76,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=- route=A +link-tech,cure,,link,,A,link-tech,70,84,71,0.16,71,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=- route=B +link-tech,cure,,link,,B,link-tech,85,84,71,0.16,71,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=seed route=A,cure,,link,seed,A,,75,92,80,0.2,80,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=seed route=B,cure,,link,seed,B,,90,92,80,0.2,80,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=seed route=A +agri-aqua,cure,,link,seed,A,agri-aqua,85,92,88,0.2,88,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=seed route=B +agri-aqua,cure,,link,seed,B,agri-aqua,100,92,88,0.2,88,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=seed route=A +link-tech,cure,,link,seed,A,link-tech,85,96,84,0.16,84,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=seed route=B +link-tech,cure,,link,seed,B,link-tech,100,96,84,0.16,84,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=friz route=A,cure,,link,friz,A,,80,80,84,0.2,80,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=friz route=B,cure,,link,friz,B,,95,80,84,0.2,80,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=friz route=A +agri-aqua,cure,,link,friz,A,agri-aqua,90,80,92,0.2,80,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=friz route=B +agri-aqua,cure,,link,friz,B,agri-aqua,105,80,92,0.2,80,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=link source=friz route=A +link-tech,cure,,link,friz,A,link-tech,90,84,88,0.16,84,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=link source=friz route=B +link-tech,cure,,link,friz,B,link-tech,105,84,88,0.16,84,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=dro source=- route=A,cure,,dro,,A,,70,81,68,0.19,68,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=- route=B,cure,,dro,,B,,85,81,68,0.19,68,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=dro source=- route=A +agri-aqua,cure,,dro,,A,agri-aqua,80,81,76,0.19,76,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=- route=B +agri-aqua,cure,,dro,,B,agri-aqua,95,81,76,0.19,76,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=dro source=- route=A +link-tech,cure,,dro,,A,link-tech,80,85,72,0.15,72,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=- route=B +link-tech,cure,,dro,,B,link-tech,95,85,72,0.15,72,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=dro source=seed route=A,cure,,dro,seed,A,,85,93,81,0.19,81,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=seed route=B,cure,,dro,seed,B,,100,93,81,0.19,81,93,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=dro source=seed route=A +agri-aqua,cure,,dro,seed,A,agri-aqua,95,93,89,0.19,89,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=seed route=B +agri-aqua,cure,,dro,seed,B,agri-aqua,110,93,89,0.19,89,93,false,amount,1/3/2,,false
+purifier=cure pipe=- monitor=dro source=seed route=A +link-tech,cure,,dro,seed,A,link-tech,95,97,85,0.15,85,84,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=seed route=B +link-tech,cure,,dro,seed,B,link-tech,110,97,85,0.15,85,93,false,amount,1/3/2,,false
+purifier=cure pipe=- monitor=dro source=friz route=A,cure,,dro,friz,A,,90,81,85,0.19,81,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=friz route=B,cure,,dro,friz,B,,105,81,85,0.19,81,89,false,amount,1/3/3,,false
+purifier=cure pipe=- monitor=dro source=friz route=A +agri-aqua,cure,,dro,friz,A,agri-aqua,100,81,93,0.19,81,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=friz route=B +agri-aqua,cure,,dro,friz,B,agri-aqua,115,81,93,0.19,81,89,false,amount,1/3/2,,false
+purifier=cure pipe=- monitor=dro source=friz route=A +link-tech,cure,,dro,friz,A,link-tech,100,85,89,0.15,85,80,false,amount,1/2/3,,false
+purifier=cure pipe=- monitor=dro source=friz route=B +link-tech,cure,,dro,friz,B,link-tech,115,85,89,0.15,85,89,false,amount,1/3/2,,false
+purifier=cure pipe=gear monitor=- source=- route=A,cure,gear,,,A,,75,95,80,0.05,80,78,false,amount+env,1/1/3,,false
+purifier=cure pipe=gear monitor=- source=- route=B,cure,gear,,,B,,90,95,80,0.05,80,87,false,amount,1/2/3,,false
+purifier=cure pipe=gear monitor=- source=- route=A +agri-aqua,cure,gear,,,A,agri-aqua,85,95,90,0.05,90,78,false,env,2/1/3,,false
+purifier=cure pipe=gear monitor=- source=- route=B +agri-aqua,cure,gear,,,B,agri-aqua,100,95,90,0.05,90,87,true,,2/2/3,purifier=aqua pipe=- monitor=- source=seed route=B +agri-aqua,true
+purifier=cure pipe=gear monitor=- source=- route=A +link-tech,cure,gear,,,A,link-tech,85,99,84,0.01,84,78,false,amount+env,1/1/3,,false
+purifier=cure pipe=gear monitor=- source=- route=B +link-tech,cure,gear,,,B,link-tech,100,99,84,0.01,84,87,false,amount,1/2/3,,false
+purifier=cure pipe=gear monitor=- source=seed route=A,cure,gear,,seed,A,,90,100,95,0.05,95,82,true,,2/2/3,purifier=aqua pipe=- monitor=link source=seed route=A +agri-aqua,true
+purifier=cure pipe=gear monitor=- source=seed route=B,cure,gear,,seed,B,,105,100,95,0.05,95,91,true,,2/3/3,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=cure pipe=gear monitor=- source=seed route=A +agri-aqua,cure,gear,,seed,A,agri-aqua,100,100,100,0.05,100,82,true,,3/2/3,,false
+purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,cure,gear,,seed,B,agri-aqua,115,100,100,0.05,100,91,true,,3/3/2,,false
+purifier=cure pipe=gear monitor=- source=seed route=A +link-tech,cure,gear,,seed,A,link-tech,100,100,99,0.01,99,82,true,,3/2/3,purifier=tech pipe=gear monitor=- source=- route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=- source=seed route=B +link-tech,cure,gear,,seed,B,link-tech,115,100,99,0.01,99,91,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=- source=friz route=A,cure,gear,,friz,A,,95,95,99,0.05,95,78,false,env,2/1/3,,false
+purifier=cure pipe=gear monitor=- source=friz route=B,cure,gear,,friz,B,,110,95,99,0.05,95,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=cure pipe=gear monitor=- source=friz route=A +agri-aqua,cure,gear,,friz,A,agri-aqua,105,95,100,0.05,95,78,false,env,2/1/3,,false
+purifier=cure pipe=gear monitor=- source=friz route=B +agri-aqua,cure,gear,,friz,B,agri-aqua,120,95,100,0.05,95,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=- source=friz route=A +link-tech,cure,gear,,friz,A,link-tech,105,99,100,0.01,99,78,false,env,3/1/3,,false
+purifier=cure pipe=gear monitor=- source=friz route=B +link-tech,cure,gear,,friz,B,link-tech,120,99,100,0.01,99,87,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=- route=A,cure,gear,link,,A,,90,100,85,0,85,78,false,amount+env,1/1/3,,false
+purifier=cure pipe=gear monitor=link source=- route=B,cure,gear,link,,B,,105,100,85,0,85,87,false,amount,1/2/3,,false
+purifier=cure pipe=gear monitor=link source=- route=A +agri-aqua,cure,gear,link,,A,agri-aqua,100,100,95,0,95,78,false,env,2/1/3,,false
+purifier=cure pipe=gear monitor=link source=- route=B +agri-aqua,cure,gear,link,,B,agri-aqua,115,100,95,0,95,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=- route=A +link-tech,cure,gear,link,,A,link-tech,100,100,85,0,85,78,false,amount+env,1/1/3,,false
+purifier=cure pipe=gear monitor=link source=- route=B +link-tech,cure,gear,link,,B,link-tech,115,100,85,0,85,87,false,amount,1/2/2,,false
+purifier=cure pipe=gear monitor=link source=seed route=A,cure,gear,link,seed,A,,105,100,100,0,100,82,true,,3/2/3,purifier=tech pipe=gear monitor=- source=seed route=B,false
+purifier=cure pipe=gear monitor=link source=seed route=B,cure,gear,link,seed,B,,120,100,100,0,100,91,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=seed route=A +agri-aqua,cure,gear,link,seed,A,agri-aqua,115,100,100,0,100,82,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=seed route=B +agri-aqua,cure,gear,link,seed,B,agri-aqua,130,100,100,0,100,91,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=seed route=A +link-tech,cure,gear,link,seed,A,link-tech,115,100,100,0,100,82,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=seed route=B +link-tech,cure,gear,link,seed,B,link-tech,130,100,100,0,100,91,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=friz route=A,cure,gear,link,friz,A,,110,100,100,0,100,78,false,env,3/1/2,,false
+purifier=cure pipe=gear monitor=link source=friz route=B,cure,gear,link,friz,B,,125,100,100,0,100,87,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=link source=friz route=A +agri-aqua,cure,gear,link,friz,A,agri-aqua,120,100,100,0,100,78,false,env,3/1/2,,false
+purifier=cure pipe=gear monitor=link source=friz route=B +agri-aqua,cure,gear,link,friz,B,agri-aqua,135,100,100,0,100,87,false,budget,3/2/1,,false
+purifier=cure pipe=gear monitor=link source=friz route=A +link-tech,cure,gear,link,friz,A,link-tech,120,100,100,0,100,78,false,env,3/1/2,,false
+purifier=cure pipe=gear monitor=link source=friz route=B +link-tech,cure,gear,link,friz,B,link-tech,135,100,100,0,100,87,false,budget,3/2/1,,false
+purifier=cure pipe=gear monitor=dro source=- route=A,cure,gear,dro,,A,,100,100,85,0,85,78,false,amount+env,1/1/3,,false
+purifier=cure pipe=gear monitor=dro source=- route=B,cure,gear,dro,,B,,115,100,85,0,85,87,false,amount,1/2/2,,false
+purifier=cure pipe=gear monitor=dro source=- route=A +agri-aqua,cure,gear,dro,,A,agri-aqua,110,100,95,0,95,78,false,env,2/1/2,,false
+purifier=cure pipe=gear monitor=dro source=- route=B +agri-aqua,cure,gear,dro,,B,agri-aqua,125,100,95,0,95,87,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=dro source=- route=A +link-tech,cure,gear,dro,,A,link-tech,110,100,85,0,85,78,false,amount+env,1/1/2,,false
+purifier=cure pipe=gear monitor=dro source=- route=B +link-tech,cure,gear,dro,,B,link-tech,125,100,85,0,85,87,false,amount,1/2/2,,false
+purifier=cure pipe=gear monitor=dro source=seed route=A,cure,gear,dro,seed,A,,115,100,100,0,100,82,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=dro source=seed route=B,cure,gear,dro,seed,B,,130,100,100,0,100,91,true,,3/3/2,purifier=cure pipe=gear monitor=- source=seed route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=dro source=seed route=A +agri-aqua,cure,gear,dro,seed,A,agri-aqua,125,100,100,0,100,82,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=dro source=seed route=B +agri-aqua,cure,gear,dro,seed,B,agri-aqua,140,100,100,0,100,91,false,budget,3/3/1,,false
+purifier=cure pipe=gear monitor=dro source=seed route=A +link-tech,cure,gear,dro,seed,A,link-tech,125,100,100,0,100,82,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=gear monitor=dro source=seed route=B +link-tech,cure,gear,dro,seed,B,link-tech,140,100,100,0,100,91,false,budget,3/3/1,,false
+purifier=cure pipe=gear monitor=dro source=friz route=A,cure,gear,dro,friz,A,,120,100,100,0,100,78,false,env,3/1/2,,false
+purifier=cure pipe=gear monitor=dro source=friz route=B,cure,gear,dro,friz,B,,135,100,100,0,100,87,false,budget,3/2/1,,false
+purifier=cure pipe=gear monitor=dro source=friz route=A +agri-aqua,cure,gear,dro,friz,A,agri-aqua,130,100,100,0,100,78,false,env,3/1/2,,false
+purifier=cure pipe=gear monitor=dro source=friz route=B +agri-aqua,cure,gear,dro,friz,B,agri-aqua,145,100,100,0,100,87,false,budget,3/2/1,,false
+purifier=cure pipe=gear monitor=dro source=friz route=A +link-tech,cure,gear,dro,friz,A,link-tech,130,100,100,0,100,78,false,env,3/1/2,,false
+purifier=cure pipe=gear monitor=dro source=friz route=B +link-tech,cure,gear,dro,friz,B,link-tech,145,100,100,0,100,87,false,budget,3/2/1,,false
+purifier=cure pipe=logi monitor=- source=- route=A,cure,logi,,,A,,75,88,74,0.12,74,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=- source=- route=B,cure,logi,,,B,,90,88,74,0.12,74,88,false,amount,1/3/3,,false
+purifier=cure pipe=logi monitor=- source=- route=A +agri-aqua,cure,logi,,,A,agri-aqua,85,88,83,0.12,83,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=- source=- route=B +agri-aqua,cure,logi,,,B,agri-aqua,100,88,83,0.12,83,88,false,amount,1/3/3,,false
+purifier=cure pipe=logi monitor=- source=- route=A +link-tech,cure,logi,,,A,link-tech,85,92,78,0.08,78,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=- source=- route=B +link-tech,cure,logi,,,B,link-tech,100,92,78,0.08,78,88,false,amount,1/3/3,,false
+purifier=cure pipe=logi monitor=- source=seed route=A,cure,logi,,seed,A,,90,100,88,0.12,88,83,false,amount,1/2/3,,false
+purifier=cure pipe=logi monitor=- source=seed route=B,cure,logi,,seed,B,,105,100,88,0.12,88,92,false,amount,1/3/3,,false
+purifier=cure pipe=logi monitor=- source=seed route=A +agri-aqua,cure,logi,,seed,A,agri-aqua,100,100,96,0.12,96,83,true,,2/2/3,purifier=tech pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=- source=seed route=B +agri-aqua,cure,logi,,seed,B,agri-aqua,115,100,96,0.12,96,92,true,,2/3/2,,true
+purifier=cure pipe=logi monitor=- source=seed route=A +link-tech,cure,logi,,seed,A,link-tech,100,100,92,0.08,92,83,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=- source=seed route=B +link-tech,cure,logi,,seed,B,link-tech,115,100,92,0.08,92,92,true,,2/3/2,purifier=cure pipe=logi monitor=- source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=- source=friz route=A,cure,logi,,friz,A,,95,88,92,0.12,88,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=- source=friz route=B,cure,logi,,friz,B,,110,88,92,0.12,88,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=- source=friz route=A +agri-aqua,cure,logi,,friz,A,agri-aqua,105,88,100,0.12,88,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=- source=friz route=B +agri-aqua,cure,logi,,friz,B,agri-aqua,120,88,100,0.12,88,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=- source=friz route=A +link-tech,cure,logi,,friz,A,link-tech,105,92,96,0.08,92,79,false,env,2/1/3,,false
+purifier=cure pipe=logi monitor=- source=friz route=B +link-tech,cure,logi,,friz,B,link-tech,120,92,96,0.08,92,88,true,,2/3/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=link source=- route=A,cure,logi,link,,A,,90,93,79,0.07,79,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=link source=- route=B,cure,logi,link,,B,,105,93,79,0.07,79,88,false,amount,1/3/3,,false
+purifier=cure pipe=logi monitor=link source=- route=A +agri-aqua,cure,logi,link,,A,agri-aqua,100,93,88,0.07,88,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=link source=- route=B +agri-aqua,cure,logi,link,,B,agri-aqua,115,93,88,0.07,88,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=link source=- route=A +link-tech,cure,logi,link,,A,link-tech,100,97,82,0.03,82,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=link source=- route=B +link-tech,cure,logi,link,,B,link-tech,115,97,82,0.03,82,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=link source=seed route=A,cure,logi,link,seed,A,,105,100,93,0.07,93,83,true,,2/2/3,purifier=aqua pipe=- monitor=- source=friz route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=link source=seed route=B,cure,logi,link,seed,B,,120,100,93,0.07,93,92,true,,2/3/2,purifier=cure pipe=logi monitor=- source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=link source=seed route=A +agri-aqua,cure,logi,link,seed,A,agri-aqua,115,100,100,0.07,100,83,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=logi monitor=link source=seed route=B +agri-aqua,cure,logi,link,seed,B,agri-aqua,130,100,100,0.07,100,92,true,,3/3/2,,false
+purifier=cure pipe=logi monitor=link source=seed route=A +link-tech,cure,logi,link,seed,A,link-tech,115,100,97,0.03,97,83,true,,2/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=logi monitor=link source=seed route=B +link-tech,cure,logi,link,seed,B,link-tech,130,100,97,0.03,97,92,true,,2/3/2,purifier=cure pipe=logi monitor=link source=seed route=B +agri-aqua,false
+purifier=cure pipe=logi monitor=link source=friz route=A,cure,logi,link,friz,A,,110,93,97,0.07,93,79,false,env,2/1/2,,false
+purifier=cure pipe=logi monitor=link source=friz route=B,cure,logi,link,friz,B,,125,93,97,0.07,93,88,true,,2/3/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=link source=friz route=A +agri-aqua,cure,logi,link,friz,A,agri-aqua,120,93,100,0.07,93,79,false,env,2/1/2,,false
+purifier=cure pipe=logi monitor=link source=friz route=B +agri-aqua,cure,logi,link,friz,B,agri-aqua,135,93,100,0.07,93,88,false,budget,2/3/1,,false
+purifier=cure pipe=logi monitor=link source=friz route=A +link-tech,cure,logi,link,friz,A,link-tech,120,97,100,0.03,97,79,false,env,2/1/2,,false
+purifier=cure pipe=logi monitor=link source=friz route=B +link-tech,cure,logi,link,friz,B,link-tech,135,97,100,0.03,97,88,false,budget,2/3/1,,false
+purifier=cure pipe=logi monitor=dro source=- route=A,cure,logi,dro,,A,,100,94,79,0.06,79,79,false,amount+env,1/1/3,,false
+purifier=cure pipe=logi monitor=dro source=- route=B,cure,logi,dro,,B,,115,94,79,0.06,79,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=dro source=- route=A +agri-aqua,cure,logi,dro,,A,agri-aqua,110,94,89,0.06,89,79,false,amount+env,1/1/2,,false
+purifier=cure pipe=logi monitor=dro source=- route=B +agri-aqua,cure,logi,dro,,B,agri-aqua,125,94,89,0.06,89,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=dro source=- route=A +link-tech,cure,logi,dro,,A,link-tech,110,98,83,0.02,83,79,false,amount+env,1/1/2,,false
+purifier=cure pipe=logi monitor=dro source=- route=B +link-tech,cure,logi,dro,,B,link-tech,125,98,83,0.02,83,88,false,amount,1/3/2,,false
+purifier=cure pipe=logi monitor=dro source=seed route=A,cure,logi,dro,seed,A,,115,100,94,0.06,94,83,true,,2/2/2,purifier=aqua pipe=- monitor=link source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=dro source=seed route=B,cure,logi,dro,seed,B,,130,100,94,0.06,94,92,true,,2/3/2,purifier=cure pipe=logi monitor=- source=seed route=B +agri-aqua,true
+purifier=cure pipe=logi monitor=dro source=seed route=A +agri-aqua,cure,logi,dro,seed,A,agri-aqua,125,100,100,0.06,100,83,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=logi monitor=dro source=seed route=B +agri-aqua,cure,logi,dro,seed,B,agri-aqua,140,100,100,0.06,100,92,false,budget,3/3/1,,false
+purifier=cure pipe=logi monitor=dro source=seed route=A +link-tech,cure,logi,dro,seed,A,link-tech,125,100,98,0.02,98,83,true,,3/2/2,purifier=aqua pipe=- monitor=link source=friz route=B +agri-aqua,false
+purifier=cure pipe=logi monitor=dro source=seed route=B +link-tech,cure,logi,dro,seed,B,link-tech,140,100,98,0.02,98,92,false,budget,3/3/1,,false
+purifier=cure pipe=logi monitor=dro source=friz route=A,cure,logi,dro,friz,A,,120,94,98,0.06,94,79,false,env,2/1/2,,false
+purifier=cure pipe=logi monitor=dro source=friz route=B,cure,logi,dro,friz,B,,135,94,98,0.06,94,88,false,budget,2/3/1,,false
+purifier=cure pipe=logi monitor=dro source=friz route=A +agri-aqua,cure,logi,dro,friz,A,agri-aqua,130,94,100,0.06,94,79,false,env,2/1/2,,false
+purifier=cure pipe=logi monitor=dro source=friz route=B +agri-aqua,cure,logi,dro,friz,B,agri-aqua,145,94,100,0.06,94,88,false,budget,2/3/1,,false
+purifier=cure pipe=logi monitor=dro source=friz route=A +link-tech,cure,logi,dro,friz,A,link-tech,130,98,100,0.02,98,79,false,env,3/1/2,,false
+purifier=cure pipe=logi monitor=dro source=friz route=B +link-tech,cure,logi,dro,friz,B,link-tech,145,98,100,0.02,98,88,false,budget,3/3/1,,false

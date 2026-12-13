@@ -1,0 +1,38 @@
+﻿id,name,path,sha256_match,used_in,status
+v5.s1.site.farm,第1 聞きこみ：畑（水が来ない・人手不足）,public/assets/v5/s1_site_farm.webp,True,S1 現地調査：畑の場面（S1Field、調べる対象を重ねる）,採用
+v5.s1.site.store,第1 聞きこみ：倉庫（冷蔵室が小さい）,public/assets/v5/s1_site_store.webp,True,S1 現地調査：倉庫の場面,採用
+v5.s1.site.truck,第1 聞きこみ：配送センター（トラック1台）,public/assets/v5/s1_site_truck.webp,True,S1 現地調査：配送センターの場面,採用
+v5.s1.site.market,第1 聞きこみ：市場（形の悪い野菜）,public/assets/v5/s1_site_market.webp,True,S1 市場の異変（導入）＋現地調査：市場,採用
+v5.s1.site.home,第1 聞きこみ：住民の家（買える量が少ない）,public/assets/v5/s1_site_home.webp,True,S1 現地調査：家の場面,採用
+v5.s2.lab,第2 水の実験（川・わき水・雨水、浄水の順番）,public/assets/v5/s2_lab.webp,True,S2 水の実験室（試料・ビーカーの背景）,採用
+v5.s2.network,第2 水の道（水源→浄水→タンク→管→家庭・畑・工場）,public/assets/v5/s2_network.webp,True,S2 水の道キャンバスの「しくみの説明図」（実際の接続はUIで可変）,採用
+v5.s3.grid,第3 発電と蓄電（太陽・風・水・電池）,public/assets/v5/s3_grid.webp,True,S3 制御室：発電・送電の図,採用
+v5.s3.forecast,第3 天気予報とあしたの電気,public/assets/v5/s3_forecast.webp,True,S3 制御室：天気予報カード,採用
+v5.boss.s1.vines,ボス戦の目的：畑・倉庫・市場をふさぐツル,public/assets/v5/boss_s1_vines.webp,True,S1 到着のつるイベント＋決戦の目的パネル,採用
+v5.boss.s2.river,ボス戦の目的：にごった川がすみわたる,public/assets/v5/boss_s2_river.webp,True,S2 決戦の目的パネル,採用
+v5.boss.s3.hospital,ボス戦の目的：嵐の中で病院の電気を守る,public/assets/v5/boss_s3_hospital.webp,True,S3 決戦の目的パネル,採用
+v5.research.news,投資の調べ学習：ニュースを読むコインモン,public/assets/v5/research_news.webp,True,投資の調べ学習（ケース調査）のバナー,採用
+v5.mission.tech.r,専門ミッションの場面：センサーの記録から異常を見つけよう,public/assets/v5/mission/tech.r.webp,True,専門ミッション画面,採用
+v5.mission.tech.e,専門ミッションの場面：2つのグラフの関係を読もう,public/assets/v5/mission/tech.e.webp,True,専門ミッション画面,採用
+v5.mission.agri.r,専門ミッションの場面：畑に合う作物を植えよう,public/assets/v5/mission/agri.r.webp,True,専門ミッション画面,採用
+v5.mission.agri.e,専門ミッションの場面：限られた水で収穫を計画しよう,public/assets/v5/mission/agri.e.webp,True,専門ミッション画面,採用
+v5.mission.ener.r,専門ミッションの場面：昼の電気を夜に回そう,public/assets/v5/mission/ener.r.webp,True,専門ミッション画面,採用
+v5.mission.ener.e,専門ミッションの場面：天気予報で発電の組み合わせを選ぼう,public/assets/v5/mission/ener.e.webp,True,専門ミッション画面,採用
+v5.mission.logi.r,専門ミッションの場面：届ける順番を決めよう,public/assets/v5/mission/logi.r.webp,True,専門ミッション画面,採用
+v5.mission.logi.e,専門ミッションの場面：2台のトラックで分けて運ぼう,public/assets/v5/mission/logi.e.webp,True,専門ミッション画面,採用
+v5.mission.aqua.r,専門ミッションの場面：どろ水をきれいにする順番,public/assets/v5/mission/aqua.r.webp,True,専門ミッション画面,採用
+v5.mission.aqua.e,専門ミッションの場面：3つの地区に水を分けよう,public/assets/v5/mission/aqua.e.webp,True,専門ミッション画面,採用
+v5.mission.seed.r,専門ミッションの場面：土地に合うタネを選ぼう,public/assets/v5/mission/seed.r.webp,True,専門ミッション画面,採用
+v5.mission.seed.e,専門ミッションの場面：病気に負けない植え方,public/assets/v5/mission/seed.e.webp,True,専門ミッション画面,採用
+v5.mission.dro.r,専門ミッションの場面：空から水路のもれを見つけよう,public/assets/v5/mission/dro.r.webp,True,専門ミッション画面,採用
+v5.mission.dro.e,専門ミッションの場面：バッテリー内で見回るルート,public/assets/v5/mission/dro.e.webp,True,専門ミッション画面,採用
+v5.mission.friz.r,専門ミッションの場面：食べ物を正しく保存しよう,public/assets/v5/mission/friz.r.webp,True,専門ミッション画面,採用
+v5.mission.friz.e,専門ミッションの場面：売れ残りを捨てない計画,public/assets/v5/mission/friz.e.webp,True,専門ミッション画面,採用
+v5.mission.gear.r,専門ミッションの場面：止まった機械の原因をさぐろう,public/assets/v5/mission/gear.r.webp,True,専門ミッション画面,採用
+v5.mission.gear.e,専門ミッションの場面：修理の優先順位,public/assets/v5/mission/gear.e.webp,True,専門ミッション画面,採用
+v5.mission.coin.r,専門ミッションの場面：予算の使い道を決めよう,public/assets/v5/mission/coin.r.webp,True,専門ミッション画面,採用
+v5.mission.coin.e,専門ミッションの場面：目的に合うお金の計画,public/assets/v5/mission/coin.e.webp,True,専門ミッション画面,採用
+v5.mission.cure.r,専門ミッションの場面：薬を必要なところへ,public/assets/v5/mission/cure.r.webp,True,専門ミッション画面,採用
+v5.mission.cure.e,専門ミッションの場面：停電の夜、病院の電気をどう使う？,public/assets/v5/mission/cure.e.webp,True,専門ミッション画面,採用
+v5.mission.link.r,専門ミッションの場面：電波を届けるアンテナの場所,public/assets/v5/mission/link.r.webp,True,専門ミッション画面,採用
+v5.mission.link.e,専門ミッションの場面：だれに、どの情報を、いつ届ける？,public/assets/v5/mission/link.e.webp,True,専門ミッション画面,採用

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "note": "ミラモンごとの固定の専門役割と能力（capability）。正式名・原画・進化名は monsters.json のまま。同じ能力がステージによって別の課題に使われる。",
+  "roles": [
+    { "monsterId": "tech", "role": "分析・自動化・IT", "short": "データを読み、機械を自動で動かす", "capabilities": ["data_analysis", "automation", "power_control"] },
+    { "monsterId": "agri", "role": "農業・食料生産", "short": "作物を育て、収穫を増やす", "capabilities": ["crop_growing"] },
+    { "monsterId": "ener", "role": "発電", "short": "電気をつくって届ける", "capabilities": ["power_generation"] },
+    { "monsterId": "logi", "role": "輸送・物流", "short": "ものを運び、届ける道すじを考える", "capabilities": ["transport", "pipe_laying"] },
+    { "monsterId": "aqua", "role": "水の確保・浄水・供給", "short": "水を集め、きれいにして送る", "capabilities": ["water_supply", "water_purification", "hydro_power"] },
+    { "monsterId": "seed", "role": "品種改良・研究開発", "short": "育てやすい品種を研究する", "capabilities": ["breeding_research"] },
+    { "monsterId": "dro", "role": "調査・点検・精密作業", "short": "空から調べ、細かい作業をする", "capabilities": ["survey_inspection", "precision_work"] },
+    { "monsterId": "friz", "role": "冷却・冷凍・保存", "short": "冷やして、傷まないように守る", "capabilities": ["cooling_storage"] },
+    { "monsterId": "gear", "role": "機械・設備の製造・修理", "short": "設備をつくり、こわれた所を直す", "capabilities": ["machine_repair", "facility_build"] },
+    { "monsterId": "coin", "role": "資金計画・予算管理", "short": "お金の使い方と節約を計画する", "capabilities": ["budget_planning"] },
+    { "monsterId": "cure", "role": "医療・健康・衛生", "short": "体と暮らしの安全・衛生を守る", "capabilities": ["hygiene_check", "medical_support"] },
+    { "monsterId": "link", "role": "通信・情報共有", "short": "情報を集めて、みんなに伝える", "capabilities": ["communication", "info_sharing"] }
+  ],
+  "capabilities": [
+    { "id": "data_analysis", "label": "データ分析", "monsterId": "tech" },
+    { "id": "automation", "label": "自動化", "monsterId": "tech" },
+    { "id": "power_control", "label": "電気の制御・蓄電", "monsterId": "tech" },
+    { "id": "crop_growing", "label": "作物を育てる", "monsterId": "agri" },
+    { "id": "power_generation", "label": "発電", "monsterId": "ener" },
+    { "id": "transport", "label": "輸送・配送", "monsterId": "logi" },
+    { "id": "pipe_laying", "label": "送る道すじを整える", "monsterId": "logi" },
+    { "id": "water_supply", "label": "水の確保・供給", "monsterId": "aqua" },
+    { "id": "water_purification", "label": "浄水", "monsterId": "aqua" },
+    { "id": "hydro_power", "label": "水の流れで発電", "monsterId": "aqua" },
+    { "id": "breeding_research", "label": "品種改良・研究", "monsterId": "seed" },
+    { "id": "survey_inspection", "label": "調査・点検", "monsterId": "dro" },
+    { "id": "precision_work", "label": "精密作業", "monsterId": "dro" },
+    { "id": "cooling_storage", "label": "冷却・冷凍・保存", "monsterId": "friz" },
+    { "id": "machine_repair", "label": "機械の修理", "monsterId": "gear" },
+    { "id": "facility_build", "label": "設備の製造・組み立て", "monsterId": "gear" },
+    { "id": "budget_planning", "label": "資金計画・予算管理", "monsterId": "coin" },
+    { "id": "hygiene_check", "label": "衛生・安全チェック", "monsterId": "cure" },
+    { "id": "medical_support", "label": "医療・健康の支援", "monsterId": "cure" },
+    { "id": "communication", "label": "通信", "monsterId": "link" },
+    { "id": "info_sharing", "label": "情報共有", "monsterId": "link" }
+  ]
+}

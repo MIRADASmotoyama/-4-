@@ -1,0 +1,77 @@
+# 37 images: SHA-256 of public/assets file vs pack ASSET_MANIFEST.csv (2026-12-10T10:50:44+00:00)
+OK   v5.s1.site.farm public/assets/v5/s1_site_farm.webp
+OK   v5.s1.site.store public/assets/v5/s1_site_store.webp
+OK   v5.s1.site.truck public/assets/v5/s1_site_truck.webp
+OK   v5.s1.site.market public/assets/v5/s1_site_market.webp
+OK   v5.s1.site.home public/assets/v5/s1_site_home.webp
+OK   v5.s2.lab public/assets/v5/s2_lab.webp
+OK   v5.s2.network public/assets/v5/s2_network.webp
+OK   v5.s3.grid public/assets/v5/s3_grid.webp
+OK   v5.s3.forecast public/assets/v5/s3_forecast.webp
+OK   v5.boss.s1.vines public/assets/v5/boss_s1_vines.webp
+OK   v5.boss.s2.river public/assets/v5/boss_s2_river.webp
+OK   v5.boss.s3.hospital public/assets/v5/boss_s3_hospital.webp
+OK   v5.research.news public/assets/v5/research_news.webp
+OK   v5.mission.tech.r public/assets/v5/mission/tech.r.webp
+OK   v5.mission.tech.e public/assets/v5/mission/tech.e.webp
+OK   v5.mission.agri.r public/assets/v5/mission/agri.r.webp
+OK   v5.mission.agri.e public/assets/v5/mission/agri.e.webp
+OK   v5.mission.ener.r public/assets/v5/mission/ener.r.webp
+OK   v5.mission.ener.e public/assets/v5/mission/ener.e.webp
+OK   v5.mission.logi.r public/assets/v5/mission/logi.r.webp
+OK   v5.mission.logi.e public/assets/v5/mission/logi.e.webp
+OK   v5.mission.aqua.r public/assets/v5/mission/aqua.r.webp
+OK   v5.mission.aqua.e public/assets/v5/mission/aqua.e.webp
+OK   v5.mission.seed.r public/assets/v5/mission/seed.r.webp
+OK   v5.mission.seed.e public/assets/v5/mission/seed.e.webp
+OK   v5.mission.dro.r public/assets/v5/mission/dro.r.webp
+OK   v5.mission.dro.e public/assets/v5/mission/dro.e.webp
+OK   v5.mission.friz.r public/assets/v5/mission/friz.r.webp
+OK   v5.mission.friz.e public/assets/v5/mission/friz.e.webp
+OK   v5.mission.gear.r public/assets/v5/mission/gear.r.webp
+OK   v5.mission.gear.e public/assets/v5/mission/gear.e.webp
+OK   v5.mission.coin.r public/assets/v5/mission/coin.r.webp
+OK   v5.mission.coin.e public/assets/v5/mission/coin.e.webp
+OK   v5.mission.cure.r public/assets/v5/mission/cure.r.webp
+OK   v5.mission.cure.e public/assets/v5/mission/cure.e.webp
+OK   v5.mission.link.r public/assets/v5/mission/link.r.webp
+OK   v5.mission.link.e public/assets/v5/mission/link.e.webp
+total 37  match 37
+# code references (literal id in src/scripts; v5.mission.<id> is built as `v5.mission.${id}` in MissionSim.tsx / SpMissionScreen for every mission id in MISSION_SIMS)
+v5.s1.site.farm literal_refs=3
+v5.s1.site.store literal_refs=3
+v5.s1.site.truck literal_refs=4
+v5.s1.site.market literal_refs=4
+v5.s1.site.home literal_refs=3
+v5.s2.lab literal_refs=3
+v5.s2.network literal_refs=3
+v5.s3.grid literal_refs=3
+v5.s3.forecast literal_refs=3
+v5.boss.s1.vines literal_refs=4
+v5.boss.s2.river literal_refs=3
+v5.boss.s3.hospital literal_refs=3
+v5.research.news literal_refs=3
+v5.mission.tech.r literal_refs=2
+v5.mission.tech.e literal_refs=2
+v5.mission.agri.r literal_refs=2
+v5.mission.agri.e literal_refs=2
+v5.mission.ener.r literal_refs=2
+v5.mission.ener.e literal_refs=2
+v5.mission.logi.r literal_refs=2
+v5.mission.logi.e literal_refs=2
+v5.mission.aqua.r literal_refs=2
+v5.mission.aqua.e literal_refs=2
+v5.mission.seed.r literal_refs=2
+v5.mission.seed.e literal_refs=2
+v5.mission.dro.r literal_refs=2
+v5.mission.dro.e literal_refs=2
+v5.mission.friz.r literal_refs=2
+v5.mission.friz.e literal_refs=2
+v5.mission.gear.r literal_refs=2
+v5.mission.gear.e literal_refs=2
+v5.mission.coin.r literal_refs=2
+v5.mission.coin.e literal_refs=2
+v5.mission.cure.r literal_refs=2
+v5.mission.cure.e literal_refs=2
+v5.mission.link.r literal_refs=2
+v5.mission.link.e literal_refs=2

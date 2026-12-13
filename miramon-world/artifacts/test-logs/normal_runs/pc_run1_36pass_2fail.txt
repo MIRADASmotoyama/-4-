@@ -1,0 +1,93 @@
+
+Running 38 tests using 1 worker
+
+  ✓   1 [pc] › tests/e2e/board.spec.ts:38:3 › problem-solving board › iPad (touch): tap to connect, arrows visible and following, zoom, wide mode, no overlaps, saved (19.9s)
+  ✓   2 [pc] › tests/e2e/board.spec.ts:92:3 › problem-solving board › PC 1280x720: header parts do not overlap, phase 1 drag-and-drop sorting works (7.4s)
+  ✓   3 [pc] › tests/e2e/game.spec.ts:8:3 › MIRAMON WORLD — main flow › title → avatar → letter → town → starter → prologue clear → gate opens (2.3m)
+  ✓   4 [pc] › tests/e2e/game.spec.ts:88:3 › MIRAMON WORLD — main flow › every starter clears the prologue with only its partner (own approach) (6.8m)
+  ✓   5 [pc] › tests/e2e/game.spec.ts:116:3 › MIRAMON WORLD — main flow › every starter can finish its ability tutorial (no dead ends) (4.7m)
+  ✓   6 [pc] › tests/e2e/game.spec.ts:127:3 › MIRAMON WORLD — main flow › stage 01: interviews, board (with wrong link hint), recruits, failed plan, improved plan, recovery, next stage (5.2m)
+  ✓   7 [pc] › tests/e2e/game.spec.ts:230:3 › MIRAMON WORLD — main flow › save → reload → continue restores progress; corrupt save is recovered from backup (1.3m)
+  ✓   8 [pc] › tests/e2e/game.spec.ts:262:3 › MIRAMON WORLD — main flow › zukan, lab (evolution + mira-link), shop, settings (1.6m)
+  ✓   9 [pc] › tests/e2e/game.spec.ts:334:3 › MIRAMON WORLD — main flow › stages 02 and 03: first boss trial → 5-step board → key → final boss → restore → news update (4.2m)
+  ✓  10 [pc] › tests/e2e/game.spec.ts:384:3 › MIRAMON WORLD — main flow › touch: virtual stick moves the player; iPad and portrait layouts (1.7m)
+  ✓  11 [pc] › tests/e2e/intake.spec.ts:28:1 › intake screens (23.7s)
+  ✓  12 [pc] › tests/e2e/invest-biz.spec.ts:15:1 › 投資＝ミラモンの事業／タイムトラベルなしで、すぐに買える (4.3s)
+  ✓  13 [pc] › tests/e2e/invest-biz.spec.ts:41:1 › 第1地域クリア後のふりかえり：タイムトラベルの段階も帯もない（企業は紹介のみ） (4.8s)
+  ✓  14 [pc] › tests/e2e/next1206.spec.ts:27:3 › 12/06 additions › resident request: wrong monster explained, right one earns ミラ + EXP once; gloves bought and equipped (9.4s)
+  ✓  15 [pc] › tests/e2e/next1206.spec.ts:59:3 › 12/06 additions › evolution job appears on the stage 2 board only after evolving, and works (4.9s)
+  ✓  16 [pc] › tests/e2e/next1206.spec.ts:75:3 › 12/06 additions › carry minigame asks which parcel first; clear banner shows a one-line note (7.7s)
+  ✓  17 [pc] › tests/e2e/next1206.spec.ts:85:3 › 12/06 additions › Aqua Valley stays a desert after the fix; Volt Mountain lights come on (no page errors) (10.5s)
+  ✓  18 [pc] › tests/e2e/playthrough.spec.ts:47:1 › 体験版 通しプレイ（12/07）：タイトル → 第3ステージ → エンディング → クリア後 (9.7m)
+  ✓  19 [pc] › tests/e2e/redesign.spec.ts:33:3 › education redesign › stage 1 board: one question at a time; solution shows only matching monsters (14.2s)
+  ✘  20 [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there" (10.7s)
+  ✓  21 [pc] › tests/e2e/redesign.spec.ts:91:3 › education redesign › real-world discovery only after clear; cases follow the abilities used; zukan names appear only when found (13.6s)
+  ✓  22 [pc] › tests/e2e/redesign.spec.ts:141:3 › education redesign › own solution → teacher tool → RP: no auto grant, pending does not block, no double grant, re-evaluation, reload (5.9s)
+  ✓  23 [pc] › tests/e2e/redesign.spec.ts:224:3 › education redesign › student build does not contain the teacher tool (97ms)
+  ✓  24 [pc] › tests/e2e/redesign.spec.ts:230:3 › education redesign › 8-step journey follows the save; work scenes use delivered art, else role cards (8.5s)
+  ✓  25 [pc] › tests/e2e/v41-battle.spec.ts:17:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（pc） (13.6s)
+  ✓  26 [pc] › tests/e2e/v41-battle.spec.ts:17:3 › 最終バトル：画面配置・ヒント・とりけし・ミラリンク説明（ipad） (16.6s)
+  ✓  27 [pc] › tests/e2e/v41-board.spec.ts:17:1 › 第1ステージのボード：事実→原因と証拠→仮説の比較→担当の比較→影響の予想→検証表（途中保存して再開） (22.7s)
+  ✓  28 [pc] › tests/e2e/v41-board.spec.ts:86:1 › ボードの「仲間にしに行く」：ボードを閉じて、その場所まで歩いて行く (3.1s)
+  ✓  29 [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1950,610) から cave_ice へ歩いて着き、話が始まる (10.0s)
+  ✓  30 [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (450,450) から cave_ice へ歩いて着き、話が始まる (19.0s)
+  ✓  31 [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：greenland (1650,1350) から cave_ice へ歩いて着き、話が始まる (12.0s)
+  ✓  32 [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (900,560) から av_spring へ歩いて着き、話が始まる (11.9s)
+  ✓  33 [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (150,450) から av_spring へ歩いて着き、話が始まる (14.2s)
+  ✓  34 [pc] › tests/e2e/v41-nav.spec.ts:41:5 › 行き先ナビ：aquavalley (1650,1350) から av_spring へ歩いて着き、話が始まる (12.1s)
+  ✓  35 [pc] › tests/e2e/v41-prelearn.spec.ts:29:1 › 事前学習：架空の注記・利益の例・チップ配置・計算の順番・時代ごとの再開・本物のお金と別 (21.3s)
+  ✓  36 [pc] › tests/e2e/v41-prelearn.spec.ts:116:1 › 事前学習：「はじめから」で途中の記録が消え、3,000 から始まる (3.6s)
+  ✓  37 [pc] › tests/e2e/worksheet.spec.ts:17:1 › 授業ワークシート：事前学習の結果が自動で入り、事業を選んで理由を書ける（端末内のみ） (33.7s)
+  ✘  38 [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる (11.4s)
+
+
+  1) [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there" 
+
+    TypeError: Cannot read properties of undefined (reading 'usedActions')
+
+      85 |     // 12/07: finishing approves the plan (作戦の鍵); the actions are recorded with the approved snapshot and copied to
+      86 |     // usedActions only when the final boss is beaten (the region is restored from that snapshot)
+    > 87 |     expect(s.v4.approved.stage01.usedActions).toEqual(expect.arrayContaining(['a_01_water_aqua', 'a_01_grow_agri', 'a_01_cold_friz', 'a_01_logi_logi']));
+         |                                  ^
+      88 |     expect(s.v4.regions.stage01).toBe('planApproved');
+      89 |   });
+      90 |
+        at /home/user/-4-/miramon-world/tests/e2e/redesign.spec.ts:87:34
+
+    Error Context: test-results/redesign-education-redesig-875ae-s-and-if-it-were-not-there--pc/error-context.md
+
+  2) [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる ──────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-t="era-res-3"]')
+    Expected substring: "→"
+    Received string:    "4,500 のうち 4 こ分を預けよう（のこり -1 こ）。はんぱの 500 はちょきん箱に入るよ"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-t="era-res-3"]') with timeout 10000ms
+      - waiting for locator('[data-t="era-res-3"]')
+        24 × locator resolved to <div class="res" data-t="era-res-3">4,500 のうち 4 こ分を預けよう（のこり -1 こ）。はんぱの 500 はちょきん箱に入るよ</div>
+           - unexpected value "4,500 のうち 4 こ分を預けよう（のこり -1 こ）。はんぱの 500 はちょきん箱に入るよ"
+
+
+      125 |   await expect(page.locator('[data-t="pick-electric"]')).toBeChecked();
+      126 |   await expect(page.locator('#reason')).toHaveValue('ゲームで書いた理由');
+    > 127 |   await expect(page.locator('[data-t="era-res-3"]')).toContainText('→');
+          |                                                      ^
+      128 |   // download a filled copy (stays on this device)
+      129 |   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btn-file')]);
+      130 |   expect(dl.suggestedFilename()).toMatch(/^miramon_worksheet_.*\.html$/);
+        at /home/user/-4-/miramon-world/tests/e2e/worksheet.spec.ts:127:54
+
+    Error Context: test-results/worksheet-ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる-pc/error-context.md
+
+  Slow test file: [pc] › tests/e2e/game.spec.ts (27.8m)
+  Slow test file: [pc] › tests/e2e/playthrough.spec.ts (9.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 failed
+    [pc] › tests/e2e/redesign.spec.ts:71:3 › education redesign › result shows monster work with real numbers and "if it were not there" 
+    [pc] › tests/e2e/worksheet.spec.ts:80:1 › ウェブ版ワークシート：預け方を入れると結果が出て、ブラウザ内に保存。ゲームの記録も読みこめる ───────
+  36 passed (43.3m)
+exit 1

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "tech",
+  "name": "テックモン",
+  "dream": "技術で人の仕事を楽にしたい",
+  "field": "機械・情報",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "グリーンランドの研究施設の外",
+   "method": "story",
+   "gameId": "repair",
+   "quizGroup": "tech.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "テックモン",
+    "skill": "情報分析・自動化",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "tech.join"
+   },
+   {
+    "form": 2,
+    "name": "テックギア",
+    "skill": "設備の自動化",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "tech.evo2"
+   },
+   {
+    "form": 3,
+    "name": "テックカイザー",
+    "skill": "複数施設のAI制御",
+    "minLevel": 9,
+    "uniqueSpecialtyEvents": 3,
+    "quizGroup": "tech.evo3"
+   }
+  ]
+ },
+ {
+  "id": "agri",
+  "name": "アグリモン",
+  "dream": "みんなに豊かな食生活を届けたい",
+  "field": "農業",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "グリーンランドの畑",
+   "method": "minigame",
+   "gameId": "grow",
+   "quizGroup": "agri.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "アグリモン",
+    "skill": "食料生産",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "agri.join"
+   },
+   {
+    "form": 2,
+    "name": "アグリード",
+    "skill": "生産量向上",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "agri.evo2"
+   },
+   {
+    "form": 3,
+    "name": "グランアグリ",
+    "skill": "持続可能な大規模農業",
+    "minLevel": 9,
+    "uniqueSpecialtyEvents": 3,
+    "quizGroup": "agri.evo3"
+   }
+  ]
+ },
+ {
+  "id": "ener",
+  "name": "エネルモン",
+  "dream": "いつでも安心して電気を使えるようにしたい",
+  "field": "エネルギー",
+  "recruitment": {
+   "stage": "stage03",
+   "place": "ミラの森の発電小屋（プロローグ後）／ボルトマウンテン",
+   "method": "minigame",
+   "gameId": "circuit",
+   "quizGroup": "ener.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "エネルモン",
+    "skill": "発電・電力供給",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "ener.join"
+   },
+   {
+    "form": 2,
+    "name": "ボルティア",
+    "skill": "発電・蓄電",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "ener.evo2"
+   }
+  ]
+ },
+ {
+  "id": "logi",
+  "name": "ロジモン",
+  "dream": "必要なものを必要な人へ届けたい",
+  "field": "物流",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "グリーンランドの配送所",
+   "method": "minigame",
+   "gameId": "carry",
+   "quizGroup": "logi.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "ロジモン",
+    "skill": "配送効率化",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "logi.join"
+   },
+   {
+    "form": 2,
+    "name": "ロジダッシュ",
+    "skill": "高速配送",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "logi.evo2"
+   },
+   {
+    "form": 3,
+    "name": "ロジグリフォン",
+    "skill": "広域輸送",
+    "minLevel": 9,
+    "uniqueSpecialtyEvents": 3,
+    "quizGroup": "logi.evo3"
+   }
+  ]
+ },
+ {
+  "id": "aqua",
+  "name": "アクアモン",
+  "dream": "みんなが安心して水を使えるようにしたい",
+  "field": "水",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "水晶の洞窟",
+   "method": "minigame",
+   "gameId": "pipes",
+   "quizGroup": "aqua.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "アクアモン",
+    "skill": "水の確保・供給",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "aqua.join"
+   },
+   {
+    "form": 2,
+    "name": "アクアリオ",
+    "skill": "水路整備",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "aqua.evo2"
+   },
+   {
+    "form": 3,
+    "name": "アクアガーディアン",
+    "skill": "広域水管理",
+    "minLevel": 9,
+    "uniqueSpecialtyEvents": 3,
+    "quizGroup": "aqua.evo3"
+   }
+  ]
+ },
+ {
+  "id": "seed",
+  "name": "シードモン",
+  "dream": "土地に合う作物を育て、食べ物を守りたい",
+  "field": "品種改良",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "秘密の森",
+   "method": "quiz",
+   "gameId": "quiz_seed",
+   "quizGroup": "seed.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "シードモン",
+    "skill": "品種改良",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "seed.join"
+   },
+   {
+    "form": 2,
+    "name": "シードリア",
+    "skill": "耐病性のある品種開発",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "seed.evo2"
+   }
+  ]
+ },
+ {
+  "id": "dro",
+  "name": "ドロモン",
+  "dream": "離れた場所も見守り、困りごとを早く見つけたい",
+  "field": "空からの調査",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "グリーンランドの研究施設",
+   "method": "story",
+   "gameId": "parts",
+   "quizGroup": "dro.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "ドロモン",
+    "skill": "農作業自動化",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "dro.join"
+   }
+  ]
+ },
+ {
+  "id": "friz",
+  "name": "フリズモン",
+  "dream": "食べ物を大切に、新鮮なまま届けたい",
+  "field": "食品の保存",
+  "recruitment": {
+   "stage": "stage01",
+   "place": "氷の洞窟",
+   "method": "battle",
+   "gameId": "battle_spoil",
+   "quizGroup": "friz.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "フリズモン",
+    "skill": "食品保存",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "friz.join"
+   },
+   {
+    "form": 2,
+    "name": "フリザード",
+    "skill": "大型冷却",
+    "minLevel": 5,
+    "uniqueSpecialtyEvents": 2,
+    "quizGroup": "friz.evo2"
+   }
+  ]
+ },
+ {
+  "id": "gear",
+  "name": "ギアモン",
+  "dream": "暮らしを支える機械や設備をつくりたい",
+  "field": "ものづくり・建設",
+  "recruitment": {
+   "stage": "stage03",
+   "place": "ボルトマウンテンの廃工場",
+   "method": "minigame",
+   "gameId": "gears",
+   "quizGroup": "gear.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "ギアモン",
+    "skill": "製造・加工・建設",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "gear.join"
+   }
+  ]
+ },
+ {
+  "id": "coin",
+  "name": "コインモン",
+  "dream": "限りあるお金を上手に使う手助けをしたい",
+  "field": "お金・予算",
+  "recruitment": {
+   "stage": "stage03",
+   "place": "ミラタウンの広場（第2ステージのあと）",
+   "method": "minigame",
+   "gameId": "budget",
+   "quizGroup": "coin.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "コインモン",
+    "skill": "予算管理・資金計画",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "coin.join"
+   }
+  ]
+ },
+ {
+  "id": "cure",
+  "name": "キュアモン",
+  "dream": "みんなが元気に暮らせるようにしたい",
+  "field": "健康・医療",
+  "recruitment": {
+   "stage": "stage02",
+   "place": "アクアバレーの村はずれ",
+   "method": "minigame",
+   "gameId": "herbs",
+   "quizGroup": "cure.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "キュアモン",
+    "skill": "医療支援",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "cure.join"
+   }
+  ]
+ },
+ {
+  "id": "link",
+  "name": "リンクモン",
+  "dream": "離れた人と情報をつなぎたい",
+  "field": "通信",
+  "recruitment": {
+   "stage": "stage03",
+   "place": "ボルトマウンテンの通信塔",
+   "method": "minigame",
+   "gameId": "antenna",
+   "quizGroup": "link.join"
+  },
+  "forms": [
+   {
+    "form": 1,
+    "name": "リンクモン",
+    "skill": "通信・情報伝達",
+    "minLevel": 1,
+    "uniqueSpecialtyEvents": 0,
+    "quizGroup": "link.join"
+   }
+  ]
+ }
+]

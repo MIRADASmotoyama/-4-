@@ -1,0 +1,11 @@
+{
+  "aliases": {
+    "logi-friz": "friz-logi",
+    "seed-agri": "agri-seed",
+    "tech-link": "link-tech"
+  },
+  "canonicalPairOrder": "unordered set; canonical ID from registry, not array order",
+  "legacyConflict": "old v4 tech-link had wrong smart-grid label; if old save records that mislabeled discovery, keep discovery as ener-tech only if ener+tech joined and otherwise preserve pending notice; link-tech is IoT; never silently grant new pair",
+  "compatibility": "legacy IDs from links.json win; preserve friz-logi; old logi-friz alias, seed-agri alias; verify existing runtime IDs",
+  "futureProposals": "12/02 seven candidate recipes remain in reference, not activated without balancing."
+}

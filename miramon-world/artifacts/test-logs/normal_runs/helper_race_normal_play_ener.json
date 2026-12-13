@@ -1,0 +1,11 @@
+{
+ "starter": "ener",
+ "build": "student (dist/, no window.__MW)",
+ "seconds": 1234,
+ "operations": 30,
+ "wrongTries": 0,
+ "hintsUsed": 0,
+ "recruits": {},
+ "events": [],
+ "errors": []
+}
